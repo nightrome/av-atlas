@@ -466,6 +466,23 @@ test('the old separate "Data last updated" helper is gone', () => {
   assert.strictEqual(loadFilters().dataUpdatedText, undefined);
 });
 
+test('summarizeEntities totals papers, citations, years and the main topic per name', () => {
+  const f = loadFilters();
+  const papers = [
+    { venue: 'A', citations: 10, year: 2020, category: 'planning' },
+    { venue: 'A', citations: 4, year: 2022, category: 'planning' },
+    { venue: 'A', citations: 1, year: 2021, category: 'mapping' },
+    { venue: 'B', citations: 7, year: 2019, category: 'mapping' },
+  ];
+  const out = f.summarizeEntities(papers, p => [p.venue], new Set(['A']));
+  assert.strictEqual(out.size, 1);
+  const a = out.get('A');
+  assert.strictEqual(a.papers, 3);
+  assert.strictEqual(a.citations, 15);
+  assert.strictEqual(a.avg, 5);
+  assert.strictEqual(f.formatYearSpan(a), '2020 to 2022');
+});
+
 if (failures > 0) {
   console.log(`\n${failures} test(s) failed`);
   process.exit(1);

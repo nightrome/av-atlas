@@ -723,7 +723,20 @@ function renderClustersTable(nodes, clusterOf, clusterSizes, papers, nodeEls, ed
     if (selected !== null) document.getElementById('graph').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
-  function topCell(list, link) {
+  // Only the main entries count: at least two papers and at least a fifth of the leading
+  // entry's papers. The long tail of one-off institutions is left out instead of being
+  // summed up as "+358 more".
+  const MAIN_MIN_PAPERS = 2;
+  const MAIN_MIN_SHARE = 0.2;
+  const MORE_TOOLTIP_MAX = 8;
+  function mainEntries(list) {
+    if (!list.length) return list;
+    const floor = Math.max(MAIN_MIN_PAPERS, Math.ceil(list[0][1] * MAIN_MIN_SHARE));
+    return list.filter(([, count], i) => i === 0 || count >= floor);
+  }
+
+  function topCell(fullList, link) {
+    const list = mainEntries(fullList);
     const cell = document.createElement('div');
     if (!list.length) {
       cell.textContent = 'n/a';
@@ -756,7 +769,10 @@ function renderClustersTable(nodes, clusterOf, clusterSizes, papers, nodeEls, ed
       more.className = 'cluster-top-more';
       more.tabIndex = 0;
       more.textContent = `+${rest.length} more`;
-      more.title = rest.map(([name, c]) => `${name} (${c})`).join(', ');
+      // The tooltip lists the next few only, so it stays short.
+      const shown = rest.slice(0, MORE_TOOLTIP_MAX).map(([name, c]) => `${name} (${c})`);
+      if (rest.length > MORE_TOOLTIP_MAX) shown.push(`and ${rest.length - MORE_TOOLTIP_MAX} more`);
+      more.title = shown.join('\n');
       cell.appendChild(more);
     }
     return cell;
@@ -819,7 +835,7 @@ function renderClustersTable(nodes, clusterOf, clusterSizes, papers, nodeEls, ed
         more.className = 'more-members';
         more.tabIndex = 0;
         more.textContent = `+${rest.length} more`;
-        more.title = rest.join(', ');
+        more.title = rest.length > 15 ? `${rest.slice(0, 15).join(', ')} and ${rest.length - 15} more` : rest.join(', ');
         chips.appendChild(more);
       }
 
