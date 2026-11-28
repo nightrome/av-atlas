@@ -90,7 +90,7 @@
   <div class="panel-title-row"><h2>Similar venues</h2><span class="info-tip" tabindex="0" role="img" aria-label="Venues whose papers read most like this one&#x27;s, by text embeddings of titles and abstracts." data-tip="Venues whose papers read most like this one&#x27;s, by text embeddings of titles and abstracts.">i</span></div>
   <p style="margin:0 0 8px; color:var(--muted); font-size:0.85em;">Venues whose papers are closest in subject to this one&#x27;s, ranked by how closely their titles and abstracts match.</p>
   <div id="similar-venues-pagination"></div>
-  <table style="margin-top: 12px;"><thead><tr><th>Venue</th><th class="num" title="How closely the two sets of papers match in subject, from the text embeddings of their titles and abstracts. Higher is closer.">Similarity</th><th class="num">Papers</th></tr></thead>
+  <table style="margin-top: 12px;"><thead><tr><th>Venue</th><th class="num" title="How closely the two sets of papers match in subject, from the text embeddings of their titles and abstracts. Higher is closer.">Similarity</th><th class="num">Papers</th><th class="num">Citations</th><th class="num">Citations / paper</th><th>Active</th><th>Main topic</th></tr></thead>
   <tbody id="similar-venues-body"></tbody></table>
 </div>
 
@@ -157,6 +157,7 @@ function titleLink(p) {
 }
 
 function render(stats) {
+  window.provideStats(stats);
   const papers = (stats.all_papers || []).filter(p => p.venue === name);
 
   // Where this venue sits on the Venues overview page's default ranking
@@ -219,11 +220,8 @@ function render(stats) {
   if (!yearKeys.length) chart.textContent = 'No dated AV papers for this venue.';
 
   const authors = aggregateByDimension(papers, p => p.authors, { minPapers: 0 });
-  // By citations, not paper count -- same fix as institution.html's
-  // identical "Top authors here" table, for the same reason: a single-paper
-  // author with a high-impact paper was otherwise buried below dozens of
-  // low-citation multi-paper authors.
-  authors.sort((a, b) => b.citations - a.citations);
+  // Most papers first (the panel says "most-published"); citations break ties.
+  authors.sort((a, b) => (b.papers - a.papers) || (b.citations - a.citations));
   const authorsTop15 = authors.slice(0, 15);
   const authorsBody = document.getElementById('authors-body');
   function renderAuthorsBody(rows) {
@@ -300,12 +298,19 @@ function render(stats) {
   fetch('similar_groups.json').then(r => r.json()).then(g => g.venues[name]).catch(() => undefined).then(rows => {
     rows = rows || [];
     if (!rows.length) return;
-    renderRankedTable({ table: document.getElementById('similar-venues-body').closest('table'),
-      body: document.getElementById('similar-venues-body'), pagination: document.getElementById('similar-venues-pagination'),
-      rows, paramKey: 'similar-venues_page',
-      columns: [{ accessor: r => r[0], numeric: false }, { accessor: r => r[1], numeric: true }, { accessor: r => r[2], numeric: true }],
-      cells: r => [link(r[0]), r[1].toFixed(2), r[2]] });
-    document.getElementById('similar-venues-panel').style.display = '';
+    whenStats().then(stats => {
+      const info = summarizeEntities(stats.all_papers, p => [p.venue], new Set(rows.map(r => r[0])));
+      const f = r => info.get(r[0]) || {};
+      renderRankedTable({ table: document.getElementById('similar-venues-body').closest('table'),
+        body: document.getElementById('similar-venues-body'), pagination: document.getElementById('similar-venues-pagination'),
+        rows, paramKey: 'similar-venues_page',
+        columns: [{ accessor: r => r[0], numeric: false }, { accessor: r => r[1], numeric: true }, { accessor: r => r[2], numeric: true },
+          { accessor: r => f(r).citations ?? -1, numeric: true }, { accessor: r => f(r).avg ?? -1, numeric: true },
+          { accessor: r => f(r).first ?? 0, numeric: true }, { accessor: r => f(r).topCategory || '', numeric: false }],
+        cells: r => [link(r[0]), r[1].toFixed(2), r[2], f(r).citations ?? '', f(r).avg != null ? f(r).avg.toFixed(1) : '',
+          formatYearSpan(f(r)), f(r).topCategory || ''] });
+      document.getElementById('similar-venues-panel').style.display = '';
+    });
   });
 })();
 </script>

@@ -1714,6 +1714,46 @@
     return fetch(`${dir}/shard-${shard}.json`).then(r => r.json()).then(d => d[key]).catch(() => undefined);
   };
 
+  // Figures for a list of entities (venues, institutions, countries) taken from the loaded
+  // papers, so the "similar ..." tables can show more than a name and a score.
+  // keysOf(paper) returns the entity names a paper counts for; `wanted` is a Set of the names
+  // to summarise. Returns Map name -> { papers, citations, avg, first, last, topCategory }.
+  window.summarizeEntities = function (papers, keysOf, wanted) {
+    const out = new Map();
+    (papers || []).forEach(p => {
+      (keysOf(p) || []).forEach(k => {
+        if (!wanted.has(k)) return;
+        let e = out.get(k);
+        if (!e) { e = { papers: 0, citations: 0, first: null, last: null, cats: {} }; out.set(k, e); }
+        e.papers += 1;
+        e.citations += p.citations || 0;
+        const y = parseInt(p.year, 10);
+        if (y) { e.first = e.first == null ? y : Math.min(e.first, y); e.last = e.last == null ? y : Math.max(e.last, y); }
+        if (p.category) e.cats[p.category] = (e.cats[p.category] || 0) + 1;
+      });
+    });
+    out.forEach(e => {
+      e.avg = e.papers ? e.citations / e.papers : 0;
+      const top = Object.entries(e.cats).sort((a, b) => b[1] - a[1])[0];
+      e.topCategory = top ? (window.categoryLabel ? window.categoryLabel(top[0]) : top[0]) : '';
+    });
+    return out;
+  };
+
+  window.formatYearSpan = function (e) {
+    if (!e || e.first == null) return '';
+    return e.first === e.last ? String(e.first) : `${e.first} to ${e.last}`;
+  };
+
+  // A promise for the loaded stats, resolved by each detail page's render(), so a second script
+  // on the page can wait for them without fetching stats.json again.
+  (function () {
+    let resolve;
+    const ready = new Promise(r => { resolve = r; });
+    window.provideStats = resolve;
+    window.whenStats = () => ready;
+  })();
+
   // A ranked table with the site's usual "Show N" dropdown, Prev/Next and
   // click-to-sort headers, used by the "similar ..." panels. o = { table, body,
   // pagination (container), rows, columns (sortable accessors), cells(row) ->
