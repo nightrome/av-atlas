@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://av-atlas.goatcounter.com/count; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
 <title>AV Atlas: Leaderboard</title>
-<meta name="description" content="Benchmark results for autonomous driving tasks, merged from several sources, with disagreements between them flagged.">
+<meta name="description" content="Benchmark results for autonomous driving tasks.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AV Atlas">
 <meta property="og:title" content="AV Atlas: Leaderboard">
-<meta property="og:description" content="Benchmark results for autonomous driving tasks, merged from several sources, with disagreements between them flagged.">
+<meta property="og:description" content="Benchmark results for autonomous driving tasks.">
 <meta property="og:image" content="https://nightrome.github.io/av-atlas/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -17,55 +17,57 @@
 <link rel="stylesheet" href="theme-light.css">
 <style>
   body { max-width: 1240px; margin: 0 auto; padding: 24px; }
-  .lb-head h2 { margin: 0 0 4px; font-size: 1.5em; }
-  .lb-head .sub { color: var(--muted); font-size: 0.92em; max-width: 78ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--panel); border-radius: 999px; padding: 4px 11px; font-size: 0.82em; color: var(--text); text-decoration: none; }
-  .chip b { font-variant-numeric: tabular-nums; }
-  .chip.official { border-color: var(--accent); }
-  a.chip:hover { background: var(--panel2); }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-  .panel h3 { margin: 0 0 8px; font-size: 1.02em; }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
-  .ctl { display: flex; flex-direction: column; gap: 4px; font-size: 0.8em; color: var(--muted); }
-  .ctl select, .ctl input[type=search] { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 1.1em; min-width: 140px; font-family: inherit; }
-  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .seg button { background: var(--panel2); color: var(--text); border: 0; border-right: 1px solid var(--border); padding: 6px 12px; font-size: 1.1em; cursor: pointer; font-family: inherit; }
+  .lb-head h2 { margin: 0; font-size: 1.5em; }
+  .lb-head .sub { color: var(--muted); font-size: .9em; margin-top: 2px; min-height: 1.3em; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin: 16px 0 10px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: none; }
+  .seg button { background: var(--panel2); color: var(--text); border: 0; border-right: 1px solid var(--border); padding: 7px 0; width: 78px; font-size: .92em; cursor: pointer; font-family: inherit; }
   .seg button:last-child { border-right: 0; }
   .seg button.on { background: var(--accent); color: #fff; }
-  .seg button .n { opacity: .7; margin-left: 5px; font-variant-numeric: tabular-nums; }
-  .metric-picker { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85em; }
-  .metric-picker label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+  .seg button.off { color: var(--muted); cursor: default; opacity: .55; }
+  select, input[type=search], .btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: .92em; font-family: inherit; height: 34px; box-sizing: border-box; }
+  select { width: 138px; }
+  input[type=search] { width: 120px; }
+  .btn { cursor: pointer; width: 96px; text-align: left; }
+  .btn.on { border-color: var(--accent); color: var(--accent); }
+  .menu { position: relative; flex: none; }
+  .pop { display: none; position: absolute; top: 38px; left: 0; z-index: 30; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 8px; min-width: 230px; }
+  .pop.open { display: block; }
+  .pop label { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: .92em; }
+  .pop label:hover { background: var(--panel2); }
+  .pop label small { color: var(--muted); margin-left: auto; padding-left: 10px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
   .table-wrap { overflow-x: auto; }
-  table.lb { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  table.lb { width: 100%; border-collapse: collapse; font-size: .9em; }
   table.lb th, table.lb td { padding: 6px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  table.lb th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
+  table.lb th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
   table.lb th.sorted { color: var(--accent); }
-  table.lb th .arrow { margin-left: 3px; font-size: .85em; }
+  table.lb th .arrow { margin-left: 3px; font-size: .8em; }
   table.lb td.num, table.lb th.num { text-align: right; font-variant-numeric: tabular-nums; }
   table.lb tr.row:hover { background: var(--panel2); cursor: pointer; }
   table.lb td.best { font-weight: 700; color: var(--accent); }
-  table.lb td.method { white-space: normal; min-width: 200px; max-width: 340px; }
+  table.lb td.method { white-space: normal; min-width: 210px; max-width: 360px; }
   table.lb td.method .name { font-weight: 600; }
-  table.lb td.method .paper { display: block; color: var(--muted); font-size: .85em; overflow: hidden; text-overflow: ellipsis; }
+  table.lb td.method .paper { display: block; color: var(--muted); font-size: .84em; overflow: hidden; text-overflow: ellipsis; }
   table.lb td a { color: var(--accent); text-decoration: none; }
   table.lb td a:hover { text-decoration: underline; }
-  .badge { display: inline-block; border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; font-size: .78em; margin-right: 4px; color: var(--muted); }
-  .badge.official { color: var(--text); border-color: var(--accent); }
-  .badge.warn { color: #b45309; border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+  .warn { color: #d97706; font-size: 1.05em; cursor: help; }
+  .mark { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; color: #fff; font-size: .66em; font-weight: 700; margin-right: 3px; cursor: help; letter-spacing: .01em; box-sizing: border-box; }
+  .mark.img { background: none; padding: 0; }
+  .mark img { height: 20px; width: auto; display: block; }
   tr.detail td { white-space: normal; background: var(--panel2); padding: 12px 16px; }
-  tr.detail table { border-collapse: collapse; font-size: .95em; margin: 6px 0 10px; }
-  tr.detail th, tr.detail td.c { padding: 4px 12px 4px 0; border: 0; background: none; position: static; cursor: default; color: var(--text); font-weight: 400; }
+  tr.detail table { border-collapse: collapse; margin: 0 0 8px; font-size: .95em; }
+  tr.detail th, tr.detail td.c { padding: 3px 14px 3px 0; border: 0; background: none; cursor: default; font-weight: 400; color: var(--text); }
   tr.detail th { color: var(--muted); font-weight: 600; }
-  tr.detail td.c.bad { color: #b45309; font-weight: 700; }
-  .flaglist { margin: 4px 0 0; padding-left: 18px; color: #b45309; }
+  tr.detail td.c.bad { color: #d97706; font-weight: 700; }
+  .flaglist { margin: 6px 0 0; padding-left: 18px; color: #d97706; font-size: .9em; }
   .muted { color: var(--muted); }
   .small { font-size: .85em; }
   #chart svg { width: 100%; height: auto; display: block; }
-  .legend { display: flex; gap: 16px; font-size: .8em; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
-  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-  .note { font-size: .82em; color: var(--muted); line-height: 1.5; }
   .empty { padding: 24px; text-align: center; color: var(--muted); }
+  .foot { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: .82em; margin-top: 4px; }
+  .foot a { color: var(--muted); }
+  .tt { position: relative; }
 </style>
 </head>
 <body>
@@ -74,44 +76,31 @@
 
 <div class="lb-head">
   <h2 id="title">Leaderboard</h2>
-  <div class="sub" id="desc"></div>
-  <div class="chips" id="source-chips"></div>
+  <div class="sub" id="sub">&nbsp;</div>
 </div>
 
-<div class="panel">
-  <div class="controls">
-    <div class="ctl"><span>Split</span><div class="seg" id="split-seg"></div></div>
-    <div class="ctl"><span>Inputs</span><select id="f-modality"></select></div>
-    <div class="ctl" id="wrap-external"><span>External data</span><select id="f-external"></select></div>
-    <div class="ctl" id="wrap-map"><span>Map data</span><select id="f-map"></select></div>
-    <div class="ctl"><span>Year</span><select id="f-year"></select></div>
-    <div class="ctl"><span>Sources</span><select id="f-source"></select></div>
-    <div class="ctl"><span>Method</span><input type="search" id="f-search" placeholder="Search"></div>
-  </div>
-  <div style="margin-top:12px;">
-    <span class="muted small">Columns</span>
-    <div class="metric-picker" id="metric-picker"></div>
+<div class="bar">
+  <div class="seg" id="split-seg"></div>
+  <select id="f-modality" aria-label="Inputs"></select>
+  <select id="f-external" aria-label="External data"></select>
+  <select id="f-map" aria-label="Map data"></select>
+  <select id="f-year" aria-label="Year"></select>
+  <input type="search" id="f-search" placeholder="Search" aria-label="Search methods">
+  <div class="menu"><button class="btn" id="diff-btn" type="button" title="Only methods where sources report different numbers">⚠ Differs</button></div>
+  <div class="menu">
+    <button class="btn" id="metrics-btn" type="button">Metrics ▾</button>
+    <div class="pop" id="metrics-pop"></div>
   </div>
 </div>
 
-<div class="panel">
-  <h3>Best result over time</h3>
-  <div class="note">One dot per method on the shown split, by the date it was first reported. The line follows the best result so far. Amber dots have a disagreement between sources.</div>
-  <div id="chart"></div>
-  <div class="legend"><span><i style="background:var(--accent)"></i>one source</span><span><i style="background:#16a34a"></i>several sources agree</span><span><i style="background:#f59e0b"></i>sources disagree</span></div>
-</div>
+<div class="panel"><div id="chart"></div></div>
 
 <div class="panel">
-  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
-    <h3 id="table-title">Methods</h3>
-    <div class="small muted"><span id="count"></span> <a href="#" id="dl-json">JSON</a> · <a href="#" id="dl-csv">CSV</a></div>
-  </div>
   <div class="table-wrap"><table class="lb" id="lb"><thead></thead><tbody></tbody></table></div>
-  <div class="empty" id="empty" style="display:none">No methods match these filters.</div>
-  <div style="text-align:center;margin-top:10px;"><button id="more" class="chip" style="display:none;cursor:pointer;">Show more</button></div>
+  <div class="empty" id="empty" style="display:none">No methods match.</div>
+  <div style="text-align:center;margin-top:10px;"><button id="more" class="btn" style="display:none;width:auto;">Show more</button></div>
+  <div class="foot"><span id="count"></span><span style="margin-left:auto" id="marks"></span><a href="#" id="dl-csv" style="margin-left:10px">CSV</a><a href="#" id="dl-json" style="margin-left:8px">JSON</a></div>
 </div>
-
-<div class="panel note" id="sources-note"></div>
 
 <script src="nav.js"></script>
 <script src="filters.js"></script>
@@ -119,200 +108,151 @@
 (function () {
   const params = new URLSearchParams(location.search);
   const id = (params.get('id') || '').replace(/[^a-z0-9\-]/gi, '');
-  const MOD_LABEL = { camera: 'Camera', lidar: 'LiDAR', radar: 'Radar' };
+  const MOD = { camera: 'Camera', lidar: 'LiDAR', radar: 'Radar' };
   const PAGE = 50;
-  let data = null, metricShown = {}, sortKey = null, sortDir = -1, shown = PAGE, expanded = new Set();
-  const state = { split: null, modality: '', external: '', map: '', year: '', source: '', q: '' };
+  let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE, expanded = new Set();
+  const state = { split: null, modality: '', external: '', map: '', year: '', q: '', diff: false };
 
-  const backLink = window.renderBackLink && renderBackLink();
-  if (backLink) document.getElementById('detail-back-container').appendChild(backLink);
+  const back = window.renderBackLink && renderBackLink();
+  if (back) document.getElementById('detail-back-container').appendChild(back);
 
-  function el(tag, props, children) {
+  function el(tag, props, kids) {
     const e = document.createElement(tag);
-    Object.entries(props || {}).forEach(([k, v]) => {
-      if (k === 'text') e.textContent = v;
-      else if (k === 'class') e.className = v;
-      else if (k === 'title') e.title = v;
-      else e.setAttribute(k, v);
-    });
-    (children || []).forEach(c => e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+    Object.entries(props || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else if (k === 'class') e.className = v; else e.setAttribute(k, v); });
+    (kids || []).forEach(c => e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
     return e;
   }
-  function safeHref(u) { return /^https?:\/\//i.test(u || '') ? u : null; }
-  function link(text, href, cls) {
-    const h = safeHref(href);
-    if (!h) return el('span', { text, class: cls || '' });
-    const a = el('a', { text, href: h, target: '_blank', rel: 'noopener noreferrer' });
-    if (cls) a.className = cls;
-    return a;
-  }
-  function modLabel(e) {
-    const m = (e.modality || []);
-    return m.length ? m.map(x => MOD_LABEL[x] || x).join(' + ') : 'Not stated';
-  }
-  function fmt(def, v) { return v == null ? '–' : v.toFixed(def.decimals == null ? 3 : def.decimals); }
-  function metricDef(mid) { return data.metrics.find(m => m.id === mid); }
-  function srcLabel(sid) { return (data.sources[sid] || {}).label || sid; }
-  function year(e) { return e.date ? e.date.slice(0, 4) : ''; }
-  function hasMismatch(e) { return e.flags.some(f => f.code === 'value_mismatch'); }
+  const safe = u => /^https?:\/\//i.test(u || '') ? u : null;
+  function ext(text, href) { const h = safe(href); return h ? el('a', { text, href: h, target: '_blank', rel: 'noopener noreferrer' }) : el('span', { text }); }
+  const modLabel = e => (e.modality || []).length ? e.modality.map(x => MOD[x] || x).join(' + ') : 'Not stated';
+  const mdef = mid => data.metrics.find(m => m.id === mid);
+  const fmt = (m, v) => v == null ? '–' : v.toFixed(m.decimals == null ? 3 : m.decimals);
+  const yearOf = e => e.date ? e.date.slice(0, 4) : '';
+  const differs = e => e.flags.some(f => f.code === 'value_mismatch');
+  const src = sid => data.sources[sid] || { label: sid };
 
-  fetch('leaderboards/' + encodeURIComponent(id) + '.json').then(r => {
-    if (!r.ok) throw new Error('not found');
-    return r.json();
-  }).then(init).catch(() => {
+  function mark(sid) {
+    const s = src(sid);
+    const tip = s.label + (s.short ? ' · ' + s.short : '') + (s.licence_note ? '\n' + s.licence_note : '');
+    if (s.logo) { const w = el('span', { class: 'mark img', title: tip }); w.appendChild(el('img', { src: s.logo, alt: s.label })); return w; }
+    const m = s.mark || { text: (s.label || '?').slice(0, 2), color: '#64748b' };
+    const e = el('span', { class: 'mark', text: m.text, title: tip });
+    e.style.background = m.color;
+    return e;
+  }
+
+  fetch('leaderboards/' + encodeURIComponent(id) + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(init).catch(() => {
     document.getElementById('title').textContent = 'Leaderboard not found';
-    document.getElementById('desc').textContent = 'There is no leaderboard with this id.';
   });
 
   function init(d) {
     data = d;
     document.title = 'AV Atlas: ' + d.dataset + ' ' + d.task + ' leaderboard';
-    if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard',
-      'Results for ' + d.task + ' on ' + d.dataset + ', merged from several sources with disagreements flagged.');
+    if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
-    document.getElementById('desc').textContent = d.description || '';
-    d.metrics.forEach((m, i) => { metricShown[m.id] = i < 3; });
-    sortKey = d.default_sort;
-    sortDir = metricDef(sortKey).direction === 'higher' ? -1 : 1;
-    const splits = splitCounts();
-    state.split = splits[d.default_split] ? d.default_split : Object.keys(splits).sort((a, b) => splits[b] - splits[a])[0];
-    renderSourceChips();
-    renderSplitSeg();
-    buildSelects();
-    renderMetricPicker();
-    renderSourcesNote();
-    wire();
-    render();
+    d.metrics.forEach((m, i) => { shownMetrics[m.id] = i < 2; });
+    sortKey = d.default_sort; sortDir = mdef(sortKey).direction === 'higher' ? -1 : 1;
+    const c = splitCounts();
+    state.split = c[d.default_split] ? d.default_split : Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+    const marks = document.getElementById('marks');
+    Object.keys(d.sources).forEach(sid => marks.appendChild(mark(sid)));
+    renderSeg(); fillSelects(); buildMetricMenu(); wire(); render();
   }
 
-  function splitCounts() {
-    const c = {};
-    data.entries.forEach(e => { c[e.split] = (c[e.split] || 0) + 1; });
-    return c;
-  }
+  const splitCounts = () => data.entries.reduce((a, e) => (a[e.split] = (a[e.split] || 0) + 1, a), {});
+  const inSplit = () => data.entries.filter(e => e.split === state.split);
 
-  function renderSourceChips() {
-    const box = document.getElementById('source-chips');
-    Object.entries(data.sources).forEach(([sid, s]) => {
-      const kids = [el('span', { text: s.label }), el('b', { text: String(s.entries) })];
-      const chip = safeHref(s.site) ? el('a', { class: 'chip' + (s.kind === 'official' ? ' official' : ''), href: s.site, target: '_blank', rel: 'noopener noreferrer', title: s.licence_note || '' }, kids)
-        : el('span', { class: 'chip', title: s.licence_note || '' }, kids);
-      box.appendChild(chip);
-    });
-    const c = data.coverage;
-    box.appendChild(el('span', { class: 'chip', title: 'Methods found in more than one source' }, [el('span', { text: 'in several sources' }), el('b', { text: String(c.in_several_sources) })]));
-    if (c.with_mismatch) box.appendChild(el('span', { class: 'chip', title: 'Methods where sources report different numbers' }, [el('span', { text: 'sources disagree' }), el('b', { text: String(c.with_mismatch) })]));
-  }
-
-  function renderSplitSeg() {
+  function renderSeg() {
     const seg = document.getElementById('split-seg');
     seg.textContent = '';
-    const counts = splitCounts();
-    const order = ['test', 'val', 'unknown'].filter(s => counts[s]);
-    Object.keys(counts).forEach(s => { if (!order.includes(s)) order.push(s); });
-    order.forEach(s => {
-      const b = el('button', { type: 'button', class: s === state.split ? 'on' : '' }, [s === 'unknown' ? 'Not stated' : s[0].toUpperCase() + s.slice(1), el('span', { class: 'n', text: String(counts[s]) })]);
-      b.title = s === 'test' ? 'Scored by the organisers on the hidden test set' : s === 'val' ? 'Validation set results, usually reported by the authors' : 'No source says which split these numbers are for';
-      b.onclick = () => { state.split = s; shown = PAGE; renderSplitSeg(); buildSelects(); render(); };
+    const c = splitCounts();
+    [['test', 'Test', 'Scored by the organisers on the hidden test set'], ['val', 'Val', 'Validation set, usually reported by the authors'], ['unknown', 'Not stated', 'No source says which split these numbers are for']].forEach(([k, label, tip]) => {
+      const b = el('button', { type: 'button', class: k === state.split ? 'on' : (c[k] ? '' : 'off'), title: tip + (c[k] ? '' : ' (none)'), text: label });
+      if (c[k]) b.onclick = () => { state.split = k; shown = PAGE; renderSeg(); fillSelects(); render(); };
       seg.appendChild(b);
     });
   }
 
-  function fillSelect(sel, options, current) {
+  function fill(sel, opts, cur) {
     sel.textContent = '';
-    options.forEach(([v, label]) => { const o = el('option', { value: v, text: label }); if (v === current) o.selected = true; sel.appendChild(o); });
+    opts.forEach(([v, t]) => { const o = el('option', { value: v, text: t }); if (v === cur) o.selected = true; sel.appendChild(o); });
   }
+  function counts(rows, f) { const c = {}; rows.forEach(e => { const k = f(e); c[k] = (c[k] || 0) + 1; }); return c; }
 
-  function inSplit() { return data.entries.filter(e => e.split === state.split); }
-
-  function buildSelects() {
+  function fillSelects() {
     const rows = inSplit();
-    const mods = {};
-    rows.forEach(e => { const k = modLabel(e); mods[k] = (mods[k] || 0) + 1; });
-    fillSelect(document.getElementById('f-modality'), [['', 'Any (' + rows.length + ')']].concat(Object.keys(mods).sort((a, b) => mods[b] - mods[a]).map(k => [k, k + ' (' + mods[k] + ')'])), state.modality);
-    const ext = { yes: 0, no: 0, unk: 0 };
-    rows.forEach(e => { ext[e.external_data === true ? 'yes' : e.external_data === false ? 'no' : 'unk']++; });
-    fillSelect(document.getElementById('f-external'), [['', 'Any'], ['no', 'No external data (' + ext.no + ')'], ['yes', 'Uses external data (' + ext.yes + ')'], ['unk', 'Not stated (' + ext.unk + ')']], state.external);
-    const mp = { yes: 0, no: 0, unk: 0 };
-    rows.forEach(e => { mp[e.map_data === true ? 'yes' : e.map_data === false ? 'no' : 'unk']++; });
-    fillSelect(document.getElementById('f-map'), [['', 'Any'], ['no', 'No map data (' + mp.no + ')'], ['yes', 'Uses map data (' + mp.yes + ')'], ['unk', 'Not stated (' + mp.unk + ')']], state.map);
-    document.getElementById('wrap-external').style.display = (data.entries.some(e => e.external_data != null)) ? '' : 'none';
-    document.getElementById('wrap-map').style.display = (data.entries.some(e => e.map_data != null)) ? '' : 'none';
-    const years = {};
-    rows.forEach(e => { const y = year(e); if (y) years[y] = (years[y] || 0) + 1; });
-    fillSelect(document.getElementById('f-year'), [['', 'Any']].concat(Object.keys(years).sort().reverse().map(y => [y, y + ' (' + years[y] + ')'])), state.year);
-    const sopts = [['', 'Any'], ['multi', 'In several sources'], ['mismatch', 'Sources disagree']];
-    Object.keys(data.sources).forEach(sid => sopts.push([sid, 'Only ' + srcLabel(sid)]));
-    fillSelect(document.getElementById('f-source'), sopts, state.source);
+    const m = counts(rows, modLabel);
+    fill(document.getElementById('f-modality'), [['', 'Inputs: all']].concat(Object.keys(m).sort((a, b) => m[b] - m[a]).map(k => [k, k + ' (' + m[k] + ')'])), state.modality);
+    const tri = f => rows.reduce((a, e) => (a[f(e) === true ? 'yes' : f(e) === false ? 'no' : 'unk']++, a), { yes: 0, no: 0, unk: 0 });
+    const x = tri(e => e.external_data), p = tri(e => e.map_data);
+    fill(document.getElementById('f-external'), [['', 'External: any'], ['no', 'None (' + x.no + ')'], ['yes', 'Used (' + x.yes + ')'], ['unk', 'Not stated (' + x.unk + ')']], state.external);
+    fill(document.getElementById('f-map'), [['', 'Map: any'], ['no', 'None (' + p.no + ')'], ['yes', 'Used (' + p.yes + ')'], ['unk', 'Not stated (' + p.unk + ')']], state.map);
+    const y = counts(rows, yearOf); delete y[''];
+    fill(document.getElementById('f-year'), [['', 'Year: all']].concat(Object.keys(y).sort().reverse().map(k => [k, k + ' (' + y[k] + ')'])), state.year);
+    // Controls a benchmark never uses stay in place but are disabled, so nothing moves.
+    const has = f => data.entries.some(e => f(e) != null);
+    document.getElementById('f-external').disabled = !has(e => e.external_data);
+    document.getElementById('f-map').disabled = !has(e => e.map_data);
+    document.getElementById('f-modality').disabled = !data.entries.some(e => (e.modality || []).length);
   }
 
-  function renderMetricPicker() {
-    const box = document.getElementById('metric-picker');
-    box.textContent = '';
+  function buildMetricMenu() {
+    const pop = document.getElementById('metrics-pop');
+    pop.textContent = '';
     data.metrics.forEach(m => {
       const cb = el('input', { type: 'checkbox' });
-      cb.checked = !!metricShown[m.id];
-      if (m.id === data.primary_metric) cb.disabled = true, cb.checked = true;
-      cb.onchange = () => { metricShown[m.id] = cb.checked; render(); };
-      box.appendChild(el('label', { title: m.name + ' — ' + m.description + ' (' + (m.direction === 'higher' ? 'higher' : 'lower') + ' is better)' }, [cb, m.label]));
+      cb.checked = m.id === data.primary_metric || !!shownMetrics[m.id];
+      cb.disabled = m.id === data.primary_metric;
+      cb.onchange = () => { shownMetrics[m.id] = cb.checked; render(); };
+      pop.appendChild(el('label', { title: m.name + ' (' + (m.direction === 'higher' ? 'higher' : 'lower') + ' is better)' }, [cb, m.label, el('small', { text: m.direction === 'higher' ? '↑' : '↓' })]));
     });
   }
 
   function wire() {
-    const bind = (id, key) => document.getElementById(id).addEventListener('change', ev => { state[key] = ev.target.value; shown = PAGE; render(); });
-    bind('f-modality', 'modality'); bind('f-external', 'external'); bind('f-map', 'map'); bind('f-year', 'year'); bind('f-source', 'source');
+    const bind = (i, k) => document.getElementById(i).addEventListener('change', ev => { state[k] = ev.target.value; shown = PAGE; render(); });
+    bind('f-modality', 'modality'); bind('f-external', 'external'); bind('f-map', 'map'); bind('f-year', 'year');
     document.getElementById('f-search').addEventListener('input', ev => { state.q = ev.target.value.trim().toLowerCase(); shown = PAGE; render(); });
+    const diff = document.getElementById('diff-btn');
+    diff.onclick = () => { state.diff = !state.diff; diff.classList.toggle('on', state.diff); shown = PAGE; render(); };
+    const pop = document.getElementById('metrics-pop');
+    document.getElementById('metrics-btn').onclick = ev => { ev.stopPropagation(); pop.classList.toggle('open'); };
+    document.addEventListener('click', ev => { if (!pop.contains(ev.target)) pop.classList.remove('open'); });
     document.getElementById('more').onclick = () => { shown += PAGE; render(); };
     document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); download('json'); };
     document.getElementById('dl-csv').onclick = ev => { ev.preventDefault(); download('csv'); };
   }
 
+  const triOk = (v, want) => !want || (want === 'yes' ? v === true : want === 'no' ? v === false : v == null);
   function filtered() {
     return inSplit().filter(e => {
       if (state.modality && modLabel(e) !== state.modality) return false;
-      if (state.external && (state.external === 'yes' ? e.external_data !== true : state.external === 'no' ? e.external_data !== false : e.external_data != null)) return false;
-      if (state.map && (state.map === 'yes' ? e.map_data !== true : state.map === 'no' ? e.map_data !== false : e.map_data != null)) return false;
-      if (state.year && year(e) !== state.year) return false;
-      if (state.source === 'multi' && e.sources.length < 2) return false;
-      if (state.source === 'mismatch' && !hasMismatch(e)) return false;
-      if (state.source && state.source !== 'multi' && state.source !== 'mismatch' && !(e.sources.length === 1 && e.sources[0].id === state.source)) return false;
+      if (!triOk(e.external_data, state.external) || !triOk(e.map_data, state.map)) return false;
+      if (state.year && yearOf(e) !== state.year) return false;
+      if (state.diff && !differs(e)) return false;
       if (state.q && !((e.method || '') + ' ' + (e.paper_title || '')).toLowerCase().includes(state.q)) return false;
       return true;
     });
   }
-
-  function sortRows(rows) {
-    const key = sortKey;
-    const get = e => key === 'method' ? (e.method || '').toLowerCase() : key === 'date' ? (e.date || '') : key === 'rank' ? e.rank : (e.values[key] ? e.values[key].v : null);
-    return rows.slice().sort((a, b) => {
-      const x = get(a), y = get(b);
-      if (x == null && y == null) return 0;
-      if (x == null) return 1;
-      if (y == null) return -1;
-      return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
-    });
+  function sorted(rows) {
+    const get = e => sortKey === 'method' ? (e.method || '').toLowerCase() : sortKey === 'date' ? (e.date || '') : sortKey === 'rank' ? e.rank : (e.values[sortKey] ? e.values[sortKey].v : null);
+    return rows.slice().sort((a, b) => { const x = get(a), y = get(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
   }
 
   function render() {
-    const rows = sortRows(filtered());
-    document.getElementById('count').textContent = rows.length + ' methods · ';
-    document.getElementById('table-title').textContent = 'Methods on the ' + (state.split === 'unknown' ? 'split not stated' : state.split + ' split');
-    renderHead(rows);
-    const body = document.querySelector('#lb tbody');
-    body.textContent = '';
-    const cols = data.metrics.filter(m => metricShown[m.id] || m.id === data.primary_metric);
+    const rows = sorted(filtered());
+    document.getElementById('sub').textContent = rows.length + ' methods' + (state.split === 'unknown' ? ', split not stated' : ', ' + state.split + ' split');
+    document.getElementById('count').textContent = '';
+    const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
+    head(cols);
+    const body = document.querySelector('#lb tbody'); body.textContent = '';
     const best = {};
-    cols.forEach(m => {
-      const vals = rows.map(e => e.values[m.id] && e.values[m.id].v).filter(v => v != null);
-      if (vals.length) best[m.id] = m.direction === 'higher' ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
-    });
+    cols.forEach(m => { const v = rows.map(e => e.values[m.id] && e.values[m.id].v).filter(x => x != null); if (v.length) best[m.id] = m.direction === 'higher' ? Math.max.apply(null, v) : Math.min.apply(null, v); });
     rows.slice(0, shown).forEach(e => {
       const tr = el('tr', { class: 'row' });
-      tr.appendChild(el('td', { class: 'num', text: e.rank != null ? String(e.rank) : '' }));
+      tr.appendChild(el('td', { class: 'num muted', text: e.rank != null ? String(e.rank) : '' }));
       const mt = el('td', { class: 'method' });
-      const atlas = e.atlas_title ? el('a', { text: e.method, href: 'paper.html?title=' + encodeURIComponent(e.atlas_title), title: 'Open this paper in AV Atlas' }) : el('span', { text: e.method });
-      atlas.classList.add('name');
-      mt.appendChild(atlas);
+      const nm = e.atlas_title ? el('a', { text: e.method, href: 'paper.html?title=' + encodeURIComponent(e.atlas_title), title: 'Open the paper in AV Atlas' }) : el('span', { text: e.method });
+      nm.classList.add('name'); mt.appendChild(nm);
       if (e.paper_title) mt.appendChild(el('span', { class: 'paper', text: e.paper_title, title: e.paper_title }));
       tr.appendChild(mt);
       tr.appendChild(el('td', { text: e.date || '' }));
@@ -320,153 +260,131 @@
       cols.forEach(m => {
         const v = e.values[m.id];
         const td = el('td', { class: 'num' + (v && best[m.id] === v.v ? ' best' : ''), text: v ? fmt(m, v.v) : '–' });
-        if (v && !v.agree) td.title = 'Sources disagree on this value';
+        if (v && !v.agree) td.title = 'Sources report different values for this metric';
         tr.appendChild(td);
       });
-      const st = el('td');
-      e.sources.forEach(s => st.appendChild(el('span', { class: 'badge' + ((data.sources[s.id] || {}).kind === 'official' ? ' official' : ''), text: srcLabel(s.id) })));
-      if (hasMismatch(e)) st.appendChild(el('span', { class: 'badge warn', text: 'differs', title: 'Sources report different numbers for this method' }));
+      const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
+      const sm = el('td'); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
       const key = e.method + '|' + e.split + '|' + (e.date || '');
-      tr.onclick = ev => { if (ev.target.closest('a')) return; if (expanded.has(key)) expanded.delete(key); else expanded.add(key); render(); };
+      tr.onclick = ev => { if (ev.target.closest('a')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
-      if (expanded.has(key)) body.appendChild(detailRow(e, 5 + cols.length));
+      if (expanded.has(key)) body.appendChild(detail(e, 6 + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
-    document.getElementById('more').style.display = rows.length > shown ? '' : 'none';
-    document.getElementById('more').textContent = 'Show more (' + (rows.length - shown) + ' left)';
-    drawChart(rows);
+    const more = document.getElementById('more');
+    more.style.display = rows.length > shown ? '' : 'none';
+    more.textContent = 'Show more (' + (rows.length - shown) + ')';
+    chart(rows);
   }
 
-  function renderHead(rows) {
-    const head = document.querySelector('#lb thead');
-    head.textContent = '';
+  function head(cols) {
+    const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
-    const cols = [{ key: 'rank', label: '#', num: true, title: 'Rank by ' + metricDef(data.primary_metric).label + ' within this split' }, { key: 'method', label: 'Method' }, { key: 'date', label: 'Date', title: 'When the result was first reported' }, { key: null, label: 'Inputs' }];
-    data.metrics.filter(m => metricShown[m.id] || m.id === data.primary_metric).forEach(m => cols.push({ key: m.id, label: m.label, num: true, title: m.name + ' (' + (m.direction === 'higher' ? 'higher' : 'lower') + ' is better' + (m.unit && m.unit !== 'fraction' && m.unit !== 'count' ? ', ' + m.unit : '') + ')' }));
-    cols.push({ key: null, label: 'Sources' });
-    cols.forEach(c => {
-      const th = el('th', { class: (c.num ? 'num ' : '') + (c.key === sortKey ? 'sorted' : ''), title: c.title || '' });
-      th.appendChild(document.createTextNode(c.label));
-      if (c.key === sortKey) th.appendChild(el('span', { class: 'arrow', text: sortDir < 0 ? '▼' : '▲' }));
-      if (c.key) th.onclick = () => {
-        if (sortKey === c.key) sortDir = -sortDir;
-        else { sortKey = c.key; const m = metricDef(c.key); sortDir = m ? (m.direction === 'higher' ? -1 : 1) : (c.key === 'date' ? -1 : 1); }
-        render();
-      };
+    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', tip: 'When the result was first reported' }, { k: null, t: 'Inputs' }]
+      .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (m.direction === 'higher' ? ' (higher is better)' : ' (lower is better)') + (m.unit && !['fraction', 'count'].includes(m.unit) ? ', ' + m.unit : '') })))
+      .concat([{ k: null, t: '' }, { k: null, t: 'Source' }]);
+    defs.forEach(c => {
+      const th = el('th', { class: (c.n ? 'num ' : '') + (c.k === sortKey ? 'sorted' : ''), title: c.tip || '' });
+      th.appendChild(document.createTextNode(c.t));
+      if (c.k === sortKey) th.appendChild(el('span', { class: 'arrow', text: sortDir < 0 ? '▼' : '▲' }));
+      if (c.k) th.onclick = () => { if (sortKey === c.k) sortDir = -sortDir; else { sortKey = c.k; const m = mdef(c.k); sortDir = m ? (m.direction === 'higher' ? -1 : 1) : (c.k === 'date' ? -1 : 1); } render(); };
       tr.appendChild(th);
     });
-    head.appendChild(tr);
+    h.appendChild(tr);
   }
 
-  function detailRow(e, span) {
+  function detail(e, span) {
     const tr = el('tr', { class: 'detail' });
     const td = el('td', { colspan: String(span) });
-    const ids = Object.keys(e.sources.reduce((a, s) => (a[s.id] = 1, a), {}));
-    const t = el('table');
-    const hr = el('tr', {}, [el('th', { text: 'Metric' })].concat(ids.map(s => el('th', { text: srcLabel(s) }))));
-    t.appendChild(hr);
-    data.metrics.forEach(m => {
-      const v = e.values[m.id];
-      if (!v) return;
-      const r = el('tr', {}, [el('td', { class: 'c', text: m.label })]);
-      ids.forEach(s => r.appendChild(el('td', { class: 'c' + (!v.agree && v.by[s] != null ? ' bad' : ''), text: v.by[s] != null ? fmt(m, v.by[s]) : '–' })));
-      t.appendChild(r);
-    });
-    td.appendChild(t);
-    const links = el('div', { class: 'small' });
-    if (e.paper_url) links.appendChild(link('Paper', e.paper_url));
-    if (e.code_url) { links.appendChild(document.createTextNode(' · ')); links.appendChild(link('Code / project', e.code_url)); }
-    if (e.atlas_title) { links.appendChild(document.createTextNode(' · ')); links.appendChild(el('a', { text: 'In AV Atlas', href: 'paper.html?title=' + encodeURIComponent(e.atlas_title) })); }
-    e.sources.forEach(s => { if (safeHref(s.value_url)) { links.appendChild(document.createTextNode(' · ')); links.appendChild(link('Row at ' + srcLabel(s.id), s.value_url)); } });
-    td.appendChild(links);
-    if (e.affiliation) td.appendChild(el('div', { class: 'small muted', text: e.affiliation }));
-    if (e.methodology) td.appendChild(el('div', { class: 'small muted', text: 'Setup as described by the source: ' + e.methodology }));
-    if (e.flags.length) {
-      const ul = el('ul', { class: 'flaglist' });
-      e.flags.forEach(f => ul.appendChild(el('li', { text: f.text })));
-      td.appendChild(ul);
+    const ids = e.sources.map(s => s.id);
+    if (ids.length > 1 || differs(e)) {
+      const t = el('table');
+      t.appendChild(el('tr', {}, [el('th', { text: '' })].concat(ids.map(s => el('th', { text: src(s).label })))));
+      data.metrics.forEach(m => {
+        const v = e.values[m.id]; if (!v) return;
+        const r = el('tr', {}, [el('td', { class: 'c', text: m.label })]);
+        ids.forEach(s => r.appendChild(el('td', { class: 'c' + (!v.agree && v.by[s] != null ? ' bad' : ''), text: v.by[s] != null ? fmt(m, v.by[s]) : '–' })));
+        t.appendChild(r);
+      });
+      td.appendChild(t);
+    } else {
+      const t = el('table');
+      data.metrics.forEach(m => { const v = e.values[m.id]; if (v) t.appendChild(el('tr', {}, [el('td', { class: 'c', text: m.label }), el('td', { class: 'c', text: fmt(m, v.v) })])); });
+      td.appendChild(t);
     }
+    const links = el('div', { class: 'small' });
+    const add = (n) => { if (links.childNodes.length) links.appendChild(document.createTextNode(' · ')); links.appendChild(n); };
+    if (e.paper_url) add(ext('Paper', e.paper_url));
+    if (e.code_url) add(ext('Code', e.code_url));
+    if (e.atlas_title) add(el('a', { text: 'AV Atlas', href: 'paper.html?title=' + encodeURIComponent(e.atlas_title) }));
+    td.appendChild(links);
+    const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
+    if (facts) td.appendChild(el('div', { class: 'small muted', text: facts }));
+    const fl = e.flags.filter(f => f.code === 'value_mismatch' || f.code === 'source_rows_disagree');
+    if (fl.length) { const ul = el('ul', { class: 'flaglist' }); fl.forEach(f => ul.appendChild(el('li', { text: f.text }))); td.appendChild(ul); }
     tr.appendChild(td);
     return tr;
   }
 
-  function drawChart(rows) {
-    const box = document.getElementById('chart');
-    box.textContent = '';
-    const pm = metricDef(data.primary_metric);
+  // Smooth, non-overshooting curve through the best-so-far points (monotone cubic).
+  function smooth(pts) {
+    const n = pts.length;
+    if (n < 3) return pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+    const dx = [], m = [];
+    for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1)); }
+    const t = [m[0]];
+    for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2);
+    t.push(m[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+      if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+      if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+    }
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      d += ' C' + (pts[i][0] + h) + ' ' + (pts[i][1] + t[i] * h) + ' ' + (pts[i + 1][0] - h) + ' ' + (pts[i + 1][1] - t[i + 1] * h) + ' ' + pts[i + 1][0] + ' ' + pts[i + 1][1];
+    }
+    return d;
+  }
+
+  function chart(rows) {
+    const box = document.getElementById('chart'); box.textContent = '';
+    const pm = mdef(data.primary_metric);
     const pts = rows.filter(e => e.date && e.values[pm.id]).map(e => ({ t: Date.parse(e.date), v: e.values[pm.id].v, e }));
-    if (pts.length < 2) return;
-    const W = 1000, H = 260, L = 52, R = 14, T = 12, B = 28;
+    if (pts.length < 2) { box.parentNode.style.display = 'none'; return; }
+    box.parentNode.style.display = '';
+    const W = 1000, H = 240, L = 48, R = 12, T = 10, B = 26;
     const t0 = Math.min.apply(null, pts.map(p => p.t)), t1 = Math.max.apply(null, pts.map(p => p.t));
     let v0 = Math.min.apply(null, pts.map(p => p.v)), v1 = Math.max.apply(null, pts.map(p => p.v));
-    const pad = (v1 - v0) * 0.06 || 0.01; v0 -= pad; v1 += pad;
+    const pad = (v1 - v0) * .06 || .01; v0 -= pad; v1 += pad;
     const x = t => L + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R);
     const y = v => T + (1 - (v - v0) / (v1 - v0)) * (H - T - B);
     const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    const add = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); if (text != null) n.textContent = text; svg.appendChild(n); return n; };
-    for (let i = 0; i <= 4; i++) {
-      const v = v0 + (v1 - v0) * i / 4;
-      add('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': 0.12 });
-      add('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.6 }, v.toFixed(pm.decimals));
-    }
-    const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear();
-    for (let yr = y0; yr <= y1 + 1; yr++) {
-      const t = Date.UTC(yr, 0, 1);
-      if (t < t0 || t > t1 + 86400000 * 30) continue;
-      add('text', { x: x(t), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': 0.6 }, String(yr));
-    }
-    const sorted = pts.slice().sort((a, b) => a.t - b.t || (pm.direction === 'higher' ? b.v - a.v : a.v - b.v));
-    let bestV = null, path = '';
-    sorted.forEach(p => {
-      const better = bestV == null || (pm.direction === 'higher' ? p.v > bestV : p.v < bestV);
-      if (better) { path += (path ? ' H' + x(p.t) + ' V' + y(p.v) : 'M' + x(p.t) + ' ' + y(p.v)); bestV = p.v; }
-    });
-    path += ' H' + (W - R);
-    add('path', { d: path, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-opacity': 0.55 });
-    pts.forEach(p => {
-      const several = p.e.sources.length > 1;
-      const colour = hasMismatch(p.e) ? '#f59e0b' : several ? '#16a34a' : 'var(--accent)';
-      const c = add('circle', { cx: x(p.t), cy: y(p.v), r: 4, fill: colour, 'fill-opacity': 0.8 });
-      const tt = document.createElementNS(NS, 'title');
-      tt.textContent = p.e.method + ' · ' + p.e.date + ' · ' + pm.label + ' ' + fmt(pm, p.v);
-      c.appendChild(tt);
-    });
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const add = (tag, a, text) => { const n = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => n.setAttribute(k, v)); if (text != null) n.textContent = text; svg.appendChild(n); return n; };
+    for (let i = 0; i <= 3; i++) { const v = v0 + (v1 - v0) * i / 3; add('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': .1 }); add('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, v.toFixed(pm.decimals)); }
+    for (let yr = new Date(t0).getFullYear(); yr <= new Date(t1).getFullYear() + 1; yr++) { const t = Date.UTC(yr, 0, 1); if (t >= t0 && t <= t1 + 3e9) add('text', { x: x(t), y: H - 7, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, String(yr)); }
+    const order = pts.slice().sort((a, b) => a.t - b.t || (pm.direction === 'higher' ? b.v - a.v : a.v - b.v));
+    let bv = null; const front = [];
+    order.forEach(p => { if (bv == null || (pm.direction === 'higher' ? p.v > bv : p.v < bv)) { front.push([x(p.t), y(p.v)]); bv = p.v; } });
+    front.push([W - R, front[front.length - 1][1]]);
+    add('path', { d: smooth(front), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': .6 });
+    pts.forEach(p => { const c = add('circle', { cx: x(p.t), cy: y(p.v), r: 3.6, fill: differs(p.e) ? '#f59e0b' : 'var(--accent)', 'fill-opacity': .75 }); const tt = document.createElementNS(NS, 'title'); tt.textContent = p.e.method + ' · ' + p.e.date + ' · ' + pm.label + ' ' + fmt(pm, p.v); c.appendChild(tt); });
     box.appendChild(svg);
   }
 
-  function renderSourcesNote() {
-    const box = document.getElementById('sources-note');
-    box.appendChild(el('div', { text: 'Where the numbers come from. Each row keeps the value every source reported, and the table shows the first available one in this order: official leaderboard, numbers read from the paper, aggregators. Two sources count as agreeing when they differ by no more than rounding. A method is only merged across sources when both agree on the split, so a validation number is never compared with a test number.' }));
-    Object.entries(data.sources).forEach(([sid, s]) => {
-      if (!s.licence_note) return;
-      const p = el('div', { class: 'small' });
-      p.appendChild(el('b', { text: s.label + ': ' }));
-      p.appendChild(document.createTextNode(s.licence_note + ' '));
-      if (s.terms) p.appendChild(link('Terms', s.terms));
-      box.appendChild(p);
-    });
-    box.appendChild(el('div', { class: 'small', text: 'Data last built ' + data.generated + '. Top ' + data.top_n + ' methods per split are kept.' }));
-  }
-
   function download(kind) {
-    const rows = sortRows(filtered());
-    let blob, name;
-    if (kind === 'json') {
-      blob = new Blob([JSON.stringify({ benchmark: data.id, dataset: data.dataset, task: data.task, split: state.split, sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' });
-      name = data.id + '-' + state.split + '.json';
-    } else {
-      const ms = data.metrics;
-      const esc = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(ms.map(m => m.id), ['sources', 'paper', 'code']).join(',')];
-      rows.forEach(e => lines.push([e.rank, esc(e.method), e.date || '', esc(modLabel(e)), e.split].concat(ms.map(m => e.values[m.id] ? e.values[m.id].v : ''), [esc(e.sources.map(s => srcLabel(s.id)).join('; ')), esc(e.paper_url), esc(e.code_url)]).join(',')));
-      blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-      name = data.id + '-' + state.split + '.csv';
+    const rows = sorted(filtered()); let blob, name;
+    if (kind === 'json') { blob = new Blob([JSON.stringify({ benchmark: data.id, split: state.split, sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' }); name = data.id + '-' + state.split + '.json'; }
+    else {
+      const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), ['sources', 'paper', 'code']).join(',')];
+      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q(modLabel(e)), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url)]).join(',')));
+      blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '-' + state.split + '.csv';
     }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 })();

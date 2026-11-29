@@ -20,7 +20,6 @@
 <style>
   body { max-width: 1100px; margin: 0 auto; padding: 24px; }
   h2 { margin: 0 0 6px; font-size: 1.5em; }
-  .lead { color: var(--muted); max-width: 80ch; line-height: 1.55; margin: 0 0 18px; }
   .group h3 { margin: 26px 0 10px; font-size: 1.05em; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   a.card { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--text); text-decoration: none; transition: border-color .12s, background .12s; }
@@ -30,11 +29,6 @@
   .card .top { font-size: .9em; }
   .card .top b { font-variant-numeric: tabular-nums; }
   .card .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .8em; margin-top: 8px; }
-  .badge { display: inline-block; border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; font-size: .78em; margin-right: 4px; color: var(--muted); }
-  .badge.warn { color: #b45309; border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin: 22px 0; font-size: .9em; line-height: 1.55; }
-  .panel h3 { margin: 0 0 6px; font-size: 1.02em; }
-  .panel ul { margin: 6px 0 0; padding-left: 20px; }
   .muted { color: var(--muted); }
   input[type=search] { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: .95em; min-width: 240px; font-family: inherit; }
 </style>
@@ -43,21 +37,8 @@
 <nav id="topnav"></nav>
 
 <h2>Leaderboards</h2>
-<p class="lead">Results for autonomous driving tasks, taken from the benchmark organisers' own leaderboards and from the papers, and merged by method. Every number keeps the source it came from. Where two sources report different numbers for the same method, the row is flagged instead of picking a winner.</p>
-
-<div style="margin-bottom:6px;"><input type="search" id="q" placeholder="Search datasets and tasks"></div>
+<div style="margin:12px 0 4px;"><input type="search" id="q" placeholder="Search datasets and tasks"></div>
 <div id="groups"></div>
-
-<div class="panel">
-  <h3>How to read these</h3>
-  <ul>
-    <li><b>Split.</b> Official test results and validation results are kept apart. A method is only merged across sources when they agree on the split.</li>
-    <li><b>Sources.</b> The badge on a row shows where its numbers are from. Several badges mean the method was found in more than one source.</li>
-    <li><b>Differs.</b> The sources report different numbers for this method, beyond rounding. Open the row to see each source's value.</li>
-    <li><b>Comparable.</b> A single metric is not always comparable between rows. Inputs, external data and map use are shown so that rows with different setups can be told apart.</li>
-  </ul>
-</div>
-<div class="panel muted" id="sources"></div>
 
 <script src="nav.js"></script>
 <script>
@@ -69,7 +50,7 @@
     return e;
   }
   let index = null;
-  fetch('leaderboards/index.json').then(r => r.json()).then(d => { index = d; render(); renderSources(); }).catch(() => {
+  fetch('leaderboards/index.json').then(r => r.json()).then(d => { index = d; render(); }).catch(() => {
     document.getElementById('groups').textContent = 'Could not load the leaderboards.';
   });
   document.getElementById('q').addEventListener('input', render);
@@ -79,7 +60,7 @@
     const box = document.getElementById('groups');
     box.textContent = '';
     const areas = {};
-    index.benchmarks.filter(b => !q || (b.dataset + ' ' + b.task).toLowerCase().includes(q)).forEach(b => { (areas[b.area || 'Other'] = areas[b.area || 'Other'] || []).push(b); });
+    index.benchmarks.filter(b => b.entries >= 5).filter(b => !q || (b.dataset + ' ' + b.task).toLowerCase().includes(q)).forEach(b => { (areas[b.area || 'Other'] = areas[b.area || 'Other'] || []).push(b); });
     Object.keys(areas).sort().forEach(area => {
       const g = el('div', { class: 'group' }, [el('h3', { text: area })]);
       const grid = el('div', { class: 'grid' });
@@ -94,10 +75,7 @@
           top.appendChild(document.createTextNode(' · ' + b.top.value.toFixed(3)));
           card.appendChild(top);
         }
-        const meta = el('div', { class: 'meta' }, [el('span', { text: b.entries + ' methods' }), el('span', { text: b.sources.length + ' source' + (b.sources.length === 1 ? '' : 's') })]);
-        if (b.newest) meta.appendChild(el('span', { text: 'newest ' + b.newest }));
-        card.appendChild(meta);
-        if (b.with_mismatch) card.appendChild(el('div', { class: 'meta' }, [el('span', { class: 'badge warn', text: b.with_mismatch + ' with disagreeing sources' })]));
+        card.appendChild(el('div', { class: 'meta' }, [el('span', { text: b.entries + ' methods' })].concat(b.newest ? [el('span', { text: 'latest ' + b.newest })] : [])));
         grid.appendChild(card);
       });
       g.appendChild(grid);
@@ -106,17 +84,6 @@
     if (!box.children.length) box.appendChild(el('p', { class: 'muted', text: 'No leaderboard matches.' }));
   }
 
-  function renderSources() {
-    const box = document.getElementById('sources');
-    box.appendChild(el('b', { text: 'Sources' }));
-    Object.values(index.sources).forEach(s => {
-      const p = el('div', { class: 'muted' });
-      p.appendChild(el('b', { text: s.label + ': ' }));
-      p.appendChild(document.createTextNode((s.licence_note || '') + ' '));
-      box.appendChild(p);
-    });
-    box.appendChild(el('div', { text: 'Built ' + index.generated + '.' }));
-  }
 })();
 </script>
 </body>

@@ -6,14 +6,35 @@
       "kind": "official",
       "site": "https://www.nuscenes.org/",
       "terms": "https://www.nuscenes.org/terms-of-use",
-      "licence_note": "nuScenes data and derived tables are CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike). Not endorsed by Motional."
+      "licence_note": "nuScenes data and derived tables are CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike). Not endorsed by Motional.",
+      "mark": {
+        "text": "nu",
+        "color": "#0f766e"
+      },
+      "short": "Official leaderboard"
     },
     "pwc": {
       "label": "Papers with Code",
       "kind": "aggregator",
       "site": "https://paperswithcode.co/",
       "terms": "https://paperswithcode.co/docs/api",
-      "licence_note": "Read through the public read-only API (rate limited, no key). Results there are extracted from papers."
+      "licence_note": "Read through the public read-only API (rate limited, no key). Results there are extracted from papers.",
+      "mark": {
+        "text": "PwC",
+        "color": "#2563eb"
+      },
+      "short": "Papers with Code"
+    },
+    "paper": {
+      "label": "Paper tables",
+      "kind": "extracted",
+      "site": null,
+      "mark": {
+        "text": "Pa",
+        "color": "#7c3aed"
+      },
+      "short": "Read from the paper",
+      "licence_note": "Numbers read from the paper's own result tables by AV Atlas."
     }
   },
   "benchmarks": [
@@ -27,15 +48,99 @@
       "primary_metric": "nds",
       "default_sort": "nds",
       "metrics": [
-        {"id": "nds", "label": "NDS", "name": "nuScenes detection score", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "Weighted sum of mAP and the five true-positive scores.", "pwc": ["NDS"]},
-        {"id": "map", "label": "mAP", "name": "mean average precision", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "Average precision over distance thresholds of 0.5, 1, 2 and 4 m, averaged over classes.", "pwc": ["mAP"]},
-        {"id": "mate", "label": "mATE", "name": "mean translation error", "direction": "lower", "unit": "m", "decimals": 3, "description": "2D centre distance of matched boxes.", "pwc": ["mATE"]},
-        {"id": "mase", "label": "mASE", "name": "mean scale error", "direction": "lower", "unit": "1-IoU", "decimals": 3, "description": "One minus the 3D IoU after aligning centre and orientation.", "pwc": ["mASE"]},
-        {"id": "maoe", "label": "mAOE", "name": "mean orientation error", "direction": "lower", "unit": "rad", "decimals": 3, "description": "Smallest yaw difference between prediction and ground truth.", "pwc": ["mAOE"]},
-        {"id": "mave", "label": "mAVE", "name": "mean velocity error", "direction": "lower", "unit": "m/s", "decimals": 3, "description": "Absolute velocity error.", "pwc": ["mAVE"]},
-        {"id": "maae", "label": "mAAE", "name": "mean attribute error", "direction": "lower", "unit": "1-acc", "decimals": 3, "description": "One minus the attribute classification accuracy.", "pwc": ["mAAE"]}
+        {
+          "id": "nds",
+          "label": "NDS",
+          "name": "nuScenes detection score",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Weighted sum of mAP and the five true-positive scores.",
+          "pwc": [
+            "NDS"
+          ]
+        },
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Average precision over distance thresholds of 0.5, 1, 2 and 4 m, averaged over classes.",
+          "pwc": [
+            "mAP"
+          ]
+        },
+        {
+          "id": "mate",
+          "label": "mATE",
+          "name": "mean translation error",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "2D centre distance of matched boxes.",
+          "pwc": [
+            "mATE"
+          ]
+        },
+        {
+          "id": "mase",
+          "label": "mASE",
+          "name": "mean scale error",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 3,
+          "description": "One minus the 3D IoU after aligning centre and orientation.",
+          "pwc": [
+            "mASE"
+          ]
+        },
+        {
+          "id": "maoe",
+          "label": "mAOE",
+          "name": "mean orientation error",
+          "direction": "lower",
+          "unit": "rad",
+          "decimals": 3,
+          "description": "Smallest yaw difference between prediction and ground truth.",
+          "pwc": [
+            "mAOE"
+          ]
+        },
+        {
+          "id": "mave",
+          "label": "mAVE",
+          "name": "mean velocity error",
+          "direction": "lower",
+          "unit": "m/s",
+          "decimals": 3,
+          "description": "Absolute velocity error.",
+          "pwc": [
+            "mAVE"
+          ]
+        },
+        {
+          "id": "maae",
+          "label": "mAAE",
+          "name": "mean attribute error",
+          "direction": "lower",
+          "unit": "1-acc",
+          "decimals": 3,
+          "description": "One minus the attribute classification accuracy.",
+          "pwc": [
+            "mAAE"
+          ]
+        }
       ],
-      "filters": ["modality", "external_data", "map_data", "split", "year", "source"],
+      "filters": [
+        "modality",
+        "external_data",
+        "map_data",
+        "split",
+        "year",
+        "source"
+      ],
       "sources": {
         "nuscenes_org": {
           "url": "https://www.nuscenes.org/detection.json",
@@ -46,7 +151,13 @@
           "paper_url": "meta.submit_meta.publication_url",
           "project_url": "meta.submit_meta.project_url",
           "affiliation": "meta.submit_meta.affiliation",
-          "flags": {"camera": "meta.use_camera", "lidar": "meta.use_lidar", "radar": "meta.use_radar", "map_data": "meta.use_map", "external_data": "meta.use_external"},
+          "flags": {
+            "camera": "meta.use_camera",
+            "lidar": "meta.use_lidar",
+            "radar": "meta.use_radar",
+            "map_data": "meta.use_map",
+            "external_data": "meta.use_external"
+          },
           "metrics": {
             "nds": "metrics_summary.nd_score",
             "map": "metrics_summary.mean_ap",
@@ -57,7 +168,11 @@
             "maae": "metrics_summary.tp_errors.attr_err"
           }
         },
-        "pwc": {"dataset_id": "677", "task_id": "333", "page": "https://paperswithcode.co/sota/3d-object-detection-on-nuscenes"}
+        "pwc": {
+          "dataset_id": "677",
+          "task_id": "333",
+          "page": "https://paperswithcode.co/sota/3d-object-detection-on-nuscenes"
+        }
       }
     },
     {
@@ -70,16 +185,112 @@
       "primary_metric": "amota",
       "default_sort": "amota",
       "metrics": [
-        {"id": "amota", "label": "AMOTA", "name": "average multi-object tracking accuracy", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "MOTA averaged over recall thresholds.", "pwc": ["AMOTA"]},
-        {"id": "amotp", "label": "AMOTP", "name": "average multi-object tracking precision", "direction": "lower", "unit": "m", "decimals": 3, "description": "Position error of matched tracks, averaged over recall thresholds.", "pwc": ["AMOTP"]},
-        {"id": "motar", "label": "MOTAR", "name": "recall-normalised MOTA", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "MOTA normalised by recall.", "pwc": ["MOTAR"]},
-        {"id": "mota", "label": "MOTA", "name": "multi-object tracking accuracy", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "Accuracy at the best operating point.", "pwc": ["MOTA"]},
-        {"id": "motp", "label": "MOTP", "name": "multi-object tracking precision", "direction": "lower", "unit": "m", "decimals": 3, "description": "Position error at the best operating point.", "pwc": ["MOTP"]},
-        {"id": "recall", "label": "Recall", "name": "recall", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "Recall at the best operating point.", "pwc": ["Recall"]},
-        {"id": "ids", "label": "IDS", "name": "identity switches", "direction": "lower", "unit": "count", "decimals": 0, "description": "Number of identity switches.", "pwc": ["IDS", "IDSW"]},
-        {"id": "frag", "label": "FRAG", "name": "track fragmentations", "direction": "lower", "unit": "count", "decimals": 0, "description": "Number of track fragmentations.", "pwc": ["FRAG"]}
+        {
+          "id": "amota",
+          "label": "AMOTA",
+          "name": "average multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "MOTA averaged over recall thresholds.",
+          "pwc": [
+            "AMOTA"
+          ]
+        },
+        {
+          "id": "amotp",
+          "label": "AMOTP",
+          "name": "average multi-object tracking precision",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "Position error of matched tracks, averaged over recall thresholds.",
+          "pwc": [
+            "AMOTP"
+          ]
+        },
+        {
+          "id": "motar",
+          "label": "MOTAR",
+          "name": "recall-normalised MOTA",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "MOTA normalised by recall.",
+          "pwc": [
+            "MOTAR"
+          ]
+        },
+        {
+          "id": "mota",
+          "label": "MOTA",
+          "name": "multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Accuracy at the best operating point.",
+          "pwc": [
+            "MOTA"
+          ]
+        },
+        {
+          "id": "motp",
+          "label": "MOTP",
+          "name": "multi-object tracking precision",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "Position error at the best operating point.",
+          "pwc": [
+            "MOTP"
+          ]
+        },
+        {
+          "id": "recall",
+          "label": "Recall",
+          "name": "recall",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Recall at the best operating point.",
+          "pwc": [
+            "Recall"
+          ]
+        },
+        {
+          "id": "ids",
+          "label": "IDS",
+          "name": "identity switches",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "Number of identity switches.",
+          "pwc": [
+            "IDS",
+            "IDSW"
+          ]
+        },
+        {
+          "id": "frag",
+          "label": "FRAG",
+          "name": "track fragmentations",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "Number of track fragmentations.",
+          "pwc": [
+            "FRAG"
+          ]
+        }
       ],
-      "filters": ["modality", "external_data", "map_data", "split", "year", "source"],
+      "filters": [
+        "modality",
+        "external_data",
+        "map_data",
+        "split",
+        "year",
+        "source"
+      ],
       "sources": {
         "nuscenes_org": {
           "url": "https://www.nuscenes.org/tracking.json",
@@ -90,14 +301,29 @@
           "paper_url": "meta.submit_meta.publication_url",
           "project_url": "meta.submit_meta.project_url",
           "affiliation": "meta.submit_meta.affiliation",
-          "flags": {"camera": "meta.use_camera", "lidar": "meta.use_lidar", "radar": "meta.use_radar", "map_data": "meta.use_map", "external_data": "meta.use_external"},
+          "flags": {
+            "camera": "meta.use_camera",
+            "lidar": "meta.use_lidar",
+            "radar": "meta.use_radar",
+            "map_data": "meta.use_map",
+            "external_data": "meta.use_external"
+          },
           "metrics": {
-            "amota": "metrics_summary.amota", "amotp": "metrics_summary.amotp", "motar": "metrics_summary.motar",
-            "mota": "metrics_summary.mota", "motp": "metrics_summary.motp", "recall": "metrics_summary.recall",
-            "ids": "metrics_summary.ids", "frag": "metrics_summary.frag"
+            "amota": "metrics_summary.amota",
+            "amotp": "metrics_summary.amotp",
+            "motar": "metrics_summary.motar",
+            "mota": "metrics_summary.mota",
+            "motp": "metrics_summary.motp",
+            "recall": "metrics_summary.recall",
+            "ids": "metrics_summary.ids",
+            "frag": "metrics_summary.frag"
           }
         },
-        "pwc": {"dataset_id": "2042", "task_id": "450", "page": "https://paperswithcode.co/sota/3d-multi-object-tracking-on-nuscenes"}
+        "pwc": {
+          "dataset_id": "2042",
+          "task_id": "450",
+          "page": "https://paperswithcode.co/sota/3d-multi-object-tracking-on-nuscenes"
+        }
       }
     },
     {
@@ -110,10 +336,41 @@
       "primary_metric": "miou",
       "default_sort": "miou",
       "metrics": [
-        {"id": "miou", "label": "mIoU", "name": "mean intersection over union", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "IoU averaged over classes.", "pwc": ["mIoU", "Test mIoU"]},
-        {"id": "fwiou", "label": "fwIoU", "name": "frequency-weighted IoU", "direction": "higher", "unit": "fraction", "decimals": 3, "description": "IoU weighted by class frequency.", "pwc": ["fwIoU", "FWIoU"]}
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "IoU averaged over classes.",
+          "pwc": [
+            "mIoU",
+            "Test mIoU"
+          ]
+        },
+        {
+          "id": "fwiou",
+          "label": "fwIoU",
+          "name": "frequency-weighted IoU",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "IoU weighted by class frequency.",
+          "pwc": [
+            "fwIoU",
+            "FWIoU"
+          ]
+        }
       ],
-      "filters": ["modality", "external_data", "map_data", "split", "year", "source"],
+      "filters": [
+        "modality",
+        "external_data",
+        "map_data",
+        "split",
+        "year",
+        "source"
+      ],
       "sources": {
         "nuscenes_org": {
           "url": "https://www.nuscenes.org/lidarseg.json",
@@ -124,11 +381,134 @@
           "paper_url": "meta.submit_meta.publication_url",
           "project_url": "meta.submit_meta.project_url",
           "affiliation": "meta.submit_meta.affiliation",
-          "flags": {"camera": "meta.use_camera", "lidar": "meta.use_lidar", "radar": "meta.use_radar", "map_data": "meta.use_map", "external_data": "meta.use_external"},
-          "metrics": {"miou": "metrics_summary.miou", "fwiou": "metrics_summary.freq_weighted_iou"}
+          "flags": {
+            "camera": "meta.use_camera",
+            "lidar": "meta.use_lidar",
+            "radar": "meta.use_radar",
+            "map_data": "meta.use_map",
+            "external_data": "meta.use_external"
+          },
+          "metrics": {
+            "miou": "metrics_summary.miou",
+            "fwiou": "metrics_summary.freq_weighted_iou"
+          }
         },
-        "pwc": {"dataset_id": "3278", "task_id": "326", "default_split": "val", "page": "https://paperswithcode.co/sota/3d-semantic-segmentation-on-nuscenes"}
+        "pwc": {
+          "dataset_id": "3278",
+          "task_id": "326",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/sota/3d-semantic-segmentation-on-nuscenes"
+        }
+      }
+    },
+    {
+      "id": "waymo-detection",
+      "dataset": "Waymo Open Dataset",
+      "task": "3D object detection",
+      "area": "Perception",
+      "split": "test",
+      "description": "3D boxes for vehicles, pedestrians and cyclists. Results here come from Papers with Code only, which rarely states the split.",
+      "primary_metric": "maph",
+      "default_sort": "maph",
+      "metrics": [
+        {
+          "id": "maph",
+          "label": "mAPH",
+          "name": "mean average precision weighted by heading",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "AP weighted by heading accuracy.",
+          "pwc": [
+            "mAPH"
+          ]
+        },
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mAP"
+          ]
+        }
+      ],
+      "filters": [
+        "split",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "679",
+          "task_id": "333",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/sota/3d-object-detection-on-waymo-open"
+        }
+      }
+    },
+    {
+      "id": "argoverse2-forecasting",
+      "dataset": "Argoverse 2",
+      "task": "Motion forecasting",
+      "area": "Prediction",
+      "split": "test",
+      "description": "Predict the future trajectory of an agent. Lower errors are better.",
+      "primary_metric": "minfde6",
+      "default_sort": "minfde6",
+      "metrics": [
+        {
+          "id": "minfde6",
+          "label": "minFDE6",
+          "name": "minimum final displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "Final position error of the best of 6 predictions.",
+          "pwc": [
+            "minFDE6"
+          ]
+        },
+        {
+          "id": "minade6",
+          "label": "minADE6",
+          "name": "minimum average displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "Average position error of the best of 6 predictions.",
+          "pwc": [
+            "minADE6"
+          ]
+        },
+        {
+          "id": "mr6",
+          "label": "MR6",
+          "name": "miss rate, 6 modes",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 2,
+          "description": "Share of predictions whose final position is more than 2 m off.",
+          "pwc": [
+            "MR6"
+          ]
+        }
+      ],
+      "filters": [
+        "split",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3253",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/sota/autonomous-driving-on-argoverse-2-motion-forecasting"
+        }
       }
     }
-  ]
+  ],
+  "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it."
 }

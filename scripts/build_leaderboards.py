@@ -384,7 +384,7 @@ def load_atlas():
 def build_benchmark(bench, cfg, atlas):
     source_defs = cfg["sources"]
     source_defs = dict(source_defs)
-    source_defs.setdefault("paper", {"label": "Paper tables", "kind": "extracted", "site": None,
+    source_defs.setdefault("paper", {"label": "Paper tables", "kind": "extracted", "site": None, "mark": {"text": "Pa", "color": "#7c3aed"},
                                      "licence_note": "Numbers read from the paper's own result tables by AV Atlas."})
     per_source, counts = {}, {}
     for sid, spec in bench["sources"].items():
@@ -421,6 +421,18 @@ def build_benchmark(bench, cfg, atlas):
     return out
 
 
+def index_entry(out):
+    tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
+    top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
+    dates = [e["date"] for e in out["entries"] if e.get("date")]
+    return {"id": out["id"], "dataset": out["dataset"], "task": out["task"], "area": out.get("area"),
+            "description": out.get("description"), "primary_metric": out["primary_metric"],
+            "entries": len(tops), "sources": sorted(out["sources"]),
+            "newest": max(dates) if dates else None,
+            "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"]} if top else None,
+            "with_mismatch": out["coverage"]["with_mismatch"]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
@@ -428,7 +440,6 @@ def main():
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     atlas = load_atlas()
     OUT.mkdir(parents=True, exist_ok=True)
-    index = []
     for bench in cfg["benchmarks"]:
         if args.ids and bench["id"] not in args.ids:
             continue
@@ -437,16 +448,13 @@ def main():
             print(bench["id"], "no raw data, skipped")
             continue
         (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
-        top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
-        dates = [e["date"] for e in out["entries"] if e.get("date")]
-        index.append({"id": out["id"], "dataset": out["dataset"], "task": out["task"], "area": out.get("area"),
-                      "description": out.get("description"), "primary_metric": out["primary_metric"],
-                      "entries": len(out["entries"]), "sources": sorted(out["sources"]),
-                      "newest": max(dates) if dates else None,
-                      "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"]} if top else None,
-                      "with_mismatch": out["coverage"]["with_mismatch"]})
         print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
+    # The overview lists every benchmark that has a built file, in the order of the config.
+    index = []
+    for bench in cfg["benchmarks"]:
+        f = OUT / f"{bench['id']}.json"
+        if f.exists():
+            index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                                                     "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
