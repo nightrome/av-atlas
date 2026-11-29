@@ -247,15 +247,21 @@ def entries_paper(bench, spec, raw):
     """Entries extracted from paper tables (written by the extraction step)."""
     out = []
     for e in raw.get("entries", []):
-        values = {k: to_float(v) for k, v in (e.get("values") or {}).items() if to_float(v) is not None}
-        if not values or is_placeholder_name(e.get("name")):
+        notes = set()
+        metrics = {m["id"]: m for m in bench["metrics"]}
+        values = {}
+        for k, v in (e.get("values") or {}).items():
+            nv = normalise_value(metrics[k], v, notes) if k in metrics else None
+            if nv is not None:
+                values[k] = nv
+        if not values or is_placeholder_name(e.get("name")) or not clean_name(e.get("name")):
             continue
         out.append({
-            "source": "paper", "name": e.get("name") or "(unnamed)", "date": day(e.get("date")),
+            "source": "paper", "name": clean_name(e.get("name")) or "(unnamed)", "date": day(e.get("date")),
             "paper_url": e.get("paper_url"), "paper_title": e.get("paper_title"), "arxiv_id": e.get("arxiv_id"),
             "code_url": e.get("code_url"), "affiliation": None, "split": e.get("split") or "unknown",
             "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
-            "values": values, "notes": set(), "source_url": e.get("paper_url"),
+            "values": values, "notes": notes, "source_url": e.get("paper_url"),
             "table": e.get("table"),
         })
     return out
@@ -404,6 +410,25 @@ def load_atlas():
     return {"by_arxiv": by_arxiv, "by_title": by_title}
 
 
+def attach_curves(bench, kept):
+    """Per-method curves (read from the organisers' summary PDFs) live in one side file that the page
+    loads when a row is opened. Keep only the methods that are on the page, and mark them."""
+    if not any(b.get("kind") == "curves" for b in bench.get("breakdowns", [])):
+        return
+    src = RAW / f"{bench['id']}.curves.json"
+    if not src.exists():
+        return
+    curves = json.loads(src.read_text(encoding="utf-8"))
+    out = {}
+    for e in kept:
+        key = "%s|%s" % (e.get("method"), e.get("date"))
+        if key in curves:
+            out[key] = curves[key]
+            e["curves"] = key
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{bench['id']}.curves.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+
+
 def build_benchmark(bench, cfg, atlas):
     source_defs = cfg["sources"]
     source_defs = dict(source_defs)
@@ -426,6 +451,7 @@ def build_benchmark(bench, cfg, atlas):
     merged = merge_sources(bench, per_source, source_defs)
     entries = [build_entry(bench, m, source_defs, atlas) for m in merged]
     kept, split_counts = rank_entries(bench, entries)
+    attach_curves(bench, kept)
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))

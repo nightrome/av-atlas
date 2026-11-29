@@ -222,7 +222,19 @@ def to_entries(bench, paper, result):
                         "modality": [x for x in (t.get("modality") or []) if x in ("camera", "lidar", "radar")],
                         "external_data": t.get("external_data"), "values": vals, "table": t.get("table_id"),
                         "paper_url": ("https://arxiv.org/abs/" + arxiv) if arxiv else None})
-    return out
+    # A paper's own method often appears several times (variants, ablations that a table calls
+    # a comparison). The leaderboard wants the paper's headline result: the best row per split.
+    primary = next(m for m in bench["metrics"] if m["id"] == bench["primary_metric"])
+    best = {}
+    for row in out:
+        v = row["values"].get(primary["id"])
+        if v is None:
+            continue
+        cur = best.get(row["split"])
+        better = cur is None or (v > cur["values"][primary["id"]] if primary["direction"] == "higher" else v < cur["values"][primary["id"]])
+        if better:
+            best[row["split"]] = row
+    return list(best.values())
 
 
 def main():

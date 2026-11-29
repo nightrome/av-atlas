@@ -309,10 +309,12 @@
   }
 
   function breakdownCharts(e) {
-    if (!e.detail || !data.breakdowns || !data.breakdowns.length) return null;
+    if (!data.breakdowns || !data.breakdowns.length || (!e.detail && !e.curves)) return null;
+    e.detail = e.detail || {};
     const wrap = el('div', { class: 'charts' });
     let any = false;
     data.breakdowns.forEach(def => {
+      if (def.kind === 'curves') { if (e.curves) { any = true; wrap.appendChild(curvesBlock(def, e)); } return; }
       const d = e.detail[def.id];
       if (!d) return;
       any = true;
@@ -329,6 +331,39 @@
     return any ? wrap : null;
   }
   const firstSeries = d => { const f = d[Object.keys(d)[0]] || {}; const o = {}; Object.keys(f).forEach(k => { o[k] = k; }); return o; };
+
+  // Precision-recall curves, one small plot per class; the data comes from a side file loaded on first use.
+  const curveFiles = {};
+  function loadCurves(file) {
+    if (!curveFiles[file]) curveFiles[file] = fetch('data/' + file).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    return curveFiles[file];
+  }
+  function curvesBlock(def, e) {
+    const box = el('div', { style: 'grid-column: 1 / -1' }, [el('h4', { text: def.label })]);
+    const legend = el('div', { class: 'legend' });
+    ['0.5', '1.0', '2.0', '4.0'].forEach((s, i) => { const sw = el('i'); sw.style.background = PALETTE[i]; legend.appendChild(el('span', {}, [sw, s + ' m'])); });
+    box.appendChild(legend);
+    const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;' });
+    box.appendChild(grid);
+    loadCurves(def.file).then(all => {
+      const cur = all[e.curves];
+      if (!cur) { box.style.display = 'none'; return; }
+      Object.keys(cur).forEach(cls => {
+        const cell = el('div', {}, [el('div', { class: 'small muted', text: pretty(cls) })]);
+        const W = 150, H = 100, L = 4, B = 4;
+        const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + W + ' ' + H });
+        svgEl(svg, 'rect', { x: L, y: 2, width: W - L - 2, height: H - B - 2, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .15 });
+        Object.keys(cur[cls]).forEach((th, i) => {
+          const v = cur[cls][th], n = v.length;
+          const pts = v.map((p, k) => (L + (k / (n - 1)) * (W - L - 2)).toFixed(1) + ',' + (2 + (1 - p) * (H - B - 2)).toFixed(1)).join(' ');
+          svgEl(svg, 'polyline', { points: pts, fill: 'none', stroke: PALETTE[i % PALETTE.length], 'stroke-width': 1.4 });
+        });
+        cell.appendChild(svg);
+        grid.appendChild(cell);
+      });
+    });
+    return box;
+  }
 
   function barsBlock(title, values, def, small) {
     const classes = Object.keys(values).filter(k => values[k] != null);

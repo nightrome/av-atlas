@@ -230,6 +230,13 @@
       ],
       "breakdowns": [
         {
+          "id": "pr_curves",
+          "label": "Precision against recall, by class",
+          "kind": "curves",
+          "file": "nuscenes-detection.curves.json",
+          "series_label": "match distance (m)"
+        },
+        {
           "id": "ap_by_class",
           "label": "Average precision by class",
           "kind": "grouped",

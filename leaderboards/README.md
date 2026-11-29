@@ -13,6 +13,7 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | `scripts/build.py` | Merge, flags, ranking, top 200 per split. |
 | `scripts/extract_paper_results.py` | Optional: reads result tables from paper PDFs with a small model. |
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
+| `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |
 | `scripts/pdfs/` | Collecting open-access PDFs (private, never published) and the list of where each came from. |
 | `site/` | The pages: `index.html` (overview), `benchmark.html` + `benchmark.js` (one leaderboard), `leaderboards.css`. Published as `/leaderboards/`. |
 | `tests/` | Unit tests for the build (run by `scripts/run_tests.py`). |

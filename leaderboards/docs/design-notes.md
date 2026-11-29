@@ -12,9 +12,10 @@ retrospective paper (arXiv 2512.02448) in November 2026; items marked "unread" c
 - Tracks (lidar, vision, open) and a fixed set of facets (sensor modality, map use, external data) keep
   non-comparable entries apart. Search by name and date.
 - Each method has a summary page with, per class, precision-recall curves at four match distances and
-  the five error types against recall. It is a PDF made from vector graphics, and the curves are not in
-  the public JSON, so we show what the JSON has (AP per class and distance, error per class) and leave the
-  curves for later.
+  the five error types against recall. It is a PDF made from vector graphics and the curves are not in the
+  public JSON. The lines in the PDF are exact polylines, so `scripts/nuscenes_curves.py` reads the
+  precision-recall curves back for the top methods, and the page also shows what the JSON has (AP per class
+  and distance, error per class). The error-against-recall curves are not read yet.
 - Validation and test numbers track each other closely for nuScenes, so a large gap between them is a signal.
 
 ## KITTI
@@ -49,7 +50,7 @@ retrospective paper (arXiv 2512.02448) in November 2026; items marked "unread" c
 
 ## Not done yet
 
-- Precision-recall curves per class (only in the nuScenes summary PDFs).
+- Error-against-recall curves and curves for methods outside the top 60.
 - Frames used, pretraining and runtime as fields.
 - A status for withdrawn or disqualified entries.
 - Marking rows computed under an older protocol.
