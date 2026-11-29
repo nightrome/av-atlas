@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Merges the raw leaderboard downloads (scripts/fetch_leaderboards.py) into one
+file per benchmark under data/leaderboards/, plus an index.json the overview
+page reads.
+
+Everything task-specific lives in data/leaderboard_benchmarks.json: metrics,
+their direction and units, and where each source keeps them. This script only
+knows about sources, not about tasks.
+
+What it does, per benchmark:
+  1. Reads every source into one common entry shape (method, date, split,
+     modality flags, metric values on one scale).
+  2. Matches the same method across sources (same arXiv paper, else the same
+     normalised method name; never across different splits).
+  3. Keeps every source's value next to the shown one and flags entries where
+     sources disagree, so a reader can see it instead of trusting one site.
+  4. Links entries to AV Atlas papers where the arXiv id or title matches.
+  5. Ranks by the primary metric within each split and keeps the top N.
+"""
+import argparse
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+CONFIG = BASE / "data" / "leaderboard_benchmarks.json"
+RAW = BASE / "data" / "leaderboards_raw"
+OUT = BASE / "data" / "leaderboards"
+PAPERS = BASE / "data" / "papers_full.json"
+TOP_N = 200
+# Two sources "agree" when they differ by no more than the rounding the weaker
+# one can have: percent with one decimal is 0.0005 on a fraction, so allow 0.0015.
+FRACTION_TOLERANCE = 0.0015
+RELATIVE_TOLERANCE = 0.01
+SOURCE_ORDER = {"official": 0, "extracted": 1, "aggregator": 2}
+
+ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
+TEST_RE = re.compile(r"official[^.;]*test|hidden test|test split|test set|test server|leaderboard test|\btest\b", re.I)
+VAL_RE = re.compile(r"\bval\b|validation", re.I)
+
+
+# --- small helpers ------------------------------------------------------------
+
+def getpath(obj, path):
+    for part in (path or "").split("."):
+        if isinstance(obj, dict) and part in obj:
+            obj = obj[part]
+        else:
+            return None
+    return obj
+
+
+def to_float(value):
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def norm_name(name):
+    name = re.sub(r"\([^)]*\)", " ", name or "")
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "proposed", "baseline", "ourapproach", "method", "model"}
+
+
+def is_placeholder_name(name):
+    """Extraction noise such as a row literally called "Ours" is not a method name."""
+    return norm_name(name) in PLACEHOLDER_NAMES
+
+
+def norm_title(title):
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())
+
+
+def arxiv_of(text):
+    m = ARXIV_RE.search(text or "")
+    return m.group(1) if m else None
+
+
+def day(text):
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", text or "")
+    return m.group(1) if m else None
+
+
+def modalities(camera, lidar, radar):
+    out = [n for n, on in (("camera", camera), ("lidar", lidar), ("radar", radar)) if on]
+    return out
+
+
+def modalities_from_text(text):
+    t = (text or "").lower()
+    out = []
+    if "camera" in t or "image" in t or "vision" in t or "multi-view" in t:
+        out.append("camera")
+    if "lidar" in t or "point cloud" in t:
+        out.append("lidar")
+    if "radar" in t:
+        out.append("radar")
+    return out
+
+
+def split_from_text(text, default):
+    if TEST_RE.search(text or ""):
+        return "test"
+    if VAL_RE.search(text or ""):
+        return "val"
+    return default or "unknown"
+
+
+def normalise_value(metric, value, notes):
+    """Put a reported value on the metric's own scale. Some sources print a
+    fraction metric as a percent; that is converted and noted, not flagged."""
+    v = to_float(value)
+    if v is None:
+        return None
+    if metric["unit"] == "fraction" and v > 1.5:
+        notes.add("percent_to_fraction")
+        v = v / 100.0
+    return v
+
+
+def agree(metric, a, b):
+    if metric["unit"] == "fraction":
+        return abs(a - b) <= FRACTION_TOLERANCE
+    return abs(a - b) <= max(abs(a), abs(b)) * RELATIVE_TOLERANCE + 0.0005
+
+
+# --- sources -> common entries -------------------------------------------------
+
+def entries_nuscenes_org(bench, spec, raw):
+    metric_ids = {m["id"]: m for m in bench["metrics"]}
+    out = []
+    for e in raw:
+        values = {}
+        for mid, path in spec["metrics"].items():
+            v = to_float(getpath(e, path))
+            if v is not None and mid in metric_ids:
+                values[mid] = v
+        if not values:
+            continue
+        flags = {k: getpath(e, p) for k, p in spec["flags"].items()}
+        paper_url = getpath(e, spec["paper_url"])
+        project = getpath(e, spec["project_url"])
+        out.append({
+            "source": "nuscenes_org",
+            "name": getpath(e, spec["name"]) or "(unnamed)",
+            "date": day(getpath(e, spec["date"])),
+            "paper_url": paper_url if (paper_url or "").startswith("http") else None,
+            "arxiv_id": arxiv_of(paper_url),
+            "code_url": project if (project or "").startswith("http") else None,
+            "affiliation": (getpath(e, spec["affiliation"]) or "").strip() or None,
+            "split": spec.get("split", "test"),
+            "modality": modalities(flags.get("camera"), flags.get("lidar"), flags.get("radar")),
+            "external_data": flags.get("external_data"),
+            "map_data": flags.get("map_data"),
+            "values": values,
+            "notes": set(),
+            "source_url": spec.get("page"),
+        })
+    return out
+
+
+def entries_pwc(bench, spec, raw):
+    metrics = bench["metrics"]
+    by_pwc_name = {}
+    for m in metrics:
+        for n in m.get("pwc", []):
+            by_pwc_name[n] = m
+    groups = {}
+    for row in raw.get("results", []):
+        key = (row.get("paper_id"), norm_name(row.get("model_name")))
+        groups.setdefault(key, []).append(row)
+    out = []
+    for rows in groups.values():
+        first = rows[0]
+        if is_placeholder_name(first.get("model_name")):
+            continue
+        values, notes, conflicts = {}, set(), []
+        text = " ".join((r.get("methodology") or "") for r in rows)
+        for r in rows:
+            for name, val in (r.get("metrics") or {}).items():
+                m = by_pwc_name.get(name)
+                if not m:
+                    continue
+                v = normalise_value(m, val, notes)
+                if v is None:
+                    continue
+                if m["id"] in values and not agree(m, values[m["id"]], v):
+                    conflicts.append(m["id"])
+                values.setdefault(m["id"], v)
+        if not values:
+            continue
+        if conflicts:
+            notes.add("pwc_rows_disagree")
+        mods = modalities_from_text(text)
+        out.append({
+            "source": "pwc",
+            "name": re.sub(r"[†‡⋆*�]+$", "", first.get("model_name") or "").strip() or "(unnamed)",
+            "date": day(first.get("paper_published_date")),
+            "paper_url": first.get("result_url") or first.get("source_url"),
+            "paper_title": first.get("paper_title"),
+            "arxiv_id": first.get("paper_arxiv_id") or arxiv_of(first.get("result_url")) or arxiv_of(first.get("source_url")),
+            "code_url": first.get("code_url"),
+            "affiliation": None,
+            "split": split_from_text(text, spec.get("default_split")),
+            "modality": mods,
+            "external_data": True if any(r.get("uses_additional_data") for r in rows) else None,
+            "map_data": None,
+            "values": values,
+            "notes": notes,
+            "source_url": first.get("source_url") or spec.get("page"),
+            "methodology": (text.strip() or None),
+        })
+    return out
+
+
+def entries_paper(bench, spec, raw):
+    """Entries extracted from paper tables (written by the extraction step)."""
+    out = []
+    for e in raw.get("entries", []):
+        values = {k: to_float(v) for k, v in (e.get("values") or {}).items() if to_float(v) is not None}
+        if not values or is_placeholder_name(e.get("name")):
+            continue
+        out.append({
+            "source": "paper", "name": e.get("name") or "(unnamed)", "date": day(e.get("date")),
+            "paper_url": e.get("paper_url"), "paper_title": e.get("paper_title"), "arxiv_id": e.get("arxiv_id"),
+            "code_url": e.get("code_url"), "affiliation": None, "split": e.get("split") or "unknown",
+            "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
+            "values": values, "notes": set(), "source_url": e.get("paper_url"),
+            "table": e.get("table"),
+        })
+    return out
+
+
+READERS = {"nuscenes_org": entries_nuscenes_org, "pwc": entries_pwc, "paper": entries_paper}
+
+
+# --- merging -------------------------------------------------------------------
+
+def compatible(a, b):
+    return a["split"] == b["split"] or "unknown" in (a["split"], b["split"])
+
+
+def merge_sources(bench, per_source, source_defs):
+    """per_source: {source_id: [entries]}. Returns merged entries."""
+    primary = bench["primary_metric"]
+    order = sorted(per_source, key=lambda s: SOURCE_ORDER.get(source_defs[s]["kind"], 9))
+    merged = []
+    for sid in order:
+        for ent in per_source[sid]:
+            best, best_dist = None, None
+            for m in merged:
+                if sid in m["by_source"] or not compatible(m["base"], ent):
+                    continue
+                same_paper = ent.get("arxiv_id") and any(x.get("arxiv_id") == ent["arxiv_id"] for x in m["by_source"].values())
+                same_name = norm_name(ent["name"]) and any(norm_name(x["name"]) == norm_name(ent["name"]) for x in m["by_source"].values())
+                if not (same_paper or same_name):
+                    continue
+                a, b = m["base"]["values"].get(primary), ent["values"].get(primary)
+                dist = abs(a - b) if a is not None and b is not None else 1.0
+                if best is None or dist < best_dist:
+                    best, best_dist = m, dist
+            if best is None:
+                merged.append({"base": ent, "by_source": {sid: ent}})
+            else:
+                best["by_source"][sid] = ent
+    return merged
+
+
+def build_entry(bench, m, source_defs, atlas):
+    metric_defs = {x["id"]: x for x in bench["metrics"]}
+    base = m["base"]
+    by_source = m["by_source"]
+    ordered = sorted(by_source, key=lambda s: SOURCE_ORDER.get(source_defs[s]["kind"], 9))
+
+    def first(field):
+        for s in ordered:
+            if by_source[s].get(field) not in (None, "", []):
+                return by_source[s][field]
+        return None
+
+    values, flags = {}, []
+    for mid, mdef in metric_defs.items():
+        reported = [(s, by_source[s]["values"][mid]) for s in ordered if mid in by_source[s]["values"]]
+        if not reported:
+            continue
+        shown = reported[0][1]
+        consistent = all(agree(mdef, shown, v) for _, v in reported[1:])
+        values[mid] = {"v": shown, "from": reported[0][0], "by": {s: v for s, v in reported}, "agree": consistent}
+        if not consistent:
+            flags.append({"code": "value_mismatch", "metric": mid,
+                          "text": "Sources disagree on %s: %s." % (mdef["label"], ", ".join(
+                              "%s %s" % (source_defs[s]["label"], format_value(mdef, v)) for s, v in reported))})
+    notes = set().union(*[by_source[s]["notes"] for s in ordered])
+    if "percent_to_fraction" in notes:
+        flags.append({"code": "unit_converted", "text": "One source printed a fraction metric as a percent; converted to the metric's own scale."})
+    if "pwc_rows_disagree" in notes:
+        flags.append({"code": "source_rows_disagree", "text": "A source lists this method twice with different values for the same metric."})
+    split = base["split"]
+    for s in ordered:
+        if by_source[s]["split"] != "unknown":
+            split = by_source[s]["split"]
+            break
+    if split == "unknown":
+        flags.append({"code": "split_not_stated", "text": "No source says which split these numbers are for."})
+    arxiv = first("arxiv_id")
+    title = first("paper_title")
+    paper = atlas["by_arxiv"].get(arxiv) if arxiv else None
+    if paper is None and title:
+        paper = atlas["by_title"].get(norm_title(title))
+    if not (arxiv or first("paper_url")):
+        flags.append({"code": "no_paper", "text": "No paper is linked for this entry."})
+    mods = first("modality") or []
+    entry = {
+        "method": first("name"),
+        "date": first("date"),
+        "split": split,
+        "modality": mods,
+        "external_data": first("external_data"),
+        "map_data": first("map_data"),
+        "affiliation": first("affiliation"),
+        "paper_url": first("paper_url"),
+        "paper_title": title or (paper or {}).get("title"),
+        "arxiv_id": arxiv,
+        "code_url": first("code_url"),
+        "atlas_title": (paper or {}).get("title"),
+        "sources": [{"id": s, "value_url": by_source[s].get("source_url")} for s in ordered],
+        "values": values,
+        "flags": flags,
+        "methodology": first("methodology"),
+        "table": first("table"),
+    }
+    return {k: v for k, v in entry.items() if v not in (None, [], "")} | {"values": values, "flags": flags, "sources": entry["sources"]}
+
+
+def format_value(mdef, v):
+    return ("%.*f" % (mdef.get("decimals", 3), v))
+
+
+def rank_entries(bench, entries):
+    primary = bench["primary_metric"]
+    mdef = next(m for m in bench["metrics"] if m["id"] == primary)
+    sign = -1 if mdef["direction"] == "higher" else 1
+    kept = []
+    by_split = {}
+    for e in entries:
+        if primary in e["values"]:
+            by_split.setdefault(e["split"], []).append(e)
+    for split, rows in by_split.items():
+        rows.sort(key=lambda e: (sign * e["values"][primary]["v"], e.get("date") or ""))
+        last_v, last_rank = None, 0
+        for i, e in enumerate(rows, 1):
+            v = round(e["values"][primary]["v"], 6)
+            if v != last_v:
+                last_rank = i
+                last_v = v
+            e["rank"] = last_rank
+        kept.extend(rows[:TOP_N])
+    return kept, {s: len(r) for s, r in by_split.items()}
+
+
+def load_atlas():
+    by_arxiv, by_title = {}, {}
+    if not PAPERS.exists():
+        return {"by_arxiv": by_arxiv, "by_title": by_title}
+    for p in json.loads(PAPERS.read_text(encoding="utf-8")):
+        if p.get("av_relevance") == "non-AV":
+            continue
+        rec = {"title": p["title"]}
+        a = arxiv_of(p.get("arxiv_url"))
+        if a:
+            by_arxiv.setdefault(a, rec)
+        by_title.setdefault(norm_title(p["title"]), rec)
+    return {"by_arxiv": by_arxiv, "by_title": by_title}
+
+
+def build_benchmark(bench, cfg, atlas):
+    source_defs = cfg["sources"]
+    source_defs = dict(source_defs)
+    source_defs.setdefault("paper", {"label": "Paper tables", "kind": "extracted", "site": None,
+                                     "licence_note": "Numbers read from the paper's own result tables by AV Atlas."})
+    per_source, counts = {}, {}
+    for sid, spec in bench["sources"].items():
+        path = RAW / f"{bench['id']}.{sid}.json"
+        if not path.exists() or sid not in READERS:
+            continue
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        per_source[sid] = READERS[sid](bench, spec, raw)
+        counts[sid] = len(per_source[sid])
+    paper_path = RAW / f"{bench['id']}.paper.json"
+    if paper_path.exists():
+        per_source["paper"] = READERS["paper"](bench, {}, json.loads(paper_path.read_text(encoding="utf-8")))
+        counts["paper"] = len(per_source["paper"])
+    if not per_source:
+        return None
+    merged = merge_sources(bench, per_source, source_defs)
+    entries = [build_entry(bench, m, source_defs, atlas) for m in merged]
+    kept, split_counts = rank_entries(bench, entries)
+    used = {s["id"] for e in kept for s in e["sources"]}
+    multi = sum(1 for e in kept if len(e["sources"]) > 1)
+    flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
+    out = {
+        "id": bench["id"], "dataset": bench["dataset"], "task": bench["task"], "area": bench.get("area"),
+        "description": bench.get("description"), "primary_metric": bench["primary_metric"],
+        "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": bench.get("split", "test"),
+        "metrics": bench["metrics"],
+        "sources": {s: {**{k: v for k, v in source_defs[s].items()}, "entries": counts.get(s, 0)} for s in per_source},
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "top_n": TOP_N,
+        "coverage": {"entries_before_cut": sum(split_counts.values()), "by_split": split_counts,
+                     "in_several_sources": multi, "with_mismatch": flagged},
+        "entries": kept,
+    }
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="*")
+    args = ap.parse_args()
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    atlas = load_atlas()
+    OUT.mkdir(parents=True, exist_ok=True)
+    index = []
+    for bench in cfg["benchmarks"]:
+        if args.ids and bench["id"] not in args.ids:
+            continue
+        out = build_benchmark(bench, cfg, atlas)
+        if out is None:
+            print(bench["id"], "no raw data, skipped")
+            continue
+        (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
+        top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
+        dates = [e["date"] for e in out["entries"] if e.get("date")]
+        index.append({"id": out["id"], "dataset": out["dataset"], "task": out["task"], "area": out.get("area"),
+                      "description": out.get("description"), "primary_metric": out["primary_metric"],
+                      "entries": len(out["entries"]), "sources": sorted(out["sources"]),
+                      "newest": max(dates) if dates else None,
+                      "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"]} if top else None,
+                      "with_mismatch": out["coverage"]["with_mismatch"]})
+        print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
+    if index:
+        (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                                                    "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

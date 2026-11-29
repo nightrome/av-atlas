@@ -97,7 +97,7 @@ PUBLISHED_HTML = [
     "index.html", "authors.html", "institutions.html", "venues.html",
     "countries.html", "categories.html", "network.html", "map.html", "insights.html",
     "about.html", "author.html", "institution.html", "venue.html", "country.html",
-    "paper.html", "compare.html", "404.html",
+    "paper.html", "compare.html", "leaderboards.html", "leaderboard.html", "404.html",
 ]
 
 
@@ -476,6 +476,8 @@ def build_public_site(version):
             shutil.copy2(shard_path, dst / shard_path.name)
         return dst
 
+    # Merged benchmark leaderboards (scripts/build_leaderboards.py); optional.
+    copy_shard_dir("leaderboards")
     abstracts_dst = copy_shard_dir("abstracts")
     # Lazily fetched by index.html and friends only when the AV-relevance
     # filter is switched away from the default.

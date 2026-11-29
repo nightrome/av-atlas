@@ -1,0 +1,192 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import build_leaderboards as bl  # noqa: E402
+
+BENCH = {
+    "id": "toy-detection", "dataset": "Toy", "task": "detection", "primary_metric": "score",
+    "metrics": [
+        {"id": "score", "label": "Score", "direction": "higher", "unit": "fraction", "decimals": 3, "pwc": ["Score"]},
+        {"id": "err", "label": "Err", "direction": "lower", "unit": "m", "decimals": 3, "pwc": ["Err"]},
+    ],
+}
+SOURCE_DEFS = {
+    "official": {"label": "Official", "kind": "official"},
+    "agg": {"label": "Aggregator", "kind": "aggregator"},
+}
+ATLAS = {"by_arxiv": {}, "by_title": {}}
+
+
+def ent(source, name, split="test", arxiv=None, **values):
+    return {"source": source, "name": name, "date": "2025-01-01", "paper_url": None, "arxiv_id": arxiv, "code_url": None,
+            "affiliation": None, "split": split, "modality": [], "external_data": None, "map_data": None,
+            "values": values, "notes": set(), "source_url": None}
+
+
+def merge(official, agg):
+    return bl.merge_sources(BENCH, {"official": official, "agg": agg}, SOURCE_DEFS)
+
+
+class HelperTests(unittest.TestCase):
+    def test_names_ignore_case_symbols_and_brackets(self):
+        self.assertEqual(bl.norm_name("Method-A (Tiny)"), bl.norm_name("method a"))
+        self.assertNotEqual(bl.norm_name("Method A"), bl.norm_name("Method B"))
+
+    def test_arxiv_id_from_links(self):
+        self.assertEqual(bl.arxiv_of("https://arxiv.org/pdf/2403.07284.pdf"), "2403.07284")
+        self.assertEqual(bl.arxiv_of("https://example.org/paper"), None)
+
+    def test_percent_is_converted_and_noted(self):
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(BENCH["metrics"][0], "75.6", notes), 0.756)
+        self.assertIn("percent_to_fraction", notes)
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(BENCH["metrics"][1], 12.5, notes), 12.5)
+        self.assertFalse(notes)
+
+    def test_agreement_allows_rounding_only(self):
+        score = BENCH["metrics"][0]
+        self.assertTrue(bl.agree(score, 0.7612, 0.761))
+        self.assertFalse(bl.agree(score, 0.745, 0.750))
+
+    def test_placeholder_names_are_noise(self):
+        self.assertTrue(bl.is_placeholder_name("Ours"))
+        self.assertFalse(bl.is_placeholder_name("Method A"))
+
+    def test_split_is_read_from_the_method_text(self):
+        self.assertEqual(bl.split_from_text("official nuScenes test split", None), "test")
+        self.assertEqual(bl.split_from_text("reported on the validation set", None), "val")
+        self.assertEqual(bl.split_from_text("", "val"), "val")
+        self.assertEqual(bl.split_from_text("", None), "unknown")
+
+
+class MergeTests(unittest.TestCase):
+    def test_same_paper_is_merged_across_sources(self):
+        merged = merge([ent("official", "Method A", arxiv="2501.00001", score=0.7)],
+                       [ent("agg", "Method A (large)", arxiv="2501.00001", score=0.7)])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(set(merged[0]["by_source"]), {"official", "agg"})
+
+    def test_different_splits_are_never_merged(self):
+        merged = merge([ent("official", "Method A", split="test", score=0.7)],
+                       [ent("agg", "Method A", split="val", score=0.8)])
+        self.assertEqual(len(merged), 2)
+
+    def test_unknown_split_may_join_a_known_one(self):
+        merged = merge([ent("official", "Method A", split="test", score=0.7)],
+                       [ent("agg", "Method A", split="unknown", score=0.7)])
+        self.assertEqual(len(merged), 1)
+
+    def test_one_official_entry_takes_at_most_one_aggregator_row(self):
+        merged = merge([ent("official", "Method A", score=0.7)],
+                       [ent("agg", "Method A", score=0.7), ent("agg", "Method A", score=0.5)])
+        self.assertEqual(len(merged), 2)
+
+    def test_nearest_value_wins_when_names_repeat(self):
+        merged = merge([ent("official", "Method A", score=0.60), ent("official", "Method A", score=0.70)],
+                       [ent("agg", "Method A", score=0.701)])
+        joined = [m for m in merged if len(m["by_source"]) == 2][0]
+        self.assertEqual(joined["base"]["values"]["score"], 0.70)
+
+
+class EntryTests(unittest.TestCase):
+    def build(self, official, agg):
+        merged = merge(official, agg)
+        return [bl.build_entry(BENCH, m, SOURCE_DEFS, ATLAS) for m in merged]
+
+    def test_disagreement_is_flagged_and_keeps_both_values(self):
+        e = self.build([ent("official", "Method A", score=0.745)], [ent("agg", "Method A", score=0.750)])[0]
+        self.assertTrue(any(f["code"] == "value_mismatch" for f in e["flags"]))
+        self.assertFalse(e["values"]["score"]["agree"])
+        self.assertEqual(e["values"]["score"]["by"], {"official": 0.745, "agg": 0.750})
+        self.assertEqual(e["values"]["score"]["from"], "official")
+
+    def test_agreeing_sources_raise_no_mismatch(self):
+        e = self.build([ent("official", "Method A", score=0.7, err=0.2)], [ent("agg", "Method A", score=0.7)])[0]
+        self.assertFalse(any(f["code"] == "value_mismatch" for f in e["flags"]))
+        self.assertEqual([s["id"] for s in e["sources"]], ["official", "agg"])
+
+    def test_official_value_is_shown_first(self):
+        e = self.build([ent("official", "Method A", score=0.700)], [ent("agg", "Method A", score=0.7004)])[0]
+        self.assertEqual(e["values"]["score"]["v"], 0.700)
+
+    def test_unknown_split_and_missing_paper_are_flagged(self):
+        e = self.build([], [ent("agg", "Method B", split="unknown", score=0.5)])[0]
+        codes = {f["code"] for f in e["flags"]}
+        self.assertIn("split_not_stated", codes)
+        self.assertIn("no_paper", codes)
+
+    def test_atlas_paper_is_linked_by_arxiv_id(self):
+        atlas = {"by_arxiv": {"2501.00001": {"title": "A Paper"}}, "by_title": {}}
+        merged = merge([ent("official", "Method A", arxiv="2501.00001", score=0.7)], [])
+        e = bl.build_entry(BENCH, merged[0], SOURCE_DEFS, atlas)
+        self.assertEqual(e["atlas_title"], "A Paper")
+
+
+class RankTests(unittest.TestCase):
+    def entries(self, scores, split="test"):
+        return [{"split": split, "date": "2025-01-0%d" % (i + 1), "values": {"score": {"v": v}}} for i, v in enumerate(scores)]
+
+    def test_higher_is_better_ranks_descending_with_ties(self):
+        rows = self.entries([0.5, 0.7, 0.7, 0.6])
+        kept, counts = bl.rank_entries(BENCH, rows)
+        self.assertEqual([e["rank"] for e in kept], [1, 1, 3, 4])
+        self.assertEqual(counts, {"test": 4})
+
+    def test_lower_is_better_ranks_ascending(self):
+        bench = dict(BENCH, primary_metric="err")
+        rows = [{"split": "test", "date": None, "values": {"err": {"v": v}}} for v in (0.5, 0.2, 0.9)]
+        kept, _ = bl.rank_entries(bench, rows)
+        self.assertEqual([e["values"]["err"]["v"] for e in kept], [0.2, 0.5, 0.9])
+
+    def test_splits_are_ranked_separately_and_cut_at_top_n(self):
+        old = bl.TOP_N
+        bl.TOP_N = 2
+        try:
+            rows = self.entries([0.1, 0.2, 0.3]) + self.entries([0.9], split="val")
+            kept, counts = bl.rank_entries(BENCH, rows)
+        finally:
+            bl.TOP_N = old
+        self.assertEqual(sum(1 for e in kept if e["split"] == "test"), 2)
+        self.assertEqual(counts, {"test": 3, "val": 1})
+        self.assertEqual([e["rank"] for e in kept if e["split"] == "val"], [1])
+
+
+class ReaderTests(unittest.TestCase):
+    def test_paperswithcode_rows_are_grouped_and_percent_converted(self):
+        raw = {"results": [
+            {"paper_id": "1", "model_name": "Method A", "metrics": {"Score": 0.7}, "methodology": "official test split"},
+            {"paper_id": "1", "model_name": "Method A†", "metrics": {"Err": "0.25"}, "methodology": ""},
+            {"paper_id": "2", "model_name": "Ours", "metrics": {"Score": 0.9}},
+            {"paper_id": "3", "model_name": "Method C", "metrics": {"Score": "61.5"}},
+        ]}
+        out = bl.entries_pwc(BENCH, {}, raw)
+        names = sorted(e["name"] for e in out)
+        self.assertEqual(names, ["Method A", "Method C"])
+        a = next(e for e in out if e["name"] == "Method A")
+        self.assertEqual(a["values"], {"score": 0.7, "err": 0.25})
+        self.assertEqual(a["split"], "test")
+        c = next(e for e in out if e["name"] == "Method C")
+        self.assertAlmostEqual(c["values"]["score"], 0.615)
+        self.assertEqual(c["split"], "unknown")
+
+    def test_official_entries_follow_the_configured_paths(self):
+        spec = {"split": "test", "name": "meta.name", "date": "meta.when", "paper_url": "meta.url", "project_url": "meta.code",
+                "affiliation": "meta.org", "flags": {"camera": "meta.cam", "lidar": "meta.lid", "radar": "meta.rad", "map_data": "meta.map", "external_data": "meta.ext"},
+                "metrics": {"score": "res.s", "err": "res.deep.e"}}
+        raw = [{"meta": {"name": "Method A", "when": "2025-02-03T10:00:00", "url": "https://arxiv.org/abs/2502.00001", "code": "n/a", "org": "Some Lab",
+                         "cam": True, "lid": True, "rad": False, "map": False, "ext": True},
+                "res": {"s": 0.8, "deep": {"e": 0.3}}}]
+        out = bl.entries_nuscenes_org(BENCH, spec, raw)
+        self.assertEqual(len(out), 1)
+        e = out[0]
+        self.assertEqual((e["name"], e["date"], e["arxiv_id"]), ("Method A", "2025-02-03", "2502.00001"))
+        self.assertEqual(e["modality"], ["camera", "lidar"])
+        self.assertIsNone(e["code_url"])
+        self.assertEqual(e["values"], {"score": 0.8, "err": 0.3})
+
+
+if __name__ == "__main__":
+    unittest.main()

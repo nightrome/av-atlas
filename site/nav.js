@@ -10,6 +10,7 @@
     { href: 'countries.html', label: 'Countries' },
     { href: 'categories.html', label: 'Categories' },
     { href: 'network.html', label: 'Network' },
+    { href: 'leaderboards.html', label: 'Leaderboards' },
     { href: 'insights.html', label: 'Insights' },
     { href: 'about.html', label: 'About' },
   ];
