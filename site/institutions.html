@@ -194,6 +194,7 @@ fetchStatsWithRelevance(relevance).then(stats => {
       { key: 'avg', label: 'Citations / paper' },
     ],
     minPapers: { default: 10 },
+    region: { param: 'instRegion', dependentParam: 'instCountry' },
     topN: {
       default: 10, storageKey: 'institutions-timeline-topn',
       onChange: n => { if (currentTimelineDraw) currentTimelineDraw(n); render(); },
@@ -213,15 +214,6 @@ fetchStatsWithRelevance(relevance).then(stats => {
 // render() below instead. Their own URL params (instCountry/instType) so
 // they don't collide with the paper-level `country` chip param used
 // elsewhere on the site (arriving via links from other pages).
-// The 27 member states, under the names stats.institution_countries uses.
-const EU_GROUP = 'European Union';
-const EU_MEMBERS = new Set([
-  'Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Czech Republic', 'Denmark',
-  'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Latvia',
-  'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia',
-  'Slovenia', 'Spain', 'Sweden',
-]);
-
 function addInstitutionFilters(stats) {
   const bar = document.querySelector('#filter-bar-rows .filter-bar');
   if (!bar) return;
@@ -252,11 +244,12 @@ function addInstitutionFilters(stats) {
     wrap.appendChild(sel);
     bar.insertBefore(wrap, orderStart);
   }
-  const countries = [...new Set(Object.values(stats.institution_countries || {}))].sort();
-  // "European Union" first: every member state's institutions together, with
-  // the individual countries still listed below it.
+  // Only the countries in the chosen Region (all of them without one).
+  const region = new URLSearchParams(location.search).get('instRegion') || '';
+  const countries = window.countriesInRegion(stats, region,
+    [...new Set(Object.values(stats.institution_countries || {}))].sort());
   addField('Country', 'inst-country-filter',
-    [['', 'All countries'], [EU_GROUP, 'European Union (all member states)'], ...countries.map(c => [c, c])], 'instCountry');
+    [['', 'All countries'], ...countries.map(c => [c, c])], 'instCountry');
   addField('Type', 'inst-type-filter',
     [['', 'All types'], ['academic', 'Academic'], ['industry', 'Industry']], 'instType');
 }
@@ -280,10 +273,9 @@ function render() {
   // the Min. floors above are.
   const instCountry = new URLSearchParams(location.search).get('instCountry') || '';
   const instType = new URLSearchParams(location.search).get('instType') || '';
-  if (instCountry) institutions = institutions.filter(x => {
-    const c = (stats.institution_countries || {})[x.name];
-    return instCountry === EU_GROUP ? EU_MEMBERS.has(c) : c === instCountry;
-  });
+  if (instCountry) institutions = institutions.filter(x => (stats.institution_countries || {})[x.name] === instCountry);
+  if (filters.region) institutions = institutions.filter(x =>
+    window.regionOfCountry(stats, (stats.institution_countries || {})[x.name]) === filters.region);
   if (instType) institutions = institutions.filter(x => (stats.institution_sector || {})[x.name] === instType);
 
   // Default is total citations, not citations/paper. Ranking by an average

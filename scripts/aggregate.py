@@ -4348,6 +4348,10 @@ def main():
         # Cheap enough to ship inline in stats.json rather than its own file.
         "identity_conflicted_authors": sorted(identity_conflicts),
         "author_regions": {"regions": region_taxonomy.REGIONS, "by_author": dict(sorted(author_regions.items()))},
+        # Country -> region, for the Region filter on the Institutions and
+        # Countries pages (every country name the site can show).
+        "country_regions": region_taxonomy.country_regions(
+            list(institution_countries.values()) + [c for p in papers for c in (p.get("countries") or [])]),
     }
     # The date the site shows as "Data last updated". Worked out before
     # OUT_FILE is overwritten below, since an unchanged hash keeps the

@@ -571,6 +571,32 @@
     return page + (p.toString() ? '?' + p.toString() : '');
   };
 
+  // Region helpers, shared by the Region control and the pages that apply it.
+  // Pure functions of stats, so they can be tested without a DOM.
+  window.regionNames = function (stats) {
+    const named = (stats && stats.author_regions && stats.author_regions.regions) || [];
+    if (named.length) return named;
+    return [...new Set(Object.values((stats && stats.country_regions) || {}))].sort();
+  };
+  window.regionOfCountry = function (stats, country) {
+    return ((stats && stats.country_regions) || {})[country] || null;
+  };
+  // The countries to offer when `region` is chosen: all of them when it is empty.
+  window.countriesInRegion = function (stats, region, countries) {
+    if (!region) return countries.slice();
+    return countries.filter(c => window.regionOfCountry(stats, c) === region);
+  };
+  // URL after choosing `value` for the region parameter. A country parameter
+  // on the same page (dependentParam) that is outside the new region is dropped.
+  window.regionHref = function (stats, page, param, value, dependentParam) {
+    const href = window.withParam(page, param, value || null);
+    if (!dependentParam || !value) return href;
+    const q = new URLSearchParams(href.split('?')[1] || '');
+    const dep = q.get(dependentParam);
+    if (dep && window.regionOfCountry(stats, dep) !== value) q.delete(dependentParam);
+    return page + (q.toString() ? '?' + q.toString() : '');
+  };
+
   // Same djb2-hash-mod-N as aggregate.py's shard_index() -- must stay in
   // sync by construction, not convention. Shared here (not copy-pasted per
   // page) since abstracts/, non_av_papers/ and citations/ are all sharded
@@ -1100,16 +1126,23 @@
       if (current !== defaultVal) extraChips.push({ label: 'Career span', text: current + '+ years', clear: () => { location.href = withParam(page, 'minSpan', null); } });
     }
 
-    // Region -- like Min. career span, a property of the aggregated author
-    // (the region of their most recent affiliation, see scripts/regions.py),
-    // not of any one paper, so the calling page (authors.html) applies
-    // filters.region itself. The choices come from stats.author_regions.
+    // Region -- one control shared by Authors, Institutions and Countries
+    // (world regions per the UN geoscheme, see scripts/regions.py). Like Min.
+    // career span it is not a property of any one paper, so the calling page
+    // applies filters.region itself: authors via stats.author_regions,
+    // institutions and countries via stats.country_regions.
+    // opts.region is true or { param, dependentParam }: param is the URL
+    // parameter (default "region") and dependentParam names a country
+    // parameter on the same page that is dropped when it falls outside the
+    // newly chosen region.
     if (opts.region) {
-      const regionInfo = stats.author_regions || {};
-      const names = regionInfo.regions || [];
+      const ro = typeof opts.region === 'object' ? opts.region : {};
+      const param = ro.param || 'region';
+      const names = window.regionNames(stats);
       if (names.length) {
-        const current = new URLSearchParams(location.search).get('region') || '';
+        const current = new URLSearchParams(location.search).get(param) || '';
         const sel = document.createElement('select');
+        sel.id = 'region-filter';
         [['', 'All regions']].concat(names.map(n => [n, n])).forEach(([value, label]) => {
           const opt = document.createElement('option');
           opt.value = value;
@@ -1118,15 +1151,17 @@
           sel.appendChild(opt);
         });
         sel.addEventListener('change', () => {
-          location.href = withParam(page, 'region', sel.value || null);
+          location.href = window.regionHref(stats, page, param, sel.value, ro.dependentParam);
         });
-        sel.title = 'Only show authors whose most recent affiliation is in this world region (UN geoscheme). '
-          + 'Authors with no known affiliation are left out while a region is chosen.';
+        sel.title = ro.title || 'Only show entries in this world region (UN geoscheme). '
+          + 'Entries with no known country are left out while a region is chosen.';
         const regionField = field('Region', sel);
         regionField.title = sel.title;
         bar.appendChild(regionField);
         filters.region = names.includes(current) ? current : null;
-        if (filters.region) extraChips.push({ label: 'Region', text: filters.region, clear: () => { location.href = withParam(page, 'region', null); } });
+        if (filters.region) extraChips.push({ label: 'Region', text: filters.region, clear: () => {
+          location.href = window.regionHref(stats, page, param, '', ro.dependentParam);
+        } });
       }
     }
 

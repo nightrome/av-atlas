@@ -108,3 +108,9 @@ def author_region(institutions, countries, institution_countries):
     if len(countries or []) == 1:
         return region_of_country(countries[0])
     return None
+
+
+def country_regions(countries):
+    """{country name: region name} for the given country names, so the site can
+    group countries by region. A country with no region is left out."""
+    return {c: COUNTRY_REGION[c] for c in sorted(set(countries)) if c in COUNTRY_REGION}

@@ -73,5 +73,20 @@ class TestAuthorRegion(unittest.TestCase):
         self.assertIsNone(self.region([], []))
 
 
+class TestCountryRegions(unittest.TestCase):
+    def test_map_covers_known_countries_and_leaves_out_unknown_ones(self):
+        self.assertEqual(
+            r.country_regions(["Germany", "Japan", "Germany", "Atlantis"]),
+            {"Germany": "Europe", "Japan": "Asia"})
+
+    def test_stats_ship_the_map(self):
+        if not STATS.exists():
+            self.skipTest("data/stats.json not built")
+        stats = json.loads(STATS.read_text(encoding="utf-8"))
+        if "country_regions" not in stats:
+            self.skipTest("stats.json built before country_regions existed")
+        self.assertTrue(set(stats["country_regions"].values()) <= set(r.REGIONS))
+
+
 if __name__ == "__main__":
     unittest.main()
