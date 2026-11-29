@@ -158,20 +158,8 @@ or as an environment variable.
 
 ## Leaderboards
 
-`site/leaderboards.html` and `site/leaderboard.html` show benchmark results per dataset and task, built from
-several sources with disagreements flagged. Everything task-specific (metrics, their direction and units,
-where each source keeps them) is declared in `data/leaderboard_benchmarks.json`, so adding a benchmark means
-adding an entry there, not changing code.
-
-```bash
-python scripts/fetch_leaderboards.py                 # raw downloads into data/leaderboards_raw/ (not tracked)
-python scripts/extract_paper_results.py nuscenes-detection --pdf-dir <folder with PDFs>   # optional: read paper tables
-python scripts/build_leaderboards.py                 # merged files in data/leaderboards/ (not tracked)
-```
-
-`build_public_site.py` copies `data/leaderboards/` into the published site. The sources are the organisers'
-public leaderboard files, the read-only Papers with Code API (sequential requests, no key) and the paper
-tables. Each source's terms are stated on the page; nothing is copied from a source that does not allow it.
+Benchmark leaderboards (per dataset and task, merged from several sources, disagreements flagged) live in
+their own folder, `leaderboards/`, with their own README. The rest of the site only links to them.
 
 ## The pipeline
 

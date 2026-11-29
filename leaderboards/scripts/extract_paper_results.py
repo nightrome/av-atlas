@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 Reads a benchmark's results out of paper PDFs and writes them as one more
-leaderboard source, data/leaderboards_raw/<benchmark>.paper.json, which
-scripts/build_leaderboards.py merges with the official leaderboards and the
+leaderboard source, leaderboards/data/raw/<benchmark>.paper.json, which
+leaderboards/scripts/build.py merges with the official leaderboards and the
 aggregators.
 
 How it works:
@@ -17,11 +17,11 @@ How it works:
   4. Keeps only rows whose numbers appear in the table text as printed, so a
      misread number is dropped rather than shown.
 
-Answers are cached per paper in data/leaderboards_raw/paper_cache/, so a rerun
+Answers are cached per paper in leaderboards/data/paper_cache/, so a rerun
 only reads new papers. Nothing here is published; the PDFs stay where they are.
 
 Usage:
-  python scripts/extract_paper_results.py nuscenes-detection --pdf-dir <folder> [--since 2025] [--limit 50] [--workers 3]
+  python leaderboards/scripts/extract_paper_results.py nuscenes-detection --pdf-dir <folder> [--since 2025] [--limit 50] [--workers 3]
 """
 import argparse
 import hashlib
@@ -35,15 +35,15 @@ from pathlib import Path
 
 import pymupdf
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_pdfs import file_name  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "pdfs"))
+from fetch_pdfs import file_name, SOURCES  # noqa: E402
 
-BASE = Path(__file__).resolve().parent.parent
-CONFIG = BASE / "data" / "leaderboard_benchmarks.json"
-RAW = BASE / "data" / "leaderboards_raw"
-CACHE = RAW / "paper_cache"
+LB = Path(__file__).resolve().parent.parent
+BASE = LB.parent
+CONFIG = LB / "benchmarks.json"
+RAW = LB / "data" / "raw"
+CACHE = LB / "data" / "paper_cache"
 PAPERS = BASE / "data" / "papers_full.json"
-SOURCES = BASE / "data" / "pdf_sources.jsonl"
 MODEL = "haiku"
 MAX_PROMPT_CHARS = 60000
 SETUP_KW = re.compile(r"backbone|resnet|vovnet|v2-99|swin|vit\b|resolution|image size|input size|epoch|sweeps?|frames?|test.time|flip|"
@@ -254,6 +254,8 @@ def main():
                 rows.extend(to_entries(bench, paper, result))
             if done % 25 == 0:
                 print(f"  {done}/{len(cands)} papers, {len(rows)} rows", flush=True)
+                RAW.mkdir(parents=True, exist_ok=True)  # partial results are usable while the run goes on
+                (RAW / f"{bench['id']}.paper.json").write_text(json.dumps({"entries": rows}, ensure_ascii=False), encoding="utf-8")
     RAW.mkdir(parents=True, exist_ok=True)
     (RAW / f"{bench['id']}.paper.json").write_text(json.dumps({"entries": rows}, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {len(rows)} rows from {len({e['paper_title'] for e in rows})} papers", flush=True)

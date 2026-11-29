@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Merges the raw leaderboard downloads (scripts/fetch_leaderboards.py) into one
-file per benchmark under data/leaderboards/, plus an index.json the overview
+Merges the raw leaderboard downloads (leaderboards/scripts/fetch.py) into one
+file per benchmark under leaderboards/data/built/, plus an index.json the overview
 page reads.
 
-Everything task-specific lives in data/leaderboard_benchmarks.json: metrics,
+Everything task-specific lives in leaderboards/benchmarks.json: metrics,
 their direction and units, and where each source keeps them. This script only
 knows about sources, not about tasks.
 
@@ -25,10 +25,11 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent
-CONFIG = BASE / "data" / "leaderboard_benchmarks.json"
-RAW = BASE / "data" / "leaderboards_raw"
-OUT = BASE / "data" / "leaderboards"
+LB = Path(__file__).resolve().parent.parent
+BASE = LB.parent
+CONFIG = LB / "benchmarks.json"
+RAW = LB / "data" / "raw"
+OUT = LB / "data" / "built"
 PAPERS = BASE / "data" / "papers_full.json"
 TOP_N = 200
 # Two sources "agree" when they differ by no more than the rounding the weaker
@@ -45,11 +46,24 @@ VAL_RE = re.compile(r"\bval\b|validation", re.I)
 # --- small helpers ------------------------------------------------------------
 
 def getpath(obj, path):
+    """Dotted path into nested dicts and lists ("a.b.0.c"); None when anything is missing."""
     for part in (path or "").split("."):
         if isinstance(obj, dict) and part in obj:
             obj = obj[part]
+        elif isinstance(obj, list) and part.isdigit() and int(part) < len(obj):
+            obj = obj[int(part)]
         else:
             return None
+    return obj
+
+
+def round_deep(obj, places=4):
+    if isinstance(obj, float):
+        return round(obj, places)
+    if isinstance(obj, dict):
+        return {k: round_deep(v, places) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [round_deep(v, places) for v in obj]
     return obj
 
 
@@ -68,6 +82,13 @@ def norm_name(name):
 
 
 PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "proposed", "baseline", "ourapproach", "method", "model"}
+
+
+def clean_name(name):
+    """Drop the \"(Ours)\" the papers put on their own row; it says nothing about the method."""
+    name = re.sub(r"\(\s*ours?\s*\)", " ", name or "", flags=re.I)
+    name = re.sub(r"\bours\b", " ", name, flags=re.I)
+    return re.sub(r"\s+", " ", name).strip(" -:,")
 
 
 def is_placeholder_name(name):
@@ -163,6 +184,7 @@ def entries_nuscenes_org(bench, spec, raw):
             "values": values,
             "notes": set(),
             "source_url": spec.get("page"),
+            "detail": {k: round_deep(getpath(e, p)) for k, p in (spec.get("breakdowns") or {}).items() if getpath(e, p) is not None},
         })
     return out
 
@@ -180,7 +202,7 @@ def entries_pwc(bench, spec, raw):
     out = []
     for rows in groups.values():
         first = rows[0]
-        if is_placeholder_name(first.get("model_name")):
+        if is_placeholder_name(first.get("model_name")) or not clean_name(first.get("model_name")):
             continue
         values, notes, conflicts = {}, set(), []
         text = " ".join((r.get("methodology") or "") for r in rows)
@@ -202,7 +224,7 @@ def entries_pwc(bench, spec, raw):
         mods = modalities_from_text(text)
         out.append({
             "source": "pwc",
-            "name": re.sub(r"[†‡⋆*�]+$", "", first.get("model_name") or "").strip() or "(unnamed)",
+            "name": clean_name(re.sub(r"[†‡⋆*�]+$", "", first.get("model_name") or "")) or "(unnamed)",
             "date": day(first.get("paper_published_date")),
             "paper_url": first.get("result_url") or first.get("source_url"),
             "paper_title": first.get("paper_title"),
@@ -336,6 +358,7 @@ def build_entry(bench, m, source_defs, atlas):
         "flags": flags,
         "methodology": first("methodology"),
         "table": first("table"),
+        "detail": first("detail"),
     }
     return {k: v for k, v in entry.items() if v not in (None, [], "")} | {"values": values, "flags": flags, "sources": entry["sources"]}
 
@@ -411,6 +434,9 @@ def build_benchmark(bench, cfg, atlas):
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": bench.get("split", "test"),
         "metrics": bench["metrics"],
+        "filters": bench.get("filters", []),
+        "presets": bench.get("presets", []),
+        "breakdowns": bench.get("breakdowns", []),
         "sources": {s: {**{k: v for k, v in source_defs[s].items()}, "entries": counts.get(s, 0)} for s in per_source},
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "top_n": TOP_N,

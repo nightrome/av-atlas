@@ -97,7 +97,7 @@ PUBLISHED_HTML = [
     "index.html", "authors.html", "institutions.html", "venues.html",
     "countries.html", "categories.html", "network.html", "map.html", "insights.html",
     "about.html", "author.html", "institution.html", "venue.html", "country.html",
-    "paper.html", "compare.html", "leaderboards.html", "leaderboard.html", "404.html",
+    "paper.html", "compare.html", "404.html",
 ]
 
 
@@ -476,8 +476,18 @@ def build_public_site(version):
             shutil.copy2(shard_path, dst / shard_path.name)
         return dst
 
-    # Merged benchmark leaderboards (scripts/build_leaderboards.py); optional.
-    copy_shard_dir("leaderboards")
+    # The leaderboards live in their own folder; see leaderboards/README.md. Pages and
+    # their built data are published under /leaderboards/. Optional: a fresh checkout
+    # has no built data until leaderboards/scripts/build.py has run.
+    lb_dir = BASE / "leaderboards"
+    if (lb_dir / "data" / "built" / "index.json").exists():
+        lb_dst = page_dir / "leaderboards"
+        (lb_dst / "data").mkdir(parents=True, exist_ok=True)
+        for f in (lb_dir / "site").iterdir():
+            if f.is_file():
+                shutil.copy2(f, lb_dst / f.name)
+        for f in (lb_dir / "data" / "built").glob("*.json"):
+            shutil.copy2(f, lb_dst / "data" / f.name)
     abstracts_dst = copy_shard_dir("abstracts")
     # Lazily fetched by index.html and friends only when the AV-relevance
     # filter is switched away from the default.

@@ -10,7 +10,7 @@
     { href: 'countries.html', label: 'Countries' },
     { href: 'categories.html', label: 'Categories' },
     { href: 'network.html', label: 'Network' },
-    { href: 'leaderboards.html', label: 'Leaderboards' },
+    { href: 'leaderboards/', label: 'Leaderboards' },
     { href: 'insights.html', label: 'Insights' },
     { href: 'about.html', label: 'About' },
   ];
@@ -132,11 +132,14 @@
     <circle cx="50" cy="42" r="3" fill="#4f46e5"/>
   </svg><span>AV Atlas</span>`;
 
+  // The leaderboards live in their own folder, so links from there go one level up.
+  const inLeaderboards = /\/leaderboards\//.test(location.pathname || '');
+  const prefix = inLeaderboards ? '../' : '';
   const current = (location.pathname.split('/').pop() || 'index.html');
   const nav = document.createElement('nav');
   nav.className = 'topbar';
   nav.innerHTML = PAGES.map(p =>
-    `<a href="${p.href}"${p.href === current ? ' class="active"' : ''}>${p.label}</a>`
+    `<a href="${prefix}${p.href}"${(p.href === current && !inLeaderboards) || (p.href === 'leaderboards/' && inLeaderboards) ? ' class="active"' : ''}>${p.label}</a>`
   ).join('');
 
   // One line for the version and the data date, e.g. "Version 0.1.2 · data
@@ -386,7 +389,7 @@
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
     const about = document.createElement('a');
-    about.href = 'about.html';
+    about.href = prefix + 'about.html';
     about.textContent = 'About AV Atlas';
     footer.appendChild(about);
     const info = document.createElement('span');
@@ -394,7 +397,7 @@
     body.insertBefore(footer, overlay);
     // BUILD_INFO.json is a few hundred bytes, unlike stats.json.
     if (typeof fetch === 'function') {
-      fetch('BUILD_INFO.json').then(r => (r.ok ? r.json() : null)).then(b => {
+      fetch(prefix + 'BUILD_INFO.json').then(r => (r.ok ? r.json() : null)).then(b => {
         if (b) info.textContent = window.siteVersionText(b.version, b.content_updated);
       }).catch(() => {});
     }

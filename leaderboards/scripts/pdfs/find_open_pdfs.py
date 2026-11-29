@@ -8,13 +8,13 @@ is the only way to reach papers from IEEE venues (ITSC, IV, T-ITS, ICRA, IROS,
 RA-L, ...) without the publisher's paywalled copy. IEEE Xplore itself is never
 contacted.
 
-Result file: data/pdf_oa_links.json, one entry per paper (same key as
+Result file: leaderboards/data/pdfs/oa_links.json, one entry per paper (same key as
 fetch_pdfs.py):
   {"found": true/false, "url": ..., "arxiv_id": ..., "status": "GREEN", "via": "semanticscholar",
    "checked": "2026-11-29"}
 Papers already checked are skipped, so the script can be stopped and resumed.
 
-Usage: python scripts/find_open_pdfs.py [--limit N] [--venues ITSC,IV,...]
+Usage: python leaderboards/scripts/pdfs/find_open_pdfs.py [--limit N] [--venues ITSC,IV,...]
 """
 import argparse
 import json
@@ -26,14 +26,16 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_citation_graph import normalize_title  # noqa: E402
 from fetch_common import S2Auth  # noqa: E402
 from fetch_pdfs import file_name  # noqa: E402
 
-BASE = Path(__file__).resolve().parent.parent
+LB = Path(__file__).resolve().parents[2]
+BASE = LB.parent
 PAPERS = BASE / "data" / "papers_full.json"
-OUT = BASE / "data" / "pdf_oa_links.json"
+OUT = LB / "data" / "pdfs" / "oa_links.json"
 API = "https://api.semanticscholar.org/graph/v1/paper/search/match"
 HEADERS = {"User-Agent": "av-atlas-oa-lookup (research corpus, polite crawler)"}
 FIELDS = "title,year,externalIds,openAccessPdf"
@@ -112,6 +114,7 @@ def main():
         if i % 50 == 0:
             OUT.write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
             print(f"{i}/{len(todo)} looked up, {found} with a free PDF", flush=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(results, ensure_ascii=False), encoding="utf-8")
     print(f"done: {found} free PDFs found in this run", flush=True)
 

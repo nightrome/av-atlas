@@ -1,5 +1,5 @@
 {
-  "_comment": "One entry per benchmark. A benchmark is a dataset + a task + a split policy. Metrics, their direction and units, and where each source keeps them are all declared here, so the build and the pages hold no task-specific code. To add a benchmark, add an entry; to add a source, add a block under 'sources'.",
+  "_comment": "One entry per benchmark: a dataset + a task + a split policy. Metrics, their direction and units, filters, presets, per-method breakdown charts and where each source keeps every value are declared here, so the build and the pages hold no task-specific code. To add a benchmark, add an entry; to add a source, add a block under 'sources'.",
   "sources": {
     "nuscenes_org": {
       "label": "nuScenes.org",
@@ -131,15 +131,24 @@
           "pwc": [
             "mAAE"
           ]
+        },
+        {
+          "id": "pkl",
+          "label": "PKL",
+          "name": "planning KL divergence",
+          "direction": "lower",
+          "unit": "nats",
+          "decimals": 2,
+          "description": "How much a planner's behaviour changes when it plans from the detections instead of the ground truth.",
+          "pwc": []
         }
       ],
       "filters": [
         "modality",
         "external_data",
         "map_data",
-        "split",
-        "year",
-        "source"
+        "paper",
+        "year"
       ],
       "sources": {
         "nuscenes_org": {
@@ -165,7 +174,12 @@
             "mase": "metrics_summary.tp_errors.scale_err",
             "maoe": "metrics_summary.tp_errors.orient_err",
             "mave": "metrics_summary.tp_errors.vel_err",
-            "maae": "metrics_summary.tp_errors.attr_err"
+            "maae": "metrics_summary.tp_errors.attr_err",
+            "pkl": "result.0.test_split.Mean PKL"
+          },
+          "breakdowns": {
+            "ap_by_class": "metrics_summary.label_aps",
+            "tp_by_class": "metrics_summary.label_tp_errors"
           }
         },
         "pwc": {
@@ -173,7 +187,84 @@
           "task_id": "333",
           "page": "https://paperswithcode.co/sota/3d-object-detection-on-nuscenes"
         }
-      }
+      },
+      "presets": [
+        {
+          "id": "lidar",
+          "label": "Lidar track",
+          "filters": {
+            "modality": [
+              "lidar"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only lidar input, no external or map data, as in the official track."
+        },
+        {
+          "id": "vision",
+          "label": "Vision track",
+          "filters": {
+            "modality": [
+              "camera"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only camera input, no external or map data, as in the official track."
+        },
+        {
+          "id": "open",
+          "label": "Open track",
+          "filters": {},
+          "note": "Any inputs and data."
+        }
+      ],
+      "breakdowns": [
+        {
+          "id": "ap_by_class",
+          "label": "Average precision by class",
+          "kind": "grouped",
+          "series_label": "match distance (m)",
+          "direction": "higher",
+          "unit": "fraction"
+        },
+        {
+          "id": "tp_by_class",
+          "label": "True-positive errors by class",
+          "kind": "grouped",
+          "facet": true,
+          "direction": "lower",
+          "series": {
+            "trans_err": "Translation (m)",
+            "scale_err": "Scale (1-IoU)",
+            "orient_err": "Orientation (rad)",
+            "vel_err": "Velocity (m/s)",
+            "attr_err": "Attribute (1-acc)"
+          },
+          "not_applicable": {
+            "vel_err": [
+              "barrier",
+              "traffic_cone"
+            ],
+            "attr_err": [
+              "barrier",
+              "traffic_cone"
+            ],
+            "orient_err": [
+              "traffic_cone"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "nuscenes-tracking",
@@ -287,9 +378,8 @@
         "modality",
         "external_data",
         "map_data",
-        "split",
-        "year",
-        "source"
+        "paper",
+        "year"
       ],
       "sources": {
         "nuscenes_org": {
@@ -324,7 +414,47 @@
           "task_id": "450",
           "page": "https://paperswithcode.co/sota/3d-multi-object-tracking-on-nuscenes"
         }
-      }
+      },
+      "presets": [
+        {
+          "id": "lidar",
+          "label": "Lidar track",
+          "filters": {
+            "modality": [
+              "lidar"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only lidar input, no external or map data, as in the official track."
+        },
+        {
+          "id": "vision",
+          "label": "Vision track",
+          "filters": {
+            "modality": [
+              "camera"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only camera input, no external or map data, as in the official track."
+        },
+        {
+          "id": "open",
+          "label": "Open track",
+          "filters": {},
+          "note": "Any inputs and data."
+        }
+      ]
     },
     {
       "id": "nuscenes-lidar-segmentation",
@@ -367,9 +497,8 @@
         "modality",
         "external_data",
         "map_data",
-        "split",
-        "year",
-        "source"
+        "paper",
+        "year"
       ],
       "sources": {
         "nuscenes_org": {
@@ -391,6 +520,9 @@
           "metrics": {
             "miou": "metrics_summary.miou",
             "fwiou": "metrics_summary.freq_weighted_iou"
+          },
+          "breakdowns": {
+            "iou_by_class": "metrics_summary.iou_per_class"
           }
         },
         "pwc": {
@@ -399,7 +531,56 @@
           "default_split": "val",
           "page": "https://paperswithcode.co/sota/3d-semantic-segmentation-on-nuscenes"
         }
-      }
+      },
+      "presets": [
+        {
+          "id": "lidar",
+          "label": "Lidar track",
+          "filters": {
+            "modality": [
+              "lidar"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only lidar input, no external or map data, as in the official track."
+        },
+        {
+          "id": "vision",
+          "label": "Vision track",
+          "filters": {
+            "modality": [
+              "camera"
+            ],
+            "external_data": [
+              "no"
+            ],
+            "map_data": [
+              "no"
+            ]
+          },
+          "note": "Only camera input, no external or map data, as in the official track."
+        },
+        {
+          "id": "open",
+          "label": "Open track",
+          "filters": {},
+          "note": "Any inputs and data."
+        }
+      ],
+      "breakdowns": [
+        {
+          "id": "iou_by_class",
+          "label": "IoU by class",
+          "kind": "bars",
+          "direction": "higher",
+          "unit": "fraction"
+        }
+      ]
     },
     {
       "id": "waymo-detection",
@@ -437,7 +618,7 @@
         }
       ],
       "filters": [
-        "split",
+        "paper",
         "year"
       ],
       "sources": {
@@ -497,7 +678,7 @@
         }
       ],
       "filters": [
-        "split",
+        "paper",
         "year"
       ],
       "sources": {

@@ -39,6 +39,13 @@ def main():
     )
     failed = failed or result.returncode != 0
 
+    print("\n=== Leaderboard tests (leaderboards/tests) ===")
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
+        cwd=BASE / "leaderboards",
+    )
+    failed = failed or result.returncode != 0
+
     print("\n=== JS tests (tests/filters.test.js) ===")
     js_test = BASE / "tests" / "filters.test.js"
     result = subprocess.run(["node", str(js_test)], cwd=BASE)

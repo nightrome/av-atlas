@@ -2,8 +2,8 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import build_leaderboards as bl  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build as bl  # noqa: E402
 
 BENCH = {
     "id": "toy-detection", "dataset": "Toy", "task": "detection", "primary_metric": "score",
@@ -50,6 +50,11 @@ class HelperTests(unittest.TestCase):
         score = BENCH["metrics"][0]
         self.assertTrue(bl.agree(score, 0.7612, 0.761))
         self.assertFalse(bl.agree(score, 0.745, 0.750))
+
+    def test_ours_is_dropped_from_names(self):
+        self.assertEqual(bl.clean_name("Method A (Ours) 4f"), "Method A 4f")
+        self.assertEqual(bl.clean_name("Ours"), "")
+        self.assertEqual(bl.clean_name("Method A"), "Method A")
 
     def test_placeholder_names_are_noise(self):
         self.assertTrue(bl.is_placeholder_name("Ours"))

@@ -3,7 +3,7 @@
 """
 Downloads the open-access PDF of every AV paper we can find a legal link for,
 into a private folder (never published, never committed), and records where
-each file came from in data/pdf_sources.jsonl.
+each file came from in leaderboards/data/pdfs/sources.jsonl.
 
 One line per paper in that file ("the source list"): title, venue, year, the
 exact URL the PDF was fetched from, which source that was (cvf / arxiv /
@@ -17,12 +17,12 @@ Sources, in order of preference:
      15 second pause between requests, so that host is throttled to one
      request per 15 s (about 4 per minute). CVF is throttled to one per second.
   3. NeurIPS proceedings (proceedings.neurips.cc), link built from the venue listing.
-  4. Free copies found by find_open_pdfs.py (data/pdf_oa_links.json): arXiv ones go to the
+  4. Free copies found by find_open_pdfs.py (leaderboards/data/pdfs/oa_links.json): arXiv ones go to the
      arXiv queue, anything else (university repositories etc.) is fetched with a 4 s pause.
   5. A file already in data/pdfs_cvf (copied, not re-downloaded).
 
 Usage:
-  python scripts/fetch_pdfs.py --dest D:/some/private/folder [--limit N] [--max-minutes M]
+  python leaderboards/scripts/pdfs/fetch_pdfs.py --dest D:/some/private/folder [--limit N] [--max-minutes M]
 """
 import argparse
 import hashlib
@@ -36,12 +36,13 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 from build_citation_graph import build_cvf_pdf_url_index, normalize_title  # noqa: E402
 
-BASE = Path(__file__).resolve().parent.parent
+LB = Path(__file__).resolve().parents[2]
+BASE = LB.parent
 PAPERS = BASE / "data" / "papers_full.json"
-SOURCES = BASE / "data" / "pdf_sources.jsonl"
+SOURCES = LB / "data" / "pdfs" / "sources.jsonl"
 LOCAL_CACHE = BASE / "data" / "pdfs_cvf"
 HEADERS = {"User-Agent": "av-atlas-pdf-fetch (research corpus, polite crawler)"}
 DELAY = {"arxiv": 15.0, "cvf": 1.0, "neurips": 1.0, "oa": 4.0}
@@ -152,6 +153,7 @@ def main():
     if BASE in dest.resolve().parents or dest.resolve() == BASE:
         sys.exit("refusing to store PDFs inside the repository")
     dest.mkdir(parents=True, exist_ok=True)
+    SOURCES.parent.mkdir(parents=True, exist_ok=True)
 
     papers = [p for p in json.loads(PAPERS.read_text(encoding="utf-8")) if p.get("av_relevance") != "non-AV"]
     done = load_done()
@@ -159,7 +161,7 @@ def main():
     cache = {f.stem: f for f in LOCAL_CACHE.glob("*.pdf")} if LOCAL_CACHE.exists() else {}
 
     neurips_index = neurips_pdf_index()
-    oa_file = BASE / "data" / "pdf_oa_links.json"
+    oa_file = LB / "data" / "pdfs" / "oa_links.json"
     oa_links = json.loads(oa_file.read_text(encoding="utf-8")) if oa_file.exists() else {}
     jobs = {"cvf": [], "neurips": [], "arxiv": [], "oa": []}
     adopted = 0

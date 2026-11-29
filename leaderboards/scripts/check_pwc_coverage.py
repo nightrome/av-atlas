@@ -9,10 +9,10 @@ benchmark's dataset and that has an arXiv id, asks the Papers with Code API
 (one request at a time) whether the paper is in its catalogue and which
 benchmarks it has results on. Also notes whether the paper appears in the
 benchmark's official leaderboard data already downloaded by
-fetch_leaderboards.py. Writes data/leaderboards_raw/<benchmark>.pwc_coverage.json
+fetch.py. Writes leaderboards/data/raw/<benchmark>.pwc_coverage.json
 and prints a summary.
 
-Usage: python scripts/check_pwc_coverage.py nuscenes-detection [--since 2024]
+Usage: python leaderboards/scripts/check_pwc_coverage.py nuscenes-detection [--since 2024]
 """
 import argparse
 import json
@@ -23,9 +23,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent
-CONFIG = BASE / "data" / "leaderboard_benchmarks.json"
-RAW = BASE / "data" / "leaderboards_raw"
+LB = Path(__file__).resolve().parent.parent
+BASE = LB.parent
+CONFIG = LB / "benchmarks.json"
+RAW = LB / "data" / "raw"
 PAPERS = BASE / "data" / "papers_full.json"
 API = "https://paperswithcode.co/api/v1/papers/"
 HEADERS = {"User-Agent": "av-atlas-leaderboards (reads public leaderboard data, one request at a time)"}

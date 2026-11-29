@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://av-atlas.goatcounter.com/count; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+<title>AV Atlas: Leaderboard</title>
+<meta name="description" content="Benchmark results for autonomous driving tasks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AV Atlas">
+<meta property="og:title" content="AV Atlas: Leaderboard">
+<meta property="og:description" content="Benchmark results for autonomous driving tasks.">
+<meta property="og:image" content="https://nightrome.github.io/av-atlas/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../theme-light.css">
+<link rel="stylesheet" href="leaderboards.css">
+</head>
+<body>
+<nav id="topnav"></nav>
+<div id="detail-back-container"></div>
+
+<div class="lb-head">
+  <h2 id="title">Leaderboard</h2>
+  <div class="sub" id="sub">&nbsp;</div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="seg" id="split-seg"></div>
+  <select id="preset" aria-label="Track" style="display:none"></select>
+  <div id="filter-menus" style="display:contents"></div>
+  <input type="search" id="f-search" placeholder="Search" aria-label="Search methods">
+  <div class="menu"><button class="btn" id="diff-btn" type="button" title="Only methods where sources report different numbers">&#9888; Differs</button></div>
+  <div class="menu">
+    <button class="btn" id="metrics-btn" type="button">Metrics &#9662;</button>
+    <div class="pop" id="metrics-pop"></div>
+  </div>
+</div>
+
+<div class="panel"><div id="chart"></div></div>
+
+<div class="panel">
+  <div class="table-wrap"><table class="lb" id="lb"><thead></thead><tbody></tbody></table></div>
+  <div class="empty" id="empty" style="display:none">No methods match.</div>
+  <div style="text-align:center;margin-top:10px;"><button id="more" class="btn" style="display:none;width:auto;">Show more</button></div>
+  <div class="foot"><span style="margin-left:auto" id="marks"></span><a href="#" id="dl-csv" style="margin-left:10px">CSV</a><a href="#" id="dl-json" style="margin-left:8px">JSON</a></div>
+</div>
+
+<script src="../nav.js"></script>
+<script src="../filters.js"></script>
+<script src="benchmark.js"></script>
+</body>
+</html>

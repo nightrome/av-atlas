@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Downloads the raw leaderboard data every benchmark in data/leaderboard_benchmarks.json
-points at, into data/leaderboards_raw/ (not tracked).
+Downloads the raw leaderboard data every benchmark in leaderboards/benchmarks.json
+points at, into leaderboards/data/raw/ (not tracked).
 
   nuScenes.org   one public JSON file per task, the same file the site's own
                  "Export as JSON" button serves (robots.txt allows it).
@@ -12,8 +12,8 @@ points at, into data/leaderboards_raw/ (not tracked).
                  header if it is rate limited.
 
 Usage:
-  python scripts/fetch_leaderboards.py              # every benchmark
-  python scripts/fetch_leaderboards.py nuscenes-detection
+  python leaderboards/scripts/fetch.py              # every benchmark
+  python leaderboards/scripts/fetch.py nuscenes-detection
 """
 import json
 import sys
@@ -22,9 +22,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent.parent
-CONFIG = BASE / "data" / "leaderboard_benchmarks.json"
-RAW = BASE / "data" / "leaderboards_raw"
+LB = Path(__file__).resolve().parent.parent
+CONFIG = LB / "benchmarks.json"
+RAW = LB / "data" / "raw"
 HEADERS = {"User-Agent": "av-atlas-leaderboards (reads public leaderboard data, one request at a time)"}
 PWC_API = "https://paperswithcode.co/api/v1"
 PAUSE = 2.0
