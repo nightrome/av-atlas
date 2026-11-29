@@ -483,6 +483,41 @@ test('summarizeEntities totals papers, citations, years and the main topic per n
   assert.strictEqual(f.formatYearSpan(a), '2020 to 2022');
 });
 
+// Arrays built inside the vm sandbox are a different realm; compare as JSON.
+function assertSame(a, b) { assert.strictEqual(JSON.stringify(a), JSON.stringify(b)); }
+const regionFns = loadFilters('?instCountry=Brazil&q=x&page=3');
+const regionStats = {
+  author_regions: { regions: ['Europe', 'Asia'] },
+  country_regions: { Germany: 'Europe', France: 'Europe', Japan: 'Asia', Brazil: 'Latin America & Caribbean' },
+};
+
+test('regionNames prefers the shipped list and falls back to the country map', () => {
+  assertSame(regionFns.regionNames(regionStats), ['Europe', 'Asia']);
+  assertSame(regionFns.regionNames({ country_regions: regionStats.country_regions }),
+    ['Asia', 'Europe', 'Latin America & Caribbean']);
+});
+
+test('countriesInRegion lists only the countries of the chosen region, all without one', () => {
+  const all = ['Brazil', 'France', 'Germany', 'Japan', 'Atlantis'];
+  assertSame(regionFns.countriesInRegion(regionStats, 'Europe', all), ['France', 'Germany']);
+  assertSame(regionFns.countriesInRegion(regionStats, '', all), all);
+  assertSame(regionFns.countriesInRegion(regionStats, 'Asia', ['Atlantis']), []);
+});
+
+test('regionHref drops a country outside the new region and keeps one inside it', () => {
+  const out = regionFns.regionHref(regionStats, 'institutions.html', 'instRegion', 'Europe', 'instCountry');
+  const q = new URLSearchParams(out.split('?')[1]);
+  assert.strictEqual(q.get('instRegion'), 'Europe');
+  assert.strictEqual(q.has('instCountry'), false);
+  assert.strictEqual(q.get('q'), 'x');
+  assert.strictEqual(q.has('page'), false, 'pagination resets');
+  const kept = regionFns.regionHref(regionStats, 'institutions.html', 'instRegion', 'Latin America & Caribbean', 'instCountry');
+  assert.strictEqual(new URLSearchParams(kept.split('?')[1]).get('instCountry'), 'Brazil');
+  const cleared = regionFns.regionHref(regionStats, 'institutions.html', 'instRegion', '', 'instCountry');
+  assert.strictEqual(new URLSearchParams(cleared.split('?')[1]).get('instCountry'), 'Brazil');
+  assert.strictEqual(new URLSearchParams(cleared.split('?')[1]).has('instRegion'), false);
+});
+
 if (failures > 0) {
   console.log(`\n${failures} test(s) failed`);
   process.exit(1);
