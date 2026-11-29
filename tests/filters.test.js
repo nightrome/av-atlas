@@ -427,7 +427,7 @@ test('setDetailPageMeta leaves exactly one canonical and one og:url, both the id
 
 test('detail templates ship no static canonical or og:url, listing pages keep theirs', () => {
   const site = path.join(__dirname, '..', 'site');
-  const detail = ['author', 'paper', 'institution', 'venue', 'country', 'compare'];
+  const detail = ['author', 'paper', 'institution', 'venue', 'country', 'compare', 'leaderboard'];
   fs.readdirSync(site).filter(f => f.endsWith('.html')).forEach(f => {
     const html = fs.readFileSync(path.join(site, f), 'utf8');
     const hasCanonical = /<link rel="canonical"/.test(html);
