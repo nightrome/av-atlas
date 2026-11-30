@@ -32,6 +32,8 @@ RAW = LB / "data" / "raw"
 OUT = LB / "data" / "built"
 PAPERS = BASE / "data" / "papers_full.json"
 TOP_N = 200
+# arXiv v1 dates, written by fetch_dates.py ({arxiv_id: "YYYY-MM-DD"}); the exact day a paper first appeared.
+ARXIV_DATES_FILE = RAW / "arxiv_dates.json"
 # Two sources "agree" when they differ by no more than the rounding the weaker
 # one can have: percent with one decimal is 0.0005 on a fraction, so allow 0.0015.
 FRACTION_TOLERANCE = 0.0015
@@ -302,6 +304,34 @@ def merge_sources(bench, per_source, source_defs):
     return merged
 
 
+def load_arxiv_dates():
+    try:
+        return json.loads(ARXIV_DATES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def first_release(arxiv_id, by_source, ordered, source_defs, arxiv_dates=None):
+    """Every date we know for an entry, earliest first: [{"date", "label"}].
+    The paper's arXiv v1 day beats everything else; a paper table only knows the arXiv month, so its
+    date is used only when no exact arXiv day is known."""
+    arxiv_dates = load_arxiv_dates() if arxiv_dates is None else arxiv_dates
+    out = []
+    if arxiv_id and arxiv_dates.get(arxiv_id):
+        out.append({"date": arxiv_dates[arxiv_id], "label": "arXiv v1"})
+    for s in ordered:
+        d = by_source[s].get("date")
+        if not d:
+            continue
+        if source_defs[s]["kind"] == "extracted":
+            if not out:
+                out.append({"date": d, "label": "arXiv month (from the paper's id)"})
+            continue
+        out.append({"date": d, "label": source_defs[s]["label"] + (" submission" if source_defs[s]["kind"] == "official" else " paper date")})
+    out.sort(key=lambda x: x["date"])
+    return out
+
+
 def build_entry(bench, m, source_defs, atlas):
     metric_defs = {x["id"]: x for x in bench["metrics"]}
     base = m["base"]
@@ -314,6 +344,7 @@ def build_entry(bench, m, source_defs, atlas):
                 return by_source[s][field]
         return None
 
+    released = first_release(first("arxiv_id"), by_source, ordered, source_defs)
     values, flags = {}, []
     for mid, mdef in metric_defs.items():
         reported = [(s, by_source[s]["values"][mid]) for s in ordered if mid in by_source[s]["values"]]
@@ -348,7 +379,9 @@ def build_entry(bench, m, source_defs, atlas):
     mods = first("modality") or []
     entry = {
         "method": first("name"),
-        "date": first("date"),
+        "date": released[0]["date"] if released else first("date"),
+        "date_source": released[0]["label"] if released else None,
+        "dates": released,
         "split": split,
         "modality": mods,
         "external_data": first("external_data"),

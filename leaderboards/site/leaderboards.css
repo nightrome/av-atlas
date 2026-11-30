@@ -76,3 +76,9 @@ a.card:hover { border-color: var(--accent); background: var(--panel2); }
 .card .task { font-size: 1.1em; font-weight: 700; margin: 2px 0 8px; }
 .card .top b { font-variant-numeric: tabular-nums; }
 .card .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .8em; margin-top: 8px; }
+
+.iconbtn { background: none; border: 0; color: var(--muted); font-size: 1.25em; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.iconbtn:hover { color: var(--accent); }
+.pop.up { top: auto; bottom: 28px; right: 0; left: auto; }
+.pop a.dl { display: block; padding: 5px 8px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: .92em; }
+.pop a.dl:hover { background: var(--panel2); }

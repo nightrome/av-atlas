@@ -11,7 +11,7 @@
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
-  const state = { split: null, q: '', diff: false, sel: {}, preset: '' };
+  const state = { q: '', diff: false, sel: {}, def: {}, preset: '' };
 
   const back = window.renderBackLink && renderBackLink();
   if (back) document.getElementById('detail-back-container').appendChild(back);
@@ -52,6 +52,10 @@
 
   // ---- filters: every filter is a set of atoms; an entry passes when all its atoms are ticked
   const FILTERS = {
+    split: { label: 'Split', order: ['test', 'val', 'unknown'], names: { test: 'Test', val: 'Val', unknown: 'Not stated' },
+      tips: { test: 'Scored by the organisers on the hidden test set', val: 'Validation set, usually reported by the authors', unknown: 'No source says which split these numbers are for' },
+      atoms: e => [e.split] },
+    code: { label: 'Code', order: ['yes', 'no'], names: { yes: 'Code linked', no: 'No code' }, atoms: e => [e.code_url ? 'yes' : 'no'] },
     modality: { label: 'Inputs', order: ['camera', 'lidar', 'radar', 'unknown'], names: { camera: 'Camera', lidar: 'LiDAR', radar: 'Radar', unknown: 'Not stated' },
       atoms: e => (e.modality && e.modality.length ? e.modality : ['unknown']) },
     external_data: { label: 'External', order: ['no', 'yes', 'unknown'], names: { no: 'None used', yes: 'Used', unknown: 'Not stated' },
@@ -63,17 +67,26 @@
       atoms: e => [(e.paper_url || e.atlas_title) ? 'linked' : 'none'] },
   };
 
-  function activeFilters() { return (data.filters || []).filter(f => FILTERS[f]); }
+  function activeFilters() { return ['split'].concat((data.filters || []).filter(f => FILTERS[f] && f !== 'split' && f !== 'code'), ['code']); }
   function allAtoms(fid) {
     const f = FILTERS[fid], seen = new Set();
     data.entries.forEach(e => f.atoms(e).forEach(a => seen.add(a)));
     let list = f.order ? f.order.filter(a => seen.has(a)) : Array.from(seen).sort().reverse();
     return list;
   }
-  function resetFilters() { activeFilters().forEach(fid => { state.sel[fid] = new Set(allAtoms(fid)); }); }
+  function resetFilters() {
+    activeFilters().forEach(fid => {
+      const atoms = allAtoms(fid);
+      state.sel[fid] = new Set(fid === 'split' ? [defaultSplit(atoms)] : atoms);
+      state.def[fid] = new Set(state.sel[fid]);
+    });
+  }
+  function defaultSplit(atoms) {
+    const c = splitCounts();
+    return c[data.default_split] ? data.default_split : atoms.slice().sort((a, b) => (c[b] || 0) - (c[a] || 0))[0];
+  }
 
   function passes(e) {
-    if (e.split !== state.split) return false;
     for (const fid of activeFilters()) {
       const sel = state.sel[fid];
       if (!FILTERS[fid].atoms(e).every(a => sel.has(a))) return false;
@@ -102,7 +115,7 @@
         cb.checked = state.sel[fid].has(a);
         cb.onchange = () => { cb.checked ? state.sel[fid].add(a) : state.sel[fid].delete(a); afterFilter(true); };
         const count = el('small', { 'data-count': fid + ':' + a, text: '' });
-        pop.appendChild(el('label', {}, [cb, f.names[a] || a, count]));
+        pop.appendChild(el('label', { title: (f.tips || {})[a] || '' }, [cb, f.names[a] || a, count]));
       });
       menu.appendChild(btn); menu.appendChild(pop);
       box.appendChild(menu);
@@ -120,19 +133,20 @@
 
   function refreshMenuState() {
     // counts per option within the chosen split, and a highlight when the filter narrows the list
-    const inSplit = data.entries.filter(e => e.split === state.split);
+    const inSplit = data.entries.filter(e => state.sel.split.has(e.split));
     activeFilters().forEach(fid => {
       const menu = document.querySelector('[data-filter="' + fid + '"]');
       if (!menu) return;
       const atoms = allAtoms(fid);
-      menu.querySelector('.btn').classList.toggle('on', state.sel[fid].size < atoms.length);
+      menu.querySelector('.btn').classList.toggle('on', !sameSet(state.sel[fid], state.def[fid]));
       atoms.forEach(a => {
         const c = menu.querySelector('[data-count="' + fid + ':' + a + '"]');
-        if (c) c.textContent = String(inSplit.filter(e => FILTERS[fid].atoms(e).includes(a)).length);
+        if (c) c.textContent = String((fid === 'split' ? data.entries : inSplit).filter(e => FILTERS[fid].atoms(e).includes(a)).length);
       });
     });
   }
 
+  const sameSet = (a, b) => a.size === b.size && Array.from(a).every(x => b.has(x));
   function closePops(except) { document.querySelectorAll('.pop.open').forEach(p => { if (p !== except) p.classList.remove('open'); }); }
 
   function buildPresets() {
@@ -141,7 +155,7 @@
     if (!presets.length) return;
     sel.style.display = '';
     sel.textContent = '';
-    sel.appendChild(el('option', { value: '', text: 'Track: any' }));
+    sel.appendChild(el('option', { value: '', text: 'Track' }));
     presets.forEach(p => { const o = el('option', { value: p.id, text: p.label, title: p.note || '' }); sel.appendChild(o); });
     sel.onchange = () => {
       const p = presets.find(x => x.id === sel.value);
@@ -168,23 +182,10 @@
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
     d.metrics.forEach((m, i) => { shownMetrics[m.id] = i < 2; });
     sortKey = d.default_sort; sortDir = mdef(sortKey).direction === 'higher' ? -1 : 1;
-    const c = splitCounts();
-    state.split = c[d.default_split] ? d.default_split : Object.keys(c).sort((a, b) => c[b] - c[a])[0];
     resetFilters();
     const marks = document.getElementById('marks');
     Object.keys(d.sources).forEach(sid => marks.appendChild(mark(sid)));
-    renderSeg(); buildPresets(); buildFilterMenus(); buildMetricMenu(); wire(); render();
-  }
-
-  function renderSeg() {
-    const seg = document.getElementById('split-seg');
-    seg.textContent = '';
-    const c = splitCounts();
-    [['test', 'Test', 'Scored by the organisers on the hidden test set'], ['val', 'Val', 'Validation set, usually reported by the authors'], ['unknown', 'Not stated', 'No source says which split these numbers are for']].forEach(([k, label, tip]) => {
-      const b = el('button', { type: 'button', class: k === state.split ? 'on' : (c[k] ? '' : 'off'), title: tip + (c[k] ? '' : ' (none)'), text: label });
-      if (c[k]) b.onclick = () => { state.split = k; shown = PAGE; renderSeg(); refreshMenuState(); render(); };
-      seg.appendChild(b);
-    });
+    buildPresets(); buildFilterMenus(); buildMetricMenu(); wire(); render();
   }
 
   function buildMetricMenu() {
@@ -207,8 +208,10 @@
     document.getElementById('metrics-btn').onclick = ev => { ev.stopPropagation(); closePops(pop); pop.classList.toggle('open'); };
     document.addEventListener('click', ev => { if (!ev.target.closest('.pop')) closePops(null); });
     document.getElementById('more').onclick = () => { shown += PAGE; render(); };
-    document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); download('json'); };
-    document.getElementById('dl-csv').onclick = ev => { ev.preventDefault(); download('csv'); };
+    const dp = document.getElementById('dl-pop');
+    document.getElementById('dl-btn').onclick = ev => { ev.stopPropagation(); closePops(dp); dp.classList.toggle('open'); };
+    document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); dp.classList.remove('open'); download('json'); };
+    document.getElementById('dl-csv').onclick = ev => { ev.preventDefault(); dp.classList.remove('open'); download('csv'); };
   }
 
   function sorted(rows) {
@@ -234,7 +237,7 @@
       nm.classList.add('name'); mt.appendChild(nm);
       if (e.paper_title) mt.appendChild(el('span', { class: 'paper', text: e.paper_title, title: e.paper_title }));
       tr.appendChild(mt);
-      tr.appendChild(el('td', { text: e.date || '' }));
+      tr.appendChild(el('td', { text: e.date || '', title: dateTip(e) }));
       tr.appendChild(el('td', { text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
         const v = e.values[m.id];
@@ -258,10 +261,16 @@
     chart(rows);
   }
 
+  function dateTip(e) {
+    if (!e.dates || !e.dates.length) return '';
+    return 'First released ' + e.dates[0].date + ' (' + e.dates[0].label + ')' +
+      (e.dates.length > 1 ? ' | also: ' + e.dates.slice(1).map(d => d.date + ' ' + d.label).join(', ') : '');
+  }
+
   function head(cols) {
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
-    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', tip: 'When the result was first reported' }, { k: null, t: 'Inputs' }]
+    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }, { k: null, t: 'Inputs' }]
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (m.direction === 'higher' ? ' (higher is better)' : ' (lower is better)') + (m.unit && !['fraction', 'count'].includes(m.unit) ? ', ' + m.unit : '') })))
       .concat([{ k: null, t: 'Code' }, { k: null, t: '' }, { k: null, t: 'Source' }]);
     defs.forEach(c => {
@@ -460,12 +469,12 @@
   // ---- downloads ---------------------------------------------------------------------
   function download(kind) {
     const rows = sorted(data.entries.filter(passes)); let blob, name;
-    if (kind === 'json') { blob = new Blob([JSON.stringify({ benchmark: data.id, split: state.split, sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' }); name = data.id + '-' + state.split + '.json'; }
+    if (kind === 'json') { blob = new Blob([JSON.stringify({ benchmark: data.id, splits: Array.from(state.sel.split), sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' }); name = data.id + '.json'; }
     else {
       const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
       const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), ['sources', 'paper', 'code']).join(',')];
       rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url)]).join(',')));
-      blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '-' + state.split + '.csv';
+      blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '.csv';
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
