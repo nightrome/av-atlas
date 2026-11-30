@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2005.02545",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 7, "method": "MHA-JAM", "split": "unknown",
+     "values": {"minade5": 1.85, "minade10": 1.24, "minfde1": 8.65, "mr5": 0.60, "mr10": 0.46, "offroad": 0.10},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Table I and its caption do not state the split for this row; the paper only says it uses the official benchmark split with train/val/test instances. The next row (off-road loss variant) carries a footnote that its numbers come from the nuScenes challenge leaderboard."}},
+    {"table": "S4.T1", "row": 8, "method": "MHA-JAM (off-road)", "split": "test",
+     "values": {"minade5": 1.81, "minade10": 1.24, "minfde1": 8.57, "mr5": 0.59, "mr10": 0.45, "offroad": 0.07},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Footnote on this row: results reported in the nuScenes challenge leaderboard (organisers' leaderboard, so test). Text says MHA-JAM is the model trained with the off-road loss."}}
+  ],
+  "unsure": ["Split of row 7 (MHA-JAM without the leaderboard footnote) is not stated anywhere; labelled unknown."],
+  "notes": "Table I also prints MinADE1, MinADE15, MinFDE5, MinFDE10, MinFDE15 which are not metrics of this benchmark. Table II (number of attention heads) is an ablation and is not labelled."
+}

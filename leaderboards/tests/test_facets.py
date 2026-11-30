@@ -127,7 +127,7 @@ class BuildBenchmarkTests(unittest.TestCase):
         (self.root / "raw" / "toy.sceneflow_av2.json").write_text(json.dumps(rows), encoding="utf-8")
         papers = {"entries": [
             {"name": "Gamma-Flow (ours)", "values": {"mean": 0.5}, "arxiv_id": "2401.00003", "split": "test"},
-            {"name": "Alpha-Flow baseline", "values": {"mean": 0.6}, "arxiv_id": "2401.00002", "split": "test"}]}
+            {"name": "Alpha-Flow baseline", "values": {"mean": 0.3}, "arxiv_id": "2401.00002", "split": "test"}]}
         (self.root / "raw" / "toy.paper.json").write_text(json.dumps(papers), encoding="utf-8")
         cache = {"2401.00002": {"value": "supervised", "quote": "q"}, "2401.00003": {"value": "unsupervised", "quote": "q"}}
         (self.root / "tags_supervision.json").write_text(json.dumps(cache), encoding="utf-8")
@@ -152,7 +152,7 @@ class BuildBenchmarkTests(unittest.TestCase):
         self.assertEqual(tags["Alpha-Flow"], "supervised")                 # official row linking a paper with a decision
         self.assertIsNone(tags["Beta-Flow"])                               # no rule, no paper: Not stated
         self.assertEqual(tags["Gamma-Flow"], "unsupervised")               # the paper's own row
-        # the baseline row of the same paper merged into the official Alpha-Flow row; it does not tag on its own
+        # the paper row that agrees with the official Alpha-Flow row merged into it; it does not tag on its own
         self.assertEqual(len([e for e in out["entries"] if "Alpha" in e["method"]]), 1)
         self.assertEqual(out["filters"], ["supervision", "year"])
         self.assertEqual(out["facets"]["supervision"]["order"], ["supervised", "unsupervised", "test_time_opt"])

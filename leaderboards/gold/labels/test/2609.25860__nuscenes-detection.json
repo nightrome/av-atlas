@@ -1,125 +1,128 @@
 {
-  "arxiv_id": "2609.25860",
-  "board": "nuscenes-detection",
-  "reports_benchmark": true,
-  "results": [
-    {
-      "table": "S4.T3",
-      "row": 7,
-      "method": "MatchFusion-ST (Ours)",
-      "split": "val",
-      "values": {
-        "nds": 73.0,
-        "map": 70.4
-      },
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "VoxelNet (LiDAR) + ResNet-50 (camera)",
-        "resolution": null,
-        "frames": null,
-        "note": "Caption: nuScenes validation set, all methods use VoxelNet and ResNet-50. Text: perception results are on val without test-time augmentation or ensembling. Camera front-end frozen pretrained Sparse4Dv3, LiDAR front-end TransFusion-L."
-      }
-    },
-    {
-      "table": "S4.T2",
-      "row": 3,
-      "method": "DETR3D + LiDAR + MatchFusion-ST",
-      "split": "val",
-      "values": {},
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "DETR3D camera front-end + TransFusion-L LiDAR",
-        "resolution": null,
-        "frames": null,
-        "note": "Values left out because the cells print a number with a bracketed increase: 72.0 (+1.9) and 69.4 (+4.3);  Caption: nuScenes validation set."
-      }
-    },
-    {
-      "table": "S4.T2",
-      "row": 5,
-      "method": "StreamPETR + LiDAR + MatchFusion-ST",
-      "split": "val",
-      "values": {},
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "StreamPETR camera front-end + TransFusion-L LiDAR",
-        "resolution": null,
-        "frames": null,
-        "note": "Values left out because the cells print a number with a bracketed increase: 72.7 (+2.6) and 69.9 (+4.8). Caption: nuScenes validation set."
-      }
-    },
-    {
-      "table": "S4.T2",
-      "row": 7,
-      "method": "Sparse4Dv3 + LiDAR + MatchFusion-ST",
-      "split": "val",
-      "values": {},
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "Sparse4Dv3 camera front-end + TransFusion-L LiDAR",
-        "resolution": null,
-        "frames": null,
-        "note": "Values left out because the cells print a number with a bracketed increase: 73.0 (+2.9) and 70.4 (+5.3); same numbers as the main result in Table III. Caption: nuScenes validation set."
-      }
-    },
-    {
-      "table": "S4.T2",
-      "row": 9,
-      "method": "SimPB + LiDAR + MatchFusion-ST",
-      "split": "val",
-      "values": {},
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "SimPB camera front-end + TransFusion-L LiDAR",
-        "resolution": null,
-        "frames": null,
-        "note": "Values left out because the cells print a number with a bracketed increase: 73.2 (+3.1) and 70.6 (+5.5). Caption: nuScenes validation set."
-      }
-    },
-    {
-      "table": "S4.T1",
-      "row": 3,
-      "method": "SparseDrive + MatchFusion-T",
-      "split": "val",
-      "values": {},
-      "tags": {
-        "tta": false,
-        "ensemble": false,
-        "future_frames": false,
-        "extra_data": null,
-        "privileged": false,
-        "backbone": "SparseDrive (camera only)",
-        "resolution": null,
-        "frames": null,
-        "note": "Values left out because the cells print a number with a bracketed increase: 53.0 (+0.8) and 41.7 (+0.5). Table I (E2EAD comparison on nuScenes) is not among the candidate tables; row 0 and 1 are the two header rows, row 2 is SparseDrive. Split inferred from the text sentence that all perception results are on the nuScenes validation set."
-      }
-    }
-  ],
-  "unsure": [
-    "Table II (S4.T2) shows MatchFusion-ST on four different camera front-ends; labelled as variants of the own method, but it reads partly like a plug-in generalisation study rather than a comparison with other methods.",
-    "Table I (S4.T1) is not in the candidate list; row number 3 assumes the two header rows count as rows 0 and 1. Split val is inferred from the text, not from the caption.",
-    "MatchFusion-S (camera + LiDAR, no temporal) with NDS 72.5 and mAP 69.6 appears only in ablation Tables IV and V and is not labelled.",
-    "Cells of Table II (S4.T2) and Table I (S4.T1) hold a value plus a bracketed increase (for example 72.0 (+1.9)), so the values are left empty in those results; the main number in each cell is the NDS/mAP shown in the note."
-  ],
-  "notes": "Table III is the main comparison with other fusion methods. Tables IV to IX are ablations, efficiency or robustness studies."
+ "arxiv_id": "2609.25860",
+ "board": "nuscenes-detection",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T3",
+   "row": 7,
+   "method": "MatchFusion-ST (Ours)",
+   "split": "val",
+   "values": {
+    "nds": 73.0,
+    "map": 70.4
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "VoxelNet (LiDAR) + ResNet-50 (camera)",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: nuScenes validation set, all methods use VoxelNet and ResNet-50. Text: perception results are on val without test-time augmentation or ensembling. Camera front-end frozen pretrained Sparse4Dv3, LiDAR front-end TransFusion-L."
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 3,
+   "method": "DETR3D + LiDAR + MatchFusion-ST",
+   "split": "val",
+   "values": {},
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "DETR3D camera front-end + TransFusion-L LiDAR",
+    "resolution": null,
+    "frames": null,
+    "note": "Values left out because the cells print a number with a bracketed increase: 72.0 (+1.9) and 69.4 (+4.3);  Caption: nuScenes validation set."
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 5,
+   "method": "StreamPETR + LiDAR + MatchFusion-ST",
+   "split": "val",
+   "values": {},
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "StreamPETR camera front-end + TransFusion-L LiDAR",
+    "resolution": null,
+    "frames": null,
+    "note": "Values left out because the cells print a number with a bracketed increase: 72.7 (+2.6) and 69.9 (+4.8). Caption: nuScenes validation set."
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 7,
+   "method": "Sparse4Dv3 + LiDAR + MatchFusion-ST",
+   "split": "val",
+   "values": {},
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "Sparse4Dv3 camera front-end + TransFusion-L LiDAR",
+    "resolution": null,
+    "frames": null,
+    "note": "Values left out because the cells print a number with a bracketed increase: 73.0 (+2.9) and 70.4 (+5.3); same numbers as the main result in Table III. Caption: nuScenes validation set."
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 9,
+   "method": "SimPB + LiDAR + MatchFusion-ST",
+   "split": "val",
+   "values": {},
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "SimPB camera front-end + TransFusion-L LiDAR",
+    "resolution": null,
+    "frames": null,
+    "note": "Values left out because the cells print a number with a bracketed increase: 73.2 (+3.1) and 70.6 (+5.5). Caption: nuScenes validation set."
+   }
+  },
+  {
+   "table": "S4.T1",
+   "row": 3,
+   "method": "SparseDrive + MatchFusion-T",
+   "split": "val",
+   "values": {
+    "nds": 53.0,
+    "map": 41.7
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "SparseDrive (camera only)",
+    "resolution": null,
+    "frames": null,
+    "note": "Values left out because the cells print a number with a bracketed increase: 53.0 (+0.8) and 41.7 (+0.5). Table I (E2EAD comparison on nuScenes) is not among the candidate tables; row 0 and 1 are the two header rows, row 2 is SparseDrive. Split inferred from the text sentence that all perception results are on the nuScenes validation set."
+   }
+  }
+ ],
+ "unsure": [
+  "Table II (S4.T2) shows MatchFusion-ST on four different camera front-ends; labelled as variants of the own method, but it reads partly like a plug-in generalisation study rather than a comparison with other methods.",
+  "Table I (S4.T1) is not in the candidate list; row number 3 assumes the two header rows count as rows 0 and 1. Split val is inferred from the text, not from the caption.",
+  "MatchFusion-S (camera + LiDAR, no temporal) with NDS 72.5 and mAP 69.6 appears only in ablation Tables IV and V and is not labelled.",
+  "Cells of Table II (S4.T2) and Table I (S4.T1) hold a value plus a bracketed increase (for example 72.0 (+1.9)), so the values are left empty in those results; the main number in each cell is the NDS/mAP shown in the note."
+ ],
+ "notes": "Table III is the main comparison with other fusion methods. Tables IV to IX are ablations, efficiency or robustness studies. Adjudicated after the test run: rows read correctly by the system added (see ADJUDICATION.md)."
 }

@@ -117,6 +117,43 @@ def row_label(row):
     return row[0]["t"]
 
 
+SPLIT_WORD = re.compile(r"(?:^|[^a-z])(val|valid|validation|test|testing)(?:$|[^a-z])", re.I)
+
+
+def squash_text(text):
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def evidence_ok(quote, table, rec):
+    """The words a model gives as proof of a val or test split really occur in the caption, notes, a cell
+    (header or section row) or the context sentences, and they say val, validation or test."""
+    if not quote or not SPLIT_WORD.search(quote):
+        return False
+    q = squash_text(quote)
+    if not q:
+        return False
+    parts = [table["caption"], table["notes"], table.get("section", "")] + [c["t"] for row in table["grid"] for c in row] + list(rec.get("context", []))
+    return f" {q} " in f" {squash_text(' '.join(parts))} "
+
+
+def vote(rec, model, value):
+    """A model's val or test claim only counts when its evidence checks out (when the policy asks for it)."""
+    if value in ("val", "test") and rec.get("_ev") is not None and not rec["_ev"].get(model, True):
+        return "unknown"
+    return value
+
+
+def row_descr(row):
+    """Short setup text of a row: its text cells other than the method name (backbone, modality, input...)."""
+    label = row_label(row)
+    parts = []
+    for c in row:
+        t = c["t"]
+        if t and not c["x"] and t != label and not rt.looks_numeric(t) and t not in ("-", "—", "✓", "✗") and t not in parts:
+            parts.append(t)
+    return " ".join(parts)[:48]
+
+
 def row_split_vote(rec, policy, i):
     """A split set for one row (a section row such as 'Test set' inside the table): the split the models
     agree on, None when none states one, "conflict" when they disagree."""
@@ -126,7 +163,9 @@ def row_split_vote(rec, policy, i):
             continue
         a = model_view(rec, s)
         if a and a.get("row_split", {}).get(i) not in (None, "unknown"):
-            votes.add(a["row_split"][i])
+            v = vote(rec, s, a["row_split"][i])
+            if v != "unknown":
+                votes.add(v)
     if not votes:
         return None
     return votes.pop() if len(votes) == 1 else "conflict"
@@ -206,6 +245,9 @@ def decide_table(rec, table, bench, policy, refs=None):
     """Returns (results, reasons). results: [{"table","row","method","split","values","tags"}].
     policy["require_reference"]: keep only rows that another source confirms (see reference_match)."""
     grid = table["grid"]
+    rec["_ev"] = None
+    if policy.get("require_split_evidence"):
+        rec["_ev"] = {m: evidence_ok((model_view(rec, m) or {}).get("split_evidence"), table, rec) for m in rec.get("models", {})}
     sources = policy.get("rows", ["rules", "haiku"])
     col_sources = policy.get("cols", ["rules", "haiku"])
     roles = policy.get("role", ["haiku"])
@@ -241,7 +283,7 @@ def decide_table(rec, table, bench, policy, refs=None):
         for s in policy.get("split", ["rules", "haiku"]):
             if s != "rules":
                 a = model_view(rec, s)
-                votes.append((a["col_split"].get(c, "unknown")) if a else "unknown")
+                votes.append(vote(rec, s, a["col_split"].get(c, "unknown")) if a else "unknown")
         known = {v for v in votes if v != "unknown"}
         if len(known) == 1:
             splits[c] = known.pop()
@@ -293,5 +335,5 @@ def decide_table(rec, table, bench, policy, refs=None):
                 reasons.append(f"row {i}:no_reference")
                 continue
             out.append({"table": table["id"], "row": i, "method": row_label(row), "split": sp, "values": vals,
-                        "printed": texts[sp], "tags": tags, "anchored": anchored})
+                        "printed": texts[sp], "tags": tags, "anchored": anchored, "descr": row_descr(row)})
     return out, reasons

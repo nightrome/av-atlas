@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2203.11934",
+  "board": "carla-longest6",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 1 and Table 6 report LAV on the public CARLA Leaderboard (not Longest6); the ablations use the authors' own local routes in Town02 and Town05."],
+  "notes": "The paper does not mention Longest6. Its results are on the public CARLA Leaderboard (Tables 1 and 6, accessed Jan 2022) and on a local setup of 4 routes in 2 unseen towns with 4 weathers for ablations (Tables 2-5, 10-13). Neither is the Longest6 benchmark."
+}

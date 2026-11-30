@@ -60,7 +60,7 @@ def analyse_pair(arxiv_id, bench, models, tables_mode="triage"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("set", choices=["dev", "test"])
+    ap.add_argument("set", choices=["dev", "test", "test2"])
     ap.add_argument("--models", nargs="+", default=["haiku"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--tables", choices=["triage", "numeric", "rules"], default="triage")

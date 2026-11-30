@@ -74,6 +74,20 @@ class TableReaderTests(unittest.TestCase):
         self.assertEqual(dc.decide_table(rec, self.table, BENCH, pol)[0], [])
 
 
+class MergeVariantTests(unittest.TestCase):
+    def test_variants_of_one_paper_match_one_to_one(self):
+        import build as bl
+        bench = {"primary_metric": "nds", "metrics": [{"id": "nds", "label": "NDS", "direction": "higher", "unit": "fraction", "decimals": 3}]}
+        defs = {"official": {"kind": "official"}, "paper": {"kind": "extracted"}}
+
+        def e(src, name, v):
+            return {"source": src, "name": name, "arxiv_id": "2401.00001", "split": "test", "values": {"nds": v}, "notes": set()}
+        per = {"official": [e("official", "Demo-e", 0.788)], "paper": [e("paper", "Demo", 0.767), e("paper", "Demo-E", 0.788)]}
+        merged = bl.merge_sources(bench, per, defs)
+        pairs = sorted((sorted(m["by_source"]), m["base"]["name"]) for m in merged)
+        self.assertEqual(pairs, [(["official", "paper"], "Demo-e"), (["paper"], "Demo")])
+
+
 class EvaluateTests(unittest.TestCase):
     def test_scoring(self):
         gold = {("1", "b"): {"results": [{"table": "T1", "row": 2, "method": "Demo", "split": "test", "values": {"nds": 0.65, "map": 0.55}}]}}

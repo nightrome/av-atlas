@@ -387,14 +387,21 @@ def compatible(a, b):
 
 
 def merge_sources(bench, per_source, source_defs):
-    """per_source: {source_id: [entries]}. Returns merged entries."""
+    """per_source: {source_id: [entries]}. Returns merged entries.
+
+    A paper often has several rows (variants, splits) and a source often lists several of them, so the rows of
+    one source are matched to the merged entries one to one, closest primary value first. Two rows with the
+    same name always match; two rows tied only by the paper must agree on the primary metric, otherwise they
+    are different variants of the paper's method and stay separate entries."""
     primary = bench["primary_metric"]
+    pdef = next(m for m in bench["metrics"] if m["id"] == primary)
     order = sorted(per_source, key=lambda s: SOURCE_ORDER.get(source_defs[s]["kind"], 9))
     merged = []
     for sid in order:
-        for ent in per_source[sid]:
-            best, best_dist = None, None
-            for m in merged:
+        ents = per_source[sid]
+        cands = []
+        for ei, ent in enumerate(ents):
+            for mi, m in enumerate(merged):
                 if sid in m["by_source"] or not compatible(m["base"], ent):
                     continue
                 same_paper = ent.get("arxiv_id") and any(x.get("arxiv_id") == ent["arxiv_id"] for x in m["by_source"].values())
@@ -402,13 +409,24 @@ def merge_sources(bench, per_source, source_defs):
                 if not (same_paper or same_name):
                     continue
                 a, b = m["base"]["values"].get(primary), ent["values"].get(primary)
-                dist = abs(a - b) if a is not None and b is not None else 1.0
-                if best is None or dist < best_dist:
-                    best, best_dist = m, dist
-            if best is None:
+                if a is not None and b is not None:
+                    dist = abs(a - b)
+                    if not same_name and not agree(pdef, a, b):
+                        continue
+                else:
+                    dist = 1.0
+                cands.append((dist, 0 if same_name else 1, ei, mi))
+        cands.sort()
+        used_e, used_m = set(), set()
+        for dist, _, ei, mi in cands:
+            if ei in used_e or mi in used_m:
+                continue
+            merged[mi]["by_source"][sid] = ents[ei]
+            used_e.add(ei)
+            used_m.add(mi)
+        for ei, ent in enumerate(ents):
+            if ei not in used_e:
                 merged.append({"base": ent, "by_source": {sid: ent}})
-            else:
-                best["by_source"][sid] = ent
     return merged
 
 

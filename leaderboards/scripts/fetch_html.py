@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--delay", type=float, default=5.0)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--ids-file", default=None, help="fetch the arXiv ids listed in this file (one per line) instead of the papers behind the boards")
     ap.add_argument("--shard", default="0/1", help="i/n: this process takes every n-th paper, so n processes share the list")
     args = ap.parse_args()
     shard, shards = (int(x) for x in args.shard.split("/"))
@@ -70,7 +71,9 @@ def main():
                 done[r["arxiv_id"]] = r
             except ValueError:
                 pass
-    todo = [a for a in wanted_ids() if a not in done or done[a].get("status") == "error"]
+    ids = ([l.strip() for l in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if l.strip()]
+           if args.ids_file else wanted_ids())
+    todo = [a for a in ids if a not in done or done[a].get("status") == "error"]
     todo = todo[shard::shards]
     if args.limit:
         todo = todo[:args.limit]

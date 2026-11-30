@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2608.26737",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table I (S4.T1) lists mIoU on SemanticKITTI for the paper's own rows (e.g. 'SCPNet + S2D2 (N=1)' 38.8 on the hidden test and 38.54 on val), but the paper calls SemanticKITTI 'the standard outdoor SSC benchmark': it is semantic scene completion (voxel grid, Comp / SC-m / VRU columns), not LiDAR semantic segmentation."
+  ],
+  "notes": "The paper evaluates generative semantic scene completion (SSC) on SemanticKITTI, a different task from point-wise LiDAR semantic segmentation, so it does not report this benchmark. Tables 2 and 3 are SSC val analyses and Table 4 is an ablation."
+}

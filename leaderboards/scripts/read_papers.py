@@ -6,33 +6,41 @@ the file build.py reads as the "paper" source.
 
 Per paper (arXiv HTML must be downloaded, see fetch_html.py):
   1. triage     one cheap model call keeps the tables that could report the benchmark;
-  2. read       the reader model(s) read each kept table: which columns are which metrics, which split, which
-                rows are the paper's own method and its variants (with tags such as test-time augmentation);
-  3. decide     a result is written only where the decision policy accepts it (see decide.py).
+  2. read       two readers (haiku, sonnet) read each kept table: which columns are which metrics, which split
+                (with quoted evidence), which rows are the paper's own method and its variants, tags such as
+                test-time augmentation;
+  3. arbitrate  where sonnet claims more than the two agree on, opus reads that table;
+  4. decide     a result is written only where the decision policy accepts it (see decide.py / eval_policies.py).
 Numbers are copied from the table cells as printed, never typed by a model.
 
-  python leaderboards/scripts/read_papers.py nuscenes-detection [--limit 20] [--models haiku sonnet]
+Safe to stop and restart: every finished paper is stored in data/analysis/prod/<board>/ and skipped next time. A
+paper whose model calls failed is not stored and is tried again at the end of the board.
+
+  python leaderboards/scripts/read_papers.py nuscenes-detection [--limit 20] [--max-cost 40]
 """
 import argparse
 import json
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import arbitrate as ab  # noqa: E402
+import build as bl  # noqa: E402
 import decide as dc  # noqa: E402
 import eval_policies as ep  # noqa: E402
-import fetch_html as fh  # noqa: E402
 import gold_prepare as gp  # noqa: E402
 import llm  # noqa: E402
 import run_pairs as rp  # noqa: E402
 
 LB = HERE.parent
 RAW = LB / "data" / "raw"
+PROD = LB / "data" / "analysis" / "prod"
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
-DEFAULT_POLICY = "final"
+DEFAULT_POLICY = "final2"
 
 
 def board_papers(bench):
@@ -54,19 +62,151 @@ def acronym(title):
     return head if 2 < len(head) < 40 else ""
 
 
-def to_entries(paper_title, arxiv_id, results, policy):
+def facet_tags(tags):
+    """The reader's true/false tags as the facet values the leaderboard dropdowns use (facets.json).
+    A tag the table does not state stays out, so the dropdown shows it as Not stated."""
+    out = {}
+    tta, ens = tags.get("tta"), tags.get("ensemble")
+    if tta and ens:
+        out["test_time"] = "both"
+    elif tta:
+        out["test_time"] = "tta"
+    elif ens:
+        out["test_time"] = "ensemble"
+    elif tta is False and ens is False:
+        out["test_time"] = "none"
+    if tags.get("future_frames") is not None:
+        out["future_frames"] = "offline" if tags["future_frames"] else "online"
+    if tags.get("privileged") is not None:
+        out["privileged"] = "yes" if tags["privileged"] else "no"
+    return out
+
+
+def method_name(label, title):
+    """The row label, or the paper's own name when the row is only called "Ours"."""
+    name = re.sub(r"\s+", " ", label).strip()
+    if bl.is_placeholder_name(name) or not bl.clean_name(name):
+        return acronym(title) or name
+    return name
+
+
+def to_entries(paper_title, arxiv_id, results):
     out = []
+    # rows of one paper that would carry the same name on the same split get their setup text as a suffix
+    counts = {}
     for r in results:
-        name = re.sub(r"\s+", " ", r["method"]).strip()
-        tags = {k: v for k, v in (r.get("tags") or {}).items() if v is not None}
+        k = (method_name(r["method"], paper_title), r["split"])
+        counts[k] = counts.get(k, 0) + 1
+    for r in results:
+        raw_name = method_name(r["method"], paper_title)
+        if counts[(raw_name, r["split"])] > 1:
+            raw_name = f"{raw_name} ({r.get('descr') or 'table ' + str(r['table']) + ' row ' + str(r['row'])})"
+        r = dict(r, _name=raw_name)
+        raw_tags = {k: v for k, v in (r.get("tags") or {}).items() if v is not None}
         out.append({
-            "name": name, "paper_title": paper_title, "arxiv_id": arxiv_id,
+            "name": r["_name"], "paper_title": paper_title, "arxiv_id": arxiv_id,
             "date": f"20{arxiv_id[:2]}-{arxiv_id[2:4]}-01", "split": r["split"], "values": r["values"],
             "table": r["table"], "row": r["row"], "paper_url": f"https://arxiv.org/abs/{arxiv_id}",
-            "tags": tags, "external_data": tags.get("extra_data"), "anchored": bool(r.get("anchored")),
-            "acronym": acronym(paper_title),
+            "tags": facet_tags(raw_tags), "external_data": raw_tags.get("extra_data"),
+            "anchored": bool(r.get("anchored")),
         })
     return out
+
+
+def complete(analysis, models):
+    """Every kept table was read by every model: a failed call leaves answer None and the paper is retried."""
+    return all(all((rec["models"].get(m) or {}).get("answer") for m in models) for rec in analysis["analyses"])
+
+
+def analyse(aid, bench, models, board_dir):
+    f = board_dir / f"{aid}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8")), True
+    analysis = rp.analyse_pair(aid, bench, tuple(models), "triage")
+    if not complete(analysis, models):
+        return analysis, False
+    ab.arbitrate_analysis(analysis, bench, "opus")
+    board_dir.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(analysis, ensure_ascii=False), encoding="utf-8")
+    return analysis, True
+
+
+def decide_results(analysis, bench, policy, refs):
+    tables = {t["id"]: t for t in gp.paper_tables(analysis["arxiv_id"])["tables"]}
+    results = []
+    for rec in analysis["analyses"]:
+        dc.normalise_analysis(rec)
+        seen = {}
+        for pol in (policy if isinstance(policy, list) else [policy]):
+            res, _ = dc.decide_table(rec, tables[rec["table"]], bench, pol, refs=refs)
+            for r in res:
+                seen.setdefault((r["row"], r["split"]), r)
+        results += list(seen.values())
+    return results
+
+
+def write_raw(bench, by_paper, policy_name, models):
+    """Merge this run's papers into the board's paper file; papers of earlier runs stay."""
+    out_file = RAW / f"{bench['id']}.paper.json"
+    old = json.loads(out_file.read_text(encoding="utf-8")).get("entries", []) if out_file.exists() else []
+    rows = [e for e in old if e.get("arxiv_id") not in by_paper]
+    for entries in by_paper.values():
+        rows.extend(entries)
+    RAW.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps({"entries": rows, "policy": policy_name, "models": models}, ensure_ascii=False), encoding="utf-8")
+    return len(rows)
+
+
+def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_POLICY, limit=0, workers=5,
+               max_cost=0.0, log=print):
+    cfg = gp.config()
+    bench = cfg[board]
+    policy = ep.POLICIES[policy_name]
+    papers = board_papers(bench) if ids is None else {a: None for a in ids}
+    ok = gp.html_ok()
+    todo = [a for a in papers if a in ok]
+    if limit:
+        todo = todo[:limit]
+    log(f"{board}: {len(papers)} papers, {len(todo)} with HTML")
+    refs = ep.refs_for(bench)
+    start_cost = llm.total_usage()["cost"]
+    board_dir = PROD / board
+    by_paper, pending = {}, []
+
+    def work(aid):
+        if max_cost and llm.total_usage()["cost"] - start_cost > max_cost:
+            return aid, None, "budget"
+        try:
+            analysis, ok_ = analyse(aid, bench, models, board_dir)
+        except Exception as exc:           # one broken paper must not stop the night
+            return aid, None, f"error {str(exc)[:80]}"
+        if not ok_:
+            return aid, None, "incomplete"
+        return aid, to_entries(analysis["title"], aid, decide_results(analysis, bench, policy, refs)), "ok"
+
+    def run(batch):
+        with ThreadPoolExecutor(workers) as pool:
+            for i, (aid, entries, status) in enumerate(pool.map(work, batch), 1):
+                if status == "ok":
+                    by_paper[aid] = entries
+                else:
+                    pending.append((aid, status))
+                if i % 25 == 0:
+                    write_raw(bench, by_paper, policy_name, list(models))
+                    log(f"  {board}: {i}/{len(batch)} papers, {sum(len(v) for v in by_paper.values())} results, {len(pending)} pending")
+
+    run(todo)
+    retry = [a for a, s in pending if s not in ("budget",)]
+    if retry:
+        pending.clear()
+        time.sleep(60)
+        run(retry)
+    n = write_raw(bench, by_paper, policy_name, list(models))
+    stopped = any(s == "budget" for _, s in pending)
+    log(f"{board}: {len(by_paper)} papers read, {sum(len(v) for v in by_paper.values())} results, {n} rows in the file, "
+        f"{len(pending)} not done{' (budget reached)' if stopped else ''}")
+    return {"board": board, "papers": len(by_paper), "results": sum(len(v) for v in by_paper.values()),
+            "pending": [a for a, _ in pending], "budget_stop": stopped}
 
 
 def main():
@@ -75,43 +215,16 @@ def main():
     ap.add_argument("--models", nargs="+", default=["haiku", "sonnet"])
     ap.add_argument("--policy", default=DEFAULT_POLICY)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=5)
+    ap.add_argument("--max-cost", type=float, default=0.0)
+    ap.add_argument("--ids-file", default=None, help="a file with one arXiv id per line instead of the papers behind the board")
     args = ap.parse_args()
-    cfg = gp.config()
-    bench = cfg[args.board]
-    policy = ep.POLICIES[args.policy]
-    papers = board_papers(bench)
-    ok = gp.html_ok()
-    todo = [a for a in papers if a in ok]
-    if args.limit:
-        todo = todo[:args.limit]
-    print(f"{args.board}: {len(papers)} papers, {len(todo)} with HTML (no HTML: {len(papers) - len(todo)})", flush=True)
-    refs = ep.refs_for(bench)
-
-    def work(aid):
-        analysis = rp.analyse_pair(aid, bench, tuple(args.models), "triage")
-        tables = {t["id"]: t for t in gp.paper_tables(aid)["tables"]}
-        results = []
-        for rec in analysis["analyses"]:
-            dc.normalise_analysis(rec)
-            seen = {}
-            for pol in (policy if isinstance(policy, list) else [policy]):
-                res, _ = dc.decide_table(rec, tables[rec["table"]], bench, pol, refs=refs)
-                for r in res:
-                    seen.setdefault((r["row"], r["split"]), r)
-            results += list(seen.values())
-        return aid, to_entries(analysis["title"], aid, results, args.policy)
-
-    rows = []
-    with ThreadPoolExecutor(args.workers) as pool:
-        for i, (aid, entries) in enumerate(pool.map(work, todo), 1):
-            rows.extend(entries)
-            if i % 10 == 0:
-                print(f"  {i}/{len(todo)} papers, {len(rows)} results", flush=True)
-    out_file = RAW / f"{bench['id']}.paper.json"
-    RAW.mkdir(parents=True, exist_ok=True)
-    out_file.write_text(json.dumps({"entries": rows, "policy": args.policy, "models": args.models}, ensure_ascii=False), encoding="utf-8")
-    print(f"{len(rows)} results written to {out_file}; usage so far {llm.total_usage()}")
+    ids = None
+    if args.ids_file:
+        ids = [l.strip() for l in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if l.strip()]
+    res = read_board(args.board, ids, tuple(args.models), args.policy, args.limit, args.workers, args.max_cost,
+                     log=lambda m: print(m, flush=True))
+    print(json.dumps(res))
 
 
 if __name__ == "__main__":

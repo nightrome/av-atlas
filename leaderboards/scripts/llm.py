@@ -26,6 +26,8 @@ USAGE_LOG = LB / "data" / "llm_usage.jsonl"
 SYSTEM = "You are a careful data extraction assistant. Answer exactly in the format requested."
 NEUTRAL_CWD = Path(tempfile.gettempdir()) / "av_atlas_llm"
 _lock = threading.Lock()
+LIMIT_RE = re.compile(r"limit|rate|overload|capacity|try again|529|429|too many|unavailable|resets", re.I)
+MAX_WAITS = 12          # up to about five hours of waiting in total for one call
 
 
 def _exe():
@@ -42,17 +44,26 @@ def ask(prompt, model="haiku", effort=None, tag="", timeout=600):
     if effort:
         cmd += ["--effort", effort]
     last_err = ""
-    for attempt in range(3):
+    attempt = waits = 0
+    while attempt < 3 and waits < MAX_WAITS:
         try:
             r = subprocess.run(cmd, input=prompt.encode("utf-8"), capture_output=True, timeout=timeout, cwd=str(NEUTRAL_CWD))
             data = json.loads(r.stdout.decode("utf-8", "replace"))
         except Exception as exc:  # timeout, bad json: try again
             last_err = str(exc)[:120]
-            time.sleep(3 * (attempt + 1))
+            attempt += 1
+            time.sleep(3 * attempt)
             continue
         if data.get("is_error") or "result" not in data:
-            last_err = str(data.get("result") or data)[:120]
-            time.sleep(3 * (attempt + 1))
+            last_err = str(data.get("result") or data)[:200]
+            if LIMIT_RE.search(last_err):
+                # a usage or rate limit, or an overloaded service: wait it out instead of giving up, so a night run
+                # never records "no result" for a paper just because the plan was busy
+                waits += 1
+                time.sleep(min(60 * 2 ** min(waits, 5), 1800))
+                continue
+            attempt += 1
+            time.sleep(3 * attempt)
             continue
         u = data.get("usage", {})
         usage = {"model": model, "tag": tag, "in": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0)

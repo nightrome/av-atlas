@@ -37,7 +37,9 @@ POLICIES["sonnet, checks"] = SONNET_CHECKED
 SONNET_OPUS = {"role": ["sonnet", "opus"], "cols": ["sonnet", "opus"], "rows": ["sonnet", "opus"], "split": ["sonnet", "opus"], "checks": True}
 OPUS = {"role": ["opus"], "cols": ["opus"], "rows": ["opus"], "split": ["opus"], "checks": True}
 POLICIES["tier: agree, then sonnet+opus"] = [dict(AGREE, checks=True), SONNET_OPUS]
-POLICIES["final"] = [dict(AGREE, checks=True), SONNET_OPUS]    # frozen before the test set was read
+POLICIES["final"] = [dict(AGREE, checks=True), SONNET_OPUS]    # v1, frozen before the test set was read
+EV = {"require_split_evidence": True}
+POLICIES["final2"] = [dict(AGREE, checks=True, **EV), dict(SONNET_OPUS, **EV)]    # v2: split claims need quoted evidence
 POLICIES["tier: agree, then opus"] = [dict(AGREE, checks=True), OPUS]
 POLICIES["tier: agree, sonnet+opus, haiku+opus"] = [dict(AGREE, checks=True), SONNET_OPUS, {"role": ["haiku", "opus"], "cols": ["haiku", "opus"], "rows": ["haiku", "opus"], "split": ["haiku", "opus"], "checks": True}]
 ANCHOR_SPLIT = {"anchor_split": True, "checks": True}
@@ -86,7 +88,7 @@ def predict(analyses, cfg, policy):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("set", choices=["dev", "test"])
+    ap.add_argument("set", choices=["dev", "test", "test2"])
     ap.add_argument("--errors", type=int, default=0)
     ap.add_argument("--policy", default=None)
     ap.add_argument("--analysis", default=None, help="analysis folder name, default the set name")

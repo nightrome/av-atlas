@@ -46,7 +46,7 @@ def skeleton(table, rows=3, cell_chars=18, max_cols=9):
     body = []
     for r in grid[len(hrows):][:rows]:
         body.append(" | ".join(c["t"][:cell_chars] for c in r[:max_cols]))
-    cap = table["caption"][:220]
+    cap = table["caption"][:700]      # the caption states the split, protocol and abbreviations: keep (nearly) all of it
     return (f"[{table['id']}] {cap}\n    header: {head}\n" + "".join(f"    row: {b}\n" for b in body) +
             f"    ({len(grid)} rows)")
 

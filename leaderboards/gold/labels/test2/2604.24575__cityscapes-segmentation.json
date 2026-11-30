@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2604.24575",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 15, "method": "DiGSeg (ours)", "split": "other",
+     "values": {"miou": 38.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "Stable Diffusion (VLM CLIP ViT-L/14)", "resolution": null, "frames": null,
+              "note": "Open-vocabulary protocol: trained on COCO-Stuff, evaluated on Cityscapes (zero-shot); the split is not stated. The row label 'DiGSeg (ours)' is in row 16, the numbers in row 15."}},
+    {"table": "S3.T1", "row": 27, "method": "DiGSeg (ours)", "split": "other",
+     "values": {"miou": 36.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "Stable Diffusion (VLM CLIP ViT-B/16)", "resolution": null, "frames": null,
+              "note": "Open-vocabulary protocol: trained on COCO-Stuff, evaluated on Cityscapes (zero-shot); the split is not stated. The row label 'DiGSeg (ours)' is in row 28, the numbers in row 27."}}
+  ],
+  "unsure": [
+    "Table 5 (S4.T5.2, in the ablation section) gives Cityscapes mIoU for models trained on COCO/ADE20K with different E-steps (best 39.04 with both datasets, 8x2); it looks like an ablation / cross-domain study with a different training set, so not labelled."
+  ],
+  "notes": "The only Cityscapes numbers in a comparison table are the zero-shot open-vocabulary results in Table 1 (training on COCO-Stuff, evaluation on Cityscapes), which is not the standard Cityscapes protocol, so split is 'other'. The paper text does not say which Cityscapes split is used. Tables 2-3 and 8 are other datasets."
+}

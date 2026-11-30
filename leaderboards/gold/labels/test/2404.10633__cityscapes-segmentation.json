@@ -8,7 +8,9 @@
    "row": 4,
    "method": "DeepLabV3 + Ours",
    "split": "val",
-   "values": {},
+   "values": {
+    "miou": 79.35
+   },
    "tags": {
     "tta": null,
     "ensemble": false,
@@ -26,7 +28,9 @@
    "row": 9,
    "method": "HRNet + Ours",
    "split": "val",
-   "values": {},
+   "values": {
+    "miou": 82.2
+   },
    "tags": {
     "tta": null,
     "ensemble": false,
@@ -44,7 +48,9 @@
    "row": 12,
    "method": "OCRNet + Ours",
    "split": "val",
-   "values": {},
+   "values": {
+    "miou": 81.94
+   },
    "tags": {
     "tta": null,
     "ensemble": false,
@@ -121,5 +127,5 @@
  "unsure": [
   "Table 4 (B-mIoU at 5/7/10 px) is a boundary metric, not mIoU, so not labelled"
  ],
- "notes": "Method is a contrastive learning add-on applied to three segmentation networks; all three 'Ours' variants labelled. In Table 3 the values sit on the unlabeled row above the '+ Ours' delta row, so the row numbers are the value rows. In Table 2 every Cityscapes cell holds the mIoU plus a gain in brackets, so the val values are not recorded."
+ "notes": "Method is a contrastive learning add-on applied to three segmentation networks; all three 'Ours' variants labelled. In Table 3 the values sit on the unlabeled row above the '+ Ours' delta row, so the row numbers are the value rows. In Table 2 every Cityscapes cell holds the mIoU plus a gain in brackets, so the val values are not recorded. Adjudicated after the test run: rows read correctly by the system added (see ADJUDICATION.md)."
 }

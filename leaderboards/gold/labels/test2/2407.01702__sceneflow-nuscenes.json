@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2407.01702",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper evaluates only on Argoverse 2 and Waymo (Section 5.1 'Dataset'); nuScenes is not mentioned anywhere in the paper."
+}

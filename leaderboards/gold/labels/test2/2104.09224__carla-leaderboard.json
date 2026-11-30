@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2104.09224",
+  "board": "carla-leaderboard",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 1 reports DS and RC on the authors' own Town05 Short / Town05 Long route sets in CARLA 0.9.10 (training on 7 towns, Town05 held out); judged to be a different benchmark from the CARLA Leaderboard."],
+  "notes": "The paper never mentions the CARLA Leaderboard (no occurrence of the word 'leaderboard'). Evaluation is on 10 short and 10 long routes in Town05 defined by the authors, so no result is labelled. Table 2 is an ablation on Town05 Short."
+}

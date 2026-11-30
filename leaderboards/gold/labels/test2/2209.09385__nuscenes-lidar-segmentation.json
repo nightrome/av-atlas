@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2209.09385",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "Sx4.T6", "row": 23, "method": "LidarMultiNet", "split": "test",
+     "values": {"miou": 81.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Test sets of three nuScenes benchmarks (caption); the first mIoU column is semantic segmentation. A single LidarMultiNet model is used for all three tasks, 'without TTA' (text of the nuScenes comparison)."}},
+    {"table": "Sx4.T7", "row": 12, "method": "LidarMultiNet", "split": "val",
+     "values": {"miou": 82.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Validation sets of three nuScenes benchmarks (caption); first mIoU column = semantic segmentation. Single model without TTA (text)."}}
+  ],
+  "unsure": [],
+  "notes": "The mAP, NDS and PQ columns and the second mIoU column (panoptic) belong to other benchmarks. fwIoU is not printed. Table 8 (2nd-stage refinement, 1st stage vs 2nd stage) and Table 5 (joint vs single-task) are ablations; Tables 1, 3, 4 are Waymo."
+}

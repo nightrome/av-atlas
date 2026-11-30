@@ -522,7 +522,8 @@
         "external_data",
         "map_data",
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "nuscenes_org": {
@@ -760,7 +761,9 @@
         "external_data",
         "map_data",
         "paper",
-        "year"
+        "year",
+        "test_time",
+        "future_frames"
       ],
       "sources": {
         "nuscenes_org": {
@@ -879,7 +882,8 @@
         "external_data",
         "map_data",
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "nuscenes_org": {
@@ -1000,7 +1004,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "pwc": {
@@ -1096,7 +1101,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "privileged"
       ],
       "sources": {
         "pwc": {
@@ -1193,7 +1199,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "privileged"
       ],
       "sources": {
         "pwc": {
@@ -1234,7 +1241,9 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "test_time",
+        "future_frames"
       ],
       "sources": {
         "pwc": {
@@ -1271,7 +1280,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "pwc": {
@@ -1371,7 +1381,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "pwc": {
@@ -1431,7 +1442,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "privileged"
       ],
       "sources": {
         "pwc": {
@@ -1496,7 +1508,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "privileged"
       ],
       "sources": {
         "pwc": {
@@ -1549,7 +1562,8 @@
       ],
       "filters": [
         "paper",
-        "year"
+        "year",
+        "test_time"
       ],
       "sources": {
         "pwc": {
@@ -1636,7 +1650,9 @@
         "modality",
         "external_data",
         "map_data",
-        "year"
+        "year",
+        "test_time",
+        "future_frames"
       ],
       "sources": {
         "nuscenes_org": {
@@ -1721,7 +1737,9 @@
         "modality",
         "external_data",
         "map_data",
-        "year"
+        "year",
+        "test_time",
+        "future_frames"
       ],
       "sources": {
         "nuscenes_org": {

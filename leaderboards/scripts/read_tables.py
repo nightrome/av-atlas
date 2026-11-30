@@ -195,18 +195,21 @@ Return ONLY one JSON object, no prose:
 {{"role": "main_results" | "ablation" | "other_benchmark" | "not_results",
  "columns": {{"<column number>": "<metric id>"}},
  "standard_protocol": true | false | null,
+ "split_evidence": "<a few words copied exactly from the caption, notes, a header cell, a section row of the table or the context sentences that state the split>" | null,
  "col_split": {{"<column number>": "val" | "test" | "other" | "unknown"}},
  "row_split": {{"<row number>": "val" | "test" | "other" | "unknown"}},
  "own_rows": [{{"row": <row number>, "tta": true|false|null, "ensemble": true|false|null, "future_frames": true|false|null, "extra_data": true|false|null, "privileged": true|false|null}}],
  "why": "at most 12 words"}}
 
 Rules:
-- "main_results": the table compares the paper's own method with other named methods, or lists its final results, on this benchmark. "ablation": it varies parts of the method or uses reduced or non-standard settings (for example a fraction of the training data). "other_benchmark": a different dataset or task. "not_results": no benchmark numbers.
+- Read the caption first: it usually states the split, the protocol, what the markers and abbreviations mean ("-E means ensemble and TTA") and whether the table is an ablation.
+- "main_results": the table compares the paper's own method with other named methods, or lists its final results, on this benchmark. "ablation": it varies or removes parts of the method, adds components step by step, or uses reduced or non-standard settings (for example a fraction of the training data). "other_benchmark": a different dataset or task. "not_results": no benchmark numbers, or an efficiency, runtime, memory or parameter-count table.
+- "split_evidence": required whenever any split is val or test. It must be words that really appear in the caption, notes, a header cell, a section row of the table or the context sentences, and they must say val, validation or test. Do not use outside knowledge about the benchmark: if the paper does not state the split, use "unknown" and null here.
 - "columns": map a column only when its header states one of the wanted metrics. Use the column numbers shown in the header cells. Leave unmapped columns out. Do not output any table numbers.
 - "standard_protocol": false when the numbers come from a non-standard protocol: reduced training data or label fractions, domain adaptation or transfer between datasets, a different or self-generated label set, linear probing or frozen features, zero-shot transfer, a smaller-scale ablation setup. true when they follow the benchmark's usual protocol (official split, official labels, full training data); null if you cannot tell.
 - "col_split": for each mapped column, the split its numbers are for, from the headers, caption, notes and context: "val" (validation set), "test" (test set, test server, hidden test, the organisers' leaderboard), "other" when the numbers use a non-standard protocol (reduced training data or label fractions, domain adaptation, a different label set, linear probing, zero-shot transfer to this dataset), "unknown" if nothing states it.
 - "row_split": only for own rows whose split is set per row, for example by a section row inside the table ("Validation set", "Test set") or by the row label; leave it out when the columns already say it.
-- "own_rows": rows that report the paper's OWN method and its variants (other backbones, resolutions, "-E", test-time augmentation, ensembles, with or without extra data or future frames). Rows of other papers' methods are not own, even if re-run by the authors. A row without a citation number, marked "ours" or shaded is usually own; check against the paper title. Empty list if the table is not main_results.
+- "own_rows": rows that report the paper's OWN method and its variants (other backbones, resolutions, "-E", test-time augmentation, ensembles, with or without extra data or future frames). Rows of other papers' methods are not own, even if re-run by the authors. Rows that remove or add one component of the method ("w/o X", "+ X", "without X", build-up steps) are ablation steps, not own results, unless the row is the full final model. A row without a citation number, marked "ours" or shaded is usually own; check against the paper title. Empty list if the table is not main_results.
 - Tags: true or false only if the row label, a footnote or the caption states it; otherwise null.
 """
 
@@ -306,7 +309,8 @@ def clean_model_answer(ans, table, hrows):
     for r in ans.get("own_rows") or []:
         if isinstance(r, dict) and isinstance(r.get("row"), int) and len(hrows) <= r["row"] < len(grid):
             rows[r["row"]] = {k: r.get(k) for k in ("tta", "ensemble", "future_frames", "extra_data", "privileged")}
-    return {"role": ans.get("role"), "standard_protocol": ans.get("standard_protocol"), "columns": cols, "col_split": csplit, "row_split": rsplit, "own_rows": rows, "why": ans.get("why", "")}
+    return {"role": ans.get("role"), "standard_protocol": ans.get("standard_protocol"),
+            "split_evidence": ans.get("split_evidence") if isinstance(ans.get("split_evidence"), str) else None, "columns": cols, "col_split": csplit, "row_split": rsplit, "own_rows": rows, "why": ans.get("why", "")}
 
 
 def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
@@ -314,7 +318,7 @@ def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
     hrows = header_rows(grid)
     headers = column_headers(grid, hrows)
     rcols = rule_columns(bench, headers)
-    rec = {"table": table["id"], "hrows": hrows, "headers": headers, "rule_columns": rcols,
+    rec = {"table": table["id"], "context": list(ctx or []), "hrows": hrows, "headers": headers, "rule_columns": rcols,
            "rule_col_split": rule_col_split(table, headers, rcols), "rule_rows": rule_own_rows(table, title, hrows), "models": {}}
     if not hrows or not call:
         return rec

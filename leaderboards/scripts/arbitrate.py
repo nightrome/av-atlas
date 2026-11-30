@@ -35,9 +35,8 @@ def disputed(rec, table, bench, refs):
     return bool(keys(sonnet) - keys(agree))
 
 
-def arbitrate_pair(path, cfg, model):
-    d = json.loads(path.read_text(encoding="utf-8"))
-    bench = cfg[d["board"]]
+def arbitrate_analysis(d, bench, model="opus"):
+    """Add the arbiter's answer to every disputed table of one paper's analysis (in place); returns how many."""
     paper = gp.paper_tables(d["arxiv_id"])
     tables = {t["id"]: t for t in paper["tables"]}
     words = [w.lower() for w in {bench["dataset"].split()[0], bench.get("dataset_match", bench["dataset"]).split()[0]} if w]
@@ -51,6 +50,12 @@ def arbitrate_pair(path, cfg, model):
         extra = rt.analyse_table(tables[rec["table"]], bench, paper["title"], ctx, models=(model,))
         rec["models"][model] = extra["models"][model]
         n += 1
+    return n
+
+
+def arbitrate_pair(path, cfg, model):
+    d = json.loads(path.read_text(encoding="utf-8"))
+    n = arbitrate_analysis(d, cfg[d["board"]], model)
     path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     return n
 

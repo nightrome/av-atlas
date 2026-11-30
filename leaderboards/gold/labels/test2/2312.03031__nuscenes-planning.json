@@ -1,0 +1,30 @@
+{
+  "arxiv_id": "2312.03031",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 11, "method": "BEV-Planner*", "split": "val",
+     "values": {"l2_1s": 0.27, "l2_2s": 0.54, "l2_3s": 0.90, "col_1s": 0.04, "col_2s": 0.35, "col_3s": 1.80},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "R50", "resolution": "256×704", "frames": "no history",
+              "note": "ID-9, simple baseline without historical temporal information (asterisk); no ego status; val split stated in the appendix (6019 val samples, 5119 valid)"}},
+    {"table": "S4.T1", "row": 12, "method": "BEV-Planner", "split": "val",
+     "values": {"l2_1s": 0.30, "l2_2s": 0.52, "l2_3s": 0.83, "col_1s": 0.10, "col_2s": 0.37, "col_3s": 1.30},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "R50", "resolution": "256×704", "frames": "past 4 frames",
+              "note": "ID-10, baseline with temporal clues from the past 4 frames; no ego status"}},
+    {"table": "S4.T1", "row": 13, "method": "BEV-Planner+", "split": "val",
+     "values": {"l2_1s": 0.28, "l2_2s": 0.42, "l2_3s": 0.68, "col_1s": 0.04, "col_2s": 0.37, "col_3s": 1.07},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "R50", "resolution": "256×704", "frames": "past 4 frames",
+              "note": "ID-11, baseline with ego status in the BEV module"}},
+    {"table": "S4.T1", "row": 14, "method": "BEV-Planner++", "split": "val",
+     "values": {"l2_1s": 0.16, "l2_2s": 0.32, "l2_3s": 0.57, "col_1s": 0.00, "col_2s": 0.29, "col_3s": 0.73},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "R50", "resolution": "256×704", "frames": "past 4 frames",
+              "note": "ID-12, baseline with ego status in the BEV module and in the planner"}}
+  ],
+  "unsure": ["BEV-Planner+ and ++ (ID-11, 12) add ego status to the baseline and the caption calls this an investigation of the influence of ego status; labelled as variants because they sit in the main comparison table (Table 1), but they could be read as ablation steps.",
+             "The val split is only stated in the appendix text (nuScenes val split, 6019 samples), not in the Table 1 caption."],
+  "notes": "Table 1 is the main comparison. Table 3 (BEV-Planner with map pretraining / map task) is an ablation and its row 2 repeats Table 1 ID-10 (row 12). Tables 2 and A5.T3 are about VAD-Base (another paper's method). Average columns and CCR are not benchmark metrics and are not copied."
+}

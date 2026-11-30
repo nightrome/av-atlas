@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2303.13510",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 21, "method": "MV-JAR (Ours)", "split": "val",
+     "values": {"map": 69.16, "maph": 66.20},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "SST", "resolution": null, "frames": null,
+              "note": "100% fine-tuning data row; L2 overall mAP/mAPH; caption says Waymo validation set; model is SST pre-trained with MV-JAR on the Waymo training split; the +0.66 next to each value is a difference"}}
+  ],
+  "unsure": ["Table 1 rows with 5%, 10%, 20%, 50% fine-tuning data (and Tables 9, 10, 11 with 5%/10%, Table 6 with 5%) are reduced-data protocol of the paper's data-efficient benchmark; not labelled. Only the 100% row is the full training set."],
+  "notes": "MV-JAR is a self-supervised pre-training method; the only full-data main result on Waymo val is the 100% row of Table 1 (L2 mAP/mAPH). Table 2 is KITTI; Tables 3-5 are ablations."
+}

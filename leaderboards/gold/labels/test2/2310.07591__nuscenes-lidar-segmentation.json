@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2310.07591",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 2, "method": "Ours", "split": "val",
+     "values": {"miou": 79.8},
+     "tags": {"tta": true, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "SphereFormer + PeP", "resolution": null, "frames": null,
+              "note": "caption: 'The results on NuScenes validation set with TTA'; the work file listed no candidate tables, row numbering taken from the HTML (header = row 0, Baseline(SphereFormer) = row 1); first value column is mIOU"}}
+  ],
+  "unsure": [],
+  "notes": "Only one benchmark table (Table II, nuScenes validation, with TTA); the baseline row (SphereFormer, 78.4) belongs to another method. Table I is KITTI detection."
+}

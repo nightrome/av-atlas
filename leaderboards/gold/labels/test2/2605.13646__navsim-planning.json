@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2605.13646",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 12, "method": "CaAD (Ours)", "split": "unknown",
+     "values": {"pdms": 91.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "In the RL-based methods block of Table 4; text says trained from scratch on navtrain (NAVSIM v1, following DiffusionDrive), evaluated 'under the official NAVSIM v1 protocol'; the evaluation split is not named."}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 4 reports NAVSIM results. Tables 1-3 and A2 are Bench2Drive; A3 is nuScenes open-loop planning."
+}

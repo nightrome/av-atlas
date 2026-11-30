@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2608.18864",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 9, "method": "DeFlow | RVLoss (ours)", "split": "test",
+     "values": {"dyn": 0.256, "car": 0.160, "other": 0.254, "ped": 0.391, "vru": 0.218},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "DeFlow", "resolution": null, "frames": "2 input frames, 2 loss frames",
+              "note": "Self-supervised, RVLoss on the DeFlow backbone. Caption: AV2 test split, numbers from the AV2 2026 Scene Flow Challenge leaderboard. Dyn = Dynamic Normalized EPE Mean; O.V. = other vehicles."}},
+    {"table": "S4.T1", "row": 11, "method": "DeltaFlow | RVLoss (ours)", "split": "test",
+     "values": {"dyn": 0.163, "car": 0.116, "other": 0.154, "ped": 0.242, "vru": 0.141},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "DeltaFlow", "resolution": null, "frames": "5 input frames, 2 loss frames",
+              "note": "Self-supervised, RVLoss on the DeltaFlow backbone. Caption: AV2 test split, numbers from the AV2 2026 Scene Flow Challenge leaderboard. Dyn = Dynamic Normalized EPE Mean; O.V. = other vehicles."}}
+  ],
+  "unsure": [
+    "Table 2 (S4.T2) row 5 gives the full RVLoss model on the AV2 val split (Mean 0.262, Car 0.121, O.V. 0.246, Ped. 0.405, VRU 0.277); the same numbers are the 'Default' row of Table 3 and k=10 of Table 5. All are ablation tables and the val result is in no main table, so not labelled."
+  ],
+  "notes": "Table 1 (AV2 test split) is the only main-result table. Table 4 (A1.T4) is nuScenes and Waymo. The three-way EPE columns do not map to the benchmark's Static / Dyn 35-70 metrics and are not used. Row 10 (DeltaFlow | TeFlow) belongs to another paper."
+}

@@ -154,10 +154,24 @@ def work_text(arxiv_id, bench):
     return "\n".join(lines) + "\n"
 
 
+def cmd_sample2(_):
+    """A second held-out set, drawn after the first test set was used: papers not in dev or test."""
+    cfg = config()
+    sample = json.loads((GOLD / "sample.json").read_text(encoding="utf-8"))
+    used = {a for a, _b in sample["dev"] + sample["test"]}
+    pool = [p for p in pair_universe(cfg, html_ok()) if p[0] not in used]
+    sample["test2"] = draw(pool, 40, random.Random(SEED + 1))
+    (GOLD / "sample.json").write_text(json.dumps(sample, indent=1), encoding="utf-8")
+    c = {}
+    for _a, b in sample["test2"]:
+        c[b] = c.get(b, 0) + 1
+    print(f"pool {len(pool)} pairs from unused papers; drew {len(sample['test2'])}: {c}")
+
+
 def cmd_prepare(_):
     cfg = config()
     sample = json.loads((GOLD / "sample.json").read_text(encoding="utf-8"))
-    for name in ("dev", "test"):
+    for name in [n for n in ("dev", "test", "test2") if n in sample]:
         d = GOLD / "work" / name
         d.mkdir(parents=True, exist_ok=True)
         for arxiv_id, bid in sample[name]:
@@ -202,8 +216,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sample").set_defaults(fn=cmd_sample)
     sub.add_parser("prepare").set_defaults(fn=cmd_prepare)
+    sub.add_parser("sample2").set_defaults(fn=cmd_sample2)
     v = sub.add_parser("validate")
-    v.add_argument("set", choices=["dev", "test", "dev_b", "test_b"])
+    v.add_argument("set", choices=["dev", "test", "test2", "dev_b", "test_b"])
     v.set_defaults(fn=cmd_validate)
     args = ap.parse_args()
     args.fn(args)

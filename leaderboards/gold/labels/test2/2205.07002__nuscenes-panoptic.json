@@ -1,0 +1,24 @@
+{
+  "arxiv_id": "2205.07002",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 6, "method": "Panoptic-PHNet", "split": "test",
+     "values": {"pq": 80.1, "sq": 91.1, "rq": 87.6, "miou": 80.2},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Test set of nuScenes (caption). Single model; the section mark marks the variant with double-flip and multi-model ensemble."}},
+    {"table": "S3.T2", "row": 7, "method": "Panoptic-PHNet §", "split": "test",
+     "values": {"pq": 81.5, "sq": 91.9, "rq": 88.4, "miou": 81.5},
+     "tags": {"tta": true, "ensemble": true, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "§: our method with double-flip and multi-model ensemble (caption)."}},
+    {"table": "S4.T3", "row": 4, "method": "Panoptic-PHNet", "split": "val",
+     "values": {"pq": 74.7, "sq": 88.2, "rq": 84.2, "miou": 79.7},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "nuScenes validation (caption)."}}
+  ],
+  "unsure": [],
+  "notes": "Table 1 and Table 8 are SemanticKITTI. Tables 9 and 10 are class-wise breakdowns whose Mean column repeats the main nuScenes results of Tables 2 and 3, so they are not labelled again. Table 6 (pseudo vs learned heatmap, PQ 73.4 on nuScenes) is an ablation. Values are printed in percent and copied as printed."
+}

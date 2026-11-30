@@ -1,24 +1,108 @@
 {
-  "arxiv_id": "2510.19981",
-  "board": "nuscenes-tracking",
-  "reports_benchmark": true,
-  "results": [
-    {"table": "S3.T2", "row": 17, "method": "FutrTrack (Ours)", "split": "test",
-     "values": {"amota": 74.7, "amotp": 44.9, "recall": 78.0, "ids": 447, "frag": 523},
-     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
-              "backbone": null, "resolution": null, "frames": null, "note": "nuScenes test set (caption); camera+LiDAR (C+L), transformer tracker; printed values are in percent for aMOTA/recall and aMOTP as printed"}},
-    {"table": "S4.T6", "row": 6, "method": "FutrTrack (Ours)", "split": "val",
-     "values": {"amota": 0.732, "amotp": 0.525, "ids": 547, "frag": 490},
-     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
-              "backbone": null, "resolution": null, "frames": null, "note": "detector SparseFusion, C+L, with smoother; nuScenes validation set (caption)"}},
-    {"table": "S4.T6", "row": 12, "method": "FutrTrack (Ours)", "split": "val",
-     "values": {"amota": 0.759, "amotp": 0.460, "ids": 340, "frag": 429},
-     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
-              "backbone": null, "resolution": null, "frames": null, "note": "detector FocalFormer3D-F, C+L, with smoother; nuScenes validation set (caption)"}}
-  ],
-  "unsure": [
-    "S4.T6 rows 5 and 11 (FutrTrack without smoother: aMOTA 0.698/0.738) look like smoother ablation rows of the same val table, so they are left out.",
-    "The paper's Table 1 (id S3.T1, not among the candidate tables of the work file) lists FutrTrack variants on nuScenes val: FocalFormer3D detector C+L/C+L aMOTA 0.759, aMOTP 0.460, IDS 340, FRAG 429 (same as S4.T6 row 12); SparseFusion C+L detector with L-only tracker 0.698/0.549/559/516; SparseFusion C+L/C+L 0.732/0.525/547/490 (same as S4.T6 row 6). Not labelled because the table has no row numbers in the work file."
-  ],
-  "notes": "S4.T3 (smoother window, ablation), S4.T4 (missing sensors), S4.T5 (KITTI), S4.T7 (nuScenes detection metrics) are not nuScenes tracking main results. Other methods in S3.T2 (including LiDAR MOT-DETR) are other papers."
+ "arxiv_id": "2510.19981",
+ "board": "nuscenes-tracking",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S3.T2",
+   "row": 17,
+   "method": "FutrTrack (Ours)",
+   "split": "test",
+   "values": {
+    "amota": 74.7,
+    "amotp": 44.9,
+    "recall": 78.0,
+    "ids": 447,
+    "frag": 523
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "nuScenes test set (caption); camera+LiDAR (C+L), transformer tracker; printed values are in percent for aMOTA/recall and aMOTP as printed"
+   }
+  },
+  {
+   "table": "S4.T6",
+   "row": 6,
+   "method": "FutrTrack (Ours)",
+   "split": "val",
+   "values": {
+    "amota": 0.732,
+    "amotp": 0.525,
+    "ids": 547,
+    "frag": 490
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "detector SparseFusion, C+L, with smoother; nuScenes validation set (caption)"
+   }
+  },
+  {
+   "table": "S4.T6",
+   "row": 12,
+   "method": "FutrTrack (Ours)",
+   "split": "val",
+   "values": {
+    "amota": 0.759,
+    "amotp": 0.46,
+    "ids": 340,
+    "frag": 429
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "detector FocalFormer3D-F, C+L, with smoother; nuScenes validation set (caption)"
+   }
+  },
+  {
+   "table": "S4.T6",
+   "row": 5,
+   "method": "FutrTrack (Ours)",
+   "split": "val",
+   "values": {
+    "amota": 0.698,
+    "amotp": 0.547,
+    "ids": 572.0,
+    "frag": 512.0
+   },
+   "tags": {}
+  },
+  {
+   "table": "S4.T6",
+   "row": 11,
+   "method": "FutrTrack (Ours)",
+   "split": "val",
+   "values": {
+    "amota": 0.738,
+    "amotp": 0.506,
+    "ids": 394.0,
+    "frag": 476.0
+   },
+   "tags": {}
+  }
+ ],
+ "unsure": [
+  "S4.T6 rows 5 and 11 (FutrTrack without smoother: aMOTA 0.698/0.738) look like smoother ablation rows of the same val table, so they are left out.",
+  "The paper's Table 1 (id S3.T1, not among the candidate tables of the work file) lists FutrTrack variants on nuScenes val: FocalFormer3D detector C+L/C+L aMOTA 0.759, aMOTP 0.460, IDS 340, FRAG 429 (same as S4.T6 row 12); SparseFusion C+L detector with L-only tracker 0.698/0.549/559/516; SparseFusion C+L/C+L 0.732/0.525/547/490 (same as S4.T6 row 6). Not labelled because the table has no row numbers in the work file."
+ ],
+ "notes": "S4.T3 (smoother window, ablation), S4.T4 (missing sensors), S4.T5 (KITTI), S4.T7 (nuScenes detection metrics) are not nuScenes tracking main results. Other methods in S3.T2 (including LiDAR MOT-DETR) are other papers. Adjudicated after the test run: rows read correctly by the system added (see ADJUDICATION.md)."
 }

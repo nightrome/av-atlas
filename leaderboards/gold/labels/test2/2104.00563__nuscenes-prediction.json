@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2104.00563",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 9, "method": "AutoBot-Ego (c=10)", "split": "test",
+     "values": {"minade5": 1.43, "minade10": 1.05, "minfde1": 8.66, "mr5": 0.66, "mr10": 0.45, "offroad": 0.03},
+     "tags": {"tta": null, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Single model with c=10 discrete latents. Split inferred from the abstract (top results on the global nuScenes motion prediction leaderboard) and from the table listing leaderboard entries; the caption itself gives no split."}},
+    {"table": "S4.T1", "row": 10, "method": "AutoBot-Ego (ensemble)", "split": "test",
+     "values": {"minade5": 1.37, "minade10": 1.03, "minfde1": 8.19, "mr5": 0.62, "mr10": 0.44, "offroad": 0.02},
+     "tags": {"tta": null, "ensemble": true, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Ensemble of three AutoBot-Ego models (text of section 4.1)."}}
+  ],
+  "unsure": ["Table 1 caption does not name the split; labelled test because the abstract refers to the nuScenes leaderboard and the table lists leaderboard entries (Noah_prediction, CXX)."],
+  "notes": "Rows 1-8 are other methods (including LISA(MHA_JAM), which is another paper). Tables 5 and 6 are ablations of AutoBot-Ego on nuScenes (the same final model also appears in Table 1) and are not labelled. Tables 2-3 and 7-8 are other datasets."
+}

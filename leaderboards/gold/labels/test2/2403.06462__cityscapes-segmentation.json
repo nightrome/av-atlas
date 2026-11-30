@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2403.06462",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 3 row 13 (Ours): Cityscapes validation mIoU 77.10 / 78.19 / 79.88 / 80.82 with only 1/16, 1/8, 1/4 and 1/2 of the training images labelled (semi-supervised protocol, rest used unlabelled). Reduced labelled data, no full-label row, so not treated as a result on the standard benchmark."],
+  "notes": "Semi-supervised semantic segmentation paper. The only Cityscapes table (Table 3, validation set per caption) uses reduced labelled subsets (186 to 1488 of 2975 train images), a non-standard protocol; no row trains on the full labelled train set. Tables 1 and 2 are PASCAL VOC; Tables 4-7 are ablations on VOC/Cityscapes subsets."
+}

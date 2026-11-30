@@ -7,6 +7,10 @@ You get one work file per (paper, benchmark): the benchmark's metrics, the paper
 candidate tables (rows numbered from 0) and the captions of the other tables. If a table is unclear
 or a split is not stated, open the paper's HTML file (path in the work file) and read the text.
 
+**Read the caption first.** It usually says the split ("validation", "test set"), the protocol, what the
+markers and abbreviations mean ("-E means ensemble and TTA", "* uses extra data"), and whether the table is
+an ablation.
+
 ## What to label
 
 Every row, in every table, that reports the results of the paper's **own** proposed method on this
@@ -19,12 +23,18 @@ Only tables that report the benchmark's main results are in scope: tables that c
 method with other named methods, or list the method's final results, on the benchmark's own test or
 validation set.
 
+Rows that remove or add a component of the method ("w/o X", "+ X", "without X", build-up steps in one
+table) are ablation steps and are not labelled; only the full final model of such a table counts. Variants
+that the paper presents as alternative final models (backbones, resolutions, ensemble, TTA, extra data) are
+labelled.
+
 Do not label:
 - rows of other papers' methods, even if the authors re-ran them (the paper "owns" only its own method);
 - ablation tables, where parts of the method are removed or changed, or training uses reduced data or a
   non-standard protocol (for example 30% of the training set). If the full final model appears in an
   ablation table only, still skip it when the same result is printed in a main table;
-- tables about another dataset, another task or another benchmark (e.g. generation quality, runtime only).
+- tables about another dataset, another task or another benchmark (e.g. generation quality), and efficiency
+  tables (runtime, memory, parameters) even when they print a metric next to them.
 
 A paper may have no such results (the benchmark is only mentioned, or the paper evaluates something
 else). Then `"reports_benchmark": false` and an empty result list. Say why in `notes`.
@@ -36,12 +46,12 @@ If a result could count but you are not sure, do not put it in `results`; descri
 - `table`: the TABLE ID from the work file; `row`: the row number as shown; `method`: the row label as printed.
 - `split`: `"val"` (validation set, "val" columns), `"test"` (test set, test server, hidden test, the
   organisers' leaderboard), `"other"` (trainval, mini, train, a different protocol), `"unknown"` (the
-  table, caption, footnotes and the paper text do not say). Use the caption, column groups, footnotes
+  table, caption, footnotes and the paper text do not say; do not use outside knowledge about the benchmark). Use the caption, column groups, footnotes
   and the text, in that order. A table with both a val and a test column group gives two results for the
   same row (one entry per split).
 - `values`: `{metric id: number}` for the benchmark's metrics that the row prints for this split. Copy
   the number exactly as printed (keep 72.5 as 72.5, do not convert percent to fraction; for "47.3 ± 5.7"
-  use 47.3). Leave out a metric when the cell is "-" or the metric is not printed. A cell that holds two
+  use 47.3; for "42.1 (+0.2)" use 42.1, the number in brackets is a difference). Leave out a metric when the cell is "-" or the metric is not printed. A cell that holds two
   numbers ("72.3/71.7", for example level 1 / level 2) is left out; mention it in `notes`. Only metrics of
   this benchmark.
 - `tags` (secondary, graded leniently): `tta`, `ensemble`, `future_frames` (uses future frames or
