@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2304.14365",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S6.T3", "row": 6, "method": "CTF-Occ (Ours)", "split": "val",
+     "values": {"miou": 28.53},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-101", "resolution": "928x1600", "frames": null,
+              "note": "Coarse-to-fine occupancy network proposed in the paper; ResNet-101 pretrained on FCOS3D, image size 928x1600 for Occ3D-nuScenes (text); table not in the work file, read from the paper HTML; split not named in the caption, the setup text lists 700 training and 150 validation scenes and no test evaluation, so val"}}
+  ],
+  "unsure": [],
+  "notes": "The work file had no candidate tables; Table 3 (S6.T3, HTML id) is the Occ3D-nuScenes results table. Row numbering: header row 0, then MonoScene 1, TPVFormer 2, BEVDet 3, OccFormer 4, BEVFormer 5, CTF-Occ 6. BEVDet and BEVFormer rows are other papers' methods extended with the paper's occupancy decoder, so they are not labelled. S6.T4 (Waymo) and S6.T5 (ablation on Waymo) are other benchmark or ablation; S4.T2 is about the label generation pipeline."
+}

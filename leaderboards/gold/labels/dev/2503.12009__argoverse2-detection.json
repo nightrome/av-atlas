@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2503.12009",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 8, "method": "UniMamba (Ours)", "split": "val",
+     "values": {"map": 42.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "UniMamba (3D backbone replacing the SAFDNet backbone)", "resolution": null, "frames": null,
+              "note": "Argoverse 2 val set (caption); mAP printed as 42.0 (percent scale); CDS not reported"}}
+  ],
+  "unsure": [],
+  "notes": "Tables S3.T1 (nuScenes) and the Waymo table (S4.T2, caption only) are other datasets; S4.T4-S4.T6, A2.T1 and A2.T2 are nuScenes ablations."
+}

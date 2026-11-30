@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2503.18944",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 14, "method": "DITR", "split": "val",
+     "values": {"miou": 69.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": null,
+              "backbone": "PTv3 + DINOv2 features", "resolution": null, "frames": null, "note": "Sem.KITTI Val column; image features injected into PTv3 (single camera)"}},
+    {"table": "S4.T2", "row": 14, "method": "DITR", "split": "test",
+     "values": {"miou": 74.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": null,
+              "backbone": "PTv3 + DINOv2 features", "resolution": null, "frames": null, "note": "Sem.KITTI Test column"}},
+    {"table": "S4.T4", "row": 4, "method": "D-DITR (multi-dataset)", "split": "val",
+     "values": {"miou": 69.8},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": null,
+              "backbone": "PTv3 distilled from 2D VFM", "resolution": null, "frames": null, "note": "distillation pretraining on nuScenes, SemanticKITTI and Waymo jointly, no images at inference; Table 4 has no split label, split val inferred because PTv3 baseline 70.8 equals the val number in Table 2 and the text compares 69.8 with DITR's val 69.0"}}
+  ],
+  "unsure": ["Table 4 (D-DITR distillation) has no explicit split label; labelled val from the matching PTv3 baseline in Table 2 and the text"],
+  "notes": "Rows 'reproduced' (PTv3 re-run) and other papers' methods not labelled. D-DITR single-dataset has '-' for Sem.KITTI."
+}

@@ -128,12 +128,10 @@ def aliases(bench):
 
 
 def candidate(table, bench):
-    text = (table["caption"] + " " + " ".join(c["t"] for r in table["grid"][:3] for c in r)).lower()
-    body = " ".join(c["t"] for r in table["grid"] for c in r).lower()
-    labels = [m["label"].lower() for m in bench["metrics"]]
-    metric_hits = sum(1 for l in labels if re.search(r"(?<![a-z])" + re.escape(l) + r"(?![a-z])", text + " " + body))
-    ds_hit = any(a in text for a in aliases(bench)) or any(a in body for a in aliases(bench))
-    return metric_hits >= 1 and (ds_hit or metric_hits >= 2)
+    """Annotators see every table with numbers in it (at least three numeric rows), so nothing is hidden by a
+    filter that could share the extractor's blind spots."""
+    import read_tables as rt
+    return sum(1 for r in table["grid"] if rt.is_data_row(r)) >= 3
 
 
 def work_text(arxiv_id, bench):
@@ -167,12 +165,13 @@ def cmd_prepare(_):
         print(name, len(sample[name]), "work files in", d)
 
 
-def norm_num(s):
-    s = (s or "").replace("%", "").replace(",", "").strip()
-    try:
-        return float(s)
-    except ValueError:
-        return None
+def row_numbers(row):
+    """Every number printed in the row's cells ('58.36 ± 2.24' gives 58.36 and 2.24, '72.3/71.7' gives both)."""
+    import read_tables as rt
+    out = []
+    for c in row:
+        out += rt.all_numbers(c["t"])
+    return out
 
 
 def cmd_validate(args):
@@ -189,11 +188,11 @@ def cmd_validate(args):
                 print(path.name, "unknown table/row", r.get("table"), r.get("row")); bad += 1; continue
             if r.get("split") not in ("val", "test", "other", "unknown"):
                 print(path.name, "bad split", r.get("split")); bad += 1
-            cells = [norm_num(c["t"]) for c in t["grid"][r["row"]]]
+            cells = row_numbers(t["grid"][r["row"]])
             for mid, v in (r.get("values") or {}).items():
                 if mid not in ids:
                     print(path.name, "unknown metric", mid); bad += 1
-                elif not any(c is not None and abs(c - v) < 1e-9 for c in cells):
+                elif not any(abs(c - v) < 1e-9 for c in cells):
                     print(path.name, f"value {v} for {mid} is not printed in {r['table']} row {r['row']}"); bad += 1
     print("labels checked in", args.set, "- problems:", bad)
 
@@ -204,7 +203,7 @@ def main():
     sub.add_parser("sample").set_defaults(fn=cmd_sample)
     sub.add_parser("prepare").set_defaults(fn=cmd_prepare)
     v = sub.add_parser("validate")
-    v.add_argument("set", choices=["dev", "test"])
+    v.add_argument("set", choices=["dev", "test", "dev_b", "test_b"])
     v.set_defaults(fn=cmd_validate)
     args = ap.parse_args()
     args.fn(args)

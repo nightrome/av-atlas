@@ -1,0 +1,11 @@
+{
+  "arxiv_id": "2407.18232",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [],
+  "unsure": [
+    "Table 1 (S4.T1, not among the candidate tables) reports Waymo validation L2 mAP/mAPH for LION-RetNet (74.6/72.7), LION-RWKV (74.7/72.8), LION-Mamba (75.1/73.2) and LION-Mamba-L (75.9/74.0), but every cell holds two numbers (mAP/mAPH), so per the guidelines no value is labelled",
+    "Table 12 (A1.T12) repeats the same val L2 mAP/mAPH pairs for RWKV, RetNet and Mamba in a computation-cost table; also two-number cells"
+  ],
+  "notes": "The paper does report Waymo validation results of its own method (trained on 100% training data), but only as 'mAP/mAPH' two-number cells, which the guidelines say to leave out. Hence an empty results list with reports_benchmark true."
+}

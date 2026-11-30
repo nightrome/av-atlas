@@ -48,11 +48,26 @@ def cell_number(text):
     return float(t) if NUM.match(t) else None
 
 
+PAIR = re.compile(r"^[-+]?\d+(?:\.\d+)?\s*/\s*[-+]?\d+(?:\.\d+)?$")
+
+
+def looks_numeric(text):
+    """A cell that holds a number: '47.3', '98.3%', '47.3 ± 0.5', '42.1 (+0.2)', or a pair '72.3/71.7'."""
+    t = (text or "").replace("%", "").replace(",", ".").strip().strip(MARKS).strip()
+    head = re.split(r"\s*(?:±|\+/-|\(|\+-)\s*", t)[0].strip().strip(MARKS).strip()
+    return bool(NUM.match(head)) or bool(PAIR.match(head))
+
+
+def all_numbers(text):
+    """Every number printed in a cell (a pair gives two)."""
+    return [float(x.replace(",", ".")) for x in re.findall(r"[-+]?\d+(?:[.,]\d+)?", text or "")]
+
+
 def is_data_row(row):
     cells = [c["t"] for c in row[1:] if c["t"] and not c["x"]] or [c["t"] for c in row[1:] if c["t"]]
     if not cells:
         return False
-    nums = sum(1 for t in cells if cell_number(t) is not None)
+    nums = sum(1 for t in cells if looks_numeric(t))
     return nums >= 2 and nums >= 0.5 * len(cells)
 
 
@@ -156,6 +171,12 @@ def rule_own_rows(table, title, hrows):
         if label and not CITE.search(label):
             sig.append("no_cite")
         out[i] = sig
+    # In a table where most rows cite other work, an uncited row is the paper's own.
+    cited = [bool(CITE.search(grid[i][0]["t"])) for i in out]
+    if cited and sum(cited) >= 0.6 * len(cited):
+        for i, c in zip(out, cited):
+            if not c and grid[i][0]["t"]:
+                out[i].append("uncited")
     return out
 
 

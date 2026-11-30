@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2310.17281",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 13, "method": "BEVContrast (ours)", "split": "val",
+     "values": {"miou": 64.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SemanticKITTI block, 100% column (fine-tuned on the full training set), mean of 5 fine-tunings (64.1 +- 0.4); self-supervised pre-training on SemanticKITTI itself; split val from Table 10 caption (official validation set). Main table S4.T1 was not among the candidate tables, read from the HTML. The same result is printed in A2.T10 row 25 as 64.06."}}
+  ],
+  "unsure": [
+    "S4.T1 columns 0.1%, 1%, 10%, 50% and A2.T8 (1% only) use reduced fine-tuning data (non-standard protocol); not labelled.",
+    "A2.T10 row 25 prints the 100% BEVContrast result as 64.06 +- 0.40 (per-run details of the main table); left out because S4.T1 already carries it."
+  ],
+  "notes": "Only the 100% (full training set) fine-tuning result counts as a standard SemanticKITTI result. Row 13 of S4.T1 is the BEVContrast row of the SemanticKITTI block (tr id S4.T1.3.14, header row counted as row 0). Detection tables (KITTI3D) and nuScenes tables are other benchmarks."
+}

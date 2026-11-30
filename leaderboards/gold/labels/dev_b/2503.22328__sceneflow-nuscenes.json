@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2503.22328",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "Results are on Argoverse 2 (test and val) and Waymo (val); nuScenes appears only once in the text and no table reports it."
+}

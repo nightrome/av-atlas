@@ -1,0 +1,33 @@
+{
+  "arxiv_id": "2403.04739",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 2, "method": "TrackFlow", "split": "test",
+     "values": {"car": 0.182092},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Transposed table (class per row); CAR row, Dynamic (Norm EPE) column. Static (Avg EPE) of the same row is 0.018442. Caption: Argoverse 2 test split. Detector + Kalman filter tracker."}},
+    {"table": "S3.T1", "row": 3, "method": "TrackFlow", "split": "test",
+     "values": {"other": 0.312882},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "OTHER VEHICLES row, Dynamic (Norm EPE) column. Static (Avg EPE) is 0.081475."}},
+    {"table": "S3.T1", "row": 4, "method": "TrackFlow", "split": "test",
+     "values": {"ped": 0.396849},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "PEDESTRIAN row, Dynamic (Norm EPE) column. Static (Avg EPE) is 0.052842."}},
+    {"table": "S3.T1", "row": 5, "method": "TrackFlow", "split": "test",
+     "values": {"vru": 0.257647},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "WHEELED VRU row, Dynamic (Norm EPE) column. Static (Avg EPE) is 0.062573."}}
+  ],
+  "unsure": [
+    "Mapping of the benchmark's car/other/ped/vru metrics to the Dynamic (Norm EPE) column is my reading; the benchmark metric definitions are not in the paper table.",
+    "Mean Static EPE (0.076277) and mean Dynamic Normalized EPE (0.287368) of TrackFlow are printed only in the text of Sec. 3, not in a table row, so dyn and static are left out.",
+    "S5.T2 (TrackFlowBEVF, test) prints only differences relative to TrackFlow (for example +0.117944), not absolute values; not labelled."
+  ],
+  "notes": "S3.T1 is transposed, so each class is a separate entry with the class row as 'row' (method name is not a row label). The BACKGROUND row (static only) is not a benchmark metric."
+}

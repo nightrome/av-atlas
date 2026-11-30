@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2310.11284",
+  "board": "sceneflow-av2",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "RigidFlow++ is evaluated on FlyingThings3D (FT3D s/o), KITTI scene flow, and nuScenes motion prediction (S4.T1, S4.T2, S5.T3, S5.T8). Argoverse 2 does not appear anywhere in the paper (checked the HTML text), and the benchmark's bucketed per-class metrics (Dyn, Static, Car, ...) are not printed."
+}

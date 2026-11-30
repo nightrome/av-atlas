@@ -40,8 +40,10 @@ If a result could count but you are not sure, do not put it in `results`; descri
   and the text, in that order. A table with both a val and a test column group gives two results for the
   same row (one entry per split).
 - `values`: `{metric id: number}` for the benchmark's metrics that the row prints for this split. Copy
-  the number exactly as printed (keep 72.5 as 72.5, do not convert percent to fraction). Leave out a
-  metric when the cell is "-" or the metric is not printed. Only metrics of this benchmark.
+  the number exactly as printed (keep 72.5 as 72.5, do not convert percent to fraction; for "47.3 ± 5.7"
+  use 47.3). Leave out a metric when the cell is "-" or the metric is not printed. A cell that holds two
+  numbers ("72.3/71.7", for example level 1 / level 2) is left out; mention it in `notes`. Only metrics of
+  this benchmark.
 - `tags` (secondary, graded leniently): `tta`, `ensemble`, `future_frames` (uses future frames or
   offline processing), `extra_data` (data beyond the benchmark's own training set, including pretraining on
   other datasets or nuImages), `privileged` (ground-truth or oracle inputs at test time) - each `true`,

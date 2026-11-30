@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2105.00636",
+  "board": "carla-longest6",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper (Rails) reports the online CARLA leaderboard (DS/RC/IS, Table S5.T1, a different benchmark) and NoCrash/CoRL17 success rates. The word Longest6 does not occur in the paper, so there are no results on CARLA Longest6."
+}

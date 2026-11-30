@@ -1,0 +1,143 @@
+{
+ "arxiv_id": "2206.08129",
+ "board": "carla-leaderboard",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T1",
+   "row": 2,
+   "method": "TCP-Ens (ours)",
+   "split": "test",
+   "values": {
+    "ds": 75.137,
+    "rc": 85.629,
+    "ip": 0.873
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": true,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "ensemble variant; public CARLA Leaderboard (May 2022); monocular camera"
+   }
+  },
+  {
+   "table": "S4.T1",
+   "row": 3,
+   "method": "TCP (ours)",
+   "split": "test",
+   "values": {
+    "ds": 69.714,
+    "rc": 82.962,
+    "ip": 0.851
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "public CARLA Leaderboard; monocular camera"
+   }
+  },
+  {
+   "table": "S4.T1",
+   "row": 4,
+   "method": "TCP-SB (ours)",
+   "split": "test",
+   "values": {
+    "ds": 68.695,
+    "rc": 82.957,
+    "ip": 0.833
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "TCP-SB variant (single-branch); public CARLA Leaderboard"
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 1,
+   "method": "TCP-Ens (ours)",
+   "split": "test",
+   "values": {
+    "ds": 75.137,
+    "rc": 85.629,
+    "ip": 0.873
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": true,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "supplementary detailed leaderboard table; IP column called Infraction Penalty"
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 2,
+   "method": "TCP (ours)",
+   "split": "test",
+   "values": {
+    "ds": 69.714,
+    "rc": 82.962,
+    "ip": 0.851
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "supplementary detailed leaderboard table"
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 3,
+   "method": "TCP-SB (ours)",
+   "split": "test",
+   "values": {
+    "ds": 68.695,
+    "rc": 82.957,
+    "ip": 0.833
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "supplementary detailed leaderboard table"
+   }
+  }
+ ],
+ "unsure": [
+  "Tables 3 and A3/A4 report Town05 Long-style local ablations (mean ± std); skipped as ablations"
+ ],
+ "notes": "Main results are on the official CARLA Leaderboard (hidden test routes). Supplementary Table 2 repeats the same rows with more infraction columns."
+}

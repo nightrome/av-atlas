@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2403.18469",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 8, "method": "PCAN (Ours)", "split": "other",
+     "values": {"miou": 37.0},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Unsupervised domain adaptation SynLiDAR -> SemanticKITTI, adversarial stage-one model; evaluated on SemanticKITTI sequence 08 (validation); no SemanticKITTI labels used in training"}},
+    {"table": "S3.T1", "row": 12, "method": "DGT-ST (Ours)", "split": "other",
+     "values": {"miou": 43.1},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Unsupervised domain adaptation SynLiDAR -> SemanticKITTI, full two-stage self-training pipeline; evaluated on SemanticKITTI sequence 08 (validation); no SemanticKITTI labels used in training"}}
+  ],
+  "unsure": ["Both results are synthetic-to-real UDA (trained on SynLiDAR, evaluated on SemanticKITTI val seq 08 with a 19-class mapping); labeled split other because the protocol differs from supervised SemanticKITTI, although the evaluation set is the validation sequence."],
+  "notes": "Table S4.T2 is SynLiDAR -> SemanticPOSS (another dataset); S4.T3, S4.T4, S4.T5 are ablations (the 43.1 final result of S4.T3 is also in S3.T1). PolarMix, LaserMix, CoSMix and the other rows are other papers' methods."
+}

@@ -1,0 +1,33 @@
+{
+  "arxiv_id": "2106.07545",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 6, "method": "Ours-PolarStream", "split": "other",
+     "values": {"pq": 68.8, "miou": 73.5},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "2 sectors column; nuScenes val with self-generated panoptic labels (Panoptic-PolarNet protocol)"}},
+    {"table": "S5.T1", "row": 6, "method": "Ours-PolarStream", "split": "other",
+     "values": {"pq": 69.6, "miou": 74.2},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "4 sectors column; nuScenes val with self-generated panoptic labels"}},
+    {"table": "S5.T1", "row": 6, "method": "Ours-PolarStream", "split": "other",
+     "values": {"pq": 68.8, "miou": 73.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "8 sectors column; nuScenes val with self-generated panoptic labels"}},
+    {"table": "S5.T1", "row": 6, "method": "Ours-PolarStream", "split": "other",
+     "values": {"pq": 69.2, "miou": 73.8},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "16 sectors column; nuScenes val with self-generated panoptic labels"}},
+    {"table": "S5.T1", "row": 6, "method": "Ours-PolarStream", "split": "other",
+     "values": {"pq": 68.3, "miou": 73.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "32 sectors column; nuScenes val with self-generated panoptic labels"}}
+  ],
+  "unsure": [
+    "Split: Table 1 is on nuScenes Val, but the text says nuScenes had no panoptic labels then and the authors generated them following Panoptic-PolarNet, so labelled 'other' (different protocol); could be counted as 'val'.",
+    "Table 1 row 5 'Polar Pillars' (1 sector PQ 68.7, mIoU 73.4) is the paper's own full-sweep polar backbone (Sec 3.2) used as a baseline; not labelled.",
+    "Table 2 row 4 Ours-PLS1-heavy prints semantic segmentation 77.7 under a column labelled 'mAP' (likely mIoU), not a panoptic metric as printed; not labelled."
+  ],
+  "notes": "Each sector count is a separate column of the same row, so one entry per column. Table 3 is an ablation repeating row 6."
+}

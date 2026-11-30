@@ -1,0 +1,24 @@
+{
+  "arxiv_id": "2503.16429",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T8.fig1", "row": 3, "method": "Sonata (lin.)", "split": "val",
+     "values": {"miou": 62.0},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "linear probing; self-supervised pretraining jointly on nuScenes, Waymo and SemanticKITTI (text); column 'Sem.KITTI Val'"}},
+    {"table": "S5.T8.fig1", "row": 4, "method": "Sonata (dec.)", "split": "val",
+     "values": {"miou": 68.4},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "decoder probing; pretraining jointly on nuScenes, Waymo and SemanticKITTI"}},
+    {"table": "S5.T8.fig1", "row": 6, "method": "Sonata (full)", "split": "val",
+     "values": {"miou": 72.6},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "full fine-tuning; pretraining jointly on nuScenes, Waymo and SemanticKITTI"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 8 (outdoor semantic segmentation) covers SemanticKITTI, validation set."
+}

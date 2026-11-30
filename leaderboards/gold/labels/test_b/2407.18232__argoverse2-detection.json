@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2407.18232",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 7, "method": "LION-RetNet", "split": "val",
+     "values": {"map": 40.7},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "RetNet", "resolution": null, "frames": null, "note": "linear RNN operator RetNet; LiDAR only"}},
+    {"table": "S4.T3", "row": 8, "method": "LION-RWKV", "split": "val",
+     "values": {"map": 41.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "RWKV", "resolution": null, "frames": null, "note": "linear RNN operator RWKV"}},
+    {"table": "S4.T3", "row": 9, "method": "LION-Mamba", "split": "val",
+     "values": {"map": 41.5},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Mamba", "resolution": null, "frames": null, "note": "linear RNN operator Mamba"}}
+  ],
+  "unsure": [],
+  "notes": "Argoverse 2 validation set (caption). No CDS printed. TTA/ensemble not mentioned for AV2; the nuScenes table caption says no TTA or ensembling, so set false."
+}

@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2503.12093",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3.3", "row": 10, "method": "SFMNet (ours)", "split": "val",
+     "values": {"nds": 71.3, "map": 66.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "SFMNet (sparse focal modulation, dense 2D backbone) with TransFusion head", "resolution": null, "frames": null,
+              "note": "nuScenes validation set, short range (text, Table 3 caption); the table is printed in the work file under the wrong caption of the Argoverse 2 table (S4.T3.1)"}}
+  ],
+  "unsure": [],
+  "notes": "Table S4.T3.1 is Argoverse 2 (long range), not nuScenes. Tables S4.T4-S4.T6 are Argoverse 2 ablations (mAP only, reduced training)."
+}

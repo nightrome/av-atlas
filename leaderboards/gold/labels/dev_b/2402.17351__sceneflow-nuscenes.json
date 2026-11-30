@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2402.17351",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 3 (S4.T3) reports nuScenes scene flow for Ours (row 6) and Ours+FNN (row 7), but only three-way EPE in metres (dynamic foreground / static foreground / static background) plus Acc-S/Acc-R, not the bucketed normalised EPE of this board; the split is not stated either. Dynamic Foreground EPE (0.1445 / 0.1850) is not the board's 'Dyn' metric."],
+  "notes": "The paper evaluates on nuScenes with its own protocol and three-way EPE; none of the board's bucketed normalised EPE metrics is printed."
+}

@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2507.12499",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 18, "method": "Ours (VAD & MiniCPM-V)", "split": "unknown",
+     "values": {"l2_1s": 0.30, "l2_2s": 0.48, "l2_3s": 0.67, "col_1s": 0.07, "col_2s": 0.10, "col_3s": 0.28},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "VAD + MiniCPM-V", "resolution": null, "frames": null,
+              "note": "VAD-style metrics; VLM used during training; split not stated (nuScenes open-loop, usually val)"}},
+    {"table": "S4.T1", "row": 19, "method": "Ours (UniAD &. MiniCPM-V) †", "split": "unknown",
+     "values": {"l2_1s": 0.40, "l2_2s": 0.71, "l2_3s": 1.14, "col_1s": 0.02, "col_2s": 0.12, "col_3s": 0.37},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "UniAD + MiniCPM-V", "resolution": null, "frames": null,
+              "note": "† = evaluated with UniAD metrics (caption)"}},
+    {"table": "S4.T1", "row": 20, "method": "Ours (VAD & Qwen-VL)", "split": "unknown",
+     "values": {"l2_1s": 0.35, "l2_2s": 0.53, "l2_3s": 0.71, "col_1s": 0.09, "col_2s": 0.12, "col_3s": 0.31},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "VAD + Qwen-VL", "resolution": null, "frames": null,
+              "note": "VAD-style metrics"}},
+    {"table": "S4.T1", "row": 21, "method": "Ours (UniAD & Qwen-VL) †", "split": "unknown",
+     "values": {"l2_1s": 0.39, "l2_2s": 0.75, "l2_3s": 1.09, "col_1s": 0.02, "col_2s": 0.14, "col_3s": 0.39},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "UniAD + Qwen-VL", "resolution": null, "frames": null,
+              "note": "† = evaluated with UniAD metrics (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Neither caption nor text names the nuScenes split. Table 2 and the ablations are on Bench2Drive, not nuScenes. Average columns are not board metrics."
+}

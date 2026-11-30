@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2306.10014",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 11, "method": "CaT", "split": "unknown",
+     "values": {"ds": 58.36, "rc": 78.79, "ip": 0.77},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Full CaT student (RGB camera only); mean over three runs (58.36 +- 2.24, 78.79 +- 1.50, 0.77 +- 0.02). Local Longest6 benchmark runs; no val/test split is named."}},
+    {"table": "S3.T1", "row": 18, "method": "+ Entity Attention", "split": "unknown",
+     "values": {"ds": 73.30, "rc": 87.44, "ip": 0.83},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": true,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "The paper's own proposed privileged teacher agent (final row of the BEV-agent build-up, 'Privileged Agents' block); mean +- std over three runs. Uses privileged BEV input, not sensors."}}
+  ],
+  "unsure": [
+    "S3.T1 rows 6-10 are CaT with components removed (w/o Alignment, Coaching, FD, SH); treated as ablations inside the main table and not labelled.",
+    "S3.T1 rows 16 and 17 ('+ History and Desired Path', '+ Agent Forecast') are intermediate steps of the privileged-agent build-up; treated as ablation steps, not labelled. Row 15 (Basic BEV Agent [13]) and the rule-based expert (row 14, from earlier work) belong to other papers.",
+    "Split of Longest6 results is not stated (offline benchmark of 36 routes); marked unknown."
+  ],
+  "notes": "Table S4.T2 is nuScenes open-loop, Sx4.T4 is Town02 and Town05 (another benchmark), the other tables are ablations."
+}

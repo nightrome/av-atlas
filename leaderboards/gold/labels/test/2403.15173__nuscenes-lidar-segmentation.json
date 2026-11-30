@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2403.15173",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "A4.T4", "row": 12, "method": "LSK3DNet", "split": "val",
+     "values": {"miou": 80.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Appendix table, nuScenes validation set; input type PV (points + voxels); fwIoU is not printed"}}
+  ],
+  "unsure": [],
+  "notes": "The paper's nuScenes result appears only in this appendix table (validation set). SemanticKITTI single/multi-scan tables, ScanNet, KITTI detection and the ablations are other benchmarks or ablations."
+}

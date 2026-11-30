@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2608.23405",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "Sx3.T3", "row": 9, "method": "MomADv2 ( Ours )", "split": "test",
+     "values": {"pdms": 89.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "NAVSIMv1 navtest split (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Tables 6 and 8 are ablations on NAVSIMv1 navtest (full model repeats 89.9). Tables 4 and 5 are NAVSIMv2 (EPDMS), a different benchmark."
+}

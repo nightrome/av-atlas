@@ -38,18 +38,30 @@ def load_analyses(name):
     return out
 
 
-def predict(analyses, cfg, policy, tiers=None):
-    """policy: one policy dict, or a list of dicts tried in order per table (the first one that accepts anything wins)."""
+_REFS = {}
+
+
+def refs_for(bench):
+    if bench["id"] not in _REFS:
+        _REFS[bench["id"]] = dc.reference_entries(bench, LB / "data" / "built")
+    return _REFS[bench["id"]]
+
+
+def predict(analyses, cfg, policy):
+    """policy: one policy dict, or a list of tiers. With tiers, a (row, split) accepted by any tier is
+    kept, the earlier tier winning."""
     preds = {}
     for key, a in analyses.items():
         tables = {t["id"]: t for t in gp.paper_tables(a["arxiv_id"])["tables"]}
+        bench = cfg[a["board"]]
         results = []
         for rec in a["analyses"]:
+            seen = {}
             for pol in (policy if isinstance(policy, list) else [policy]):
-                res, _ = dc.decide_table(rec, tables[rec["table"]], cfg[a["board"]], pol)
-                if res:
-                    results += res
-                    break
+                res, _ = dc.decide_table(rec, tables[rec["table"]], bench, pol, refs=refs_for(bench))
+                for r in res:
+                    seen.setdefault((r["row"], r["split"]), r)
+            results += list(seen.values())
         preds[key] = {"results": results}
     return preds
 

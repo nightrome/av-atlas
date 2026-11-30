@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2011.10033",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [],
+  "unsure": [
+    "Table 2 (HTML id S4.T2, 'Results ... on nuScenes validation set') row 'Ours' (row 4 counting the header as row 0) prints mIoU 76.1, split val. This table is missing from the work file (rotated-header table), so the validator rejects S4.T2; moved here instead of results."
+  ],
+  "notes": "The paper does report its own nuScenes LiDAR segmentation result (val, mIoU 76.1; text: no evaluation server, so val). The table was not extracted into the work file. Table 6 is 3D detection on nuScenes (other benchmark)."
+}

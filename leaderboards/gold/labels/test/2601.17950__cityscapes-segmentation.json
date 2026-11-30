@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2601.17950",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 12, "method": "UPLiFT", "split": "unknown",
+     "values": {"miou": 65.38},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "DINOv2-S/14", "resolution": null, "frames": null, "note": "linear probe on frozen DINOv2-S/14 features upsampled by UPLiFT (feature upsampler, not a full segmentation network); evaluation split of Cityscapes not stated; column group Cityscapes"}},
+    {"table": "S3.T1", "row": 13, "method": "UPLIFT FAST", "split": "unknown",
+     "values": {"miou": 65.36},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "DINOv2-S/14", "resolution": null, "frames": null, "note": "faster variant of UPLiFT (79.4 ms vs 41.6 ms); linear probe on frozen DINOv2-S/14 features; evaluation split not stated"}}
+  ],
+  "unsure": ["The Cityscapes numbers come from a linear-probe protocol on frozen upsampled DINOv2 features (not comparable to full-model Cityscapes results); the split (val/test) is never stated in the table or text."],
+  "notes": "Only S3.T1 is a main result table with Cityscapes. A1.T5 repeats the UPLiFT row for a backbone comparison (same value 65.38), skipped. Other tables have no Cityscapes column or are ablations. Acc column is not a benchmark metric."
+}

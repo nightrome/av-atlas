@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2305.10507",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 1, "method": "ReasonNet (Ours)", "split": "test",
+     "values": {"ds": 79.95, "rc": 89.89, "ip": 0.89},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Public CARLA leaderboard (organisers' server), accessed Nov 2022, rank 1; the IS column is the infraction score (ip)."}},
+    {"table": "A0.T5", "row": 1, "method": "ReasonNet (Ours)", "split": "test",
+     "values": {"ds": 79.95, "rc": 89.89, "ip": 0.89},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Same leaderboard result as S5.T1 with additional infraction columns (Driving Score, Route Completion, Infraction Score)."}}
+  ],
+  "unsure": [],
+  "notes": "Tables A0.T6 (Town05 Short/Long) and A0.T7 (42 routes) are other benchmarks; the ablation tables use Town05 Long and the DOS benchmark."
+}

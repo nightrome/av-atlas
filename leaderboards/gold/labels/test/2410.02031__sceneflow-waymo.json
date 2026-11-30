@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2410.02031",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["The paper does evaluate EulerFlow on the Waymo Open validation set (mean dynamic normalized EPE in Figure 6, per-class dynamic EPE in Figure 8), but only as bar charts; the HTML has no data table with Waymo numbers, so nothing can be labelled from a table"],
+  "notes": "The work file lists no candidate tables and the HTML contains no results table at all (only equations). Waymo Open results exist only in figures, so no row and no printed value can be labelled."
+}

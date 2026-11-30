@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2304.14365",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [],
+  "unsure": [
+    "Table 3 (HTML id S6.T3, '3D occupancy prediction performance on the Occ3D-nuScenes dataset') row 'CTF-Occ (Ours)' (row 6 counting the header as row 0) prints mIoU 28.53. Split not printed; val inferred from Sec. 6.1 (700 training / 150 validation scenes). The table is missing from the work file (rotated header), so the validator rejects S6.T3; moved here instead of results."
+  ],
+  "notes": "The paper does report its own Occ3D-nuScenes result (CTF-Occ, mIoU 28.53, probably val), but the work file has no candidate tables."
+}

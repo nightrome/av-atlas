@@ -1,0 +1,31 @@
+{
+  "arxiv_id": "2208.10976",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 8, "method": "QTrack (Ours)", "split": "val",
+     "values": {"amota": 0.511, "amotp": 1.090, "recall": 58.5, "mota": 0.465, "ids": 1144},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoVNet-99", "resolution": "640x1600", "frames": null,
+              "note": "Section 'Validation Split' of the table; VoVNet-99 initialized from DD3D (caption); recall printed as 58.5%"}},
+    {"table": "S3.T1", "row": 18, "method": "QTrack (Ours)", "split": "test",
+     "values": {"amota": 0.480, "amotp": 1.107, "recall": 56.9, "mota": 0.431, "ids": 1484},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoVNet-99", "resolution": "640x1600", "frames": null,
+              "note": "Section 'Test Split' of the table; VoVNet-99 initialized from DD3D (caption); recall printed as 56.9%"}},
+    {"table": "S3.T2", "row": 4, "method": "BEVDepth + Ours", "split": "val",
+     "values": {"amota": 0.347, "amotp": 1.347, "recall": 42.6, "mota": 0.309, "motp": 0.722, "ids": 944, "frag": 1106},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-50", "resolution": "256x704", "frames": null,
+              "note": "Quality-aware association applied on BEVDepth detections, compared with other post-processing trackers (caption); recall printed as 42.6%"}},
+    {"table": "S3.T2", "row": 8, "method": "BEVDepth + Ours", "split": "val",
+     "values": {"amota": 0.339, "amotp": 1.349, "recall": 42.8, "mota": 0.309, "motp": 0.691, "ids": 1100, "frag": 1187},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-101", "resolution": "256x704", "frames": null,
+              "note": "Quality-aware association applied on BEVDepth detections, compared with other post-processing trackers (caption); recall printed as 42.8%"}}
+  ],
+  "unsure": [
+    "S3.T2 compares the paper's tracker on top of BEVDepth with KF/CV/SimpleTrack on val; included as a comparison table, but it could also be read as a component study"
+  ],
+  "notes": "Recall is printed with a percent sign in the tables (58.5%); copied as 58.5 per the guidelines, although the board unit is a fraction. S4.T3, S4.T4, S4.T5 are ablations (values such as 34.7 AMOTA for the R50 model are repeated there)."
+}

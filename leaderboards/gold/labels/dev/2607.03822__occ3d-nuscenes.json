@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2607.03822",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 9, "method": "Ours", "split": "val",
+     "values": {"miou": 41.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-50", "resolution": "256 × 704", "frames": "single frame", "note": "upper block: single-frame setting, no temporal fusion; Occ3D-nuScenes validation set (caption)"}},
+    {"table": "S4.T2", "row": 13, "method": "Ours (+1f)", "split": "val",
+     "values": {"miou": 42.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-50", "resolution": "256 × 704", "frames": "1 historical frame", "note": "lower block: +1f means one historical frame is added (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Table 3 is Occ3D-Waymo. Table 4 (three sub-tables, ablations incl. uncalibrated-camera protocol) and Table D7 (inference speed, repeats 41.2 mIoU of Table 2) were not labelled."
+}

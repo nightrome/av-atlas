@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2604.01765",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 18, "method": "DriveDreamer-Policy (Ours)", "split": "test",
+     "values": {"pdms": 89.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Sensors column: 3 x C (cameras only). Caption: navtest of Navsim v1; best results bold."}}
+  ],
+  "unsure": [
+    "Table 4 (S4.T4) row 5 repeats the full model (PDMS 89.2) but it is an ablation on world learning and the same result is in Table 1, so it is not labelled."
+  ],
+  "notes": "Split is navtest (caption of Table 1), treated as test. Table 2 is NAVSIM v2 (EPDMS), another benchmark. Table 3 (world generation) is not a planning table."
+}

@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2410.02031",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Waymo Open validation results of EulerFlow are shown only as bar charts (Figures 6 and 8), with no numbers printed in a table"],
+  "notes": "The paper has no result table for Waymo scene flow; the HTML has no table captions at all. Results appear only in figures."
+}

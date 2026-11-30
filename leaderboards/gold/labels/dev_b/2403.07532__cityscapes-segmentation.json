@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2403.07532",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 1 left (S3.T1.tab1, not a candidate table) prints Cityscapes mIoU for the paper's own closed-world (CW, 71.1) and open-world (OW, 70.8) models; it only compares the two variants with each other, no other methods, and the split is not stated (presumably val). Looks like an internal comparison rather than a main result."],
+  "notes": "Candidate tables are SegmentMeIfYouCan anomaly scores and BDDAnomaly results; no Cityscapes semantic segmentation comparison."
+}

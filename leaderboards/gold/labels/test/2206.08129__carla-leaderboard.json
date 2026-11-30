@@ -1,0 +1,143 @@
+{
+ "arxiv_id": "2206.08129",
+ "board": "carla-leaderboard",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T1",
+   "row": 2,
+   "method": "TCP-Ens (ours)",
+   "split": "test",
+   "values": {
+    "ds": 75.137,
+    "rc": 85.629,
+    "ip": 0.873
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": true,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Public CARLA Leaderboard (accessed May 2022); 1 camera, no LiDAR. TCP-Ens is the ensemble of TCP and TCP-SB (text). ResNet-34 image encoder from the appendix network table."
+   }
+  },
+  {
+   "table": "S4.T1",
+   "row": 3,
+   "method": "TCP (ours)",
+   "split": "test",
+   "values": {
+    "ds": 69.714,
+    "rc": 82.962,
+    "ip": 0.851
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Public CARLA Leaderboard; monocular camera."
+   }
+  },
+  {
+   "table": "S4.T1",
+   "row": 4,
+   "method": "TCP-SB (ours)",
+   "split": "test",
+   "values": {
+    "ds": 68.695,
+    "rc": 82.957,
+    "ip": 0.833
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Public CARLA Leaderboard; TCP-SB replaces the shared encoder of TCP by two separate encoders (text)."
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 1,
+   "method": "TCP-Ens (ours)",
+   "split": "test",
+   "values": {
+    "ds": 75.137,
+    "rc": 85.629,
+    "ip": 0.873
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": true,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Supplement: detailed infraction statistics of the same public leaderboard run (accessed May 2022); column is called Infraction Penalty (= Infraction Score)."
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 2,
+   "method": "TCP (ours)",
+   "split": "test",
+   "values": {
+    "ds": 69.714,
+    "rc": 82.962,
+    "ip": 0.851
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Supplement duplicate of Table S4.T1 with more infraction columns."
+   }
+  },
+  {
+   "table": "as1_A3.T2",
+   "row": 3,
+   "method": "TCP-SB (ours)",
+   "split": "test",
+   "values": {
+    "ds": 68.695,
+    "rc": 82.957,
+    "ip": 0.833
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "ResNet-34",
+    "resolution": null,
+    "frames": null,
+    "note": "Supplement duplicate of Table S4.T1 with more infraction columns."
+   }
+  }
+ ],
+ "unsure": [
+  "Tables S4.T4.1, S4.T4.2, as1_A3.T3, as1_A3.T4 report TCP / TCP-SB / TCP-Ens with mean and std (e.g. TCP 57.01, TCP-Ens 59.09 DS) in an ablation protocol that is not the official leaderboard (local evaluation runs); treated as ablations and not labelled"
+ ],
+ "notes": "Other rows (LAV, Transfuser, Latent Transfuser, GRIAD, Transfuser+, WoR, MaRLn, NEAT) are other methods."
+}

@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2512.06010",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Appendix Table 4 (A3.T4) prints mIoU 51.80 for LipNet and 64.55 for AllNet on Cityscapes, but it is an expressivity comparison of constrained vs unconstrained blocks of the same architecture (ablation-like), with no split stated and no other methods"],
+  "notes": "Main tables report certified robustness (CRPA) and certification bounds, not mIoU. The only mIoU table is the appendix expressivity comparison mentioned in unsure."
+}

@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2605.22997",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 19, "method": "MPA3D (Ours) 4f", "split": "val",
+     "values": {"maph": 80.1, "map": 81.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "4f",
+              "note": "Overall L2 values used (L1: AP 86.4, APH 84.9); uses reconstructed mapping priors"}},
+    {"table": "S4.T2", "row": 7, "method": "MPA3D (Ours)", "split": "val",
+     "values": {"maph": 80.1, "map": 81.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Validation row group; L2 values used (L1: AP 86.4, APH 84.9)"}},
+    {"table": "S4.T2", "row": 12, "method": "MPA3D (Ours)", "split": "test",
+     "values": {"maph": 81.6, "map": 83.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Testing row group; L2 values used (L1: AP 87.2, APH 85.9)"}},
+    {"table": "S4.T3", "row": 16, "method": "MPA3D (Ours)", "split": "test",
+     "values": {"maph": 81.6, "map": 83.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "4",
+              "note": "WOD test leaderboard; L2 values used (L1: AP 87.2, APH 85.9)"}}
+  ],
+  "unsure": ["Board does not say L1 or L2; I used the overall L2 columns (standard WOD ranking). Whether the mapping priors are built from aggregated data that includes future frames of the same log is not clear from the text, so future_frames is null."],
+  "notes": "Tables 4 and 5 are ablations on a subset of the validation split; skipped."
+}

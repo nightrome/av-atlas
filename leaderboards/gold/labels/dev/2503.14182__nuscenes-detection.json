@@ -1,0 +1,96 @@
+{
+ "arxiv_id": "2503.14182",
+ "board": "nuscenes-detection",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S3.T4.1",
+   "row": 3,
+   "method": "BridgeAD-S (Ours)",
+   "split": "val",
+   "values": {
+    "map": 0.423,
+    "nds": 0.534
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R50",
+    "resolution": "256x704",
+    "frames": null,
+    "note": "Camera-based end-to-end model, default variant; split inferred: the perception comparison does not name the split, the open-loop planning table of the same models says nuScenes validation dataset"
+   }
+  },
+  {
+   "table": "S3.T4.1",
+   "row": 6,
+   "method": "BridgeAD-B (Ours)",
+   "split": "val",
+   "values": {
+    "map": 0.507,
+    "nds": 0.594
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": true,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": "512x1408",
+    "frames": null,
+    "note": "Camera-based end-to-end model, larger variant; ResNet101 uses weights pre-trained on nuImages (appendix 7.2); split inferred as for BridgeAD-S"
+   }
+  },
+  {
+   "table": "S3.T4.1",
+   "row": 3,
+   "method": "BridgeAD-S (Ours)",
+   "split": "val",
+   "values": {
+    "map": 0.423,
+    "nds": 0.534
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R50",
+    "resolution": "256x704",
+    "frames": null,
+    "note": "Same table as S3.T4.1 (duplicate extraction of Table 4(a), 3D detection results)"
+   }
+  },
+  {
+   "table": "S3.T4.1",
+   "row": 6,
+   "method": "BridgeAD-B (Ours)",
+   "split": "val",
+   "values": {
+    "map": 0.507,
+    "nds": 0.594
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": true,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": "512x1408",
+    "frames": null,
+    "note": "Same table as S3.T4.1 (duplicate extraction of Table 4(a), 3D detection results)"
+   }
+  }
+ ],
+ "unsure": [
+  "The split of Table 4(a) is not stated; val inferred from Table 1 (open-loop planning on the nuScenes validation dataset) and from the compared numbers (UniAD 0.380 / 0.498 are val numbers).",
+  "S3.T4.1 and S3.T4.st1 are the same table printed twice in the work file; both labeled so that either id matches."
+ ],
+ "notes": "Table 6 (S4.T6, ablation: mAP 0.423, NDS 0.534 for the full model) is an ablation whose result is printed in Table 4. Tracking, planning, mapping and Bench2Drive tables are other tasks."
+}

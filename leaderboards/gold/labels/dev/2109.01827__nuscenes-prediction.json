@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2109.01827",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2.2", "row": 11, "method": "GOHOME (r=2.6m)", "split": "test",
+     "values": {"minade5": 1.42, "mr5": 57, "minade10": 1.15, "mr10": 47, "minfde1": 6.99},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Heatmap sampling radius r = 2.6 m (chosen to optimise minADE5). Table is captioned 'NuScenes Leaderboard' (printed as TABLE II); text: results on the online nuScenes leaderboard. MR printed in percent (57, 47)."}},
+    {"table": "S3.T2.2", "row": 12, "method": "GOHOME (r=1.8m)", "split": "test",
+     "values": {"minade5": 1.59, "mr5": 46, "minade10": 1.15, "mr10": 34, "minfde1": 7.01},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Heatmap sampling radius r = 1.8 m (better MissRate). MR printed in percent (46, 34)."}}
+  ],
+  "unsure": [],
+  "notes": "Table S3.T2.1 (Argoverse leaderboard) and the Interaction tables are other benchmarks. The nuScenes table is S3.T2.2 in the work file; both tables carry the same printed label (TABLE I / Argoverse Leaderboard) in the extraction, but S3.T2.2 is the nuScenes one (columns K=5, K=10, k=1 and nuScenes baselines such as CoverNet; the HTML caption reads 'TABLE II: NuScenes Leaderboard'). The 'Best ensemble' / HO+GO rows exist only for Argoverse."
+}

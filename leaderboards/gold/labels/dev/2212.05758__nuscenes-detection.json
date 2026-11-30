@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2212.05758",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "Sx3.T2", "row": 9, "method": "BEV-MAE (Ours)", "split": "test",
+     "values": {"nds": 71.7, "map": 67.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "TransFusion-L", "resolution": null, "frames": null,
+              "note": "Self-supervised pre-training of the 3D encoder of TransFusion-L; split 'nuScenes test split' (caption); pre-training data for this row not stated"}},
+    {"table": "Sx3.T2", "row": 10, "method": "BEV-MAE † (Ours)", "split": "test",
+     "values": {"nds": 73.6, "map": 69.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "TransFusion-L", "resolution": null, "frames": null,
+              "note": "† = modified model structure (more channels and layers in the 3D encoder, text); pre-training data for this row not stated"}}
+  ],
+  "unsure": [
+    "Sx4.T4 (transfer learning) shows nuScenes mAP/NDS of 49.7/58.9 for nuScenes pre-training in a reduced protocol; looks like an ablation, skipped"
+  ],
+  "notes": "Values are printed as percentages (71.7) and copied as printed. Sx3.T1 and Sx3.T3 are Waymo tables."
+}

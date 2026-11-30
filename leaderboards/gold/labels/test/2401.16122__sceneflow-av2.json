@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2401.16122",
+  "board": "sceneflow-av2",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "S4.T1 row 12 (DeFlow (Ours), Argoverse 2 sensor test set, online leaderboard) is an own result on the Argoverse 2 scene flow task, but it prints only EPE 3-Way/FD/BS/FS and Dynamic IoU/AccRelax/AccStrict, none of which is a metric of this benchmark (Dyn, Dyn 35-70, Static, Car, Other veh., Pedestrian, Wheeled VRU). It would be a result with empty values."
+  ],
+  "notes": "The paper evaluates on Argoverse 2 scene flow with the older three-way EPE metrics; the bucket-normalised class metrics of this benchmark are not printed anywhere (S4.T2, S4.T3, S5.T4 are ablations on EPE only)."
+}

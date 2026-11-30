@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2205.13542",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper reports nuScenes detection, BEV map segmentation and Waymo detection; tracking is only mentioned as a possible extension. No AMOTA or other tracking metric anywhere."
+}

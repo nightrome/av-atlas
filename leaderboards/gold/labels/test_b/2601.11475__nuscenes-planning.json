@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2601.11475",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.SS1.SSS0.Px3.tab1.1", "row": 8, "method": "GeRo (Qwen2.5) †", "split": "val",
+     "values": {"l2_1s": 0.24, "l2_2s": 0.41, "l2_3s": 0.70, "col_1s": 0.11, "col_2s": 0.22, "col_3s": 0.42},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Qwen2.5", "resolution": null, "frames": null,
+              "note": "† zero-shot: trained on Bench2Drive, evaluated on nuScenes; PARA-Drive/TOKEN setting, no ego status"}},
+    {"table": "S5.SS1.SSS0.Px3.tab1.1", "row": 9, "method": "GeRo (Qwen2.5)", "split": "val",
+     "values": {"l2_1s": 0.16, "l2_2s": 0.27, "l2_3s": 0.50, "col_1s": 0.06, "col_2s": 0.10, "col_3s": 0.26},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Qwen2.5", "resolution": null, "frames": null,
+              "note": "VLM base (Qwen2.5-VL) pretrained on external data; PARA-Drive/TOKEN setting, no ego status"}},
+    {"table": "S5.SS1.SSS0.Px3.tab1.1", "row": 10, "method": "GeRo (ORION) †", "split": "val",
+     "values": {"l2_1s": 0.16, "l2_2s": 0.32, "l2_3s": 0.61, "col_1s": 0.08, "col_2s": 0.16, "col_3s": 0.39},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ORION", "resolution": null, "frames": null,
+              "note": "† zero-shot: trained on Bench2Drive, evaluated on nuScenes"}},
+    {"table": "S5.SS1.SSS0.Px3.tab1.1", "row": 11, "method": "GeRo (ORION)", "split": "val",
+     "values": {"l2_1s": 0.12, "l2_2s": 0.24, "l2_3s": 0.46, "col_1s": 0.05, "col_2s": 0.09, "col_3s": 0.22},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ORION", "resolution": null, "frames": null,
+              "note": "VLM-based planner; PARA-Drive/TOKEN setting, no ego status"}}
+  ],
+  "unsure": [
+    "extra_data set true because GeRo builds on pretrained VLMs (Qwen2.5-VL / ORION); not stated as nuScenes-only training",
+    "Table 9 (training ablation on nuScenes val) final row 0.31/0.14 equals row 9 averages; skipped as ablation"
+  ],
+  "notes": "Only Table 4 (left part) reports nuScenes open-loop planning, on the validation set. The right part (NC/EP/PDMS) is NAVSIM-style metrics, not this benchmark. Avg columns are not benchmark metrics."
+}

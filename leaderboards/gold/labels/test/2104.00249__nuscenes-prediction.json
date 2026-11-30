@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2104.00249",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 6, "method": "Ours", "split": "val",
+     "values": {"minade5": 1.53, "minade10": 1.12, "minfde1": 8.12},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: nuScenes validation set. Columns ADE5/ADE10/FDE1 mapped to minADE5/minADE10/minFDE1 (FDE1 = one prediction). ADE1, FDE5, FDE10, ADE15, FDE15 are not benchmark metrics."}}
+  ],
+  "unsure": [
+    "Table A3.T7 (appendix, nuScenes val) compares LaPred_SL / LaPred_ML / LaPred_M, three ways to aggregate nearby agents; looks like an ablation, so not labelled. LaPred_SL has ADE5 1.53 / FDE5 3.37 like 'Ours' in Table 2, but ADE10 is 1.21 there against 1.12 in Table 2"
+  ],
+  "notes": "Table S4.T3 is Argoverse (another dataset). Table S4.T1 (ablation) is not in the candidates and is an ablation."
+}

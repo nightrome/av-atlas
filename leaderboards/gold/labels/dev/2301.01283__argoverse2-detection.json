@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2301.01283",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T5", "row": 3, "method": "CMT", "split": "val",
+     "values": {"map": 0.361, "cds": 0.278},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Multi-modal (LiDAR+camera) CMT; table is 'CDS/AP comparison on Argoverse2 val set'; the AP column is mAP per the text; not among the candidate tables of the work file, read from the paper HTML"}}
+  ],
+  "unsure": [],
+  "notes": "The only Argoverse 2 result is S4.T5 (opened in the HTML because the work file listed only nuScenes tables). Rows 1-2 are VoxelNeXt and FSF (other methods). All other candidate tables (S3.T1, S3.T2, S4.T6.*) are nuScenes."
+}

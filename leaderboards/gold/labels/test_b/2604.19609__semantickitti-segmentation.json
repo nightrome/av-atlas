@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2604.19609",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T2", "row": 9, "method": "Volt-S", "split": "val",
+     "values": {"miou": 70.5},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Volt-S", "resolution": null, "frames": null,
+              "note": "single-dataset training; distillation from a convolutional teacher (abstract)"}},
+    {"table": "S5.T2", "row": 12, "method": "Volt-S", "split": "val",
+     "values": {"miou": 72.2},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-S", "resolution": null, "frames": null,
+              "note": "jointly trained on multiple datasets"}},
+    {"table": "S5.T2", "row": 13, "method": "Volt-B", "split": "val",
+     "values": {"miou": 72.5},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-B", "resolution": null, "frames": null,
+              "note": "jointly trained on multiple datasets"}},
+    {"table": "S5.T2", "row": 13, "method": "Volt-B", "split": "test",
+     "values": {"miou": 75.2},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-B", "resolution": null, "frames": null,
+              "note": "jointly trained on multiple datasets; Sem.KITTI Test column"}}
+  ],
+  "unsure": [],
+  "notes": "Tables 4 (right) and 5 are ablations on Sem.KITTI whose default row repeats Table 2 Volt-S val 70.5; skipped."
+}

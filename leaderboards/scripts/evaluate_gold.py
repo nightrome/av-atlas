@@ -40,37 +40,62 @@ def values_of(results):
     return out
 
 
-def evaluate(preds, gold):
-    tp = fp = fn = 0
+def split_class(split):
+    return split if split in ("val", "test") else "nv"
+
+
+def match_row(where, gwhere):
+    return bool(set(where) & set(gwhere)) or bool({w[2] for w in where} & {w[2] for w in gwhere})
+
+
+def evaluate(preds, gold, mode="leaderboard"):
+    """mode "leaderboard": what matters for a published val/test leaderboard.
+         gold  = gold values whose split is val or test;
+         preds = predicted values whose split is val or test; a prediction with split unknown or other
+                 abstains (it is not published as a val/test number, so it is never a false positive).
+       A predicted val/test value that is not in the gold set is a false positive, including a number the
+       gold set holds under a non-standard protocol (split other/unknown) and a number under the other
+       split. A gold value no prediction covers (also when the prediction abstained on the split) is a
+       false negative.
+       mode "strict": the split must match exactly, unknown and other included."""
+    tp = fp = fn = abstained = 0
     errors, misses = [], []
     for key, g in gold.items():
-        gv = values_of(g.get("results", []))
-        pv = values_of(preds.get(key, {}).get("results", []))
+        gres = g.get("results", [])
+        pres = preds.get(key, {}).get("results", [])
+        if mode == "leaderboard":
+            gv = values_of([r for r in gres if split_class(r["split"]) != "nv"])
+            gnv = values_of([r for r in gres if split_class(r["split"]) == "nv"])
+            pv = values_of([r for r in pres if split_class(r["split"]) != "nv"])
+            abstained += sum(len(r.get("values") or {}) for r in pres if split_class(r["split"]) == "nv")
+            pnv = values_of([r for r in pres if split_class(r["split"]) == "nv"])
+        else:
+            gv, gnv, pv, pnv = values_of(gres), {}, values_of(pres), {}
         used = set()
         for k, where in pv.items():
-            hit = None
-            for gk, gwhere in gv.items():
-                if gk == k and (set(where) & set(gwhere) or {w[2] for w in where} & {w[2] for w in gwhere}):
-                    hit = gk
-                    break
+            hit = next((gk for gk, gw in gv.items() if gk == k and match_row(where, gw)), None)
             if hit:
                 tp += 1
                 used.add(hit)
-            else:
-                fp += 1
-                kind = "value_not_in_gold"
-                if any(gk[1:] == k[1:] for gk in gv):
-                    kind = "wrong_split_or_row"
-                elif any(gk[:2] == k[:2] for gk in gv):
-                    kind = "wrong_value"
-                errors.append({"pair": key, "kind": kind, "pred": k, "where": where[0]})
-        for gk, gwhere in gv.items():
+                continue
+            fp += 1
+            kind = "value_not_in_gold"
+            if any(gk[1:] == k[1:] for gk in gv):
+                kind = "wrong_split_or_row"
+            elif any(gk[1:] == k[1:] for gk in gnv):
+                kind = "nonstandard_protocol_as_standard"
+            elif any(gk[1:2] == k[1:2] for gk in gv):
+                kind = "wrong_value"
+            errors.append({"pair": key, "kind": kind, "pred": k, "where": where[0]})
+        for gk, gw in gv.items():
             if gk not in used:
                 fn += 1
-                misses.append({"pair": key, "gold": gk, "where": gwhere[0]})
+                why = "abstained_on_split" if any(pk[1:] == gk[1:] for pk in pnv) else "not_found"
+                misses.append({"pair": key, "gold": gk, "where": gw[0], "why": why})
     prec = tp / (tp + fp) if tp + fp else None
     rec = tp / (tp + fn) if tp + fn else None
-    return {"tp": tp, "fp": fp, "fn": fn, "precision": prec, "recall": rec, "errors": errors, "misses": misses}
+    return {"tp": tp, "fp": fp, "fn": fn, "abstained": abstained, "precision": prec, "recall": rec,
+            "errors": errors, "misses": misses}
 
 
 def wilson(k, n, z=1.96):

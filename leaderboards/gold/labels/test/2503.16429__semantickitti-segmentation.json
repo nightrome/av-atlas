@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2503.16429",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T8.fig1", "row": 3, "method": "∙ Sonata (lin.)", "split": "val",
+     "values": {"miou": 62.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "linear probing on frozen self-supervised Sonata features pre-trained on 140k point clouds from other (mostly indoor) datasets; column group 'Sem.KITTI Val'"}},
+    {"table": "S5.T8.fig1", "row": 4, "method": "∙ Sonata (dec.)", "split": "val",
+     "values": {"miou": 68.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "decoder probing on frozen Sonata encoder, pre-trained on 140k point clouds from other datasets; column group 'Sem.KITTI Val'"}},
+    {"table": "S5.T8.fig1", "row": 6, "method": "∙ Sonata (full)", "split": "val",
+     "values": {"miou": 72.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "full fine-tuning of the Sonata-pre-trained model; column group 'Sem.KITTI Val'"}}
+  ],
+  "unsure": ["Rows lin./dec. are probing protocols (frozen encoder) of the paper's own method; included as variants, they could be seen as non-standard protocols."],
+  "notes": "Only S5.T8.fig1 (outdoor semantic segmentation, Sem.KITTI Val) reports SemanticKITTI. All other tables are indoor datasets (ScanNet, S3DIS, ...) or AEO. Values are printed as percent (62.0 etc.). PTv3 and PPT rows are other papers' methods."
+}

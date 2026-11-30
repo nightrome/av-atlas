@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2402.17351",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "S4.T3 (nuScenes) gives ICP-Flow (rows 6 'Ours' and 7 'Ours+FNN') as EPE (m), Acc-S and Acc-R on dynamic foreground, static foreground and static background on the nuScenes subset of an earlier paper (10,921/2,973/2,973 samples; split of the table not stated in the caption); these are not the board's metrics (Dyn, Dyn 35-70, Static, Car, Other veh., Pedestrian, Wheeled VRU, scores), so no values are mapped"
+  ],
+  "notes": "The paper evaluates scene flow on nuScenes, but with raw EPE / Acc-S / Acc-R by dynamic foreground, static foreground and static background (no bucketed normalized EPE, no per-class results). None of the board's metrics is printed, so reports_benchmark is false; if the project wants such rows kept with empty values, they would be S4.T3 rows 6 and 7."
+}

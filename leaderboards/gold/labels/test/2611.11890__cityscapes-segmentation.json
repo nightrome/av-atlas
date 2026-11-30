@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2611.11890",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table A8 (A4.T8) prints linear-probing mIoU on Cityscapes for the paper's DINOv2 variant with both losses: 55.30 (ViT-B) and 64.82 (ViT-L), against the original DINOv2 54.63 and 64.25. Not labelled: frozen-backbone linear probe in an appendix, split not stated, no comparison with segmentation methods."
+  ],
+  "notes": "The paper is about attention head specialization in self-supervised ViTs and evaluates zero-shot segmentation on ImageNet-Segmentation and PASCAL VOC. Cityscapes appears only in the appendix linear-probing table (D.7)."
+}

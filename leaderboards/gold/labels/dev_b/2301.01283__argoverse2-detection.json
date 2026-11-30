@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2301.01283",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T5", "row": 3, "method": "CMT", "split": "val",
+     "values": {"map": 0.361, "cds": 0.278},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "Table 5 'CDS/AP comparison on Argoverse2 val set'; not among the candidate tables, row numbers counted from the HTML (header row 0). Column is labelled AP."}}
+  ],
+  "unsure": [],
+  "notes": "Tables 1-4 and 6 are nuScenes; only Table 5 is Argoverse 2."
+}

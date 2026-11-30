@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2503.22328",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "VoteFlow evaluates on Argoverse 2 (test, Table 1) and Waymo Open (val, Table 2) only; nuScenes appears only in the reference list."
+}

@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2605.28587",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 9, "method": "DeGO (ours)", "split": "val",
+     "values": {"miou": 18.05},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Weakly supervised setting; mIoU over 15 classes (others and other flat excluded as in the paper). Distills from the VGGT foundation model. Split taken from the text (700 train scenes, 150 validation scenes); the caption does not name it."}}
+  ],
+  "unsure": [
+    "Table 9 (S10.T9) reports RayIoU for DeGO, which is not a metric of this benchmark's list (only mIoU).",
+    "extra_data is null: the method distills from the VGGT foundation model (pretrained elsewhere)."
+  ],
+  "notes": "Only Table 1 compares DeGO with other methods. Tables 2 to 8 are ablations; the 18.05 mIoU in the ablations repeats Table 1."
+}

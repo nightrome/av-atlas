@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2403.01818",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 17, "method": "AllSpark (Ours)", "split": "other",
+     "values": {"miou": 78.33},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Semi-supervised protocol, column 1/16 (186 labeled images); evaluated on Cityscapes val (text); sliding window evaluation and OHEM used"}},
+    {"table": "S4.T2", "row": 17, "method": "AllSpark (Ours)", "split": "other",
+     "values": {"miou": 79.24},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Semi-supervised protocol, column 1/8 (372 labeled images); evaluated on Cityscapes val (text)"}},
+    {"table": "S4.T2", "row": 17, "method": "AllSpark (Ours)", "split": "other",
+     "values": {"miou": 80.56},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Semi-supervised protocol, column 1/4 (744 labeled images); evaluated on Cityscapes val (text)"}},
+    {"table": "S4.T2", "row": 17, "method": "AllSpark (Ours)", "split": "other",
+     "values": {"miou": 81.39},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Semi-supervised protocol, column 1/2 (1488 labeled images); evaluated on Cityscapes val (text)"}}
+  ],
+  "unsure": ["Table S4.T2 is a semi-supervised protocol (only a fraction of the training labels, remaining images unlabeled), not the standard fully supervised Cityscapes benchmark; labeled as split other, one entry per label fraction. If protocol-changed results should not count, this paper has no result for the benchmark."],
+  "notes": "One row, four label fractions in one table: the four entries share table, row and split and differ only in the miou value (see tags.note)."
+}

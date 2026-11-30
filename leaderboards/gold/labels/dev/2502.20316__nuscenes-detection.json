@@ -1,0 +1,15 @@
+{
+  "arxiv_id": "2502.20316",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 6, "method": "+NOMAE (ours)", "split": "other",
+     "values": {"nds": 60.9, "map": 54.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "UVTR-L", "resolution": null, "frames": "10 sweeps",
+              "note": "Fine-tuned with only 20% of the labeled frames, no CBGS and no copy-paste (caption); evaluated on nuScenes validation set (text); no TTA or ensembling (text); SSL pretraining on nuScenes LiDAR"}}
+  ],
+  "unsure": ["Table S4.T2 is a reduced-label protocol (20% of annotated frames); labeled as split other since it is not the standard full-data validation result.",
+             "Appendix Table 17 (S11.T17, listed by caption only) gives full-data NDS/mAP on the nuScenes val set for UVTR+PTv3 and UVTR+SparseEncoder with NOMAE, but NDS and mAP share one cell ('71.2/67.0'), so no values are left in; compared with training from scratch, ablation-like."],
+  "notes": "NDS and mAP are printed as percent numbers (60.9, 54.4), copied as printed. The other tables of the paper (S4.T1, S4.T3-T6, S6.T9, S8.T14) are semantic segmentation."
+}

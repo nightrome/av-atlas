@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2604.03581",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 12, "method": "HAD", "split": "unknown",
+     "values": {"pdms": 90.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Input C+L (camera and LiDAR). Split not stated for Table 1 (caption only says Results on NAVSIM v1)."}},
+    {"table": "S4.T1", "row": 13, "method": "HAD-L", "split": "unknown",
+     "values": {"pdms": 89.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Input C (camera only). Split not stated for Table 1."}}
+  ],
+  "unsure": [],
+  "notes": "Neither the caption, the table nor the text names the NAVSIM v1 evaluation split (navtest is not mentioned), so split is unknown. Table 2 is NAVSIM v2 (EPDMS), Table 3 is HUGSIM, Tables 6, 7 and 10 are ablations or efficiency tables."
+}

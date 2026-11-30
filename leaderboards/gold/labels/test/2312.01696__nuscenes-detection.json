@@ -1,0 +1,36 @@
+{
+  "arxiv_id": "2312.01696",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 8, "method": "BEVNeXt", "split": "val",
+     "values": {"nds": 0.548, "map": 0.437, "mate": 0.550, "mase": 0.265, "maoe": 0.427, "mave": 0.260, "maae": 0.208},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet50", "resolution": "256 × 704", "frames": "8 history + current (Sec. 4.1)",
+              "note": "default configuration"}},
+    {"table": "S4.T1", "row": 11, "method": "BEVNeXt*", "split": "val",
+     "values": {"nds": 0.560, "map": 0.456, "mate": 0.530, "mase": 0.264, "maoe": 0.424, "mave": 0.252, "maae": 0.206},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet50", "resolution": "256 × 704", "frames": "8 history + current (Sec. 4.1)",
+              "note": "* = the backbone benefits from perspective pretraining"}},
+    {"table": "S4.T1", "row": 18, "method": "BEVNeXt*", "split": "val",
+     "values": {"nds": 0.597, "map": 0.500, "mate": 0.487, "mase": 0.260, "maoe": 0.343, "mave": 0.245, "maae": 0.197},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet101", "resolution": "512 × 1408", "frames": null,
+              "note": "* = the backbone benefits from perspective pretraining"}},
+    {"table": "S4.T1", "row": 20, "method": "BEVNeXt", "split": "val",
+     "values": {"nds": 0.622, "map": 0.535, "mate": 0.467, "mase": 0.260, "maoe": 0.309, "mave": 0.227, "maae": 0.195},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ViT-Adapter-L", "resolution": "320 × 800", "frames": null,
+              "note": "ViT-Adapter-L pretrained on DINOv2 (caption)"}},
+    {"table": "S4.T2", "row": 10, "method": "BEVNeXt", "split": "test",
+     "values": {"nds": 0.642, "map": 0.557, "mate": 0.409, "mase": 0.241, "maoe": 0.352, "mave": 0.233, "maae": 0.129},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": "640 × 1600", "frames": null,
+              "note": "V2-99 initialised from a DD3D backbone (caption); caption says the listed methods use no future frames"}}
+  ],
+  "unsure": [
+    "extra_data for the '*' rows is null: 'perspective pretraining' is not explained in the table; it may use nuScenes or nuImages data."
+  ],
+  "notes": "S4.T3 is tracking (other benchmark). S4.T4 to S4.T8 are ablations or runtime analysis and are skipped. Frames: Sec. 4.1 says the past 8 frames are used in addition to the current frame when historical information is incorporated; only set for the default ResNet50 row."
+}
