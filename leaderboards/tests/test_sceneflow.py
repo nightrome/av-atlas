@@ -47,5 +47,18 @@ class SceneFlowTests(unittest.TestCase):
         self.assertEqual(e["modality"], ["lidar"])
 
 
+class PaperFlagTests(unittest.TestCase):
+    def test_metric_in_other_unit_is_not_read_from_papers(self):
+        import extract_paper_results as ex
+        bench = {"primary_metric": "dyn", "metrics": [
+            {"id": "dyn", "label": "Dyn", "direction": "lower"},
+            {"id": "epe3", "label": "3-way EPE", "direction": "lower", "paper": False}]}
+        result = {"table_text": "Demo 0.12 3.4", "tables": [{"kind": "comparison", "split": "val", "table_id": "Table 1",
+                  "rows": [{"method": "Demo", "is_ours": True, "values": {"dyn": 0.12, "epe3": 3.4}}]}]}
+        rows = ex.to_entries(bench, {"title": "Demo", "arxiv_url": "https://arxiv.org/abs/2401.16122"}, result)
+        self.assertEqual(rows[0]["values"], {"dyn": 0.12})
+        self.assertNotIn("epe3", ex.metric_names(bench))
+
+
 if __name__ == "__main__":
     unittest.main()

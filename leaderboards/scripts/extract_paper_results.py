@@ -152,7 +152,7 @@ def candidates(bench, pdf_dir, since, limit):
 
 
 def metric_names(bench):
-    return ", ".join(f'{m["id"]} ({m["label"]}, {m["direction"]} is better)' for m in bench["metrics"])
+    return ", ".join(f'{m["id"]} ({m["label"]}, {m["direction"]} is better)' for m in bench["metrics"] if m.get("paper", True))
 
 
 def ask_model(prompt):
@@ -183,7 +183,7 @@ def read_paper(bench, paper, path):
     if text.lower().count(ds) < 3 or not metric_hit:
         result = {"skipped": "dataset or metric not in text", "tables": []}
     else:
-        tables = extract_tables(doc, [bench["dataset"]] + [m["label"] for m in bench["metrics"][:3]])
+        tables = extract_tables(doc, bench.get("table_match") or ([bench["dataset"]] + [m["label"] for m in bench["metrics"][:3]]))
         setup = [s[:300] for s in re.split(r"(?<=[.!?]) ", text) if SETUP_KW.search(s) and ds in s.lower()][:20]
         body = "\n\n".join(f"[page {t['page']}] {t['caption']}\n{t['table']}\nNOTES: {t['notes']}" for t in tables)[:MAX_PROMPT_CHARS]
         if not tables:
@@ -205,7 +205,7 @@ def printed(value, blob):
 
 
 def to_entries(bench, paper, result):
-    metric_ids = {m["id"] for m in bench["metrics"]}
+    metric_ids = {m["id"] for m in bench["metrics"] if m.get("paper", True)}   # "paper": false = papers print it in another unit
     blob = result.get("table_text", "")
     arxiv = None
     m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", paper.get("arxiv_url") or "")

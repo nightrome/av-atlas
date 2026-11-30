@@ -30,10 +30,14 @@ BUILT = ex.LB / "data" / "built"
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
 
 
-def targets(bench_id, top):
-    """One record per distinct paper behind the top entries: arxiv id, title, year, entry names."""
+def targets(bench_id, top, extra=()):
+    """One record per distinct paper behind the top entries: arxiv id, title, year, entry names.
+    `extra` is a list of {"arxiv_id", "title"} for papers that belong to the board but whose
+    methods are not (or no longer) on its official leaderboard."""
     built = json.loads((BUILT / f"{bench_id}.json").read_text(encoding="utf-8"))
     per_split, seen = {}, {}
+    for x in extra:
+        seen[x["arxiv_id"]] = {"arxiv_id": x["arxiv_id"], "names": [x["title"]], "title": x["title"]}
     for e in built["entries"]:
         per_split[e["split"]] = per_split.get(e["split"], 0) + 1
         if per_split[e["split"]] > top:
@@ -99,7 +103,7 @@ def main():
     if not dest.exists():
         raise SystemExit(f"{dest} is not reachable")
     deadline = time.time() + args.max_minutes * 60 if args.max_minutes else 0
-    todo = targets(args.benchmark, args.top)
+    todo = targets(args.benchmark, args.top, bench.get("extra_papers", []))
     have = known_pdfs()
     print(f"{len(todo)} papers behind the top {args.top} entries; {sum(t['arxiv_id'] in have for t in todo)} already downloaded", flush=True)
 

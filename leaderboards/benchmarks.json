@@ -197,7 +197,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
+          "paper": false
         },
         {
           "id": "fg_dyn",
@@ -206,7 +207,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "fg_stat",
@@ -215,7 +217,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "bg_stat",
@@ -224,7 +227,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "car",
@@ -319,7 +323,86 @@
             ]
           }
         }
-      }
+      },
+      "extra_papers": [
+        {
+          "arxiv_id": "2403.04739",
+          "title": "I Can't Believe It's Not Scene Flow!"
+        },
+        {
+          "arxiv_id": "2305.10424",
+          "title": "ZeroFlow: Scalable Scene Flow via Distillation"
+        },
+        {
+          "arxiv_id": "2304.09121",
+          "title": "Fast Neural Scene Flow"
+        },
+        {
+          "arxiv_id": "2111.01253",
+          "title": "Neural Scene Flow Prior"
+        },
+        {
+          "arxiv_id": "2401.16122",
+          "title": "DeFlow: Decoder of Scene Flow Network in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.01702",
+          "title": "SeFlow: A Self-Supervised Scene Flow Method in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.07995",
+          "title": "Flow4D: Leveraging 4D Voxel Network for LiDAR Scene Flow Estimation"
+        },
+        {
+          "arxiv_id": "2410.02031",
+          "title": "Neural Eulerian Scene Flow Fields"
+        },
+        {
+          "arxiv_id": "2402.17351",
+          "title": "ICP-Flow: LiDAR Scene Flow Estimation with ICP"
+        },
+        {
+          "arxiv_id": "2501.17821",
+          "title": "SSF: Sparse Long-Range Scene Flow for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2508.17054",
+          "title": "DeltaFlow: An Efficient Multi-frame Scene Flow Estimation Method"
+        },
+        {
+          "arxiv_id": "2503.22328",
+          "title": "VoteFlow: Enforcing Local Rigidity in Self-Supervised Scene Flow"
+        },
+        {
+          "arxiv_id": "2511.18254",
+          "title": "UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Vehicles"
+        },
+        {
+          "arxiv_id": "2310.11284",
+          "title": "Self-Supervised 3D Scene Flow Estimation and Motion Prediction using Local Rigidity Prior"
+        },
+        {
+          "arxiv_id": "2403.07032",
+          "title": "STARFlow: Spatial Temporal Feature Re-embedding with Attentive Learning for Real-world Scene Flow"
+        }
+      ],
+      "dataset_match": "argoverse",
+      "metric_match": [
+        "EPE",
+        "Dynamic",
+        "Three-way",
+        "Threeway",
+        "Bucketed",
+        "Bucket",
+        "Dyn"
+      ],
+      "table_match": [
+        "EPE",
+        "Dynamic",
+        "Bucket",
+        "Three-way",
+        "Threeway"
+      ]
     },
     {
       "id": "nuscenes-detection",
@@ -3550,7 +3633,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
+          "paper": false
         },
         {
           "id": "fg_dyn",
@@ -3559,7 +3643,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "fg_stat",
@@ -3568,7 +3653,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "bg_stat",
@@ -3577,7 +3663,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "car",
@@ -3672,7 +3759,86 @@
             ]
           }
         }
-      }
+      },
+      "extra_papers": [
+        {
+          "arxiv_id": "2403.04739",
+          "title": "I Can't Believe It's Not Scene Flow!"
+        },
+        {
+          "arxiv_id": "2305.10424",
+          "title": "ZeroFlow: Scalable Scene Flow via Distillation"
+        },
+        {
+          "arxiv_id": "2304.09121",
+          "title": "Fast Neural Scene Flow"
+        },
+        {
+          "arxiv_id": "2111.01253",
+          "title": "Neural Scene Flow Prior"
+        },
+        {
+          "arxiv_id": "2401.16122",
+          "title": "DeFlow: Decoder of Scene Flow Network in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.01702",
+          "title": "SeFlow: A Self-Supervised Scene Flow Method in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.07995",
+          "title": "Flow4D: Leveraging 4D Voxel Network for LiDAR Scene Flow Estimation"
+        },
+        {
+          "arxiv_id": "2410.02031",
+          "title": "Neural Eulerian Scene Flow Fields"
+        },
+        {
+          "arxiv_id": "2402.17351",
+          "title": "ICP-Flow: LiDAR Scene Flow Estimation with ICP"
+        },
+        {
+          "arxiv_id": "2501.17821",
+          "title": "SSF: Sparse Long-Range Scene Flow for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2508.17054",
+          "title": "DeltaFlow: An Efficient Multi-frame Scene Flow Estimation Method"
+        },
+        {
+          "arxiv_id": "2503.22328",
+          "title": "VoteFlow: Enforcing Local Rigidity in Self-Supervised Scene Flow"
+        },
+        {
+          "arxiv_id": "2511.18254",
+          "title": "UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Vehicles"
+        },
+        {
+          "arxiv_id": "2310.11284",
+          "title": "Self-Supervised 3D Scene Flow Estimation and Motion Prediction using Local Rigidity Prior"
+        },
+        {
+          "arxiv_id": "2403.07032",
+          "title": "STARFlow: Spatial Temporal Feature Re-embedding with Attentive Learning for Real-world Scene Flow"
+        }
+      ],
+      "dataset_match": "waymo",
+      "metric_match": [
+        "EPE",
+        "Dynamic",
+        "Three-way",
+        "Threeway",
+        "Bucketed",
+        "Bucket",
+        "Dyn"
+      ],
+      "table_match": [
+        "EPE",
+        "Dynamic",
+        "Bucket",
+        "Three-way",
+        "Threeway"
+      ]
     },
     {
       "id": "sceneflow-nuscenes",
@@ -3718,7 +3884,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
+          "paper": false
         },
         {
           "id": "fg_dyn",
@@ -3727,7 +3894,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "fg_stat",
@@ -3736,7 +3904,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "bg_stat",
@@ -3745,7 +3914,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "paper": false
         },
         {
           "id": "car",
@@ -3840,7 +4010,86 @@
             ]
           }
         }
-      }
+      },
+      "extra_papers": [
+        {
+          "arxiv_id": "2403.04739",
+          "title": "I Can't Believe It's Not Scene Flow!"
+        },
+        {
+          "arxiv_id": "2305.10424",
+          "title": "ZeroFlow: Scalable Scene Flow via Distillation"
+        },
+        {
+          "arxiv_id": "2304.09121",
+          "title": "Fast Neural Scene Flow"
+        },
+        {
+          "arxiv_id": "2111.01253",
+          "title": "Neural Scene Flow Prior"
+        },
+        {
+          "arxiv_id": "2401.16122",
+          "title": "DeFlow: Decoder of Scene Flow Network in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.01702",
+          "title": "SeFlow: A Self-Supervised Scene Flow Method in Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2407.07995",
+          "title": "Flow4D: Leveraging 4D Voxel Network for LiDAR Scene Flow Estimation"
+        },
+        {
+          "arxiv_id": "2410.02031",
+          "title": "Neural Eulerian Scene Flow Fields"
+        },
+        {
+          "arxiv_id": "2402.17351",
+          "title": "ICP-Flow: LiDAR Scene Flow Estimation with ICP"
+        },
+        {
+          "arxiv_id": "2501.17821",
+          "title": "SSF: Sparse Long-Range Scene Flow for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2508.17054",
+          "title": "DeltaFlow: An Efficient Multi-frame Scene Flow Estimation Method"
+        },
+        {
+          "arxiv_id": "2503.22328",
+          "title": "VoteFlow: Enforcing Local Rigidity in Self-Supervised Scene Flow"
+        },
+        {
+          "arxiv_id": "2511.18254",
+          "title": "UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Vehicles"
+        },
+        {
+          "arxiv_id": "2310.11284",
+          "title": "Self-Supervised 3D Scene Flow Estimation and Motion Prediction using Local Rigidity Prior"
+        },
+        {
+          "arxiv_id": "2403.07032",
+          "title": "STARFlow: Spatial Temporal Feature Re-embedding with Attentive Learning for Real-world Scene Flow"
+        }
+      ],
+      "dataset_match": "nuscenes",
+      "metric_match": [
+        "EPE",
+        "Dynamic",
+        "Three-way",
+        "Threeway",
+        "Bucketed",
+        "Bucket",
+        "Dyn"
+      ],
+      "table_match": [
+        "EPE",
+        "Dynamic",
+        "Bucket",
+        "Three-way",
+        "Threeway"
+      ]
     },
     {
       "id": "sceneflow-truckscenes",
