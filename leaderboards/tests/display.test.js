@@ -1,0 +1,175 @@
+#!/usr/bin/env node
+// Tests for the display helpers of the leaderboard pages (leaderboards/site/display.js): short names, the
+// outlier rule of the best-over-time chart, which modality groups get a colour, the "best in this column"
+// rule, round axis ticks and the axis label.
+//
+// Usage: node leaderboards/tests/display.test.js   (also run by test_display.py, so scripts/run_tests.py covers it)
+
+'use strict';
+const assert = require('assert');
+const path = require('path');
+const D = require(path.join(__dirname, '..', 'site', 'display.js'));
+
+function run(name, fn) { fn(); console.log('ok   ' + name); }
+
+// ---- short names ------------------------------------------------------------------------
+run('a title with a colon is shortened to the part before it', () => {
+  assert.strictEqual(D.shortName('Flow4D: Leveraging 4D Voxel Network for LiDAR Scene Flow Estimation'), 'Flow4D');
+  assert.strictEqual(D.shortName('UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Vehicles'), 'UniFlow');
+});
+
+run('short names and names without a subtitle are left alone', () => {
+  assert.strictEqual(D.shortName('SSF'), 'SSF');
+  assert.strictEqual(D.shortName('ReAL-AD (VAD + MiniCPM-V)'), 'ReAL-AD (VAD + MiniCPM-V)');
+  assert.strictEqual(D.shortName('Metric3Dv2 ViT-g CSTM_label (fine-tuned)'), 'Metric3Dv2 ViT-g CSTM_label (fine-tuned)'); // 40 characters
+});
+
+run('a colon inside a token is not a subtitle', () => {
+  assert.strictEqual(D.shortName('ratio 1:2 model'), 'ratio 1:2 model');
+  assert.strictEqual(D.shortName('A: something'), 'A: something'); // a one-letter head tells nothing
+});
+
+run('a long name without a colon is cut at a word boundary with an ellipsis', () => {
+  const s = D.shortName('Rethinking the Open-Loop Evaluation of End-to-End Autonomous Driving in nuScenes');
+  assert.ok(s.endsWith('…'));
+  assert.ok(s.length <= 38, s);
+  assert.ok(!/\s…$/.test(s), s);
+  assert.strictEqual(s, 'Rethinking the Open-Loop Evaluation…');
+});
+
+run('a long unbroken name is cut at the limit', () => {
+  const s = D.shortName('x'.repeat(80));
+  assert.strictEqual(s, 'x'.repeat(37) + '…');
+});
+
+run('a long head before the colon is cut too, and empty input is empty', () => {
+  assert.ok(D.shortName('A very long method name that goes on and on and on: with a subtitle').endsWith('…'));
+  assert.strictEqual(D.shortName(''), '');
+  assert.strictEqual(D.shortName(null), '');
+});
+
+run('the paper line is left out when it only repeats the method name', () => {
+  assert.strictEqual(D.repeatsMethod('Flow4D', 'Flow4D: Leveraging 4D Voxel Network'), true);
+  assert.strictEqual(D.repeatsMethod('UniFlow-ssf', 'UniFlow: Zero-Shot LiDAR Scene Flow'), true);
+  assert.strictEqual(D.repeatsMethod('Senna*', 'Senna: Bridging Large Vision-Language Models'), true);
+  assert.strictEqual(D.repeatsMethod('BEV-Planner', 'Is Ego Status All You Need for Open-Loop End-to-End Driving'), false);
+  assert.strictEqual(D.repeatsMethod('AD-MLP', 'Rethinking the Open-Loop Evaluation of End-to-End Autonomous Driving'), false);
+});
+
+// ---- outliers ---------------------------------------------------------------------------
+const pts = vals => vals.map((v, i) => ({ v, i }));
+const split = vals => D.splitOutliers(pts(vals), p => p.v);
+
+run('one huge value of a lower-is-better metric is split off', () => {
+  const r = split([0.22, 0.24, 0.26, 0.27, 0.3, 0.44, 0.47, 0.58, 0.61, 0.7, 0.7, 0.73, 0.74, 2.43]);
+  assert.deepStrictEqual(r.dropped.map(p => p.v), [2.43]);
+  assert.strictEqual(r.kept.length, 13);
+});
+
+run('one tiny value of a higher-is-better metric is split off', () => {
+  const r = split([0.41, 0.72, 0.73, 0.74, 0.74, 0.75, 0.76, 0.77, 0.78]);
+  assert.deepStrictEqual(r.dropped.map(p => p.v), [0.41]);
+});
+
+run('ordinary spread is not an outlier', () => {
+  const r = split([0.1, 0.12, 0.15, 0.2, 0.22, 0.3, 0.31, 0.45, 0.5, 0.52]);
+  assert.strictEqual(r.dropped.length, 0);
+  assert.strictEqual(r.kept.length, 10);
+});
+
+run('the rule stays off with too few values or no spread', () => {
+  assert.strictEqual(split([1, 1.1, 1.2, 1.1, 50]).dropped.length, 0);
+  assert.strictEqual(split([2, 2, 2, 2, 2, 2, 2, 9]).dropped.length, 0);
+});
+
+run('the rule stays off when it would drop a quarter of the points', () => {
+  assert.strictEqual(split([1, 1.01, 1.02, 1.03, 1.04, 1.05, 9, 9.1, 9.2]).dropped.length, 0);
+});
+
+run('input order is kept and the input is not changed', () => {
+  const items = pts([0.3, 0.2, 9, 0.25, 0.28, 0.22, 0.27, 0.21]);
+  const before = items.map(p => p.i).join();
+  const r = D.splitOutliers(items, p => p.v);
+  assert.strictEqual(items.map(p => p.i).join(), before);
+  assert.deepStrictEqual(r.kept.map(p => p.i), [0, 1, 3, 4, 5, 6, 7]);
+});
+
+// ---- modality ---------------------------------------------------------------------------
+run('a set of inputs has one key whatever order it was listed in', () => {
+  assert.strictEqual(D.modalityKey(['lidar', 'camera']), 'camera+lidar');
+  assert.strictEqual(D.modalityKey(['camera', 'lidar']), 'camera+lidar');
+  assert.strictEqual(D.modalityKey(['radar', 'camera', 'lidar']), 'camera+lidar+radar');
+  assert.strictEqual(D.modalityKey([]), 'unknown');
+  assert.strictEqual(D.modalityKey(undefined), 'unknown');
+});
+
+const keys = spec => { const out = []; Object.keys(spec).forEach(k => { for (let i = 0; i < spec[k]; i++) out.push({ k }); }); return out; };
+const groups = spec => D.modalityGroups(keys(spec), it => it.k);
+
+run('one modality means one colour and no legend', () => {
+  assert.strictEqual(groups({ lidar: 15 }).colored, false);
+  assert.strictEqual(groups({ lidar: 15, unknown: 4 }).colored, false);
+});
+
+run('two sizeable groups get colours, ordered by size', () => {
+  const g = groups({ 'camera+lidar': 21, camera: 18, unknown: 16, lidar: 2 });
+  assert.strictEqual(g.colored, true);
+  assert.deepStrictEqual(g.groups, ['camera+lidar', 'camera']);
+});
+
+run('a group needs at least 3 entries and 3% of the entries that name their inputs', () => {
+  assert.deepStrictEqual(groups({ camera: 27, lidar: 71, 'camera+lidar': 71, 'camera+lidar+radar': 4 }).groups, ['camera+lidar', 'lidar', 'camera']);
+  assert.deepStrictEqual(groups({ camera: 20, lidar: 20, 'camera+lidar+radar': 4 }).groups, ['camera', 'lidar', 'camera+lidar+radar']); // 4 of 44 is more than 3%
+  assert.strictEqual(groups({ 'camera+lidar': 9, camera: 2, lidar: 1 }).colored, false);
+  assert.strictEqual(groups({ camera: 3, lidar: 3 }).colored, true);
+});
+
+run('colours: a coloured group has its own, everything else is grey', () => {
+  const g = groups({ camera: 30, lidar: 30, radar: 1 });
+  assert.strictEqual(D.modalityColor('camera', g.groups), D.MODALITY_COLORS.camera);
+  assert.strictEqual(D.modalityColor('lidar', g.groups), D.MODALITY_COLORS.lidar);
+  assert.strictEqual(D.modalityColor('radar', g.groups), D.OTHER_COLOR);
+  assert.strictEqual(D.modalityColor('unknown', g.groups), D.OTHER_COLOR);
+  assert.notStrictEqual(D.MODALITY_COLORS.camera, D.MODALITY_COLORS.lidar);
+});
+
+// ---- best in a column ---------------------------------------------------------------------
+run('the best is the highest or lowest value by direction, as displayed', () => {
+  assert.strictEqual(D.bestValue([0.788, 0.777, 0.776], 'higher', 3), 0.788);
+  assert.strictEqual(D.bestValue([0.22, 0.2421, 0.2566], 'lower', 4), 0.22);
+  assert.strictEqual(D.bestValue([null, undefined, 3, 5], 'lower', 1), 3);
+});
+
+run('values that look equal are all best', () => {
+  const best = D.bestValue([0.7881, 0.7884, 0.77], 'higher', 3);
+  assert.strictEqual(best, 0.788);
+  assert.strictEqual(D.isBest(0.7881, best, 3), true);
+  assert.strictEqual(D.isBest(0.7884, best, 3), true);
+  assert.strictEqual(D.isBest(0.77, best, 3), false);
+});
+
+run('nothing is best when there is nothing to compare', () => {
+  assert.strictEqual(D.bestValue([0.5], 'higher', 3), null);
+  assert.strictEqual(D.bestValue([], 'higher', 3), null);
+  assert.strictEqual(D.isBest(0.5, null, 3), false);
+  assert.strictEqual(D.isBest(null, 0.5, 3), false);
+});
+
+// ---- axis ---------------------------------------------------------------------------------
+run('ticks are round numbers inside the range', () => {
+  const a = D.niceTicks(0.1, 0.8, 4);
+  assert.deepStrictEqual(a.ticks, [0.2, 0.4, 0.6, 0.8]);
+  assert.strictEqual(a.decimals, 1);
+  const b = D.niceTicks(0.638, 0.795, 4);
+  assert.deepStrictEqual(b.ticks, [0.65, 0.7, 0.75]);
+  assert.strictEqual(b.decimals, 2);
+  assert.deepStrictEqual(D.niceTicks(55, 98, 4).ticks, [60, 70, 80, 90]);
+});
+
+run('the axis names the metric, its unit and which way is better', () => {
+  assert.strictEqual(D.axisLabel({ label: 'Dyn', direction: 'lower', unit: 'score' }), 'Dyn (lower is better)');
+  assert.strictEqual(D.axisLabel({ label: 'NDS', direction: 'higher', unit: 'fraction' }), 'NDS (higher is better)');
+  assert.strictEqual(D.axisLabel({ label: 'L2 3s', direction: 'lower', unit: 'm' }), 'L2 3s (m, lower is better)');
+  assert.strictEqual(D.axisLabel({ label: 'Fl-all', direction: 'lower', unit: 'percent' }), 'Fl-all (%, lower is better)');
+  assert.strictEqual(D.axisLabel({ label: 'X', direction: 'higher' }), 'X (higher is better)');
+});

@@ -17,7 +17,7 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
 | `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |
 | `scripts/pdfs/` | Collecting open-access PDFs (private, never published) and the list of where each came from. |
-| `site/` | The pages: `index.html` (overview), `benchmark.html` + `benchmark.js` (one leaderboard), `facets.js` (filter helpers), `leaderboards.css`. Published as `/leaderboards/`. |
+| `site/` | The pages: `index.html` (overview), `benchmark.html` + `benchmark.js` (one leaderboard), `facets.js` (filter helpers), `display.js` (short names, chart outliers and colours, best-in-column rule), `leaderboards.css`. Published as `/leaderboards/`. |
 | `tests/` | Unit tests for the build (run by `scripts/run_tests.py`). |
 | `docs/` | Design notes and ideas. |
 | `data/` | Not tracked: `raw/` downloads, `built/` merged files, `paper_cache/`, `pdfs/` source lists. |
@@ -70,6 +70,22 @@ abstract and the most relevant sentences of the paper (from the arXiv HTML when 
 only when the quote the model gives is really in that text and a keyword rule agrees; anything else stays
 untagged. Decisions are cached per arXiv id in `data/tags_supervision.json`, so reruns cost nothing, and
 `--recheck` judges the cached answers again after a rule change.
+
+## What the page shows
+
+- **Numbers:** a bold number is the best value of its column among the methods listed (higher or lower by the
+  metric's direction; values that look equal at the printed precision are all bold). Nothing else in the table is
+  coloured, the sorted column is shown by the arrow in its header, and a row is only highlighted under the pointer.
+- **Names:** an entry named by its paper title shows the part before the first colon, longer names are cut at a word
+  boundary (`LBDisplay.shortName`); the full text is in the tooltip. A paper line under a method is left out when it
+  only repeats the method's name.
+- **Code:** an icon link (GitHub mark for github.com, `</>` otherwise); entries without code show nothing.
+- **Best over time:** the y axis names the metric, its unit and which way is better. A point far from the rest is
+  left out of the picture, counted under the chart ("1 method outside the plotted range", names on hover) and kept in
+  the table. The rule is Tukey's far-out fence on the plotted metric (3 interquartile ranges beyond the quartiles);
+  it needs 6 plotted methods and is off when it would drop a quarter of them. Dots are coloured by inputs only when at
+  least two groups of inputs each have 3 entries and 3% of the entries that name their inputs; then a small legend
+  names those colours (everything else is grey, "Other or not stated"). With one group there is one colour and no legend.
 
 ## Sources and their terms
 

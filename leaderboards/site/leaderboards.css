@@ -43,17 +43,28 @@ select:focus-visible, input[type=search]:focus-visible, .btn:focus-visible, .ico
 .table-wrap { overflow-x: auto; }
 table.lb { width: 100%; border-collapse: collapse; font-size: .9em; }
 table.lb th, table.lb td { padding: 6px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-table.lb th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
-table.lb th.sorted { color: var(--accent); }
-table.lb th .arrow { margin-left: 3px; font-size: .8em; }
+table.lb th { color: var(--muted); font-weight: 600; user-select: none; }
+table.lb th.sortable { cursor: pointer; }
+table.lb th.sortable:hover { color: var(--text); }
+/* the sorted column is marked by its arrow alone; a bold number is the best of its column, nothing else is coloured */
+table.lb th .arrow { margin-left: 4px; font-size: .75em; color: var(--text); }
 table.lb td.num, table.lb th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.lb td.ctr, table.lb th.ctr { text-align: center; width: 1%; }
 table.lb tr.row:hover { background: var(--panel2); cursor: pointer; }
-table.lb td.best { font-weight: 700; color: var(--accent); }
+table.lb td.best { font-weight: 700; cursor: help; }
 table.lb td.method { white-space: normal; min-width: 210px; max-width: 360px; }
 table.lb td.method .name { font-weight: 600; }
-table.lb td.method .paper { display: block; color: var(--muted); font-size: .84em; overflow: hidden; text-overflow: ellipsis; }
+table.lb td.method .paper { display: block; color: var(--muted); font-size: .84em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 table.lb td a { color: var(--accent); text-decoration: none; }
 table.lb td a:hover { text-decoration: underline; }
+/* small icons share one look: 16 px, muted, accent on hover */
+.ico { display: block; width: 16px; height: 16px; }
+a.codelink { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+table.lb td a.codelink { color: var(--muted); }
+table.lb td a.codelink:hover { color: var(--accent); text-decoration: none; }
+table.lb td a.codelink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+table.lb tr.detail td a.codelink { color: var(--accent); } /* in the detail it sits among text links */
+table.lb th .hico { display: inline-flex; vertical-align: middle; }
 .warn { color: #d97706; font-size: 1.05em; cursor: help; }
 .mark { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; color: #fff; font-size: .66em; font-weight: 700; margin-right: 3px; cursor: help; box-sizing: border-box; }
 .mark.img { background: none; padding: 0; }
@@ -74,6 +85,11 @@ tr.detail .facts { font-size: .85em; color: var(--muted); margin-top: 4px; }
 .charts svg { width: 100%; height: auto; display: block; }
 .legend { display: flex; gap: 12px; font-size: .78em; color: var(--muted); margin: 2px 0 4px; flex-wrap: wrap; }
 .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+/* under the best-over-time chart: the colour legend (only when dots are coloured) and the quiet outlier note */
+.chart-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; margin-top: 4px; font-size: .78em; color: var(--muted); }
+.chart-foot .legend { margin: 0; }
+.chart-foot .legend i { width: 9px; height: 9px; border-radius: 50%; }
+.chart-foot .note { margin-left: auto; cursor: help; }
 
 .muted { color: var(--muted); }
 .small { font-size: .85em; }

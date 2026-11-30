@@ -40,6 +40,38 @@
   const src = sid => data.sources[sid] || { label: sid };
   const pretty = k => { const t = String(k).replace(/_/g, ' ').replace('construction vehicle', 'constr. vehicle'); return t.charAt(0).toUpperCase() + t.slice(1); };
 
+  // Small inline icons (16 px, drawn in the text colour). The code link shows the GitHub mark for github.com
+  // and a </> mark for any other host.
+  const GITHUB_MARK = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z';
+  function isGithub(url) { try { return /(^|\.)github\.com$/i.test(new URL(url).hostname); } catch (err) { return false; } }
+  function icon(kind) {
+    const svg = svgEl(null, 'svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false', class: 'ico' });
+    if (kind === 'github') svgEl(svg, 'path', { d: GITHUB_MARK, fill: 'currentColor' });
+    else svgEl(svg, 'path', { d: 'M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4M9.3 2.5 6.7 13.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    return svg;
+  }
+  // The code link of an entry: an icon with a tooltip and an accessible label (null when there is no link).
+  function codeLink(url, withText) {
+    const h = safe(url);
+    if (!h) return null;
+    const gh = isGithub(h), label = gh ? 'Code on GitHub' : 'Code';
+    const a = el('a', { class: 'codelink', href: h, target: '_blank', rel: 'noopener noreferrer', title: label, 'aria-label': label });
+    a.appendChild(icon(gh ? 'github' : 'code'));
+    if (withText) a.appendChild(document.createTextNode('Code'));
+    return a;
+  }
+
+  // A method or paper name as shown on the page: the short form, the full text kept in the tooltip.
+  const D = LBDisplay;
+  function nameNode(tag, text, cls, extraTip) {
+    const short = D.shortName(text);
+    const tip = [short !== text ? text : '', extraTip || ''].filter(Boolean).join('\n');
+    const n = tag === 'a' ? el('a', { text: short }) : el('span', { text: short });
+    if (cls) n.className = cls;
+    if (tip) n.title = tip;
+    return n;
+  }
+
   function mark(sid) {
     const s = src(sid);
     const tip = s.label + (s.short ? ' · ' + s.short : '') + (s.licence_note ? '\n' + s.licence_note : '');
@@ -279,25 +311,30 @@
     const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
     head(cols);
     const body = document.querySelector('#lb tbody'); body.textContent = '';
+    // Bold = the best value of the column among the methods listed (by the metric's direction, compared as
+    // displayed, so equal-looking values are all bold).
     const best = {};
-    cols.forEach(m => { const v = rows.map(e => e.values[m.id] && e.values[m.id].v).filter(x => x != null); if (v.length) best[m.id] = m.direction === 'higher' ? Math.max.apply(null, v) : Math.min.apply(null, v); });
+    cols.forEach(m => { best[m.id] = D.bestValue(rows.map(e => e.values[m.id] && e.values[m.id].v), m.direction, m.decimals); });
     rows.slice(0, shown).forEach(e => {
       const tr = el('tr', { class: 'row' });
       tr.appendChild(el('td', { class: 'num muted', text: e.rank != null ? String(e.rank) : '' }));
       const mt = el('td', { class: 'method' });
-      const nm = e.atlas_title ? el('a', { text: e.method, href: '../paper.html?title=' + encodeURIComponent(e.atlas_title), title: 'Open the paper in AV Atlas' }) : el('span', { text: e.method });
-      nm.classList.add('name'); mt.appendChild(nm);
-      if (e.paper_title) mt.appendChild(el('span', { class: 'paper', text: e.paper_title, title: e.paper_title }));
+      const nm = e.atlas_title ? nameNode('a', e.method, 'name', 'Open the paper in AV Atlas') : nameNode('span', e.method, 'name');
+      if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
+      mt.appendChild(nm);
+      if (e.paper_title && !D.repeatsMethod(e.method, e.paper_title)) mt.appendChild(nameNode('span', e.paper_title, 'paper'));
       tr.appendChild(mt);
       tr.appendChild(el('td', { text: e.date || '', title: dateTip(e) }));
       tr.appendChild(el('td', { text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
         const v = e.values[m.id];
-        const td = el('td', { class: 'num' + (v && best[m.id] === v.v ? ' best' : ''), text: v ? fmt(m, v.v) : '–' });
-        if (v && !v.agree) td.title = 'Sources report different values for this metric';
+        const isBest = !!v && D.isBest(v.v, best[m.id], m.decimals);
+        const td = el('td', { class: 'num' + (isBest ? ' best' : ''), text: v ? fmt(m, v.v) : '–' });
+        const tips = [isBest ? 'Best in this column' : '', v && !v.agree ? 'Sources report different values for this metric' : ''].filter(Boolean);
+        if (tips.length) td.title = tips.join('\n');
         tr.appendChild(td);
       });
-      const code = el('td'); code.appendChild(e.code_url ? ext('Code', e.code_url) : el('span', { class: 'muted', text: '–' })); tr.appendChild(code);
+      const code = el('td', { class: 'ctr' }); const cl = codeLink(e.code_url); if (cl) code.appendChild(cl); tr.appendChild(code);
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
       const sm = el('td'); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
@@ -323,11 +360,12 @@
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
     const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }, { k: null, t: 'Inputs' }]
-      .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (m.direction === 'higher' ? ' (higher is better)' : ' (lower is better)') + (m.unit && !['fraction', 'count'].includes(m.unit) ? ', ' + m.unit : '') })))
-      .concat([{ k: null, t: 'Code' }, { k: null, t: '' }, { k: null, t: 'Source' }]);
+      .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
+      .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source' }]);
     defs.forEach(c => {
-      const th = el('th', { class: (c.n ? 'num ' : '') + (c.k === sortKey ? 'sorted' : ''), title: c.tip || '' });
-      th.appendChild(document.createTextNode(c.t));
+      const th = el('th', { class: (c.n ? 'num ' : '') + (c.icon ? 'ctr ' : '') + (c.k ? 'sortable' : ''), title: c.tip || '' });
+      if (c.icon) { const h = el('span', { class: 'hico', role: 'img', 'aria-label': c.t }); h.appendChild(icon(c.icon)); th.appendChild(h); }
+      else th.appendChild(document.createTextNode(c.t));
       if (c.k === sortKey) th.appendChild(el('span', { class: 'arrow', text: sortDir < 0 ? '▼' : '▲' }));
       if (c.k) th.onclick = () => { if (sortKey === c.k) sortDir = -sortDir; else { sortKey = c.k; const m = mdef(c.k); sortDir = m ? (m.direction === 'higher' ? -1 : 1) : (c.k === 'date' ? -1 : 1); } render(); };
       tr.appendChild(th);
@@ -354,7 +392,7 @@
     const links = el('div', { class: 'links' });
     const add = n => { if (links.childNodes.length) links.appendChild(document.createTextNode(' · ')); links.appendChild(n); };
     if (e.paper_url) add(ext('Paper', e.paper_url));
-    if (e.code_url) add(ext('Code', e.code_url));
+    const cl = codeLink(e.code_url, true); if (cl) add(cl);
     if (e.atlas_title) add(el('a', { text: 'AV Atlas', href: '../paper.html?title=' + encodeURIComponent(e.atlas_title) }));
     left.appendChild(links);
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
@@ -496,35 +534,62 @@
     return d;
   }
 
+  // The best-so-far frontier is drawn through every plotted method; a method far outside the rest (see
+  // LBDisplay.splitOutliers) is left out of the picture and counted under it, and stays in the table. Dots are
+  // coloured by inputs only when the plotted methods fall into at least two sizeable groups (then a small
+  // legend names just those colours); otherwise they share one colour and there is no legend.
   function chart(rows) {
     const box = document.getElementById('chart'); box.textContent = '';
     const pm = mdef(data.primary_metric);
-    const pts = rows.filter(e => e.date && e.values[pm.id]).map(e => ({ t: Date.parse(e.date), v: e.values[pm.id].v, e }));
+    const all = rows.filter(e => e.date && e.values[pm.id]).map(e => ({ t: Date.parse(e.date), v: e.values[pm.id].v, e }));
+    const sp = D.splitOutliers(all, p => p.v);
+    const pts = sp.kept, out = sp.dropped;
     if (pts.length < 3) { box.parentNode.style.display = 'none'; return; }
     box.parentNode.style.display = '';
-    const W = 1000, H = 240, L = 48, R = 12, T = 10, B = 26;
+    const keyOf = p => D.modalityKey(p.e.modality);
+    const mg = D.modalityGroups(pts, keyOf);
+    const colorOf = p => (mg.colored ? D.modalityColor(keyOf(p), mg.groups) : 'var(--accent)');
+    const W = 1000, H = 250, L = 64, R = 14, T = 10, B = 26, PADX = 10;
     const t0 = Math.min.apply(null, pts.map(p => p.t)), t1 = Math.max.apply(null, pts.map(p => p.t));
     let v0 = Math.min.apply(null, pts.map(p => p.v)), v1 = Math.max.apply(null, pts.map(p => p.v));
     const pad = (v1 - v0) * .06 || .01; v0 -= pad; v1 += pad;
-    const x = t => L + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R);
+    const x = t => L + PADX + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R - 2 * PADX);
     const y = v => T + (1 - (v - v0) / (v1 - v0)) * (H - T - B);
-    const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + W + ' ' + H });
-    for (let i = 0; i <= 3; i++) { const v = v0 + (v1 - v0) * i / 3; svgEl(svg, 'line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': .1 }); svgEl(svg, 'text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, v.toFixed(pm.decimals)); }
+    const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': pm.label + ' of the methods over time' });
+    const nt = D.niceTicks(v0, v1, 4);
+    nt.ticks.forEach(v => {
+      svgEl(svg, 'line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'currentColor', 'stroke-opacity': .1 });
+      svgEl(svg, 'text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, v.toFixed(nt.decimals));
+    });
+    const label = D.axisLabel(pm), plotH = H - T - B;
+    svgEl(svg, 'text', { transform: 'translate(13 ' + (T + plotH / 2) + ') rotate(-90)', 'text-anchor': 'middle', 'font-size': Math.min(11.5, plotH / (label.length * .56)), fill: 'currentColor', 'fill-opacity': .7 }, label);
     for (let yr = new Date(t0).getFullYear(); yr <= new Date(t1).getFullYear() + 1; yr++) { const t = Date.UTC(yr, 0, 1); if (t >= t0 && t <= t1 + 3e9) svgEl(svg, 'text', { x: x(t), y: H - 7, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, String(yr)); }
     const order = pts.slice().sort((a, b) => a.t - b.t || (pm.direction === 'higher' ? b.v - a.v : a.v - b.v));
     let bv = null; const front = [];
     order.forEach(p => { if (bv == null || (pm.direction === 'higher' ? p.v > bv : p.v < bv)) { front.push([x(p.t), y(p.v)]); bv = p.v; } });
     front.push([W - R, front[front.length - 1][1]]);
-    svgEl(svg, 'path', { d: smooth(front), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': .6 });
-    pts.forEach(p => { const c = svgEl(svg, 'circle', { cx: x(p.t), cy: y(p.v), r: 3.6, fill: differs(p.e) ? '#f59e0b' : 'var(--accent)', 'fill-opacity': .75 }); svgEl(c, 'title', {}, p.e.method + ' · ' + p.e.date + ' · ' + pm.label + ' ' + fmt(pm, p.v)); });
+    svgEl(svg, 'path', { d: smooth(front), fill: 'none', stroke: mg.colored ? 'currentColor' : 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': mg.colored ? .3 : .6 });
+    // grey dots first, so the coloured groups are never hidden behind them
+    pts.slice().sort((a, b) => (colorOf(b) === D.OTHER_COLOR) - (colorOf(a) === D.OTHER_COLOR)).forEach(p => {
+      const c = svgEl(svg, 'circle', { cx: x(p.t), cy: y(p.v), r: 3.8, fill: colorOf(p), 'fill-opacity': .85, stroke: '#fff', 'stroke-width': 1 });
+      svgEl(c, 'title', {}, D.shortName(p.e.method) + ' · ' + p.e.date + ' · ' + pm.label + ' ' + fmt(pm, p.v));
+    });
     box.appendChild(svg);
-    const legend = el('div', { class: 'legend' });
-    const swatch = (c, round) => { const i = el('i'); i.style.background = c; if (round) i.style.borderRadius = '50%'; return i; };
-    legend.appendChild(el('span', {}, [swatch('var(--accent)', true), 'Method (' + pm.label + ' by first release date)']));
-    if (pts.some(p => differs(p.e))) legend.appendChild(el('span', {}, [swatch('#f59e0b', true), 'Sources report different values']));
-    const ln = el('i'); ln.style.background = 'var(--accent)'; ln.style.opacity = .6; ln.style.height = '3px'; ln.style.borderRadius = '2px';
-    legend.appendChild(el('span', {}, [ln, 'Best so far (' + (pm.direction === 'higher' ? 'higher' : 'lower') + ' is better)']));
-    box.appendChild(legend);
+
+    const foot = el('div', { class: 'chart-foot' });
+    if (mg.colored) {
+      const legend = el('div', { class: 'legend' });
+      const item = (color, text) => { const i = el('i'); i.style.background = color; legend.appendChild(el('span', {}, [i, text])); };
+      mg.groups.forEach(k => item(D.modalityColor(k, mg.groups), k.split('+').map(m => FILTERS.modality.names[m] || m).join(' + ')));
+      if (pts.some(p => colorOf(p) === D.OTHER_COLOR)) item(D.OTHER_COLOR, 'Other or not stated');
+      foot.appendChild(legend);
+    }
+    if (out.length) {
+      const names = out.slice(0, 12).map(p => D.shortName(p.e.method) + ' (' + fmt(pm, p.v) + ')');
+      if (out.length > names.length) names.push('and ' + (out.length - names.length) + ' more');
+      foot.appendChild(el('div', { class: 'note', text: out.length + (out.length === 1 ? ' method' : ' methods') + ' outside the plotted range', title: names.join('\n') + '\nStill listed in the table.' }));
+    }
+    if (foot.childNodes.length) box.appendChild(foot);
   }
 
   // ---- downloads ---------------------------------------------------------------------

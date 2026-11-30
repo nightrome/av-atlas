@@ -27,6 +27,7 @@
 <div id="groups"></div>
 
 <script src="../nav.js"></script>
+<script src="display.js"></script>
 <script>
 (function () {
   function el(tag, props, kids) {
@@ -57,7 +58,7 @@
         if (b.top) {
           const top = el('div', { class: 'top' });
           top.appendChild(document.createTextNode('Best: '));
-          top.appendChild(el('b', { text: b.top.method }));
+          const nm = el('b', { text: LBDisplay.shortName(b.top.method) }); if (nm.textContent !== b.top.method) nm.title = b.top.method; top.appendChild(nm);
           top.appendChild(document.createTextNode(' · ' + b.top.value.toFixed(b.top.decimals == null ? 3 : b.top.decimals)));
           card.appendChild(top);
         }

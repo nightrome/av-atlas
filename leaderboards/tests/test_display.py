@@ -1,0 +1,56 @@
+import re
+import subprocess
+import unittest
+from pathlib import Path
+
+LB = Path(__file__).resolve().parent.parent
+SITE = LB / "site"
+
+
+def read(name):
+    return (SITE / name).read_text(encoding="utf-8")
+
+
+class DisplayJsTests(unittest.TestCase):
+    def test_node_tests_pass(self):
+        script = LB / "tests" / "display.test.js"
+        try:
+            r = subprocess.run(["node", str(script)], capture_output=True, text=True, timeout=60)
+        except (FileNotFoundError, OSError):
+            self.skipTest("node is not installed")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class PageWiringTests(unittest.TestCase):
+    def test_helper_script_is_loaded_before_the_page_scripts(self):
+        bench = read("benchmark.html")
+        self.assertLess(bench.index("display.js"), bench.index("benchmark.js"))
+        index = read("index.html")
+        self.assertLess(index.index("display.js"), index.index("LBDisplay.shortName"))
+
+    def test_chart_has_no_legend_line_and_no_mismatch_colour(self):
+        js = read("benchmark.js")
+        self.assertNotIn("by first release date", js)
+        self.assertNotIn("Best so far", js)
+        chart = js[js.index("function chart(rows)"):js.index("// ---- downloads")]
+        self.assertNotIn("differs(", chart)  # sources disagreeing never colours a dot
+        self.assertNotIn("#f59e0b", chart)
+
+    def test_a_bold_number_is_the_best_of_its_column_and_nothing_is_coloured(self):
+        css = read("leaderboards.css")
+        rule = next(l for l in css.splitlines() if "td.best" in l)
+        self.assertIn("font-weight: 700", rule)
+        self.assertNotIn("color", rule)
+        self.assertNotIn("th.sorted", css)  # the sorted column is shown by its arrow only
+        self.assertNotRegex(css, r"tr\.row(?!:hover)[^{]*\{[^}]*background")  # no persistent row highlight
+        self.assertIn("Best in this column", read("benchmark.js"))
+
+    def test_code_is_an_icon_link_with_a_label(self):
+        js = read("benchmark.js")
+        self.assertNotIn("ext('Code'", js)
+        self.assertIn("aria-label", js[js.index("function codeLink"):js.index("function mark(")])
+        self.assertTrue(re.search(r"github\\?\.com", js))
+
+
+if __name__ == "__main__":
+    unittest.main()
