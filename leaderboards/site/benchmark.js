@@ -464,6 +464,13 @@
     svgEl(svg, 'path', { d: smooth(front), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': .6 });
     pts.forEach(p => { const c = svgEl(svg, 'circle', { cx: x(p.t), cy: y(p.v), r: 3.6, fill: differs(p.e) ? '#f59e0b' : 'var(--accent)', 'fill-opacity': .75 }); svgEl(c, 'title', {}, p.e.method + ' · ' + p.e.date + ' · ' + pm.label + ' ' + fmt(pm, p.v)); });
     box.appendChild(svg);
+    const legend = el('div', { class: 'legend' });
+    const swatch = (c, round) => { const i = el('i'); i.style.background = c; if (round) i.style.borderRadius = '50%'; return i; };
+    legend.appendChild(el('span', {}, [swatch('var(--accent)', true), 'Method (' + pm.label + ' by first release date)']));
+    if (pts.some(p => differs(p.e))) legend.appendChild(el('span', {}, [swatch('#f59e0b', true), 'Sources report different values']));
+    const ln = el('i'); ln.style.background = 'var(--accent)'; ln.style.opacity = .6; ln.style.height = '3px'; ln.style.borderRadius = '2px';
+    legend.appendChild(el('span', {}, [ln, 'Best so far (' + (pm.direction === 'higher' ? 'higher' : 'lower') + ' is better)']));
+    box.appendChild(legend);
   }
 
   // ---- downloads ---------------------------------------------------------------------

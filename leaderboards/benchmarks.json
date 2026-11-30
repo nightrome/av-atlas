@@ -1374,6 +1374,498 @@
           }
         }
       }
+    },
+    {
+      "id": "kitti-stereo-2015",
+      "dataset": "KITTI 2015",
+      "task": "Stereo matching",
+      "area": "Perception",
+      "split": "test",
+      "description": "Disparity from stereo image pairs on the KITTI 2015 test server.",
+      "primary_metric": "d1all",
+      "default_sort": "d1all",
+      "metrics": [
+        {
+          "id": "d1all",
+          "label": "D1-all",
+          "name": "disparity outliers, all pixels",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "Share of pixels with a wrong disparity (percent).",
+          "pwc": [
+            "D1-all"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1551",
+          "task_id": "324",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-stereo-2012",
+      "dataset": "KITTI 2012",
+      "task": "Stereo matching",
+      "area": "Perception",
+      "split": "test",
+      "description": "Disparity from stereo image pairs on the KITTI 2012 test server.",
+      "primary_metric": "out_noc",
+      "default_sort": "out_noc",
+      "metrics": [
+        {
+          "id": "out_noc",
+          "label": "Out-Noc 3px",
+          "name": "outliers above 3 px, non-occluded",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "Share of non-occluded pixels with an error above 3 pixels (percent).",
+          "pwc": [
+            "Out-Noc 3px"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1550",
+          "task_id": "324",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-flow-2015",
+      "dataset": "KITTI 2015",
+      "task": "Optical flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Optical flow between consecutive frames on the KITTI 2015 test server.",
+      "primary_metric": "flall",
+      "default_sort": "flall",
+      "metrics": [
+        {
+          "id": "flall",
+          "label": "Fl-all",
+          "name": "flow outliers, all pixels",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "Share of pixels with a wrong flow vector (percent).",
+          "pwc": [
+            "Fl-all"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1370",
+          "task_id": "323",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-depth",
+      "dataset": "KITTI",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Metric depth from a single image on the KITTI Eigen split.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Share of pixels with a depth ratio below 1.25.",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "387",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-odometry",
+      "dataset": "KITTI Odometry",
+      "task": "Visual odometry",
+      "area": "Localisation",
+      "split": "unknown",
+      "description": "Trajectory error of monocular visual odometry.",
+      "primary_metric": "ate",
+      "default_sort": "ate",
+      "metrics": [
+        {
+          "id": "ate",
+          "label": "ATE",
+          "name": "absolute trajectory error (RMSE)",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "ATE RMSE (m)"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3344",
+          "task_id": "994",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "waymo-segmentation",
+      "dataset": "Waymo Open Dataset",
+      "task": "LiDAR semantic segmentation",
+      "area": "Perception",
+      "split": "val",
+      "description": "Label every LiDAR point in the Waymo Open Dataset.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "679",
+          "task_id": "326",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "nuscenes-lidarseg-val",
+      "dataset": "nuScenes",
+      "task": "LiDAR semantic segmentation (val)",
+      "area": "Perception",
+      "split": "val",
+      "description": "Per-point labels on the nuScenes validation set.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3278",
+          "task_id": "326",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "carla-town05-long",
+      "dataset": "CARLA Town05 Long",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "unknown",
+      "description": "Long routes in CARLA Town05, scores reported by the authors.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Infraction Penalty"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1590",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "carla-town05-short",
+      "dataset": "CARLA Town05 Short",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "unknown",
+      "description": "Short routes in CARLA Town05, scores reported by the authors.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1592",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "navsim-v2-navtest",
+      "dataset": "NAVSIM v2 navtest",
+      "task": "End-to-end planning",
+      "area": "Planning",
+      "split": "test",
+      "description": "Extended PDM score on the NAVSIM v2 navtest split.",
+      "primary_metric": "epdms",
+      "default_sort": "epdms",
+      "metrics": [
+        {
+          "id": "epdms",
+          "label": "EPDMS",
+          "name": "extended predictive driver model score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "EPDMS"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1615",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "navsim-v2-navhard",
+      "dataset": "NAVSIM v2 navhard",
+      "task": "End-to-end planning",
+      "area": "Planning",
+      "split": "test",
+      "description": "Extended PDM score on the harder NAVSIM v2 navhard split.",
+      "primary_metric": "epdms",
+      "default_sort": "epdms",
+      "metrics": [
+        {
+          "id": "epdms",
+          "label": "EPDMS",
+          "name": "extended predictive driver model score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "EPDMS"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1605",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bench2drive",
+      "dataset": "Bench2Drive v0.0.3",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "test",
+      "description": "Closed-loop driving in CARLA on the Bench2Drive routes.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "sr",
+          "label": "SR",
+          "name": "success rate",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Share of routes finished (percent).",
+          "pwc": [
+            "Success Rate"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1593",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it."
