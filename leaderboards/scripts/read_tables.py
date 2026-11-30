@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Reads a paper's own results on a benchmark from its (arXiv HTML) tables.
+
+Layers, each cheap and independent so they can check each other:
+  1. rules   (no model): header rows, which column holds which metric, the split a column or table is
+             about, which rows look like the paper's own method.
+  2. model   (one table per call, a few thousand tokens): the same three judgements plus tags
+             (test-time augmentation, ensemble, future frames, extra data, privileged). The model only
+             returns row and column numbers; the numbers themselves are read from the cells, so a number
+             can never be misspelled or invented.
+  3. decide  (no model): accept a result only where the layers agree and the checks pass.
+
+analyse_table() runs layers 1 and 2 and returns everything the decision step needs; model answers are
+cached on disk, so decision policies can be compared without new calls.
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import html_tables as ht  # noqa: E402
+import llm  # noqa: E402
+
+LB = HERE.parent
+CACHE = LB / "data" / "llm_cache"
+
+CITE = re.compile(r"\[\s*\d+(?:\s*[,\-–]\s*\d+)*\s*\]|\([A-Z][A-Za-z\-]+(?: et al\.?)?,? ?\d{4}\)")
+OURS = re.compile(r"\bours?\b|\bour (?:method|model|approach)\b", re.I)
+NUM = re.compile(r"^[-+]?\d+(?:\.\d+)?$")
+MARKS = "†‡*⋆•◦∗#§¶♯♭✓✗×"
+SPLIT_WORDS = {"val": re.compile(r"\bval(?:idation)?\b|\bvalid\b", re.I), "test": re.compile(r"\btest\b|\bhidden test\b", re.I)}
+
+
+# ----------------------------------------------------------------------------- numbers and headers
+
+def cell_number(text):
+    """The leading number of a cell ('47.30 ± 5.72' -> 47.3, '98.3%' -> 98.3); None for anything else
+    (dashes, words, 'a/b' pairs)."""
+    t = (text or "").replace("%", "").replace(",", ".").strip().strip(MARKS).strip()
+    t = re.split(r"\s*(?:±|\+/-|\(|\+-)\s*", t)[0].strip().strip(MARKS).strip()
+    if re.search(r"\d\s*/\s*\d", t):
+        return None
+    return float(t) if NUM.match(t) else None
+
+
+def is_data_row(row):
+    cells = [c["t"] for c in row[1:] if c["t"] and not c["x"]] or [c["t"] for c in row[1:] if c["t"]]
+    if not cells:
+        return False
+    nums = sum(1 for t in cells if cell_number(t) is not None)
+    return nums >= 2 and nums >= 0.5 * len(cells)
+
+
+def header_rows(grid):
+    for i, row in enumerate(grid):
+        if is_data_row(row):
+            return list(range(i)) if i > 0 else []
+    return []
+
+
+def column_headers(grid, hrows):
+    """Header text per column: the non-repeated header cells above it, joined."""
+    out = []
+    for c in range(len(grid[0])):
+        parts = []
+        for r in hrows:
+            t = grid[r][c]["t"]
+            if t and (not parts or parts[-1] != t):
+                parts.append(t)
+        out.append(" | ".join(parts))
+    return out
+
+
+def normalise_header(text):
+    t = re.sub(r"[↑↓⇑⇓]|\\uparrow|\\downarrow|\\times|\\dagger", " ", text)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def metric_pattern(metric):
+    """Regex for a column header: the metric label (tokens in order) or an explicit alias list."""
+    pats = list(metric.get("aliases") or [])
+    label = metric["label"]
+    toks = [re.escape(t) for t in re.split(r"[\s.]+", label) if t]
+    if toks:
+        pats.append(r"(?<![A-Za-z0-9])" + r".{0,25}?".join(toks) + r"(?![A-Za-z])")
+    return re.compile("|".join(pats), re.I)
+
+
+def rule_columns(bench, headers):
+    """{column index: metric id} for headers that match exactly one metric of the board."""
+    pats = {m["id"]: metric_pattern(m) for m in bench["metrics"] if m.get("paper", True)}
+    out = {}
+    for c, h in enumerate(headers):
+        if c == 0 or not h:
+            continue
+        hits = [mid for mid, p in pats.items() if p.search(normalise_header(h))]
+        if len(hits) > 1:      # prefer the most specific (longest) label
+            hits.sort(key=lambda mid: -len(next(m["label"] for m in bench["metrics"] if m["id"] == mid)))
+            top = hits[0]
+            if len(next(m["label"] for m in bench["metrics"] if m["id"] == top)) > len(next(m["label"] for m in bench["metrics"] if m["id"] == hits[1])):
+                hits = [top]
+        if len(hits) == 1:
+            out[c] = hits[0]
+    return out
+
+
+def split_of(text):
+    v, t = bool(SPLIT_WORDS["val"].search(text)), bool(SPLIT_WORDS["test"].search(text))
+    if v and not t:
+        return "val"
+    if t and not v:
+        return "test"
+    return None
+
+
+def rule_col_split(table, headers, cols):
+    """Split per mapped column: from the header, else from caption and notes (one split for the table)."""
+    tsplit = split_of(table["caption"]) or split_of(table["notes"])
+    out = {}
+    for c in cols:
+        out[c] = split_of(headers[c]) or tsplit or "unknown"
+    return out
+
+
+def acronyms(title):
+    head = re.split(r"[:\-–—]", title, 1)[0]
+    words = {w.lower() for w in re.findall(r"[A-Za-z0-9À-ɏ\*+\.]{3,}", head)}
+    return {re.sub(r"[^a-z0-9]", "", w) for w in words if re.sub(r"[^a-z0-9]", "", w)}
+
+
+def rule_own_rows(table, title, hrows):
+    """Rows that look like the paper's own method, with the signals that say so."""
+    acr = acronyms(title)
+    grid = table["grid"]
+    out = {}
+    for i in range(len(hrows), len(grid)):
+        row = grid[i]
+        if not is_data_row(row):
+            continue
+        label = row[0]["t"]
+        low = re.sub(r"[^a-z0-9]", "", label.lower())
+        sig = []
+        if OURS.search(label):
+            sig.append("ours")
+        if low and any(a in low for a in acr if len(a) >= 3):
+            sig.append("name")
+        if row[0]["g"]:
+            sig.append("shaded")
+        if row[0]["b"]:
+            sig.append("bold")
+        if label and not CITE.search(label):
+            sig.append("no_cite")
+        out[i] = sig
+    return out
+
+
+# ----------------------------------------------------------------------------- the model layer
+
+PROMPT = """You read ONE results table from a research paper for an automatic leaderboard.
+
+Benchmark: {dataset}, task "{task}".
+Wanted metrics (id: label): {metrics}
+Paper: {title}
+{context}
+TABLE (rows numbered from 0; cells separated by |; ~ repeats a spanning cell; **bold**, [[shaded]]; header cells carry [column number]):
+{table}
+
+Return ONLY one JSON object, no prose:
+{{"role": "main_results" | "ablation" | "other_benchmark" | "not_results",
+ "columns": {{"<column number>": "<metric id>"}},
+ "col_split": {{"<column number>": "val" | "test" | "other" | "unknown"}},
+ "own_rows": [{{"row": <row number>, "tta": true|false|null, "ensemble": true|false|null, "future_frames": true|false|null, "extra_data": true|false|null, "privileged": true|false|null}}],
+ "why": "one short sentence"}}
+
+Rules:
+- "main_results": the table compares the paper's own method with other named methods, or lists its final results, on this benchmark. "ablation": it varies parts of the method or uses reduced or non-standard settings (for example a fraction of the training data). "other_benchmark": a different dataset or task. "not_results": no benchmark numbers.
+- "columns": map a column only when its header states one of the wanted metrics. Use the column numbers shown in the header cells. Leave unmapped columns out. Do not output any table numbers.
+- "col_split": for each mapped column, the split its numbers are for, from the headers, caption, notes and context. Say "unknown" if nothing states it.
+- "own_rows": rows that report the paper's OWN method and its variants (other backbones, resolutions, "-E", test-time augmentation, ensembles, with or without extra data or future frames). Rows of other papers' methods are not own, even if re-run by the authors. A row without a citation number, marked "ours" or shaded is usually own; check against the paper title. Empty list if the table is not main_results.
+- Tags: true or false only if the row label, a footnote or the caption states it; otherwise null.
+"""
+
+
+def render_for_llm(table, hrows, max_rows=70):
+    grid = table["grid"]
+    lines = [f"{table['label'] or table['id']}: {table['caption']}"]
+    keep = list(range(min(len(grid), max_rows)))
+    if len(grid) > max_rows:
+        keep = list(range(max_rows - 12)) + list(range(len(grid) - 12, len(grid)))
+    last = -1
+    for i in keep:
+        if i != last + 1:
+            lines.append("...")
+        last = i
+        cells, prev = [], None
+        for ci, c in enumerate(grid[i]):
+            t = c["t"] if not (c["x"] and c["t"] == prev) else "~"
+            prev = c["t"]
+            if c["b"] and t not in ("", "~"):
+                t = f"**{t}**"
+            if c["g"] and t not in ("", "~"):
+                t = f"[[{t}]]"
+            if i in hrows and t not in ("", "~"):
+                t = f"[{ci}]{t}"
+            cells.append(t)
+        lines.append(f"{i}: " + " | ".join(cells))
+    if table.get("notes"):
+        lines.append("NOTES: " + table["notes"][:400])
+    return "\n".join(lines)
+
+
+def context_sentences(html_text, dataset_words, limit=3):
+    """Sentences of the paper's text that say which split is evaluated."""
+    text = re.sub(r"\s+", " ", html_text)
+    out = []
+    for s in re.split(r"(?<=[.!?]) ", text):
+        if len(s) < 400 and re.search(r"\b(val|validation|test)\b", s, re.I) and any(w in s.lower() for w in dataset_words):
+            out.append(s.strip())
+        if len(out) >= limit:
+            break
+    return out
+
+
+def model_call(prompt, model, tag):
+    key = hashlib.sha1((model + "|" + prompt).encode("utf-8")).hexdigest()[:20]
+    f = CACHE / f"{key}.json"
+    if f.exists():
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        return rec["answer"], rec.get("usage", {}), True
+    answer, usage = llm.ask_json(prompt, model=model, tag=tag)
+    if answer is not None:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"answer": answer, "usage": usage}, ensure_ascii=False), encoding="utf-8")
+    return answer, usage, False
+
+
+def metrics_text(bench):
+    return "; ".join(f"{m['id']}: {m['label']}" for m in bench["metrics"] if m.get("paper", True))
+
+
+def clean_model_answer(ans, table, hrows):
+    """Keep only well-formed claims: existing columns and rows."""
+    if not isinstance(ans, dict):
+        return None
+    grid = table["grid"]
+    width = len(grid[0])
+    cols, csplit = {}, {}
+    for k, v in (ans.get("columns") or {}).items():
+        try:
+            c = int(k)
+        except ValueError:
+            continue
+        if 0 < c < width and isinstance(v, str):
+            cols[c] = v
+    for k, v in (ans.get("col_split") or {}).items():
+        try:
+            c = int(k)
+        except ValueError:
+            continue
+        if c in cols and v in ("val", "test", "other", "unknown"):
+            csplit[c] = v
+    rows = {}
+    for r in ans.get("own_rows") or []:
+        if isinstance(r, dict) and isinstance(r.get("row"), int) and len(hrows) <= r["row"] < len(grid):
+            rows[r["row"]] = {k: r.get(k) for k in ("tta", "ensemble", "future_frames", "extra_data", "privileged")}
+    return {"role": ans.get("role"), "columns": cols, "col_split": csplit, "own_rows": rows, "why": ans.get("why", "")}
+
+
+def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
+    grid = table["grid"]
+    hrows = header_rows(grid)
+    headers = column_headers(grid, hrows)
+    rcols = rule_columns(bench, headers)
+    rec = {"table": table["id"], "hrows": hrows, "headers": headers, "rule_columns": rcols,
+           "rule_col_split": rule_col_split(table, headers, rcols), "rule_rows": rule_own_rows(table, title, hrows), "models": {}}
+    if not hrows or not call:
+        return rec
+    prompt = PROMPT.format(dataset=bench["dataset"], task=bench["task"], metrics=metrics_text(bench), title=title,
+                           context=("Evaluation context from the paper: " + " ".join(ctx) + "\n") if ctx else "",
+                           table=render_for_llm(table, hrows))
+    rec["prompt_chars"] = len(prompt)
+    for m in models:
+        ans, usage, cached = model_call(prompt, m, f"table:{bench['id']}:{table['id']}")
+        rec["models"][m] = {"answer": clean_model_answer(ans, table, hrows), "usage": usage, "cached": cached}
+    return rec
