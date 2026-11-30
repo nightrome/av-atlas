@@ -696,6 +696,684 @@
           "page": "https://paperswithcode.co/sota/autonomous-driving-on-argoverse-2-motion-forecasting"
         }
       }
+    },
+    {
+      "id": "navsim-planning",
+      "dataset": "NAVSIM v1",
+      "task": "End-to-end planning",
+      "area": "Planning",
+      "split": "test",
+      "description": "Closed-loop-style planning score on the NAVSIM navtest split.",
+      "primary_metric": "pdms",
+      "default_sort": "pdms",
+      "metrics": [
+        {
+          "id": "pdms",
+          "label": "PDMS",
+          "name": "predictive driver model score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Combined score for collisions, drivable area, progress and comfort (0-100).",
+          "pwc": [
+            "PDMS"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1594",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "NAVSIM"
+    },
+    {
+      "id": "nuscenes-planning",
+      "dataset": "nuScenes",
+      "task": "Open-loop planning",
+      "area": "Planning",
+      "split": "val",
+      "description": "Ego trajectory planning on nuScenes with the ST-P3 protocol: L2 error and collision rate at 1, 2 and 3 seconds.",
+      "primary_metric": "l2_3s",
+      "default_sort": "l2_3s",
+      "metrics": [
+        {
+          "id": "l2_3s",
+          "label": "L2 3s",
+          "name": "L2 error at 3 s",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "Distance between planned and real position after 3 seconds.",
+          "pwc": [
+            "L2 3s"
+          ]
+        },
+        {
+          "id": "l2_2s",
+          "label": "L2 2s",
+          "name": "L2 error at 2 s",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "L2 2s"
+          ]
+        },
+        {
+          "id": "l2_1s",
+          "label": "L2 1s",
+          "name": "L2 error at 1 s",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "L2 1s"
+          ]
+        },
+        {
+          "id": "col_3s",
+          "label": "Col. 3s",
+          "name": "collision rate at 3 s",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "Share of plans that collide within 3 seconds.",
+          "pwc": [
+            "Collision Rate 3s"
+          ]
+        },
+        {
+          "id": "col_2s",
+          "label": "Col. 2s",
+          "name": "collision rate at 2 s",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Collision Rate 2s"
+          ]
+        },
+        {
+          "id": "col_1s",
+          "label": "Col. 1s",
+          "name": "collision rate at 1 s",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Collision Rate 1s"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1595",
+          "task_id": "316",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "nuScenes",
+      "metric_match": [
+        "L2",
+        "Collision"
+      ]
+    },
+    {
+      "id": "occ3d-nuscenes",
+      "dataset": "Occ3D-nuScenes",
+      "task": "3D occupancy prediction",
+      "area": "Perception",
+      "split": "val",
+      "description": "Voxel-wise semantic occupancy from camera images.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "IoU averaged over semantic classes.",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1597",
+          "task_id": "316",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "Occ3D"
+    },
+    {
+      "id": "semantickitti-segmentation",
+      "dataset": "SemanticKITTI",
+      "task": "LiDAR semantic segmentation",
+      "area": "Perception",
+      "split": "test",
+      "description": "Label every LiDAR point of the single-scan track.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "IoU averaged over classes.",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "678",
+          "task_id": "326",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-3d-detection",
+      "dataset": "KITTI",
+      "task": "3D object detection",
+      "area": "Perception",
+      "split": "test",
+      "description": "3D boxes for cars. Papers differ in difficulty level and split, so check the setup of each row.",
+      "primary_metric": "map",
+      "default_sort": "map",
+      "metrics": [
+        {
+          "id": "map",
+          "label": "AP",
+          "name": "average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Average precision as printed by the source.",
+          "pwc": [
+            "mAP"
+          ]
+        },
+        {
+          "id": "ap3d",
+          "label": "AP3D",
+          "name": "3D average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AP3D"
+          ]
+        },
+        {
+          "id": "apbev",
+          "label": "APBEV",
+          "name": "bird's-eye-view average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "APBEV"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "777",
+          "task_id": "333",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "metric_match": [
+        "AP",
+        "AP3D"
+      ]
+    },
+    {
+      "id": "cityscapes-segmentation",
+      "dataset": "Cityscapes",
+      "task": "Semantic segmentation",
+      "area": "Perception",
+      "split": "test",
+      "description": "Per-pixel labels of urban street scenes.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "IoU averaged over classes.",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "74",
+          "task_id": "3",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "carla-leaderboard",
+      "dataset": "CARLA Leaderboard 1.0",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "test",
+      "description": "Driving in simulation along long routes; the score combines route completion and infractions.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Route completion times infraction penalty.",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Share of the route completed.",
+          "pwc": [
+            "Route Completion"
+          ]
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Multiplier below 1 for infractions; higher is better.",
+          "pwc": [
+            "Infraction Penalty"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1591",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "CARLA",
+      "metric_match": [
+        "DS",
+        "Driving Score"
+      ]
+    },
+    {
+      "id": "carla-longest6",
+      "dataset": "CARLA Longest6",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "unknown",
+      "description": "Six long routes in CARLA towns; scores are reported by the authors.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Route completion times infraction penalty.",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Infraction Penalty"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1596",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "Longest6",
+      "metric_match": [
+        "DS",
+        "Driving Score"
+      ]
+    },
+    {
+      "id": "argoverse2-detection",
+      "dataset": "Argoverse 2",
+      "task": "3D object detection",
+      "area": "Perception",
+      "split": "val",
+      "description": "Long-range 3D detection of 26 categories.",
+      "primary_metric": "map",
+      "default_sort": "map",
+      "metrics": [
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mAP"
+          ]
+        },
+        {
+          "id": "cds",
+          "label": "CDS",
+          "name": "composite detection score",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "CDS"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1317",
+          "task_id": "333",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      },
+      "dataset_match": "Argoverse"
+    },
+    {
+      "id": "nuscenes-prediction",
+      "dataset": "nuScenes",
+      "task": "Trajectory prediction",
+      "area": "Prediction",
+      "split": "test",
+      "description": "Predict the future path of other road users; the official leaderboard ranks by minADE over 5 modes.",
+      "primary_metric": "minade5",
+      "default_sort": "minade5",
+      "metrics": [
+        {
+          "id": "minade5",
+          "label": "minADE5",
+          "name": "minimum average displacement error, 5 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "minade10",
+          "label": "minADE10",
+          "name": "minimum average displacement error, 10 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "minfde1",
+          "label": "minFDE1",
+          "name": "minimum final displacement error, 1 mode",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "mr5",
+          "label": "MR5",
+          "name": "miss rate, top 5, 2 m",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "mr10",
+          "label": "MR10",
+          "name": "miss rate, top 10, 2 m",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "offroad",
+          "label": "Off-road",
+          "name": "off-road rate",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "filters": [
+        "modality",
+        "external_data",
+        "map_data",
+        "year"
+      ],
+      "sources": {
+        "nuscenes_org": {
+          "url": "https://www.nuscenes.org/prediction.json",
+          "page": "https://www.nuscenes.org/prediction",
+          "split": "test",
+          "name": "meta.submit_meta.method_name",
+          "date": "meta.submit_meta.submitted_at",
+          "paper_url": "meta.submit_meta.publication_url",
+          "project_url": "meta.submit_meta.project_url",
+          "affiliation": "meta.submit_meta.affiliation",
+          "flags": {
+            "camera": "meta.use_camera",
+            "lidar": "meta.use_lidar",
+            "radar": "meta.use_radar",
+            "map_data": "meta.use_map",
+            "external_data": "meta.use_external"
+          },
+          "metrics": {
+            "minade5": "result.0.test_split.MinADE_5",
+            "minade10": "result.0.test_split.MinADE_10",
+            "minfde1": "result.0.test_split.MinFDE_1",
+            "mr5": "result.0.test_split.MissRateTopK_2_5",
+            "mr10": "result.0.test_split.MissRateTopK_2_10",
+            "offroad": "result.0.test_split.OffRoadRate"
+          }
+        }
+      }
+    },
+    {
+      "id": "nuscenes-panoptic",
+      "dataset": "nuScenes",
+      "task": "LiDAR panoptic segmentation",
+      "area": "Perception",
+      "split": "test",
+      "description": "Label every LiDAR point with a class and, for objects, an instance.",
+      "primary_metric": "pq",
+      "default_sort": "pq",
+      "metrics": [
+        {
+          "id": "pq",
+          "label": "PQ",
+          "name": "panoptic quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Segmentation quality times recognition quality.",
+          "pwc": []
+        },
+        {
+          "id": "sq",
+          "label": "SQ",
+          "name": "segmentation quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "rq",
+          "label": "RQ",
+          "name": "recognition quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "filters": [
+        "modality",
+        "external_data",
+        "map_data",
+        "year"
+      ],
+      "sources": {
+        "nuscenes_org": {
+          "url": "https://www.nuscenes.org/panoptic.json",
+          "page": "https://www.nuscenes.org/panoptic",
+          "split": "test",
+          "name": "meta.submit_meta.method_name",
+          "date": "meta.submit_meta.submitted_at",
+          "paper_url": "meta.submit_meta.publication_url",
+          "project_url": "meta.submit_meta.project_url",
+          "affiliation": "meta.submit_meta.affiliation",
+          "flags": {
+            "camera": "meta.use_camera",
+            "lidar": "meta.use_lidar",
+            "radar": "meta.use_radar",
+            "map_data": "meta.use_map",
+            "external_data": "meta.use_external"
+          },
+          "metrics": {
+            "pq": "metrics_summary.segmentation.all.PQ",
+            "sq": "metrics_summary.segmentation.all.SQ",
+            "rq": "metrics_summary.segmentation.all.RQ",
+            "miou": "metrics_summary.segmentation.all.mIoU"
+          }
+        }
+      }
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it."

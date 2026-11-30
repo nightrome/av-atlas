@@ -177,8 +177,9 @@ def read_paper(bench, paper, path):
         return json.loads(cache.read_text(encoding="utf-8"))
     doc = pymupdf.open(path)
     text = pdf_text(doc)
-    ds = bench["dataset"].lower()
-    metric_hit = any(re.search(r"\b%s\b" % re.escape(m["label"]), text) for m in bench["metrics"][:2])
+    ds = bench.get("dataset_match", bench["dataset"]).lower()
+    names = bench.get("metric_match") or [m["label"] for m in bench["metrics"][:2]]
+    metric_hit = any(re.search(r"\b%s\b" % re.escape(n), text) for n in names)
     if text.lower().count(ds) < 3 or not metric_hit:
         result = {"skipped": "dataset or metric not in text", "tables": []}
     else:

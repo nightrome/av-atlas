@@ -193,5 +193,30 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(e["values"], {"score": 0.8, "err": 0.3})
 
 
+class FirstReleaseTests(unittest.TestCase):
+    defs = {"nuscenes_org": {"kind": "official", "label": "nuScenes.org"}, "paper": {"kind": "extracted", "label": "Paper tables"},
+            "pwc": {"kind": "aggregator", "label": "Papers with Code"}}
+
+    def test_arxiv_day_and_earliest_source_come_first(self):
+        by = {"nuscenes_org": {"date": "2024-09-30"}, "paper": {"date": "2024-08-01"}}
+        out = bl.first_release("2408.00001", by, ["nuscenes_org", "paper"], self.defs, {"2408.00001": "2024-08-12"})
+        self.assertEqual([x["date"] for x in out], ["2024-08-12", "2024-09-30"])
+        self.assertEqual(out[0]["label"], "arXiv v1")
+
+    def test_paper_month_is_used_only_without_an_exact_arxiv_day(self):
+        by = {"paper": {"date": "2024-08-01"}}
+        out = bl.first_release("2408.00001", by, ["paper"], self.defs, {})
+        self.assertEqual(out[0]["date"], "2024-08-01")
+        self.assertIn("month", out[0]["label"])
+
+
+class DefaultSplitTests(unittest.TestCase):
+    def test_configured_split_wins_unless_another_has_twice_the_rows(self):
+        kept = [{"split": "test"}] * 5 + [{"split": "unknown"}] * 8
+        self.assertEqual(bl.default_split({"split": "test"}, kept), "test")
+        kept = [{"split": "test"}] * 3 + [{"split": "unknown"}] * 8
+        self.assertEqual(bl.default_split({"split": "test"}, kept), "unknown")
+
+
 if __name__ == "__main__":
     unittest.main()

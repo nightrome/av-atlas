@@ -58,7 +58,7 @@
           const top = el('div', { class: 'top' });
           top.appendChild(document.createTextNode('Best: '));
           top.appendChild(el('b', { text: b.top.method }));
-          top.appendChild(document.createTextNode(' · ' + b.top.value.toFixed(3)));
+          top.appendChild(document.createTextNode(' · ' + b.top.value.toFixed(b.top.decimals == null ? 3 : b.top.decimals)));
           card.appendChild(top);
         }
         const meta = el('div', { class: 'meta' }, [el('span', { text: b.entries + ' methods' })]);

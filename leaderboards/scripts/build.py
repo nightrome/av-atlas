@@ -491,7 +491,7 @@ def build_benchmark(bench, cfg, atlas):
     out = {
         "id": bench["id"], "dataset": bench["dataset"], "task": bench["task"], "area": bench.get("area"),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
-        "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": bench.get("split", "test"),
+        "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
         "filters": bench.get("filters", []),
         "presets": bench.get("presets", []),
@@ -506,6 +506,18 @@ def build_benchmark(bench, cfg, atlas):
     return out
 
 
+def default_split(bench, kept):
+    """The configured split, unless another one holds clearly more rows (a board whose sources rarely
+    state the split would otherwise open on an almost empty page)."""
+    want = bench.get("split", "test")
+    counts = {}
+    for e in kept:
+        counts[e["split"]] = counts.get(e["split"], 0) + 1
+    if not counts or counts.get(want, 0) * 2 >= max(counts.values()):
+        return want
+    return max(counts, key=counts.get)
+
+
 def index_entry(out):
     tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
     top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
@@ -514,7 +526,8 @@ def index_entry(out):
             "description": out.get("description"), "primary_metric": out["primary_metric"],
             "entries": len(tops), "sources": sorted(out["sources"]),
             "newest": max(dates) if dates else None,
-            "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"]} if top else None,
+            "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
+                    "decimals": next(m.get("decimals", 3) for m in out["metrics"] if m["id"] == out["primary_metric"])} if top else None,
             "with_mismatch": out["coverage"]["with_mismatch"]}
 
 
