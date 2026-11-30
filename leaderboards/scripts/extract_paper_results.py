@@ -125,6 +125,10 @@ def pdf_text(doc):
     return squash(" ".join(p.get_text() for p in doc))
 
 
+def cache_file(bench, paper):
+    return CACHE / (hashlib.sha1(f"{bench['id']}|{paper['title']}|{paper['year']}".encode()).hexdigest()[:16] + ".json")
+
+
 def candidates(bench, pdf_dir, since, limit):
     ok = {}
     for line in SOURCES.read_text(encoding="utf-8").splitlines():
@@ -140,6 +144,8 @@ def candidates(bench, pdf_dir, since, limit):
             continue
         r = ok.get(file_name(p))
         if r and (pdf_dir / r["path"]).exists():
+            out.append((p, pdf_dir / r["path"]))
+        elif r and cache_file(bench, p).exists():   # answer already cached: the PDF is not needed (drive may be offline)
             out.append((p, pdf_dir / r["path"]))
     out.sort(key=lambda x: -(x[0].get("year") or 0))
     return out[:limit] if limit else out
@@ -166,7 +172,7 @@ def ask_model(prompt):
 
 
 def read_paper(bench, paper, path):
-    cache = CACHE / (hashlib.sha1(f"{bench['id']}|{paper['title']}|{paper['year']}".encode()).hexdigest()[:16] + ".json")
+    cache = cache_file(bench, paper)
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
     doc = pymupdf.open(path)
@@ -269,7 +275,11 @@ def main():
                 RAW.mkdir(parents=True, exist_ok=True)  # partial results are usable while the run goes on
                 (RAW / f"{bench['id']}.paper.json").write_text(json.dumps({"entries": rows}, ensure_ascii=False), encoding="utf-8")
     RAW.mkdir(parents=True, exist_ok=True)
-    (RAW / f"{bench['id']}.paper.json").write_text(json.dumps({"entries": rows}, ensure_ascii=False), encoding="utf-8")
+    out_file = RAW / f"{bench['id']}.paper.json"
+    if not rows and out_file.exists() and len(out_file.read_text(encoding="utf-8")) > 100:
+        print("no rows read; keeping the existing file", flush=True)
+        return
+    out_file.write_text(json.dumps({"entries": rows}, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {len(rows)} rows from {len({e['paper_title'] for e in rows})} papers", flush=True)
 
 
