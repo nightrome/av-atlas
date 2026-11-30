@@ -66,6 +66,24 @@ def getpath(obj, path):
     return obj
 
 
+CODE_HOSTS = re.compile(r"^https?://(?:www\.)?(github\.com|gitlab\.com|gitee\.com|codeberg\.org|bitbucket\.org)/[^/]+/[^/]+", re.I)
+_CODE_LINKS = {}
+
+
+def is_code_url(url):
+    return bool(url and CODE_HOSTS.match(url))
+
+
+def announced_code(arxiv_id):
+    """The repository the paper itself announces (leaderboards/data/code_links.json, from scripts/extract_code_links.py)."""
+    if not _CODE_LINKS:
+        try:
+            _CODE_LINKS.update(json.loads((LB / "data" / "code_links.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            _CODE_LINKS["_"] = {}
+    return (_CODE_LINKS.get(arxiv_id) or {}).get("url") if arxiv_id else None
+
+
 def round_deep(obj, places=4):
     if isinstance(obj, float):
         return round(obj, places)
@@ -184,7 +202,7 @@ def entries_nuscenes_org(bench, spec, raw):
             "date": day(getpath(e, spec["date"])),
             "paper_url": paper_url if (paper_url or "").startswith("http") else None,
             "arxiv_id": arxiv_of(paper_url),
-            "code_url": project if (project or "").startswith("http") else None,
+            "code_url": project if is_code_url(project) else None,       # a project page is not code
             "affiliation": (getpath(e, spec["affiliation"]) or "").strip() or None,
             "split": spec.get("split", "test"),
             "modality": modalities(flags.get("camera"), flags.get("lidar"), flags.get("radar")),
@@ -516,7 +534,7 @@ def build_entry(bench, m, source_defs, atlas):
         "paper_url": first("paper_url"),
         "paper_title": title or (paper or {}).get("title"),
         "arxiv_id": arxiv,
-        "code_url": first("code_url"),
+        "code_url": first("code_url") or announced_code(arxiv),
         "atlas_title": (paper or {}).get("title"),
         "sources": [{"id": s, "value_url": by_source[s].get("source_url")} for s in ordered],
         "values": values,

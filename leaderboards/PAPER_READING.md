@@ -1,0 +1,75 @@
+# Reading papers for the leaderboards
+
+Many results on the leaderboards come from papers: the paper's own method, one or more variants, on a stated
+split. This page describes how they are read from the paper's tables, how well that works, and what it costs.
+
+## What is read
+
+For a board (dataset, task, metrics in `benchmarks.json`) and a paper, every own result in a results table:
+the numbers as printed, the split (val or test) with the words that state it, and tags for what the row did
+(test-time augmentation, ensemble, future frames, extra data, privileged input). Variants such as "-E" are results,
+not noise; they are kept and tagged. Rows of other papers' methods are not read, and neither are ablation steps
+("w/o X", "+ X"), efficiency tables, or numbers under a non-standard protocol (reduced training data, domain
+adaptation, a different label set); those are marked "other" and never shown as val or test.
+
+## How
+
+Source is the paper's arXiv HTML (`arxiv.org/html/<id>`, about 98% of papers), where tables have real cells,
+captions and bold marks. Nothing in the code is specific to a board; a board is described by data only.
+
+1. **Tables** (`fetch_html.py`, `html_tables.py`): every table with numbers is a candidate, about 7 per paper.
+2. **Triage** (`triage.py`, Haiku): one call per paper reads the caption, header and first rows of each candidate
+   and keeps the ones that could report the benchmark (about half of them).
+3. **Read** (`read_tables.py`, Haiku and Sonnet): each kept table is read independently by both. They answer with
+   indices only: is it a main-results table, which column is which metric, the split of each column or row with a
+   quoted phrase, the standard-protocol flag, the own rows and their tags. The numbers are copied from the cells
+   by code, so a model cannot misspell or invent one.
+4. **Arbitrate** (`arbitrate.py`, Opus): where Sonnet claims more than the two agree on, Opus reads that table.
+5. **Decide** (`decide.py`, policy `final2` in `eval_policies.py`): a result is written when Haiku and Sonnet
+   agree, or Sonnet and Opus agree on a disputed table, and the checks pass (plausible range, the nuScenes
+   detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). A val or test split counts only when the quoted
+   words really occur in the caption, notes, a header or section cell, or the paper's evaluation sentences.
+   Everything else abstains: nothing is written, or the result is written with split unknown.
+
+`read_papers.py` runs this for the papers behind a board and writes `data/raw/<board>.paper.json`, which
+`build.py` reads as the "paper" source. Finished papers are cached in `data/analysis/prod/<board>/`, so a run can
+be stopped and continued. `overnight.py` runs everything unattended (board papers, further AV Atlas papers from
+`corpus_candidates.py`, staging refresh) with spending and time limits.
+
+Calls go through `llm.py`, which starts `claude -p` with a short system prompt, no tools, no skills and no project
+files: about 1,000 prompt tokens per call instead of about 83,000 with the default context. Rate limits are waited
+out. Code links are a separate step (`extract_code_links.py`): the repository a paper announces in its abstract or
+front matter, or in a sentence about its code, never from the bibliography.
+
+## How well it works
+
+Scoring is leaderboard-grade: only val and test results count. A predicted val or test value that is not in the
+gold set is an error (also when the gold set holds that number under a non-standard protocol); a gold value no
+prediction covers is a miss, also when the prediction abstained on the split.
+
+| Set | Papers (pairs) | Used for | Precision | Recall |
+|---|---|---|---|---|
+| dev | 40 | building the reader | 100% (CI 96-100) | 84-88% |
+| test, v1 policy, frozen | 60 | one-shot measurement of v1 | 86.0% as labelled, 94.3% after settling label gaps | 89.6% |
+| test2, v2 policy, frozen | 40 | fresh set, no change based on it | see `data/overnight_report.md` | |
+
+Recall counts a number found but with an unstated split as a miss; without that, about 96% of the gold values
+are found. The gold labels were written by model annotators (Sonnet, with Opus labelling a quarter of the pairs
+again) and settled where the table decides; see `gold/GUIDELINES.md` and `gold/ADJUDICATION.md`. Treat all numbers
+as having a few points of uncertainty: the sets are small.
+
+Known limits: cells holding two numbers ("72.3/71.7", Waymo level 1/level 2) are not read; transposed tables
+(one metric per row) are not read; a split that is only implied is left unknown.
+
+## Cost
+
+Measured on 60 (paper, board) pairs: $0.075 per pair, about 27,000 input and 5,500 output tokens. Sonnet reading is
+85% of it. Papers whose triage keeps nothing cost about $0.001. A monthly update of about 250 new arXiv AV papers
+costs on the order of $5-20.
+
+## Files
+
+`scripts/fetch_html.py`, `html_tables.py`, `triage.py`, `read_tables.py`, `decide.py`, `arbitrate.py`,
+`read_papers.py`, `overnight.py`, `llm.py`, `corpus_candidates.py`, `extract_code_links.py`; evaluation:
+`gold_prepare.py`, `evaluate_gold.py`, `eval_policies.py`, `run_pairs.py`, `compare_labels.py`, `remap_gold.py`;
+gold labels in `gold/`.
