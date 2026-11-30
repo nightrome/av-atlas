@@ -49,7 +49,10 @@ class SceneFlowTests(unittest.TestCase):
 
 class PaperFlagTests(unittest.TestCase):
     def test_metric_in_other_unit_is_not_read_from_papers(self):
-        import extract_paper_results as ex
+        try:
+            import extract_paper_results as ex
+        except ImportError:
+            self.skipTest("PyMuPDF is not installed")
         bench = {"primary_metric": "dyn", "metrics": [
             {"id": "dyn", "label": "Dyn", "direction": "lower"},
             {"id": "epe3", "label": "3-way EPE", "direction": "lower", "paper": False}]}
