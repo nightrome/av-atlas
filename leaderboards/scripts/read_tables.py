@@ -68,7 +68,7 @@ def is_data_row(row):
     if not cells:
         return False
     nums = sum(1 for t in cells if looks_numeric(t))
-    return nums >= 2 and nums >= 0.5 * len(cells)
+    return nums >= 2 and nums >= 0.25 * len(cells)     # tables with several descriptor columns (backbone, modality) have few numbers
 
 
 def header_rows(grid):
@@ -184,7 +184,7 @@ def rule_own_rows(table, title, hrows):
 
 PROMPT = """You read ONE results table from a research paper for an automatic leaderboard.
 
-Benchmark: {dataset}, task "{task}".
+Benchmark: {dataset}, task "{task}". {description}
 Wanted metrics (id: label): {metrics}
 Paper: {title}
 {context}
@@ -194,14 +194,18 @@ TABLE (rows numbered from 0; cells separated by |; ~ repeats a spanning cell; **
 Return ONLY one JSON object, no prose:
 {{"role": "main_results" | "ablation" | "other_benchmark" | "not_results",
  "columns": {{"<column number>": "<metric id>"}},
+ "standard_protocol": true | false | null,
  "col_split": {{"<column number>": "val" | "test" | "other" | "unknown"}},
+ "row_split": {{"<row number>": "val" | "test" | "other" | "unknown"}},
  "own_rows": [{{"row": <row number>, "tta": true|false|null, "ensemble": true|false|null, "future_frames": true|false|null, "extra_data": true|false|null, "privileged": true|false|null}}],
- "why": "one short sentence"}}
+ "why": "at most 12 words"}}
 
 Rules:
 - "main_results": the table compares the paper's own method with other named methods, or lists its final results, on this benchmark. "ablation": it varies parts of the method or uses reduced or non-standard settings (for example a fraction of the training data). "other_benchmark": a different dataset or task. "not_results": no benchmark numbers.
 - "columns": map a column only when its header states one of the wanted metrics. Use the column numbers shown in the header cells. Leave unmapped columns out. Do not output any table numbers.
-- "col_split": for each mapped column, the split its numbers are for, from the headers, caption, notes and context. Say "unknown" if nothing states it.
+- "standard_protocol": false when the numbers come from a non-standard protocol: reduced training data or label fractions, domain adaptation or transfer between datasets, a different or self-generated label set, linear probing or frozen features, zero-shot transfer, a smaller-scale ablation setup. true when they follow the benchmark's usual protocol (official split, official labels, full training data); null if you cannot tell.
+- "col_split": for each mapped column, the split its numbers are for, from the headers, caption, notes and context: "val" (validation set), "test" (test set, test server, hidden test, the organisers' leaderboard), "other" when the numbers use a non-standard protocol (reduced training data or label fractions, domain adaptation, a different label set, linear probing, zero-shot transfer to this dataset), "unknown" if nothing states it.
+- "row_split": only for own rows whose split is set per row, for example by a section row inside the table ("Validation set", "Test set") or by the row label; leave it out when the columns already say it.
 - "own_rows": rows that report the paper's OWN method and its variants (other backbones, resolutions, "-E", test-time augmentation, ensembles, with or without extra data or future frames). Rows of other papers' methods are not own, even if re-run by the authors. A row without a citation number, marked "ours" or shaded is usually own; check against the paper title. Empty list if the table is not main_results.
 - Tags: true or false only if the row label, a footnote or the caption states it; otherwise null.
 """
@@ -235,16 +239,21 @@ def render_for_llm(table, hrows, max_rows=70):
     return "\n".join(lines)
 
 
-def context_sentences(html_text, dataset_words, limit=3):
-    """Sentences of the paper's text that say which split is evaluated."""
+def context_sentences(html_text, dataset_words, limit=5):
+    """Sentences of the paper's text that say which split is evaluated: they name the dataset (or an
+    evaluation verb) together with val, validation or test. Sentences that report results come first."""
     text = re.sub(r"\s+", " ", html_text)
-    out = []
+    scored = []
     for s in re.split(r"(?<=[.!?]) ", text):
-        if len(s) < 400 and re.search(r"\b(val|validation|test)\b", s, re.I) and any(w in s.lower() for w in dataset_words):
-            out.append(s.strip())
-        if len(out) >= limit:
-            break
-    return out
+        if len(s) > 380 or not re.search(r"\b(val|validation|valid|test)\b", s, re.I):
+            continue
+        low = s.lower()
+        ds = any(w in low for w in dataset_words)
+        verb = bool(re.search(r"\b(evaluat|report|result|perform|benchmark|submit|leaderboard|server)", low))
+        if ds or verb:
+            scored.append((-(2 * ds + verb), len(scored), s.strip()))
+    scored.sort()
+    return [s for _, _, s in scored[:limit]]
 
 
 def model_call(prompt, model, tag):
@@ -285,11 +294,19 @@ def clean_model_answer(ans, table, hrows):
             continue
         if c in cols and v in ("val", "test", "other", "unknown"):
             csplit[c] = v
+    rsplit = {}
+    for k, v in (ans.get("row_split") or {}).items():
+        try:
+            r_ = int(k)
+        except ValueError:
+            continue
+        if v in ("val", "test", "other", "unknown"):
+            rsplit[r_] = v
     rows = {}
     for r in ans.get("own_rows") or []:
         if isinstance(r, dict) and isinstance(r.get("row"), int) and len(hrows) <= r["row"] < len(grid):
             rows[r["row"]] = {k: r.get(k) for k in ("tta", "ensemble", "future_frames", "extra_data", "privileged")}
-    return {"role": ans.get("role"), "columns": cols, "col_split": csplit, "own_rows": rows, "why": ans.get("why", "")}
+    return {"role": ans.get("role"), "standard_protocol": ans.get("standard_protocol"), "columns": cols, "col_split": csplit, "row_split": rsplit, "own_rows": rows, "why": ans.get("why", "")}
 
 
 def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
@@ -301,7 +318,7 @@ def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
            "rule_col_split": rule_col_split(table, headers, rcols), "rule_rows": rule_own_rows(table, title, hrows), "models": {}}
     if not hrows or not call:
         return rec
-    prompt = PROMPT.format(dataset=bench["dataset"], task=bench["task"], metrics=metrics_text(bench), title=title,
+    prompt = PROMPT.format(dataset=bench["dataset"], task=bench["task"], description=(bench.get("description") or "")[:400], metrics=metrics_text(bench), title=title,
                            context=("Evaluation context from the paper: " + " ".join(ctx) + "\n") if ctx else "",
                            table=render_for_llm(table, hrows))
     rec["prompt_chars"] = len(prompt)

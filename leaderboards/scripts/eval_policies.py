@@ -28,12 +28,30 @@ POLICIES = {
     "all three": {"role": ["haiku", "sonnet"], "cols": ["rules", "haiku", "sonnet"], "rows": ["rules", "haiku", "sonnet"],
                   "split": ["rules", "haiku", "sonnet"]},
 }
+AGREE = POLICIES["haiku+sonnet"]
+SONNET_CHECKED = dict(POLICIES["sonnet"], checks=True)
+SONNET_REF = dict(POLICIES["sonnet"], checks=True, require_reference=True)
+POLICIES["haiku+sonnet, checks"] = dict(AGREE, checks=True)
+POLICIES["tier: agree, then sonnet+reference"] = [dict(AGREE, checks=True), SONNET_REF]
+POLICIES["sonnet, checks"] = SONNET_CHECKED
+SONNET_OPUS = {"role": ["sonnet", "opus"], "cols": ["sonnet", "opus"], "rows": ["sonnet", "opus"], "split": ["sonnet", "opus"], "checks": True}
+OPUS = {"role": ["opus"], "cols": ["opus"], "rows": ["opus"], "split": ["opus"], "checks": True}
+POLICIES["tier: agree, then sonnet+opus"] = [dict(AGREE, checks=True), SONNET_OPUS]
+POLICIES["final"] = [dict(AGREE, checks=True), SONNET_OPUS]    # frozen before the test set was read
+POLICIES["tier: agree, then opus"] = [dict(AGREE, checks=True), OPUS]
+POLICIES["tier: agree, sonnet+opus, haiku+opus"] = [dict(AGREE, checks=True), SONNET_OPUS, {"role": ["haiku", "opus"], "cols": ["haiku", "opus"], "rows": ["haiku", "opus"], "split": ["haiku", "opus"], "checks": True}]
+ANCHOR_SPLIT = {"anchor_split": True, "checks": True}
+POLICIES["haiku+sonnet, anchor split"] = dict(AGREE, **ANCHOR_SPLIT)
+POLICIES["tier: agree, then sonnet+anchor"] = [dict(AGREE, **ANCHOR_SPLIT), dict(POLICIES["sonnet"], require_anchor=True, **ANCHOR_SPLIT)]
+POLICIES["tier: agree, sonnet+anchor, sonnet+reference"] = [dict(AGREE, **ANCHOR_SPLIT), dict(POLICIES["sonnet"], require_anchor=True, **ANCHOR_SPLIT), SONNET_REF]
+POLICIES["tier: agree, haiku+anchor, sonnet+anchor"] = [dict(AGREE, **ANCHOR_SPLIT), dict(POLICIES["sonnet"], require_anchor=True, **ANCHOR_SPLIT), dict(POLICIES["haiku"], require_anchor=True, **ANCHOR_SPLIT)]
 
 
 def load_analyses(name):
     out = {}
     for p in sorted((LB / "data" / "analysis" / name).glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
+        d["analyses"] = [dc.normalise_analysis(r) for r in d["analyses"]]
         out[(d["arxiv_id"], d["board"])] = d
     return out
 
@@ -71,10 +89,11 @@ def main():
     ap.add_argument("set", choices=["dev", "test"])
     ap.add_argument("--errors", type=int, default=0)
     ap.add_argument("--policy", default=None)
+    ap.add_argument("--analysis", default=None, help="analysis folder name, default the set name")
     args = ap.parse_args()
     cfg = gp.config()
     gold = eg.load_gold(args.set)
-    analyses = {k: v for k, v in load_analyses(args.set).items() if k in gold}
+    analyses = {k: v for k, v in load_analyses(args.analysis or args.set).items() if k in gold}
     print(f"{len(gold)} gold pairs, {len(analyses)} analysed; gold values: "
           f"{sum(len(eg.values_of(g.get('results', []))) for g in gold.values())}")
     for name, pol in POLICIES.items():

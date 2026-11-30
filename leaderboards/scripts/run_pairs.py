@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE))
 import decide as dc  # noqa: E402
 import gold_prepare as gp  # noqa: E402
 import read_tables as rt  # noqa: E402
+import triage as tr  # noqa: E402
 
 LB = HERE.parent
 OUT = LB / "data" / "analysis"
@@ -38,15 +39,23 @@ def candidate_tables(paper, bench):
     return out
 
 
-def analyse_pair(arxiv_id, bench, models):
+def analyse_pair(arxiv_id, bench, models, tables_mode="triage"):
     paper = gp.paper_tables(arxiv_id)
     words = [w.lower() for w in {bench["dataset"].split()[0], bench.get("dataset_match", bench["dataset"]).split()[0]} if w]
     ctx = rt.context_sentences(paper.get("body", ""), words)
     recs = []
-    for t in candidate_tables(paper, bench):
+    triage_usage = {}
+    if tables_mode == "triage":
+        ids, triage_usage = tr.triage(paper, bench)
+        chosen = [t for t in paper["tables"] if t["id"] in set(ids)]
+    elif tables_mode == "numeric":
+        chosen = tr.numeric_tables(paper)
+    else:
+        chosen = candidate_tables(paper, bench)
+    for t in chosen:
         recs.append(rt.analyse_table(t, bench, paper["title"], ctx, models=models))
     return {"arxiv_id": arxiv_id, "board": bench["id"], "title": paper["title"], "tables_total": len(paper["tables"]),
-            "analyses": recs}
+            "tables_mode": tables_mode, "triage_usage": triage_usage, "analyses": recs}
 
 
 def main():
@@ -54,16 +63,17 @@ def main():
     ap.add_argument("set", choices=["dev", "test"])
     ap.add_argument("--models", nargs="+", default=["haiku"])
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--tables", choices=["triage", "numeric", "rules"], default="triage")
     args = ap.parse_args()
     cfg = gp.config()
     sample = json.loads((gp.GOLD / "sample.json").read_text(encoding="utf-8"))
     pairs = sample[args.set]
-    d = OUT / args.set
+    d = OUT / (args.set if args.tables == "rules" else f"{args.set}_{args.tables}")
     d.mkdir(parents=True, exist_ok=True)
 
     def work(p):
         arxiv_id, bid = p
-        rec = analyse_pair(arxiv_id, cfg[bid], tuple(args.models))
+        rec = analyse_pair(arxiv_id, cfg[bid], tuple(args.models), args.tables)
         (d / f"{arxiv_id}__{bid}.json").write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
         return len(rec["analyses"])
 

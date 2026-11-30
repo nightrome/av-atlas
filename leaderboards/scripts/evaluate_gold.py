@@ -45,7 +45,8 @@ def split_class(split):
 
 
 def match_row(where, gwhere):
-    return bool(set(where) & set(gwhere)) or bool({w[2] for w in where} & {w[2] for w in gwhere})
+    """Same table and row, or the same printed method name."""
+    return bool({(w[0], w[1]) for w in where} & {(w[0], w[1]) for w in gwhere}) or bool({w[2] for w in where} & {w[2] for w in gwhere})
 
 
 def evaluate(preds, gold, mode="leaderboard"):
@@ -112,5 +113,7 @@ def summary(res, label=""):
     p, r = res["precision"], res["recall"]
     lo_p = wilson(res["tp"], res["tp"] + res["fp"])
     lo_r = wilson(res["tp"], res["tp"] + res["fn"])
-    return (f"{label:28s} values TP {res['tp']:4d} FP {res['fp']:3d} FN {res['fn']:4d}  "
+    split_abst = sum(1 for m in res["misses"] if m.get("why") == "abstained_on_split")
+    found = (res["tp"] + split_abst) / (res["tp"] + res["fn"]) if res["tp"] + res["fn"] else 0
+    return (f"{label:28s} [found without split {100 * found:.0f}%] values TP {res['tp']:4d} FP {res['fp']:3d} FN {res['fn']:4d}  "
             f"precision {100 * p:5.1f}% [{100 * lo_p[0]:.0f}-{100 * lo_p[1]:.0f}]  recall {100 * r:5.1f}% [{100 * lo_r[0]:.0f}-{100 * lo_r[1]:.0f}]")

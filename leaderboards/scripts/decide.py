@@ -35,21 +35,20 @@ NDS_PARTS = ("mate", "mase", "maoe", "mave", "maae")
 
 
 def check_values(vals, bench):
-    """Flags for a row whose numbers cannot all be right: out of range, fraction metrics printed in two
-    scales, and the nuScenes detection identity NDS = (5 mAP + sum(1 - min(1, TP error))) / 10."""
+    """Flags for a row whose numbers cannot all be right: a fraction metric above 100 or below 0, and the
+    nuScenes detection identity NDS = (5 mAP + sum(1 - min(1, TP error))) / 10. Each metric may be printed
+    as a fraction or a percent on its own (papers mix them), so scales are judged per metric."""
     flags = []
     units = {m["id"]: m.get("unit") for m in bench["metrics"]}
-    frac = [v for k, v in vals.items() if units.get(k) == "fraction"]
-    if frac:
-        big = [v > 1.5 for v in frac]
-        if any(big) and not all(big):
-            flags.append("scale_mixed")
-        if any(v > 100 or v < 0 for v in frac):
-            flags.append("range")
+    if any(units.get(k) == "fraction" and (v > 100 or v < 0) for k, v in vals.items()):
+        flags.append("range")
     if bench["id"] == "nuscenes-detection" and "nds" in vals and "map" in vals and all(k in vals for k in NDS_PARTS):
-        s = 100.0 if vals["nds"] > 1.5 else 1.0
-        ident = (5 * vals["map"] / s + sum(1 - min(1.0, vals[k]) for k in NDS_PARTS)) / 10
-        if abs(ident - vals["nds"] / s) > 0.003:
+        frac = lambda v: v / 100.0 if v > 1.5 else v
+        tp = [vals[k] for k in NDS_PARTS]
+        if max(tp) > 5:                       # error terms printed times 100
+            tp = [v / 100.0 for v in tp]
+        ident = (5 * frac(vals["map"]) + sum(1 - min(1.0, v) for v in tp)) / 10
+        if abs(ident - frac(vals["nds"])) > 0.003:
             flags.append("nds_identity")
     return flags
 
@@ -110,6 +109,29 @@ def reference_match(vals, bench, refs, min_metrics=2, printed=None):
     return best
 
 
+def row_label(row):
+    """The method name of a row: the first of its leading cells that is text, not a rank number."""
+    for c in row[:4]:
+        if c["t"] and not rt.looks_numeric(c["t"]):
+            return c["t"]
+    return row[0]["t"]
+
+
+def row_split_vote(rec, policy, i):
+    """A split set for one row (a section row such as 'Test set' inside the table): the split the models
+    agree on, None when none states one, "conflict" when they disagree."""
+    votes = set()
+    for s in policy.get("split", ["rules", "haiku"]):
+        if s == "rules":
+            continue
+        a = model_view(rec, s)
+        if a and a.get("row_split", {}).get(i) not in (None, "unknown"):
+            votes.add(a["row_split"][i])
+    if not votes:
+        return None
+    return votes.pop() if len(votes) == 1 else "conflict"
+
+
 def rule_rows_strong(rec, broad=False):
     """Own-row candidates from the rules: uncited rows that carry the paper's name or "ours"; with
     broad=True also uncited rows in a table where most other rows are cited."""
@@ -117,9 +139,67 @@ def rule_rows_strong(rec, broad=False):
             if "no_cite" in sig and (any(s in sig for s in STRONG) or (broad and "uncited" in sig))}
 
 
+def int_keys(d):
+    return {int(k): v for k, v in (d or {}).items()}
+
+
+def normalise_analysis(rec):
+    """JSON stores dict keys as strings; the decision step works with integer row and column numbers."""
+    rec["rule_columns"] = int_keys(rec.get("rule_columns"))
+    rec["rule_col_split"] = int_keys(rec.get("rule_col_split"))
+    rec["rule_rows"] = int_keys(rec.get("rule_rows"))
+    for m in rec.get("models", {}).values():
+        a = m.get("answer")
+        if a:
+            a["columns"], a["col_split"], a["own_rows"] = int_keys(a.get("columns")), int_keys(a.get("col_split")), int_keys(a.get("own_rows"))
+            a["row_split"] = int_keys(a.get("row_split"))
+    return rec
+
+
 def model_view(rec, name):
     m = rec["models"].get(name)
     return m["answer"] if m and m.get("answer") else None
+
+
+def row_values(row, cols, splits, rsp):
+    """{split: {metric: value}} and the printed texts for one table row."""
+    by_split, texts = {}, {}
+    if rsp == "conflict":
+        return by_split, texts
+    for c, mid in cols.items():
+        sp = rsp or splits.get(c)
+        v = rt.cell_number(row[c]["t"]) if c < len(row) else None
+        if sp is None or v is None:
+            continue
+        by_split.setdefault(sp, {})[mid] = v
+        texts.setdefault(sp, {})[mid] = row[c]["t"]
+    return by_split, texts
+
+
+def anchor_counts(rec, table, bench, cols, splits, policy, skip_rows, refs):
+    """How many rows of the table other than skip_rows (the candidate own rows) agree with a known
+    reference entry on at least two metrics. These baseline rows tie the table to the benchmark: the column
+    mapping and the split are the ones the reference uses.
+    Returns ({predicted split: rows matching a reference of that split or of unknown split},
+             {reference split: rows matching a reference of that split})."""
+    by_pred, by_ref = {}, {}
+    if not refs:
+        return by_pred, by_ref
+    grid = table["grid"]
+    for i in range(len(rec["hrows"]), len(grid)):
+        if i in skip_rows or not rt.is_data_row(grid[i]):
+            continue
+        by_split, texts = row_values(grid[i], cols, splits, row_split_vote(rec, policy, i))
+        for sp, vals in by_split.items():
+            if len(vals) < 2:
+                continue
+            hit = reference_match(vals, bench, [r for r in refs if r["split"] in (sp, "unknown", None)], printed=texts[sp])
+            if hit:
+                by_pred[sp] = by_pred.get(sp, 0) + 1
+            for rs in ("val", "test"):
+                if reference_match(vals, bench, [r for r in refs if r["split"] == rs], printed=texts[sp]):
+                    by_ref[rs] = by_ref.get(rs, 0) + 1
+    return by_pred, by_ref
 
 
 def decide_table(rec, table, bench, policy, refs=None):
@@ -135,7 +215,7 @@ def decide_table(rec, table, bench, policy, refs=None):
         a = model_view(rec, r)
         if a is None or a["role"] != "main_results":
             return [], [f"role:{r}"]
-    if policy.get("dataset_check", True) and dataset_signal(table, bench) == "no":
+    if policy.get("dataset_check", False) and dataset_signal(table, bench) == "no":   # off by default: a fixed list of dataset names does not scale
         return [], ["dataset"]
     # --- columns
     claims = []
@@ -150,6 +230,8 @@ def decide_table(rec, table, bench, policy, refs=None):
         pass
     if not cols:
         return [], ["no_columns"]
+    nonstandard = any((model_view(rec, s) or {}).get("standard_protocol") is False
+                      for s in policy.get("split", ["rules", "haiku"]) if s != "rules")
     # --- split per column
     splits = {}
     for c in cols:
@@ -167,6 +249,8 @@ def decide_table(rec, table, bench, policy, refs=None):
             splits[c] = None        # conflict: no value for this column
         else:
             splits[c] = "unknown"
+        if nonstandard and splits[c] in ("val", "test", "unknown"):
+            splits[c] = "other"       # not the benchmark's protocol: never shown as a val or test result
     # --- rows
     rows = None
     for s in sources:
@@ -178,16 +262,21 @@ def decide_table(rec, table, bench, policy, refs=None):
         rows = cur if rows is None else rows & cur
     out = []
     tag_models = [m for m in ("sonnet", "haiku") if model_view(rec, m)]
+    amin = policy.get("anchor_min", 2)
+    anchors, by_ref = anchor_counts(rec, table, bench, cols, splits, policy, set(rows or []), refs or [])
+    if policy.get("anchor_split"):
+        # a table whose baseline rows match reference entries of one split is a table of that split
+        known = [rs for rs in ("val", "test") if by_ref.get(rs, 0) >= amin]
+        for c in list(splits):
+            if splits[c] == "unknown" and len(known) == 1:
+                splits[c] = known[0]
+            elif splits[c] in ("val", "test") and by_ref.get(splits[c], 0) == 0 and len(known) == 1 and known[0] != splits[c]:
+                splits[c] = None            # the references say the other split: drop rather than guess
+                reasons.append("anchor_split_conflict")
+        anchors, by_ref = anchor_counts(rec, table, bench, cols, splits, policy, set(rows or []), refs or [])
     for i in sorted(rows or []):
         row = grid[i]
-        by_split, texts = {}, {}
-        for c, mid in cols.items():
-            sp = splits.get(c)
-            v = rt.cell_number(row[c]["t"]) if c < len(row) else None
-            if sp is None or v is None:
-                continue
-            by_split.setdefault(sp, {})[mid] = v
-            texts.setdefault(sp, {})[mid] = row[c]["t"]
+        by_split, texts = row_values(row, cols, splits, row_split_vote(rec, policy, i))
         tags = {}
         for tm in tag_models[:1]:
             tags = dict(model_view(rec, tm)["own_rows"].get(i, {}))
@@ -196,9 +285,13 @@ def decide_table(rec, table, bench, policy, refs=None):
             if flags and policy.get("checks"):
                 reasons.append(f"row {i}:{'+'.join(flags)}")
                 continue
+            anchored = anchors.get(sp, 0) >= amin
+            if policy.get("require_anchor") and not anchored:
+                reasons.append(f"row {i}:no_anchor")
+                continue
             if policy.get("require_reference") and not reference_match(vals, bench, refs or [], printed=texts[sp]):
                 reasons.append(f"row {i}:no_reference")
                 continue
-            out.append({"table": table["id"], "row": i, "method": row[0]["t"], "split": sp, "values": vals,
-                        "printed": texts[sp], "tags": tags})
+            out.append({"table": table["id"], "row": i, "method": row_label(row), "split": sp, "values": vals,
+                        "printed": texts[sp], "tags": tags, "anchored": anchored})
     return out, reasons
