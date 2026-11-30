@@ -116,8 +116,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {
@@ -268,8 +272,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {
@@ -3704,8 +3712,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {
@@ -3955,8 +3967,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {
@@ -4202,8 +4218,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {
@@ -4370,8 +4390,12 @@
         }
       ],
       "filters": [
+        "supervision",
         "paper",
         "year"
+      ],
+      "facets": [
+        "supervision"
       ],
       "sources": {
         "sceneflow_av2": {

@@ -1,7 +1,7 @@
 // One leaderboard: filters, sortable table, best-over-time chart and a per-method
-// detail view. Nothing here is specific to a task: metrics, filters, presets and
-// breakdown charts all come from the benchmark's own JSON (built from
-// leaderboards/benchmarks.json).
+// detail view. Nothing here is specific to a task: metrics, filters, board-specific
+// dropdowns ("facets"), presets and breakdown charts all come from the benchmark's own
+// JSON (built from leaderboards/benchmarks.json and leaderboards/facets.json).
 (function () {
   'use strict';
   const params = new URLSearchParams(location.search);
@@ -67,13 +67,12 @@
       atoms: e => [(e.paper_url || e.atlas_title) ? 'linked' : 'none'] },
   };
 
-  function activeFilters() { return ['split'].concat((data.filters || []).filter(f => FILTERS[f] && f !== 'split' && f !== 'code'), ['code']); }
-  function allAtoms(fid) {
-    const f = FILTERS[fid], seen = new Set();
-    data.entries.forEach(e => f.atoms(e).forEach(a => seen.add(a)));
-    let list = f.order ? f.order.filter(a => seen.has(a)) : Array.from(seen).sort().reverse();
-    return list;
+  // Board-specific dropdowns: the board's JSON defines them and its entries carry tags (see facets.js).
+  function registerFacets() {
+    Object.keys(data.facets || {}).forEach(fid => { if (!FILTERS[fid]) FILTERS[fid] = LBFacets.facetFilter(fid, data.facets[fid]); });
   }
+  const activeFilters = () => LBFacets.activeFilterIds(data.filters, FILTERS);
+  const allAtoms = fid => LBFacets.atomList(FILTERS[fid], data.entries);
   function resetFilters() {
     activeFilters().forEach(fid => {
       const atoms = allAtoms(fid);
@@ -103,13 +102,14 @@
       const f = FILTERS[fid], atoms = allAtoms(fid);
       if (atoms.length < 2) return; // nothing to choose
       const menu = el('div', { class: 'menu', 'data-filter': fid });
-      const btn = el('button', { class: 'btn', type: 'button', text: f.label + ' ▾' });
-      const pop = el('div', { class: 'pop' });
-      btn.onclick = ev => { ev.stopPropagation(); closePops(pop); pop.classList.toggle('open'); };
+      const btn = dropButton(f.label, 'pop-' + fid, f.note);
+      const pop = el('div', { class: 'pop', id: 'pop-' + fid });
+      btn.onclick = ev => { ev.stopPropagation(); togglePop(btn, pop); };
       const all = el('div', { class: 'all' }, [el('a', { text: 'All' }), el('a', { text: 'None' })]);
       all.children[0].onclick = () => { state.sel[fid] = new Set(atoms); afterFilter(); };
       all.children[1].onclick = () => { state.sel[fid] = new Set(); afterFilter(); };
       pop.appendChild(all);
+      if (f.note) pop.appendChild(el('div', { class: 'note', text: f.note }));
       atoms.forEach(a => {
         const cb = el('input', { type: 'checkbox' });
         cb.checked = state.sel[fid].has(a);
@@ -128,6 +128,7 @@
     document.getElementById('preset').value = '';
     shown = PAGE;
     if (!keepOpen) buildFilterMenus();
+    writeUrlState();
     render();
   }
 
@@ -147,25 +148,70 @@
   }
 
   const sameSet = (a, b) => a.size === b.size && Array.from(a).every(x => b.has(x));
-  function closePops(except) { document.querySelectorAll('.pop.open').forEach(p => { if (p !== except) p.classList.remove('open'); }); }
+
+  // A dropdown button: label plus the shared chevron (drawn by CSS), announced as a menu button.
+  function dropButton(label, popId, tip) {
+    const b = el('button', { class: 'btn drop', type: 'button', 'aria-haspopup': 'true', 'aria-expanded': 'false', 'aria-controls': popId }, [el('span', { class: 'lbl', text: label })]);
+    if (tip) b.title = tip;
+    return b;
+  }
+  const popButton = p => p.parentNode.querySelector('[aria-haspopup]');
+  function closePops(except) {
+    document.querySelectorAll('.pop.open').forEach(p => {
+      if (p === except) return;
+      p.classList.remove('open');
+      const b = popButton(p); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function togglePop(btn, pop) {
+    const open = !pop.classList.contains('open');
+    closePops(open ? pop : null);
+    pop.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  // ---- filter state in the page address (?id=...&supervision=unsupervised&year=2025,2024) -----------
+  // Only what differs from the defaults is written, so a plain board link stays plain.
+  function readUrlState() {
+    const track = params.get('track');
+    if (track && (data.presets || []).some(p => p.id === track)) applyPreset(track);
+    activeFilters().forEach(fid => {
+      if (!params.has(fid)) return;
+      const sel = LBFacets.decodeSelection(params.get(fid), allAtoms(fid));
+      if (sel) state.sel[fid] = sel;
+    });
+  }
+  function writeUrlState() {
+    const q = new URLSearchParams(); q.set('id', id);
+    if (state.preset) q.set('track', state.preset);
+    activeFilters().forEach(fid => { if (!sameSet(state.sel[fid], state.def[fid])) q.set(fid, LBFacets.encodeSelection(state.sel[fid], allAtoms(fid))); });
+    try { history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/%2C/g, ',')); } catch (err) { /* no history in this context */ }
+  }
 
   function buildPresets() {
     const sel = document.getElementById('preset');
     const presets = data.presets || [];
     if (!presets.length) return;
-    sel.style.display = '';
+    document.getElementById('preset-wrap').style.display = '';
     sel.textContent = '';
     sel.appendChild(el('option', { value: '', text: 'Track' }));
     presets.forEach(p => { const o = el('option', { value: p.id, text: p.label, title: p.note || '' }); sel.appendChild(o); });
     sel.onchange = () => {
-      const p = presets.find(x => x.id === sel.value);
-      resetFilters();
-      if (p) Object.entries(p.filters || {}).forEach(([fid, atoms]) => { if (state.sel[fid]) state.sel[fid] = new Set(atoms); });
-      state.preset = sel.value;
+      applyPreset(sel.value);
       shown = PAGE;
       buildFilterMenus();
+      writeUrlState();
       render();
     };
+  }
+
+  // A track preset: back to the default filters, then the preset's own choices on top.
+  function applyPreset(pid) {
+    const p = (data.presets || []).find(x => x.id === pid);
+    resetFilters();
+    if (p) Object.entries(p.filters || {}).forEach(([fid, atoms]) => { if (state.sel[fid]) state.sel[fid] = new Set(atoms); });
+    state.preset = p ? p.id : '';
+    document.getElementById('preset').value = state.preset;
   }
 
   // ---- load ----------------------------------------------------------------------
@@ -182,10 +228,11 @@
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
     d.metrics.forEach((m, i) => { shownMetrics[m.id] = i < 2; });
     sortKey = d.default_sort; sortDir = mdef(sortKey).direction === 'higher' ? -1 : 1;
+    registerFacets();
     resetFilters();
     const marks = document.getElementById('marks');
     Object.keys(d.sources).forEach(sid => marks.appendChild(mark(sid)));
-    buildPresets(); buildFilterMenus(); buildMetricMenu(); wire(); render();
+    buildPresets(); readUrlState(); buildFilterMenus(); buildMetricMenu(); wire(); render();
   }
 
   function buildMetricMenu() {
@@ -204,14 +251,19 @@
     document.getElementById('f-search').addEventListener('input', ev => { state.q = ev.target.value.trim().toLowerCase(); shown = PAGE; render(); });
     const diff = document.getElementById('diff-btn');
     diff.onclick = () => { state.diff = !state.diff; diff.classList.toggle('on', state.diff); shown = PAGE; render(); };
-    const pop = document.getElementById('metrics-pop');
-    document.getElementById('metrics-btn').onclick = ev => { ev.stopPropagation(); closePops(pop); pop.classList.toggle('open'); };
+    const pop = document.getElementById('metrics-pop'), mb = document.getElementById('metrics-btn');
+    mb.onclick = ev => { ev.stopPropagation(); togglePop(mb, pop); };
     document.addEventListener('click', ev => { if (!ev.target.closest('.pop')) closePops(null); });
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      const open = document.querySelector('.pop.open'); if (!open) return;
+      const b = popButton(open); closePops(null); if (b) b.focus();
+    });
     document.getElementById('more').onclick = () => { shown += PAGE; render(); };
-    const dp = document.getElementById('dl-pop');
-    document.getElementById('dl-btn').onclick = ev => { ev.stopPropagation(); closePops(dp); dp.classList.toggle('open'); };
-    document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); dp.classList.remove('open'); download('json'); };
-    document.getElementById('dl-csv').onclick = ev => { ev.preventDefault(); dp.classList.remove('open'); download('csv'); };
+    const dp = document.getElementById('dl-pop'), db = document.getElementById('dl-btn');
+    db.onclick = ev => { ev.stopPropagation(); togglePop(db, dp); };
+    document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); closePops(null); download('json'); };
+    document.getElementById('dl-csv').onclick = ev => { ev.preventDefault(); closePops(null); download('csv'); };
   }
 
   function sorted(rows) {
@@ -307,6 +359,8 @@
     left.appendChild(links);
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
     if (facts) left.appendChild(el('div', { class: 'facts', text: facts }));
+    const tagged = Object.keys(data.facets || {}).filter(fid => e.tags && e.tags[fid]).map(fid => data.facets[fid].label + ': ' + (data.facets[fid].values[e.tags[fid]] || e.tags[fid]));
+    if (tagged.length) left.appendChild(el('div', { class: 'facts', text: tagged.join(' · ') }));
     const fl = e.flags.filter(f => f.code === 'value_mismatch' || f.code === 'source_rows_disagree');
     if (fl.length) { const ul = el('ul', { class: 'flaglist' }); fl.forEach(f => ul.appendChild(el('li', { text: f.text }))); left.appendChild(ul); }
     const cols = el('div', { class: 'cols' }, [left]);
@@ -479,8 +533,9 @@
     if (kind === 'json') { blob = new Blob([JSON.stringify({ benchmark: data.id, splits: Array.from(state.sel.split), sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' }); name = data.id + '.json'; }
     else {
       const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
-      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), ['sources', 'paper', 'code']).join(',')];
-      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url)]).join(',')));
+      const fids = Object.keys(data.facets || {});
+      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code']).join(',')];
+      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url)]).join(',')));
       blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '.csv';
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();

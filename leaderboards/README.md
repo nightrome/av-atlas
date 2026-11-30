@@ -9,13 +9,15 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | Path | What |
 |---|---|
 | `benchmarks.json` | The one place that knows about tasks: metrics (direction, unit, decimals), filters, track presets, per-method breakdown charts, and where every source keeps every value. A new benchmark is a new entry. |
+| `facets.json` | Reusable board-specific dropdowns ("facets": supervision, test-time tricks, future frames, privileged input, extra data). |
 | `scripts/fetch.py` | Raw downloads of the sources, one request at a time. |
 | `scripts/build.py` | Merge, flags, ranking, top 200 per split. |
+| `scripts/tag_entries.py` | Fills the facet tags of entries (supervision so far) from names, notes and the papers; see "Board-specific dropdowns". |
 | `scripts/extract_paper_results.py` | Optional: reads result tables from paper PDFs with a small model. |
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
 | `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |
 | `scripts/pdfs/` | Collecting open-access PDFs (private, never published) and the list of where each came from. |
-| `site/` | The pages: `index.html` (overview), `benchmark.html` + `benchmark.js` (one leaderboard), `leaderboards.css`. Published as `/leaderboards/`. |
+| `site/` | The pages: `index.html` (overview), `benchmark.html` + `benchmark.js` (one leaderboard), `facets.js` (filter helpers), `leaderboards.css`. Published as `/leaderboards/`. |
 | `tests/` | Unit tests for the build (run by `scripts/run_tests.py`). |
 | `docs/` | Design notes and ideas. |
 | `data/` | Not tracked: `raw/` downloads, `built/` merged files, `paper_cache/`, `pdfs/` source lists. |
@@ -43,6 +45,31 @@ python leaderboards/scripts/extract_paper_results.py nuscenes-detection --pdf-di
    paper table, aggregator. A row is flagged when sources differ beyond rounding.
 4. Rows link to the AV Atlas paper page when the arXiv id or title matches.
 5. Ranking is by the benchmark's headline metric within each split; the top 200 per split are kept.
+
+## Board-specific dropdowns (facets)
+
+Besides the built-in filters (split, inputs, external data, map data, paper, year, code) a board can show
+dropdowns of its own. A facet is defined once in `facets.json` (label, value ids with names, optional tips and
+note). A board switches it on in `benchmarks.json` by putting its id in `filters` (a `facets` list is optional and
+lets the board override label, values or note, or define a facet only it has):
+
+```json
+"filters": ["supervision", "paper", "year"],
+"facets": ["supervision"]
+```
+
+Entries carry `tags: {"supervision": "unsupervised"}` in the built file; an entry without a value shows as
+"Not stated", so a missing tag never hides a method. A tag comes from, in this order: the raw source entry
+(`tags` in a `<board>.paper.json` row), a rule on the entry's own name or notes, then the cached decision about
+the entry's paper (only for rows that are that paper's own method). The built file also carries the facet
+definitions, so the page never reads `benchmarks.json`. The page keeps the choice in its address
+(`?id=sceneflow-av2&supervision=unsupervised`).
+
+`scripts/tag_entries.py` makes the paper decisions for the supervision facet. It shows a small model the title,
+abstract and the most relevant sentences of the paper (from the arXiv HTML when downloaded) and keeps the answer
+only when the quote the model gives is really in that text and a keyword rule agrees; anything else stays
+untagged. Decisions are cached per arXiv id in `data/tags_supervision.json`, so reruns cost nothing, and
+`--recheck` judges the cached answers again after a rule change.
 
 ## Sources and their terms
 

@@ -27,12 +27,12 @@
 </div>
 
 <div class="bar" id="bar">
-  <select id="preset" aria-label="Track" style="display:none"></select>
+  <span class="sel" id="preset-wrap" style="display:none"><select id="preset" aria-label="Track"></select></span>
   <div id="filter-menus" style="display:contents"></div>
   <input type="search" id="f-search" placeholder="Search" aria-label="Search methods">
   <div class="menu"><button class="btn" id="diff-btn" type="button" title="Only methods where sources report different numbers">&#9888; Differs</button></div>
   <div class="menu">
-    <button class="btn" id="metrics-btn" type="button">Metrics &#9662;</button>
+    <button class="btn drop" id="metrics-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="metrics-pop"><span class="lbl">Metrics</span></button>
     <div class="pop" id="metrics-pop"></div>
   </div>
 </div>
@@ -43,11 +43,12 @@
   <div class="table-wrap"><table class="lb" id="lb"><thead></thead><tbody></tbody></table></div>
   <div class="empty" id="empty" style="display:none">No methods match.</div>
   <div style="text-align:center;margin-top:10px;"><button id="more" class="btn" style="display:none;width:auto;">Show more</button></div>
-  <div class="foot"><span style="margin-left:auto" id="marks"></span><span class="menu" style="margin-left:10px"><button type="button" id="dl-btn" class="iconbtn" title="Download this table" aria-label="Download this table">&#8681;</button><div class="pop up" id="dl-pop" style="min-width:140px"><a href="#" id="dl-csv" class="dl">CSV (table)</a><a href="#" id="dl-json" class="dl">JSON (with sources)</a></div></span></div>
+  <div class="foot"><span style="margin-left:auto" id="marks"></span><span class="menu" style="margin-left:10px"><button type="button" id="dl-btn" class="iconbtn" title="Download this table" aria-label="Download this table" aria-haspopup="true" aria-expanded="false" aria-controls="dl-pop">&#8681;</button><div class="pop up" id="dl-pop" style="min-width:140px"><a href="#" id="dl-csv" class="dl">CSV (table)</a><a href="#" id="dl-json" class="dl">JSON (with sources)</a></div></span></div>
 </div>
 
 <script src="../nav.js"></script>
 <script src="../filters.js"></script>
+<script src="facets.js"></script>
 <script src="benchmark.js"></script>
 </body>
 </html>

@@ -22,12 +22,19 @@ What it does, per benchmark:
 import argparse
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tag_entries  # noqa: E402
 
 LB = Path(__file__).resolve().parent.parent
 BASE = LB.parent
 CONFIG = LB / "benchmarks.json"
+FACETS_FILE = LB / "facets.json"
+# Filters the page knows without a definition; any other id in a board's `filters` has to be a facet.
+CORE_FILTERS = ("split", "code", "modality", "external_data", "map_data", "year", "paper")
 RAW = LB / "data" / "raw"
 OUT = LB / "data" / "built"
 PAPERS = BASE / "data" / "papers_full.json"
@@ -265,6 +272,9 @@ def entries_paper(bench, spec, raw):
             "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
             "values": values, "notes": notes, "source_url": e.get("paper_url"),
             "table": e.get("table"),
+            # facet tags the extraction step already knows, and whether the paper marks the row as its own method
+            "tags": e.get("tags"),
+            "own_row": bool(re.search(r"\bours?\b", e.get("name") or "", re.I)),
         })
     return out
 
@@ -317,6 +327,57 @@ def entries_sceneflow_av2(bench, spec, raw):
 
 
 READERS = {"nuscenes_org": entries_nuscenes_org, "pwc": entries_pwc, "paper": entries_paper, "sceneflow_av2": entries_sceneflow_av2}
+
+
+# --- facets: board-specific dropdowns --------------------------------------------------
+
+def load_facets():
+    """The shared facet definitions (facets.json), {id: {label, values, tips, note}}."""
+    try:
+        raw = json.loads(FACETS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: v for k, v in raw.items() if not k.startswith("_") and isinstance(v, dict)}
+
+
+def resolve_facets(bench, shared):
+    """(filters, facets) for a board. A facet is switched on by listing its id in the board's `filters`
+    and/or in its `facets`; an entry of `facets` is an id or an object whose fields override the shared
+    definition (label, values, tips, note) or define a facet only this board has. The facet ids end up in
+    `filters` (appended when missing) and each definition is returned in the shape the page reads."""
+    filters = list(bench.get("filters", []))
+    listed = list(bench.get("facets", []))
+    ids = [(f if isinstance(f, str) else f.get("id")) for f in listed]
+    ids += [f for f in filters if f not in CORE_FILTERS and f not in ids and f in shared]
+    facets = {}
+    for fid, item in zip(ids, listed + [None] * len(ids)):
+        spec = dict(shared.get(fid) or {})
+        if isinstance(item, dict):
+            spec.update({k: v for k, v in item.items() if k != "id"})
+        values = spec.get("values")
+        if not fid or fid in CORE_FILTERS or not isinstance(values, dict) or not values:
+            raise ValueError("%s: facet %r has no values (define it in facets.json or give `values`)" % (bench.get("id"), fid))
+        facets[fid] = {"label": spec.get("label") or fid.replace("_", " ").capitalize(), "values": dict(values), "order": list(values)}
+        for key in ("tips", "note"):
+            if spec.get(key):
+                facets[fid][key] = spec[key]
+        if fid not in filters:
+            filters.append(fid)
+    return filters, facets
+
+
+def clean_tags(tags, facets):
+    """Keep tags of this board's facets whose value the facet defines; anything else shows as Not stated."""
+    return {f: v for f, v in (tags or {}).items() if f in facets and v in facets[f]["values"]}
+
+
+def merge_tags(by_source, ordered):
+    """One tag per facet for a merged entry; the first source (official, then paper tables) that has one wins."""
+    out = {}
+    for s in ordered:
+        for f, v in (by_source[s].get("tags") or {}).items():
+            out.setdefault(f, v)
+    return out
 
 
 # --- merging -------------------------------------------------------------------
@@ -445,6 +506,7 @@ def build_entry(bench, m, source_defs, atlas):
         "methodology": first("methodology"),
         "table": first("table"),
         "detail": first("detail"),
+        "tags": merge_tags(by_source, ordered) or None,
     }
     return {k: v for k, v in entry.items() if v not in (None, [], "")} | {"values": values, "flags": flags, "sources": entry["sources"]}
 
@@ -509,9 +571,9 @@ def attach_curves(bench, kept):
     (OUT / f"{bench['id']}.curves.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
 
 
-def build_benchmark(bench, cfg, atlas):
-    source_defs = cfg["sources"]
-    source_defs = dict(source_defs)
+def load_sources(bench, cfg):
+    """Reads every raw source of a board into common entries: (per_source, counts, source_defs)."""
+    source_defs = dict(cfg["sources"])
     source_defs.setdefault("paper", {"label": "Paper tables", "kind": "extracted", "site": None, "mark": {"text": "Pa", "color": "#7c3aed"},
                                      "licence_note": "Numbers read from the paper's own result tables by AV Atlas."})
     per_source, counts = {}, {}
@@ -526,10 +588,23 @@ def build_benchmark(bench, cfg, atlas):
     if paper_path.exists():
         per_source["paper"] = READERS["paper"](bench, {}, json.loads(paper_path.read_text(encoding="utf-8")))
         counts["paper"] = len(per_source["paper"])
+    return per_source, counts, source_defs
+
+
+def build_benchmark(bench, cfg, atlas):
+    per_source, counts, source_defs = load_sources(bench, cfg)
     if not per_source:
         return None
+    filters, facets = resolve_facets(bench, load_facets())
+    tag_entries.attach(per_source, list(facets), source_defs)
     merged = merge_sources(bench, per_source, source_defs)
     entries = [build_entry(bench, m, source_defs, atlas) for m in merged]
+    for e in entries:
+        tags = clean_tags(e.get("tags"), facets)
+        if tags:
+            e["tags"] = tags
+        else:
+            e.pop("tags", None)
     kept, split_counts = rank_entries(bench, entries)
     attach_curves(bench, kept)
     used = {s["id"] for e in kept for s in e["sources"]}
@@ -540,7 +615,8 @@ def build_benchmark(bench, cfg, atlas):
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
-        "filters": bench.get("filters", []),
+        "filters": filters,
+        "facets": facets,
         "presets": bench.get("presets", []),
         "breakdowns": bench.get("breakdowns", []),
         "sources": {s: {**{k: v for k, v in source_defs[s].items()}, "entries": counts.get(s, 0)} for s in per_source},
@@ -550,7 +626,18 @@ def build_benchmark(bench, cfg, atlas):
                      "in_several_sources": multi, "with_mismatch": flagged},
         "entries": kept,
     }
+    if facets:
+        out["coverage"]["facets"] = {f: facet_counts(kept, f, facets[f]) for f in facets}
     return out
+
+
+def facet_counts(entries, fid, facet):
+    """Kept entries per value of a facet, with "unknown" for the ones that carry none."""
+    counts = {v: 0 for v in facet["values"]}
+    counts["unknown"] = 0
+    for e in entries:
+        counts[(e.get("tags") or {}).get(fid) or "unknown"] += 1
+    return counts
 
 
 def default_split(bench, kept):

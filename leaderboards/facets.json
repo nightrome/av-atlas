@@ -1,0 +1,61 @@
+{
+  "_comment": "Reusable board-specific dropdowns. A board switches one on by naming its id in `filters` (and optionally in `facets`, where a board can override label, values or note) in benchmarks.json. Entries carry `tags: {facet id: value id}`; an entry without a value shows as Not stated. scripts/tag_entries.py fills `supervision`; the others wait for a process that reads them from the paper tables.",
+  "supervision": {
+    "label": "Supervision",
+    "note": "How the method was trained. Read from the entry's name or notes, or from the paper when it says so; otherwise Not stated.",
+    "values": {
+      "supervised": "Supervised",
+      "unsupervised": "Unsupervised / self-supervised",
+      "test_time_opt": "Test-time optimisation"
+    },
+    "tips": {
+      "supervised": "Trained with human-annotated ground-truth labels",
+      "unsupervised": "Trained without human labels: self-supervised, label-free, or on pseudo-labels from a label-free method",
+      "test_time_opt": "No training: the result is found by optimising on every test scene"
+    }
+  },
+  "test_time": {
+    "label": "Test-time",
+    "note": "Extra computation at inference that the headline number includes.",
+    "values": {
+      "none": "None",
+      "tta": "Test-time augmentation",
+      "ensemble": "Model ensemble",
+      "both": "Augmentation + ensemble"
+    }
+  },
+  "future_frames": {
+    "label": "Future frames",
+    "note": "Whether the method may look at frames after the one it predicts for.",
+    "values": {
+      "online": "Causal / online",
+      "offline": "Uses future frames (offline)"
+    },
+    "tips": {
+      "online": "Only past and current frames, so it could run in a vehicle",
+      "offline": "Also reads frames from the future, so it cannot run online"
+    }
+  },
+  "privileged": {
+    "label": "Privileged input",
+    "note": "Ground truth or oracle information given to the method at test time.",
+    "values": {
+      "no": "None",
+      "yes": "Ground truth / oracle inputs"
+    },
+    "tips": {
+      "no": "Only what a real vehicle would have",
+      "yes": "Uses ground-truth boxes, maps, states or other oracle inputs at test time"
+    }
+  },
+  "extra_data": {
+    "label": "Extra data",
+    "note": "Data beyond the benchmark's own training set.",
+    "values": {
+      "none": "None",
+      "pretrained": "Pre-trained on other data",
+      "extra_training": "Extra training data",
+      "synthetic": "Synthetic data"
+    }
+  }
+}
