@@ -78,6 +78,17 @@ def fetch_pwc(bench, spec):
     print(f"  pwc: {len(rows)} evaluations", flush=True)
 
 
+def fetch_sceneflow_av2(bench, spec):
+    """The AV2 scene flow leaderboard is a public HTML page; parse it into rows."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sceneflow_av2
+    rows = sceneflow_av2.parse(get(spec["url"]).decode("utf-8", "replace"))
+    if not rows:
+        raise RuntimeError("no rows found on the page")
+    (RAW / f"{bench['id']}.sceneflow_av2.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    print(f"  sceneflow_av2: {len(rows)} entries", flush=True)
+
+
 def main():
     wanted = set(sys.argv[1:])
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -92,6 +103,8 @@ def main():
                     fetch_nuscenes_org(bench, spec)
                 elif name == "pwc":
                     fetch_pwc(bench, spec)
+                elif name == "sceneflow_av2":
+                    fetch_sceneflow_av2(bench, spec)
                 else:
                     print(f"  unknown source {name}, skipped")
             except Exception as exc:

@@ -35,9 +35,292 @@
       },
       "short": "Read from the paper",
       "licence_note": "Numbers read from the paper's own result tables by AV Atlas."
+    },
+    "sceneflow_av2": {
+      "label": "AV2 scene flow leaderboard",
+      "kind": "official",
+      "site": "https://sceneflow.argoverse.org/",
+      "terms": "https://www.argoverse.org/sceneflow.html",
+      "licence_note": "Read from the public leaderboard page of the Argoverse 2 scene flow challenge. Argoverse 2 data is CC BY-NC-SA 4.0.",
+      "mark": {
+        "text": "AV2",
+        "color": "#0369a1"
+      },
+      "short": "Official leaderboard"
     }
   },
   "benchmarks": [
+    {
+      "id": "sceneflow-challenge",
+      "dataset": "AV2 2026 scene flow challenge",
+      "task": "LiDAR scene flow (five datasets)",
+      "area": "Perception",
+      "split": "test",
+      "description": "Overall ranking of the Argoverse 2 scene flow challenge: one model evaluated on Argoverse 2, Waymo, nuScenes, TruckScenes and Aeva. Lower is better.",
+      "primary_metric": "mean",
+      "default_sort": "mean",
+      "metrics": [
+        {
+          "id": "mean",
+          "label": "Mean dyn",
+          "name": "mean dynamic bucketed normalised EPE over five datasets",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "The challenge's overall ranking number."
+        },
+        {
+          "id": "av2",
+          "label": "Argoverse 2",
+          "name": "dynamic EPE on Argoverse 2, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "waymo",
+          "label": "Waymo Open",
+          "name": "dynamic EPE on Waymo Open Dataset, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "nuscenes",
+          "label": "nuScenes",
+          "name": "dynamic EPE on nuScenes, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "truckscene",
+          "label": "TruckScenes",
+          "name": "dynamic EPE on TruckScenes, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "aeva",
+          "label": "Aeva",
+          "name": "dynamic EPE on Aeva, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "Overall",
+          "metrics": {
+            "mean": [
+              "summary",
+              "mean Dynamic"
+            ],
+            "av2": [
+              "summary",
+              "AV2 [0-35] Dyn"
+            ],
+            "waymo": [
+              "summary",
+              "Waymo [0-35] Dyn"
+            ],
+            "nuscenes": [
+              "summary",
+              "NuScenes [0-35] Dyn"
+            ],
+            "truckscene": [
+              "summary",
+              "TruckScenes [0-35] Dyn"
+            ],
+            "aeva": [
+              "summary",
+              "Aeva [0-35] Dyn"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sceneflow-av2",
+      "dataset": "Argoverse 2",
+      "task": "LiDAR scene flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Estimate how every LiDAR point moves between two scans. Entries come from the AV2 2026 scene flow challenge, which scores the same submission on Argoverse 2 and four other datasets; the ranking metric is the dynamic bucketed normalised EPE.",
+      "primary_metric": "dyn",
+      "default_sort": "dyn",
+      "metrics": [
+        {
+          "id": "dyn",
+          "label": "Dyn",
+          "name": "mean dynamic bucketed normalised EPE, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+        },
+        {
+          "id": "static",
+          "label": "Static",
+          "name": "mean static bucketed normalised EPE",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Error on points that do not move; 0 is perfect."
+        },
+        {
+          "id": "epe3",
+          "label": "3-way EPE",
+          "name": "three-way end-point error (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+        },
+        {
+          "id": "fg_dyn",
+          "label": "FG dyn",
+          "name": "three-way EPE, moving foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "fg_stat",
+          "label": "FG static",
+          "name": "three-way EPE, static foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "bg_stat",
+          "label": "BG static",
+          "name": "three-way EPE, static background (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "name": "dynamic bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "other",
+          "label": "Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "ped",
+          "label": "Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "vru",
+          "label": "Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "av2",
+          "metrics": {
+            "dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ]
+          }
+        }
+      }
+    },
     {
       "id": "nuscenes-detection",
       "dataset": "nuScenes",
@@ -1864,6 +2147,2034 @@
           "task_id": "316",
           "default_split": "test",
           "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-stereo-2012-zeroshot",
+      "dataset": "KITTI 2012 zero-shot",
+      "task": "Stereo matching",
+      "area": "Perception",
+      "split": "test",
+      "description": "Stereo models trained elsewhere and tested on KITTI 2012 without fine-tuning.",
+      "primary_metric": "d1",
+      "default_sort": "d1",
+      "metrics": [
+        {
+          "id": "d1",
+          "label": "D1",
+          "name": "disparity error",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "D1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1558",
+          "task_id": "324",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-stereo-2015-zeroshot",
+      "dataset": "KITTI 2015 zero-shot",
+      "task": "Stereo matching",
+      "area": "Perception",
+      "split": "test",
+      "description": "Stereo models tested on KITTI 2015 without fine-tuning.",
+      "primary_metric": "d1",
+      "default_sort": "d1",
+      "metrics": [
+        {
+          "id": "d1",
+          "label": "D1",
+          "name": "disparity error",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "D1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1555",
+          "task_id": "324",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-flow-2012",
+      "dataset": "KITTI 2012",
+      "task": "Optical flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Optical flow on the KITTI 2012 test server.",
+      "primary_metric": "epe",
+      "default_sort": "epe",
+      "metrics": [
+        {
+          "id": "epe",
+          "label": "EPE",
+          "name": "average end-point error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Average End-Point Error"
+          ]
+        },
+        {
+          "id": "out_noc",
+          "label": "Out-Noc",
+          "name": "outliers, non-occluded",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Out-Noc"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1373",
+          "task_id": "323",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-flow-2015-unsup",
+      "dataset": "KITTI 2015 unsupervised",
+      "task": "Optical flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Unsupervised optical flow on KITTI 2015.",
+      "primary_metric": "flall",
+      "default_sort": "flall",
+      "metrics": [
+        {
+          "id": "flall",
+          "label": "Fl-all",
+          "name": "flow outliers, all pixels",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Fl-all"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1383",
+          "task_id": "323",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-flow-2012-unsup",
+      "dataset": "KITTI 2012 unsupervised",
+      "task": "Optical flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Unsupervised optical flow on KITTI 2012.",
+      "primary_metric": "epe",
+      "default_sort": "epe",
+      "metrics": [
+        {
+          "id": "epe",
+          "label": "EPE",
+          "name": "average end-point error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Average End-Point Error"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1386",
+          "task_id": "323",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-flow-2015-train",
+      "dataset": "KITTI 2015 train",
+      "task": "Optical flow",
+      "area": "Perception",
+      "split": "train",
+      "description": "Optical flow evaluated on the KITTI 2015 training split.",
+      "primary_metric": "epe",
+      "default_sort": "epe",
+      "metrics": [
+        {
+          "id": "epe",
+          "label": "EPE",
+          "name": "end-point error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "EPE"
+          ]
+        },
+        {
+          "id": "f1all",
+          "label": "F1-all",
+          "name": "flow outliers",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "F1-all"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1375",
+          "task_id": "323",
+          "default_split": "train",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-depth-relative",
+      "dataset": "KITTI relative",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Relative (affine-invariant) depth on KITTI.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "75",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-depth-moge",
+      "dataset": "KITTI relative (MoGe protocol)",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Relative depth on KITTI with the MoGe evaluation protocol.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2741",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-depth-aligned",
+      "dataset": "KITTI depth-aligned",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Relative depth on KITTI with depth-space alignment.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2739",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-depth-log",
+      "dataset": "KITTI log-aligned",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Relative depth on KITTI with log-space alignment.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2740",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "kitti-registration",
+      "dataset": "KITTI Odometry",
+      "task": "Point cloud registration",
+      "area": "Localisation",
+      "split": "unknown",
+      "description": "Align two LiDAR scans of the KITTI odometry sequences.",
+      "primary_metric": "rr",
+      "default_sort": "rr",
+      "metrics": [
+        {
+          "id": "rr",
+          "label": "RR",
+          "name": "registration recall",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "RR"
+          ]
+        },
+        {
+          "id": "rre",
+          "label": "RRE",
+          "name": "relative rotation error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "RRE"
+          ]
+        },
+        {
+          "id": "rte",
+          "label": "RTE",
+          "name": "relative translation error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "RTE"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2857",
+          "task_id": "869",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "virtual-kitti2-depth",
+      "dataset": "Virtual KITTI 2",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Metric depth on the synthetic Virtual KITTI 2 dataset.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "244",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "foggy-cityscapes-detection",
+      "dataset": "Foggy Cityscapes",
+      "task": "Object detection",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Detection in synthetic fog (domain adaptation from Cityscapes).",
+      "primary_metric": "map",
+      "default_sort": "map",
+      "metrics": [
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mAP"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3007",
+          "task_id": "2",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "cityscapes-video-prediction",
+      "dataset": "Cityscapes video prediction",
+      "task": "Future prediction",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Predict future frames and score the predicted segmentation and depth.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        },
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        },
+        {
+          "id": "delta1",
+          "label": "δ<1.25",
+          "name": "accuracy under threshold 1.25",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "delta1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "834",
+          "task_id": "26",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bdd100k-segmentation",
+      "dataset": "BDD100K",
+      "task": "Semantic segmentation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Per-pixel labels of BDD100K driving images.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3228",
+          "task_id": "3",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bdd100k-detection",
+      "dataset": "BDD100K",
+      "task": "Object detection",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "2D object detection on BDD100K.",
+      "primary_metric": "map",
+      "default_sort": "map",
+      "metrics": [
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mAP"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3035",
+          "task_id": "2",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bdd100k-tracking-val",
+      "dataset": "BDD100K val",
+      "task": "Multi-object tracking",
+      "area": "Perception",
+      "split": "val",
+      "description": "Multi-object tracking on the BDD100K validation set.",
+      "primary_metric": "mmota",
+      "default_sort": "mmota",
+      "metrics": [
+        {
+          "id": "mmota",
+          "label": "mMOTA",
+          "name": "mean multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "mMOTA"
+          ]
+        },
+        {
+          "id": "midf1",
+          "label": "mIDF1",
+          "name": "mean ID F1",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "mIDF1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "850",
+          "task_id": "320",
+          "default_split": "val",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bdd100k-tracking-test",
+      "dataset": "BDD100K test",
+      "task": "Multi-object tracking",
+      "area": "Perception",
+      "split": "test",
+      "description": "Multi-object tracking on the BDD100K test set.",
+      "primary_metric": "mmota",
+      "default_sort": "mmota",
+      "metrics": [
+        {
+          "id": "mmota",
+          "label": "mMOTA",
+          "name": "mean multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "mMOTA"
+          ]
+        },
+        {
+          "id": "midf1",
+          "label": "mIDF1",
+          "name": "mean ID F1",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "mIDF1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "851",
+          "task_id": "320",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "argoverse2-motion",
+      "dataset": "Argoverse 2",
+      "task": "Motion forecasting",
+      "area": "Prediction",
+      "split": "unknown",
+      "description": "Predict the future paths of road users.",
+      "primary_metric": "minade6",
+      "default_sort": "minade6",
+      "metrics": [
+        {
+          "id": "minade6",
+          "label": "minADE6",
+          "name": "minimum average displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "minADE6"
+          ]
+        },
+        {
+          "id": "minfde6",
+          "label": "minFDE6",
+          "name": "minimum final displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "minFDE6"
+          ]
+        },
+        {
+          "id": "mr6",
+          "label": "MR6",
+          "name": "miss rate, 6 modes",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "MR6"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3253",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "carla-longest6-privileged",
+      "dataset": "CARLA Longest6 (privileged)",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "unknown",
+      "description": "Agents with access to privileged simulator information.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Infraction Penalty"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2595",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "carla-leaderboard-map",
+      "dataset": "CARLA Leaderboard 1.0 (map track)",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "test",
+      "description": "The map track of the CARLA leaderboard.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Infraction Penalty"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2678",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "once-detection",
+      "dataset": "ONCE",
+      "task": "3D object detection",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "LiDAR 3D detection on the ONCE dataset.",
+      "primary_metric": "map",
+      "default_sort": "map",
+      "metrics": [
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mAP"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1043",
+          "task_id": "333",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "mapillary-vistas",
+      "dataset": "Mapillary Vistas",
+      "task": "Semantic segmentation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Street-level image segmentation.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3210",
+          "task_id": "3",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "ddad-depth",
+      "dataset": "DDAD",
+      "task": "Monocular depth estimation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Zero-shot metric depth at 80 m on DDAD.",
+      "primary_metric": "absrel",
+      "default_sort": "absrel",
+      "metrics": [
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "AbsRel"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "245",
+          "task_id": "16",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "drivingstereo-weather",
+      "dataset": "DrivingStereo weather",
+      "task": "Stereo matching",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Zero-shot stereo matching in rain, fog and other weather.",
+      "primary_metric": "d1",
+      "default_sort": "d1",
+      "metrics": [
+        {
+          "id": "d1",
+          "label": "D1",
+          "name": "overall disparity error",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "Overall D1"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1561",
+          "task_id": "324",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "synthia4d-segmentation",
+      "dataset": "Synthia4D",
+      "task": "LiDAR semantic segmentation",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Point segmentation on the synthetic SynthiaSF/4D data.",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "mIoU"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "3198",
+          "task_id": "326",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "bench2drive-privileged",
+      "dataset": "Bench2Drive (privileged)",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "test",
+      "description": "Agents with privileged simulator information.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Driving Score"
+          ]
+        },
+        {
+          "id": "sr",
+          "label": "SR",
+          "name": "success rate",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Success Rate"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2596",
+          "task_id": "316",
+          "default_split": "test",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "hugsim",
+      "dataset": "HUGSIM",
+      "task": "Closed-loop driving",
+      "area": "Planning",
+      "split": "unknown",
+      "description": "Closed-loop driving in reconstructed real scenes.",
+      "primary_metric": "hdscore",
+      "default_sort": "hdscore",
+      "metrics": [
+        {
+          "id": "hdscore",
+          "label": "HD-Score",
+          "name": "HUGSIM driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "HD-Score"
+          ]
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "Route Completion"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "2891",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "drivergaze360",
+      "dataset": "DriverGaze360",
+      "task": "Driver attention",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Predict where a driver looks in panoramic images.",
+      "primary_metric": "cc",
+      "default_sort": "cc",
+      "metrics": [
+        {
+          "id": "cc",
+          "label": "CC",
+          "name": "correlation coefficient",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "CC"
+          ]
+        },
+        {
+          "id": "kld",
+          "label": "KLD",
+          "name": "Kullback-Leibler divergence",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "KLD"
+          ]
+        },
+        {
+          "id": "nss",
+          "label": "NSS",
+          "name": "normalised scanpath saliency",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "NSS"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1614",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "ego3d-bench",
+      "dataset": "Ego3D-Bench",
+      "task": "Spatial question answering",
+      "area": "Perception",
+      "split": "unknown",
+      "description": "Spatial reasoning about driving scenes by multimodal models.",
+      "primary_metric": "acc",
+      "default_sort": "acc",
+      "metrics": [
+        {
+          "id": "acc",
+          "label": "Accuracy",
+          "name": "accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "Accuracy"
+          ]
+        },
+        {
+          "id": "rmse",
+          "label": "RMSE",
+          "name": "distance error",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "RMSE (m)"
+          ]
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "pwc": {
+          "dataset_id": "1613",
+          "task_id": "316",
+          "default_split": "unknown",
+          "page": "https://paperswithcode.co/"
+        }
+      }
+    },
+    {
+      "id": "sceneflow-waymo",
+      "dataset": "Waymo Open Dataset",
+      "task": "LiDAR scene flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Estimate how every LiDAR point moves between two scans. Entries come from the AV2 2026 scene flow challenge, which scores the same submission on Waymo Open Dataset and four other datasets; the ranking metric is the dynamic bucketed normalised EPE.",
+      "primary_metric": "dyn",
+      "default_sort": "dyn",
+      "metrics": [
+        {
+          "id": "dyn",
+          "label": "Dyn",
+          "name": "mean dynamic bucketed normalised EPE, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+        },
+        {
+          "id": "static",
+          "label": "Static",
+          "name": "mean static bucketed normalised EPE",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Error on points that do not move; 0 is perfect."
+        },
+        {
+          "id": "epe3",
+          "label": "3-way EPE",
+          "name": "three-way end-point error (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+        },
+        {
+          "id": "fg_dyn",
+          "label": "FG dyn",
+          "name": "three-way EPE, moving foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "fg_stat",
+          "label": "FG static",
+          "name": "three-way EPE, static foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "bg_stat",
+          "label": "BG static",
+          "name": "three-way EPE, static background (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "name": "dynamic bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "other",
+          "label": "Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "ped",
+          "label": "Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "vru",
+          "label": "Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "waymo",
+          "metrics": {
+            "dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sceneflow-nuscenes",
+      "dataset": "nuScenes",
+      "task": "LiDAR scene flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Estimate how every LiDAR point moves between two scans. Entries come from the AV2 2026 scene flow challenge, which scores the same submission on nuScenes and four other datasets; the ranking metric is the dynamic bucketed normalised EPE.",
+      "primary_metric": "dyn",
+      "default_sort": "dyn",
+      "metrics": [
+        {
+          "id": "dyn",
+          "label": "Dyn",
+          "name": "mean dynamic bucketed normalised EPE, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+        },
+        {
+          "id": "static",
+          "label": "Static",
+          "name": "mean static bucketed normalised EPE",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Error on points that do not move; 0 is perfect."
+        },
+        {
+          "id": "epe3",
+          "label": "3-way EPE",
+          "name": "three-way end-point error (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+        },
+        {
+          "id": "fg_dyn",
+          "label": "FG dyn",
+          "name": "three-way EPE, moving foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "fg_stat",
+          "label": "FG static",
+          "name": "three-way EPE, static foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "bg_stat",
+          "label": "BG static",
+          "name": "three-way EPE, static background (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "name": "dynamic bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "other",
+          "label": "Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "ped",
+          "label": "Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "vru",
+          "label": "Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "nuscenes",
+          "metrics": {
+            "dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sceneflow-truckscenes",
+      "dataset": "TruckScenes",
+      "task": "LiDAR scene flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Estimate how every LiDAR point moves between two scans. Entries come from the AV2 2026 scene flow challenge, which scores the same submission on TruckScenes and four other datasets; the ranking metric is the dynamic bucketed normalised EPE.",
+      "primary_metric": "dyn",
+      "default_sort": "dyn",
+      "metrics": [
+        {
+          "id": "dyn",
+          "label": "Dyn",
+          "name": "mean dynamic bucketed normalised EPE, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+        },
+        {
+          "id": "static",
+          "label": "Static",
+          "name": "mean static bucketed normalised EPE",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Error on points that do not move; 0 is perfect."
+        },
+        {
+          "id": "epe3",
+          "label": "3-way EPE",
+          "name": "three-way end-point error (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+        },
+        {
+          "id": "fg_dyn",
+          "label": "FG dyn",
+          "name": "three-way EPE, moving foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "fg_stat",
+          "label": "FG static",
+          "name": "three-way EPE, static foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "bg_stat",
+          "label": "BG static",
+          "name": "three-way EPE, static background (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "name": "dynamic bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "other",
+          "label": "Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "ped",
+          "label": "Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "vru",
+          "label": "Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "truckscene",
+          "metrics": {
+            "dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sceneflow-aeva",
+      "dataset": "Aeva",
+      "task": "LiDAR scene flow",
+      "area": "Perception",
+      "split": "test",
+      "description": "Estimate how every LiDAR point moves between two scans. Entries come from the AV2 2026 scene flow challenge, which scores the same submission on Aeva and four other datasets; the ranking metric is the dynamic bucketed normalised EPE.",
+      "primary_metric": "dyn",
+      "default_sort": "dyn",
+      "metrics": [
+        {
+          "id": "dyn",
+          "label": "Dyn",
+          "name": "mean dynamic bucketed normalised EPE, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+        },
+        {
+          "id": "static",
+          "label": "Static",
+          "name": "mean static bucketed normalised EPE",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Error on points that do not move; 0 is perfect."
+        },
+        {
+          "id": "epe3",
+          "label": "3-way EPE",
+          "name": "three-way end-point error (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+        },
+        {
+          "id": "fg_dyn",
+          "label": "FG dyn",
+          "name": "three-way EPE, moving foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "fg_stat",
+          "label": "FG static",
+          "name": "three-way EPE, static foreground (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "bg_stat",
+          "label": "BG static",
+          "name": "three-way EPE, static background (m)",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "car",
+          "label": "Car",
+          "name": "dynamic bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "other",
+          "label": "Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "ped",
+          "label": "Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        },
+        {
+          "id": "vru",
+          "label": "Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": ""
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "sceneflow_av2": {
+          "url": "https://sceneflow.argoverse.org/",
+          "page": "https://sceneflow.argoverse.org/",
+          "dataset": "aeva",
+          "metrics": {
+            "dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ]
+          }
         }
       }
     }

@@ -269,7 +269,54 @@ def entries_paper(bench, spec, raw):
     return out
 
 
-READERS = {"nuscenes_org": entries_nuscenes_org, "pwc": entries_pwc, "paper": entries_paper}
+def entries_sceneflow_av2(bench, spec, raw):
+    """Rows of the AV2 scene flow leaderboard. spec["metrics"] maps a metric id to
+    [distance range, metric name] (read in spec["dataset"]'s column) or ["summary", column]."""
+    metric_ids = {m["id"] for m in bench["metrics"]}
+    out = []
+    for r in raw:
+        notes_text = r.get("notes") or ""
+        only_near = bool(re.search(r"only\s+0-35\s*m", notes_text, re.I))
+        values = {}
+        for mid, (rng, name) in spec["metrics"].items():
+            if mid not in metric_ids:
+                continue
+            if rng == "summary":
+                v = (r.get("summary") or {}).get(name)
+            else:
+                if only_near and rng != "0-35 m":
+                    continue
+                v = ((r.get("details") or {}).get(rng) or {}).get(name, {}).get(spec["dataset"])
+            v = to_float(v)
+            if v is not None:
+                values[mid] = v
+        if not values:
+            continue
+        link = r.get("project_url") or ""
+        is_code = "://github.com/" in link
+        is_paper = bool(arxiv_of(link)) or link.lower().endswith(".pdf")
+        track = "Unsupervised track." if re.search(r"unsupervised", r.get("name", ""), re.I) else ""
+        out.append({
+            "source": "sceneflow_av2",
+            "name": clean_name(r.get("name")) or "(unnamed)",
+            "date": day(r.get("date")),
+            "paper_url": link if is_paper else None,
+            "arxiv_id": arxiv_of(link),
+            "code_url": link if is_code else None,
+            "affiliation": r.get("team") or None,
+            "split": "test",
+            "modality": ["lidar"],
+            "external_data": None,
+            "map_data": None,
+            "values": values,
+            "notes": set(),
+            "source_url": spec.get("page"),
+            "methodology": " ".join(x for x in (track, notes_text) if x) or None,
+        })
+    return out
+
+
+READERS = {"nuscenes_org": entries_nuscenes_org, "pwc": entries_pwc, "paper": entries_paper, "sceneflow_av2": entries_sceneflow_av2}
 
 
 # --- merging -------------------------------------------------------------------

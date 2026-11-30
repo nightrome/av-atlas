@@ -1,0 +1,51 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build as bl  # noqa: E402
+import sceneflow_av2 as sf  # noqa: E402
+
+PAGE = """
+<table class="leaderboard-table"><thead><tr><th class="rank">#</th><th class="team-name">Method</th><th>Team</th>
+<th>mean Dynamic</th><th>AV2 [0-35] Dyn</th><th>Date</th><th></th></tr></thead><tbody>
+<tr><td class="rank">1</td><td class="team-name"> Demo-Flow unsupervised <a href="https://arxiv.org/abs/2401.16122">[link]</a></td>
+<td>Example Lab</td><td class="metric-value">0.2000</td><td class="metric-value">0.1000</td><td class="evaluated-at">2026-04-16</td>
+<td><button>+ details</button></td></tr>
+<tr class="details-row"><td colspan="7"><div><strong>Notes:</strong><p>NOTE: only 0-35m scores are valid</p>
+<h4 class="distance-header">Distance range: 0-35 m</h4>
+<table class="details-table"><thead><tr><th>Metric</th><th>av2</th><th>Overall</th></tr></thead>
+<tbody><tr><td>mean Dynamic</td><td>0.1000</td><td>0.1500</td></tr></tbody></table>
+<h4 class="distance-header">Distance range: 35-70 m</h4>
+<table class="details-table"><thead><tr><th>Metric</th><th>av2</th><th>Overall</th></tr></thead>
+<tbody><tr><td>mean Dynamic</td><td>0.9000</td><td>0.9500</td></tr></tbody></table>
+</div></td></tr>
+</tbody></table>
+"""
+
+BENCH = {"metrics": [{"id": "dyn"}, {"id": "dyn_far"}, {"id": "mean"}]}
+SPEC = {"page": "https://example.org/", "dataset": "av2",
+        "metrics": {"dyn": ["0-35 m", "mean Dynamic"], "dyn_far": ["35-70 m", "mean Dynamic"], "mean": ["summary", "mean Dynamic"]}}
+
+
+class SceneFlowTests(unittest.TestCase):
+    def test_parse(self):
+        rows = sf.parse(PAGE)
+        self.assertEqual(len(rows), 1)
+        r = rows[0]
+        self.assertEqual((r["rank"], r["name"], r["team"], r["date"]), (1, "Demo-Flow unsupervised", "Example Lab", "2026-04-16"))
+        self.assertEqual(r["summary"]["mean Dynamic"], 0.2)
+        self.assertEqual(r["details"]["35-70 m"]["mean Dynamic"]["Overall"], 0.95)
+
+    def test_reader_drops_far_range_when_note_says_so(self):
+        out = bl.entries_sceneflow_av2(BENCH, SPEC, sf.parse(PAGE))
+        self.assertEqual(len(out), 1)
+        e = out[0]
+        self.assertEqual(e["values"], {"dyn": 0.1, "mean": 0.2})
+        self.assertEqual(e["arxiv_id"], "2401.16122")
+        self.assertIn("Unsupervised track", e["methodology"])
+        self.assertEqual(e["modality"], ["lidar"])
+
+
+if __name__ == "__main__":
+    unittest.main()
