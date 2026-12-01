@@ -97,7 +97,7 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("t: 'Variant'", js)
         self.assertIn("'c-setup'", js)
         self.assertIn("setup-inline", js)
-        self.assertIn("table.lb .c-setup, table.lb .c-caveat { display: none; }", css)                 # hidden in the phone layout
+        self.assertIn("table.lb .c-setup, table.lb .c-caveat, table.lb .c-paper { display: none; }", css)                 # hidden in the phone layout
         self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
 
     def test_the_variants_control_is_a_labelled_menu_with_best_all_and_manual_selection(self):
@@ -155,6 +155,15 @@ class PageWiringTests(unittest.TestCase):
         for name in ("KITTI", "Waymo", "Kaggle", "WildDash", "Mapillary", "MOTChallenge", "Codabench"):
             self.assertIn(name, note)
         self.assertIn("forbid", note)                                        # the reason is given, in one place
+
+    def test_a_paper_column_says_which_paper_a_result_was_read_from(self):
+        css, js = read("leaderboards.css"), read("benchmark.js")
+        self.assertIn("paperColumnInformative", js)
+        self.assertIn("t: 'Paper'", js)
+        self.assertIn("'c-paper'", js)
+        self.assertIn("paper-inline", js)                                  # a phone gets it under the name
+        self.assertIn(".c-paper", css)
+        self.assertIn("results read from ' + (papers ?", js)               # the line under the title counts the papers
 
     def test_there_is_no_bold_footnote(self):
         self.assertNotIn("Bold: best in", read("benchmark.html") + read("benchmark.js"))

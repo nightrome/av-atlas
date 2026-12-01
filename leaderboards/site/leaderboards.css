@@ -93,7 +93,7 @@ table.lb td.best { font-weight: 700; cursor: help; }
 table.lb td.method { white-space: normal; min-width: 210px; max-width: 360px; }
 table.lb td.method .name { font-weight: 600; }
 table.lb td.c-setup { white-space: normal; min-width: 120px; max-width: 260px; color: var(--muted); font-size: .9em; }
-table.lb td.method .setup-inline, table.lb td.method .caveat-inline { display: none; }
+table.lb td.method .setup-inline, table.lb td.method .caveat-inline, table.lb td.method .paper-inline { display: none; }
 span.caveat { display: inline-block; margin-right: 4px; padding: 0 7px; border-radius: 999px; font-size: .8em; line-height: 1.6; background: #fef3c7; color: #92400e; white-space: nowrap; }
 table.lb td.method .paper { display: block; color: var(--muted); font-size: .84em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 table.lb td a { color: var(--accent); text-decoration: none; }
@@ -213,8 +213,9 @@ a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   .bar-filters { display: none; flex: 1 0 100%; flex-wrap: wrap; gap: 10px; order: 5; }
   .bar.open .bar-filters { display: flex; }
   #reset { order: 6; }
-  table.lb .c-date, table.lb .c-inputs, table.lb .c-source, table.lb .c-setup, table.lb .c-caveat { display: none; }
+  table.lb .c-date, table.lb .c-inputs, table.lb .c-source, table.lb .c-setup, table.lb .c-caveat, table.lb .c-paper { display: none; }
   table.lb td.method .setup-inline { display: block; color: var(--muted); font-size: .84em; }
+  table.lb td.method .paper-inline { display: block; color: var(--muted); font-size: .84em; }
   table.lb td.method .caveat-inline { display: block; color: #92400e; font-size: .84em; }
   .lb-title .dsmark { width: 38px; height: 38px; }
   /* the shared menu is 9 links: one scrolling row instead of four rows that cover a quarter of the screen */
@@ -232,3 +233,7 @@ a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 .ov-note { margin: 28px 0 8px; max-width: 78ch; color: var(--muted); font-size: .9em; }
 .ov-note summary { cursor: pointer; color: var(--text); }
 .ov-note p { margin: 8px 0 0; line-height: 1.55; }
+
+table.lb td.c-paper { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.lb td.c-paper a { color: var(--accent); text-decoration: none; }
+table.lb td.c-paper a:hover { text-decoration: underline; }
