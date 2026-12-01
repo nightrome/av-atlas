@@ -699,6 +699,9 @@ def entries_sceneflow_av2(bench, spec, raw):
     return out
 
 
+NO_TEAM_SOURCES = ("idd",)       # the uploader column of these pages holds personal names: not kept
+
+
 def entries_normalised(source_id):
     """A reader for a source whose fetcher (scripts/official/) already wrote the common shape: a list of
     {"name", "date", "split", "values": {metric id: number}, "paper_url", "code_url", "team", "source_url", "notes"}.
@@ -719,8 +722,8 @@ def entries_normalised(source_id):
             out.append({
                 "source": source_id, "name": name, "date": day(r.get("date")),
                 "paper_url": link or None, "arxiv_id": arxiv_of(link), "code_url": r.get("code_url") or None,
-                "affiliation": r.get("team") or None, "split": r.get("split") or "unknown",
-                "modality": list(r.get("modality") or []), "external_data": None, "map_data": None,
+                "affiliation": None if source_id in NO_TEAM_SOURCES else (r.get("team") or None), "split": r.get("split") or "unknown",
+                "modality": list(r.get("modality") or []), "external_data": r.get("external_data"), "map_data": None,
                 "values": values, "notes": notes, "source_url": r.get("source_url") or spec.get("page"),
                 "methodology": r.get("notes") or None,
             })

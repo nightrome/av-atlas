@@ -47,6 +47,66 @@
         "color": "#0369a1"
       },
       "short": "Leaderboard"
+    },
+    "carla_leaderboard": {
+      "label": "CARLA Leaderboard",
+      "kind": "official",
+      "site": "https://leaderboard.carla.org/leaderboard/",
+      "terms": "https://leaderboard.carla.org/terms/",
+      "licence_note": "Read from the four public JSON files that the closed leaderboard page loads; the site's terms cover submitting to the leaderboard and say nothing about reading or reusing its results.",
+      "mark": {
+        "text": "CA",
+        "color": "#b45309"
+      },
+      "short": "Leaderboard"
+    },
+    "once_benchmark": {
+      "label": "ONCE benchmark page",
+      "kind": "official",
+      "site": "https://once-for-auto-driving.github.io/",
+      "terms": "https://once-for-auto-driving.github.io/terms_of_use.html",
+      "licence_note": "Read from the static result tables of the public ONCE benchmark page; the ONCE terms of use cover the dataset, not the result tables.",
+      "mark": {
+        "text": "ON",
+        "color": "#b45309"
+      },
+      "short": "Leaderboard"
+    },
+    "smiyc": {
+      "label": "SegmentMeIfYouCan leaderboard",
+      "kind": "official",
+      "site": "https://segmentmeifyoucan.com/",
+      "terms": "https://segmentmeifyoucan.com/leaderboard",
+      "licence_note": "Read from the public leaderboard.json file that the leaderboard page loads; the page states no terms or licence for the results.",
+      "mark": {
+        "text": "SM",
+        "color": "#be123c"
+      },
+      "short": "Leaderboard"
+    },
+    "idd": {
+      "label": "IDD benchmark",
+      "kind": "official",
+      "site": "https://idd.insaan.iiit.ac.in/",
+      "terms": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+      "licence_note": "Read from the two public result tables of the IDD benchmark page; the page states no terms, and the dataset licence is shown only after login.",
+      "mark": {
+        "text": "ID",
+        "color": "#4d7c0f"
+      },
+      "short": "Leaderboard"
+    },
+    "hf_competition": {
+      "label": "Hugging Face competition leaderboards",
+      "kind": "official",
+      "site": "https://huggingface.co/",
+      "terms": "https://huggingface.co/terms-of-service",
+      "licence_note": "Read from the public leaderboard tab of the competition Spaces, one request per board; each table lists a team's best submission with scores rounded to four decimals by the competition app.",
+      "mark": {
+        "text": "HF",
+        "color": "#b45309"
+      },
+      "short": "Leaderboard"
     }
   },
   "benchmarks": [
@@ -2059,6 +2119,66 @@
           "pwc": [
             "PDMS"
           ]
+        },
+        {
+          "id": "nc",
+          "label": "NC",
+          "name": "no at-fault collisions",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Score for avoiding collisions the ego vehicle is at fault for (0-100).",
+          "pwc": []
+        },
+        {
+          "id": "dac",
+          "label": "DAC",
+          "name": "drivable area compliance",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Score for staying inside the drivable area (0-100).",
+          "pwc": []
+        },
+        {
+          "id": "ddc",
+          "label": "DDC",
+          "name": "driving direction compliance",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Score for driving in the permitted direction (0-100).",
+          "pwc": []
+        },
+        {
+          "id": "ep",
+          "label": "EP",
+          "name": "ego progress",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Progress along the route relative to a reference (0-100).",
+          "pwc": []
+        },
+        {
+          "id": "ttc",
+          "label": "TTC",
+          "name": "time to collision within bound",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Score for keeping the time to collision above the bound (0-100).",
+          "pwc": []
+        },
+        {
+          "id": "comf",
+          "label": "Comf.",
+          "name": "comfort",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Score for staying within comfort limits (0-100).",
+          "pwc": []
         }
       ],
       "filters": [
@@ -2072,6 +2192,9 @@
           "task_id": "316",
           "default_split": "test",
           "page": "https://paperswithcode.co/"
+        },
+        "hf_competition": {
+          "page": "https://huggingface.co/spaces/AGC2024-P/e2e-driving-navtest"
         }
       },
       "dataset_match": "NAVSIM",
@@ -2416,6 +2539,105 @@
           "pwc": [
             "Infraction Penalty"
           ]
+        },
+        {
+          "id": "coll_ped",
+          "label": "Coll. ped.",
+          "name": "collisions with pedestrians, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_veh",
+          "label": "Coll. veh.",
+          "name": "collisions with vehicles, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_layout",
+          "label": "Coll. layout",
+          "name": "collisions with the layout, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "red_light",
+          "label": "Red light",
+          "name": "red light infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "stop_sign",
+          "label": "Stop sign",
+          "name": "stop sign infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "off_road",
+          "label": "Off-road",
+          "name": "off-road infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_dev",
+          "label": "Route dev.",
+          "name": "route deviations, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_timeout",
+          "label": "Route t/o",
+          "name": "route timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "agent_blocked",
+          "label": "Blocked",
+          "name": "agent blocked, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
         }
       ],
       "filters": [
@@ -2429,7 +2651,8 @@
           "task_id": "316",
           "default_split": "test",
           "page": "https://paperswithcode.co/"
-        }
+        },
+        "carla_leaderboard": {}
       },
       "dataset_match": "CARLA",
       "metric_match": [
@@ -3213,6 +3436,204 @@
           "pwc": [
             "EPDMS"
           ]
+        },
+        {
+          "id": "nc_s1",
+          "label": "NC S1",
+          "name": "no at-fault collisions, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "dac_s1",
+          "label": "DAC S1",
+          "name": "drivable area compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ddc_s1",
+          "label": "DDC S1",
+          "name": "driving direction compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "tlc_s1",
+          "label": "TLC S1",
+          "name": "traffic light compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ep_s1",
+          "label": "EP S1",
+          "name": "ego progress, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ttc_s1",
+          "label": "TTC S1",
+          "name": "time to collision within bound, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "lk_s1",
+          "label": "LK S1",
+          "name": "lane keeping, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "hc_s1",
+          "label": "HC S1",
+          "name": "history comfort, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ec_s1",
+          "label": "EC S1",
+          "name": "two-frame extended comfort, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "nc_s2",
+          "label": "NC S2",
+          "name": "no at-fault collisions, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "dac_s2",
+          "label": "DAC S2",
+          "name": "drivable area compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ddc_s2",
+          "label": "DDC S2",
+          "name": "driving direction compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "tlc_s2",
+          "label": "TLC S2",
+          "name": "traffic light compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ep_s2",
+          "label": "EP S2",
+          "name": "ego progress, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ttc_s2",
+          "label": "TTC S2",
+          "name": "time to collision within bound, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "lk_s2",
+          "label": "LK S2",
+          "name": "lane keeping, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "hc_s2",
+          "label": "HC S2",
+          "name": "history comfort, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ec_s2",
+          "label": "EC S2",
+          "name": "two-frame extended comfort, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
         }
       ],
       "filters": [
@@ -3225,6 +3646,9 @@
           "task_id": "316",
           "default_split": "test",
           "page": "https://paperswithcode.co/"
+        },
+        "hf_competition": {
+          "page": "https://huggingface.co/spaces/AGC2025/e2e-driving-navhard"
         }
       },
       "family": "NAVSIM",
@@ -3233,6 +3657,239 @@
         "test": [
           "navhard"
         ]
+      }
+    },
+    {
+      "id": "navsim-v2-challenge",
+      "dataset": "NAVSIM v2 challenge 2025",
+      "family": "NAVSIM",
+      "task": "End-to-end planning",
+      "area": "Planning and driving",
+      "split": "test",
+      "description": "Extended PDM score on the private_test_hard_two_stage split of the 2025 NAVSIM v2 end-to-end driving challenge. The challenge server scores each submission in two stages on real and synthetic scenes; the table shows the combined score and the sub-scores of both stages for the best submission of each team on the public leaderboard.",
+      "primary_metric": "epdms",
+      "default_sort": "epdms",
+      "metrics": [
+        {
+          "id": "epdms",
+          "label": "EPDMS",
+          "name": "extended predictive driver model score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "Combined score of both stages (0-100): the penalty terms (NC, DAC, DDC, TLC) multiply a weighted average of the other terms.",
+          "pwc": []
+        },
+        {
+          "id": "nc_s1",
+          "label": "NC S1",
+          "name": "no at-fault collisions, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "dac_s1",
+          "label": "DAC S1",
+          "name": "drivable area compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ddc_s1",
+          "label": "DDC S1",
+          "name": "driving direction compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "tlc_s1",
+          "label": "TLC S1",
+          "name": "traffic light compliance, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ep_s1",
+          "label": "EP S1",
+          "name": "ego progress, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ttc_s1",
+          "label": "TTC S1",
+          "name": "time to collision within bound, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "lk_s1",
+          "label": "LK S1",
+          "name": "lane keeping, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "hc_s1",
+          "label": "HC S1",
+          "name": "history comfort, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "ec_s1",
+          "label": "EC S1",
+          "name": "two-frame extended comfort, stage one",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 1",
+          "pwc": []
+        },
+        {
+          "id": "nc_s2",
+          "label": "NC S2",
+          "name": "no at-fault collisions, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "dac_s2",
+          "label": "DAC S2",
+          "name": "drivable area compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ddc_s2",
+          "label": "DDC S2",
+          "name": "driving direction compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "tlc_s2",
+          "label": "TLC S2",
+          "name": "traffic light compliance, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ep_s2",
+          "label": "EP S2",
+          "name": "ego progress, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ttc_s2",
+          "label": "TTC S2",
+          "name": "time to collision within bound, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "lk_s2",
+          "label": "LK S2",
+          "name": "lane keeping, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "hc_s2",
+          "label": "HC S2",
+          "name": "history comfort, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        },
+        {
+          "id": "ec_s2",
+          "label": "EC S2",
+          "name": "two-frame extended comfort, stage two",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "group": "Stage 2",
+          "pwc": []
+        }
+      ],
+      "default_metrics": [
+        "epdms"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "hf_competition": {
+          "page": "https://huggingface.co/spaces/AGC2025/e2e-driving-2025"
+        }
       }
     },
     {
@@ -4335,6 +4992,105 @@
           "pwc": [
             "Infraction Penalty"
           ]
+        },
+        {
+          "id": "coll_ped",
+          "label": "Coll. ped.",
+          "name": "collisions with pedestrians, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_veh",
+          "label": "Coll. veh.",
+          "name": "collisions with vehicles, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_layout",
+          "label": "Coll. layout",
+          "name": "collisions with the layout, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "red_light",
+          "label": "Red light",
+          "name": "red light infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "stop_sign",
+          "label": "Stop sign",
+          "name": "stop sign infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "off_road",
+          "label": "Off-road",
+          "name": "off-road infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_dev",
+          "label": "Route dev.",
+          "name": "route deviations, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_timeout",
+          "label": "Route t/o",
+          "name": "route timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "agent_blocked",
+          "label": "Blocked",
+          "name": "agent blocked, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
         }
       ],
       "filters": [
@@ -4347,9 +5103,396 @@
           "task_id": "316",
           "default_split": "test",
           "page": "https://paperswithcode.co/"
-        }
+        },
+        "carla_leaderboard": {}
       },
       "family": "CARLA"
+    },
+    {
+      "id": "carla-leaderboard-2",
+      "dataset": "CARLA Leaderboard 2.0",
+      "task": "Closed-loop driving",
+      "area": "Planning and driving",
+      "split": "test",
+      "description": "Driving in simulation along long routes, version 2.0 of the leaderboard; the score combines route completion and infractions. SENSORS track. The leaderboard is closed, the entries are its final results.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Route completion times infraction penalty, averaged over the routes; printed on a scale of 0 to 100.",
+          "group": "Score"
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Average share of the routes completed, printed as a percent.",
+          "group": "Score"
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Multiplier below 1 for infractions; higher is better.",
+          "group": "Score"
+        },
+        {
+          "id": "coll_ped",
+          "label": "Coll. ped.",
+          "name": "collisions with pedestrians, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_veh",
+          "label": "Coll. veh.",
+          "name": "collisions with vehicles, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_layout",
+          "label": "Coll. layout",
+          "name": "collisions with the layout, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "red_light",
+          "label": "Red light",
+          "name": "red light infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "stop_sign",
+          "label": "Stop sign",
+          "name": "stop sign infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "off_road",
+          "label": "Off-road",
+          "name": "off-road infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_dev",
+          "label": "Route dev.",
+          "name": "route deviations, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_timeout",
+          "label": "Route t/o",
+          "name": "route timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "agent_blocked",
+          "label": "Blocked",
+          "name": "agent blocked, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "yield_emergency",
+          "label": "Yield",
+          "name": "yield emergency infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "scenario_timeout",
+          "label": "Scen. t/o",
+          "name": "scenario timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "min_speed",
+          "label": "Min speed",
+          "name": "minimum speed infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "carla_leaderboard": {}
+      },
+      "dataset_match": "CARLA",
+      "metric_match": [
+        "DS",
+        "Driving Score"
+      ],
+      "not_this": "CARLA Leaderboard 2.0, Longest6, Town05 or Bench2Drive results; open-loop numbers; other simulators.",
+      "family": "CARLA",
+      "default_metrics": [
+        "ds",
+        "rc",
+        "ip"
+      ]
+    },
+    {
+      "id": "carla-leaderboard-2-map",
+      "dataset": "CARLA Leaderboard 2.0 (map track)",
+      "task": "Closed-loop driving",
+      "area": "Planning and driving",
+      "split": "test",
+      "description": "The MAP track of the CARLA Leaderboard 2.0, scored like the SENSORS track and listed separately. The leaderboard is closed, the entries are its final results.",
+      "primary_metric": "ds",
+      "default_sort": "ds",
+      "metrics": [
+        {
+          "id": "ds",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Route completion times infraction penalty, averaged over the routes; printed on a scale of 0 to 100.",
+          "group": "Score"
+        },
+        {
+          "id": "rc",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Average share of the routes completed, printed as a percent.",
+          "group": "Score"
+        },
+        {
+          "id": "ip",
+          "label": "IP",
+          "name": "infraction penalty",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Multiplier below 1 for infractions; higher is better.",
+          "group": "Score"
+        },
+        {
+          "id": "coll_ped",
+          "label": "Coll. ped.",
+          "name": "collisions with pedestrians, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_veh",
+          "label": "Coll. veh.",
+          "name": "collisions with vehicles, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "coll_layout",
+          "label": "Coll. layout",
+          "name": "collisions with the layout, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "red_light",
+          "label": "Red light",
+          "name": "red light infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "stop_sign",
+          "label": "Stop sign",
+          "name": "stop sign infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "off_road",
+          "label": "Off-road",
+          "name": "off-road infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_dev",
+          "label": "Route dev.",
+          "name": "route deviations, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "route_timeout",
+          "label": "Route t/o",
+          "name": "route timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "agent_blocked",
+          "label": "Blocked",
+          "name": "agent blocked, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "yield_emergency",
+          "label": "Yield",
+          "name": "yield emergency infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "scenario_timeout",
+          "label": "Scen. t/o",
+          "name": "scenario timeouts, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        },
+        {
+          "id": "min_speed",
+          "label": "Min speed",
+          "name": "minimum speed infractions, per km",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Infractions per kilometre driven; lower is better.",
+          "group": "Infractions per km",
+          "paper": false
+        }
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "carla_leaderboard": {}
+      },
+      "dataset_match": "CARLA",
+      "metric_match": [
+        "DS",
+        "Driving Score"
+      ],
+      "not_this": "CARLA Leaderboard 2.0, Longest6, Town05 or Bench2Drive results; open-loop numbers; other simulators.",
+      "family": "CARLA",
+      "default_metrics": [
+        "ds",
+        "rc",
+        "ip"
+      ]
     },
     {
       "id": "once-detection",
@@ -4384,6 +5527,10 @@
           "task_id": "333",
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
+        },
+        "once_benchmark": {
+          "url": "https://once-for-auto-driving.github.io/benchmark.html",
+          "page": "https://once-for-auto-driving.github.io/benchmark.html"
         }
       },
       "family": "ONCE"
@@ -8019,6 +9166,359 @@
           "title": "UniM2AE: Multi-modal Masked Autoencoders with Unified 3D Representation for 3D Perception in Autonomous Driving"
         }
       ]
+    },
+    {
+      "id": "roadanomaly21-anomaly-segmentation",
+      "dataset": "RoadAnomaly21",
+      "family": "SegmentMeIfYouCan",
+      "task": "Anomaly segmentation",
+      "area": "Segmentation and occupancy",
+      "split": "test",
+      "description": "Mark the pixels of unexpected objects in road scenes of the RoadAnomaly21 test set, scored per pixel (AUPR, FPR at 95% true positive rate) and per object (sIoU, PPV, mean F1). Cityscapes is the only in-distribution training data; a method that trains or fine-tunes on any other dataset is marked as using OoD data (shown by the External filter).",
+      "primary_metric": "aupr",
+      "default_sort": "aupr",
+      "metrics": [
+        {
+          "id": "aupr",
+          "label": "AUPR",
+          "name": "pixel-wise area under the precision-recall curve",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: area under the precision-recall curve of the per-pixel score. The page does not say which column ranks the methods; AUPR is its first.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "fpr95",
+          "label": "FPR95",
+          "name": "pixel-wise false positive rate at a true positive rate of 95%",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: share of non-anomalous pixels marked as anomalous when 95% of the anomalous pixels are found.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "siou_gt",
+          "label": "sIoU gt",
+          "name": "adjusted intersection over union averaged over all ground-truth components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: overlap of each ground-truth object with the prediction, averaged over objects.",
+          "group": "Component level"
+        },
+        {
+          "id": "ppv",
+          "label": "PPV",
+          "name": "predictive positive value averaged over all predicted components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: precision of each predicted object, averaged over predictions.",
+          "group": "Component level"
+        },
+        {
+          "id": "f1_mean",
+          "label": "mean F1",
+          "name": "component-wise F1 score averaged over detection thresholds",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: F1 of detected objects, averaged over the page's detection thresholds.",
+          "group": "Component level"
+        }
+      ],
+      "default_metrics": [
+        "aupr",
+        "fpr95",
+        "siou_gt",
+        "ppv",
+        "f1_mean"
+      ],
+      "filters": [
+        "external_data",
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "smiyc": {
+          "url": "https://segmentmeifyoucan.com/assets/leaderboard.json",
+          "page": "https://segmentmeifyoucan.com/leaderboard",
+          "section": "anomaly_track",
+          "split": "test"
+        }
+      }
+    },
+    {
+      "id": "roadobstacle21-obstacle-segmentation",
+      "dataset": "RoadObstacle21",
+      "family": "SegmentMeIfYouCan",
+      "task": "Obstacle segmentation",
+      "area": "Segmentation and occupancy",
+      "split": "test",
+      "description": "Mark the pixels of unexpected obstacles on the road ahead in the RoadObstacle21 test set, scored per pixel (AUPR, FPR at 95% true positive rate) and per object (sIoU, PPV, mean F1). Cityscapes is the only in-distribution training data; a method that trains or fine-tunes on any other dataset is marked as using OoD data (shown by the External filter).",
+      "primary_metric": "aupr",
+      "default_sort": "aupr",
+      "metrics": [
+        {
+          "id": "aupr",
+          "label": "AUPR",
+          "name": "pixel-wise area under the precision-recall curve",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: area under the precision-recall curve of the per-pixel score. The page does not say which column ranks the methods; AUPR is its first.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "fpr95",
+          "label": "FPR95",
+          "name": "pixel-wise false positive rate at a true positive rate of 95%",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: share of non-anomalous pixels marked as anomalous when 95% of the anomalous pixels are found.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "siou_gt",
+          "label": "sIoU gt",
+          "name": "adjusted intersection over union averaged over all ground-truth components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: overlap of each ground-truth object with the prediction, averaged over objects.",
+          "group": "Component level"
+        },
+        {
+          "id": "ppv",
+          "label": "PPV",
+          "name": "predictive positive value averaged over all predicted components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: precision of each predicted object, averaged over predictions.",
+          "group": "Component level"
+        },
+        {
+          "id": "f1_mean",
+          "label": "mean F1",
+          "name": "component-wise F1 score averaged over detection thresholds",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: F1 of detected objects, averaged over the page's detection thresholds.",
+          "group": "Component level"
+        }
+      ],
+      "default_metrics": [
+        "aupr",
+        "fpr95",
+        "siou_gt",
+        "ppv",
+        "f1_mean"
+      ],
+      "filters": [
+        "external_data",
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "smiyc": {
+          "url": "https://segmentmeifyoucan.com/assets/leaderboard.json",
+          "page": "https://segmentmeifyoucan.com/leaderboard",
+          "section": "obstacle_track",
+          "split": "test"
+        }
+      }
+    },
+    {
+      "id": "lostandfound-obstacle-segmentation",
+      "dataset": "LostAndFound NoKnown",
+      "family": "SegmentMeIfYouCan",
+      "task": "Obstacle segmentation",
+      "area": "Segmentation and occupancy",
+      "split": "test",
+      "description": "Mark the pixels of unexpected obstacles on the road ahead in the NoKnown subset of the LostAndFound test set, scored with the same pixel and object metrics as the obstacle track. Cityscapes is the only in-distribution training data; a method that trains or fine-tunes on any other dataset is marked as using OoD data (shown by the External filter).",
+      "primary_metric": "aupr",
+      "default_sort": "aupr",
+      "metrics": [
+        {
+          "id": "aupr",
+          "label": "AUPR",
+          "name": "pixel-wise area under the precision-recall curve",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: area under the precision-recall curve of the per-pixel score. The page does not say which column ranks the methods; AUPR is its first.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "fpr95",
+          "label": "FPR95",
+          "name": "pixel-wise false positive rate at a true positive rate of 95%",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Pixel level: share of non-anomalous pixels marked as anomalous when 95% of the anomalous pixels are found.",
+          "group": "Pixel level"
+        },
+        {
+          "id": "siou_gt",
+          "label": "sIoU gt",
+          "name": "adjusted intersection over union averaged over all ground-truth components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: overlap of each ground-truth object with the prediction, averaged over objects.",
+          "group": "Component level"
+        },
+        {
+          "id": "ppv",
+          "label": "PPV",
+          "name": "predictive positive value averaged over all predicted components",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: precision of each predicted object, averaged over predictions.",
+          "group": "Component level"
+        },
+        {
+          "id": "f1_mean",
+          "label": "mean F1",
+          "name": "component-wise F1 score averaged over detection thresholds",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Component level: F1 of detected objects, averaged over the page's detection thresholds.",
+          "group": "Component level"
+        }
+      ],
+      "default_metrics": [
+        "aupr",
+        "fpr95",
+        "siou_gt",
+        "ppv",
+        "f1_mean"
+      ],
+      "filters": [
+        "external_data",
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "smiyc": {
+          "url": "https://segmentmeifyoucan.com/assets/leaderboard.json",
+          "page": "https://segmentmeifyoucan.com/leaderboard",
+          "section": "laf_no_known",
+          "split": "test"
+        }
+      }
+    },
+    {
+      "id": "idd-semantic-segmentation",
+      "dataset": "IDD",
+      "family": "IDD",
+      "task": "Semantic segmentation",
+      "area": "Segmentation and occupancy",
+      "split": "test",
+      "description": "Per-pixel labels for the 26 classes at level 3 of the India Driving Dataset label hierarchy, scored as mean intersection over union over the test split at 1080p; the mean over the level 2 and level 1 classes is listed as well. Methods are ranked by the level 3 value.",
+      "primary_metric": "miou_l3",
+      "default_sort": "miou_l3",
+      "metrics": [
+        {
+          "id": "miou_l3",
+          "label": "mIoU L3",
+          "name": "mean intersection over union, level 3 ids, 1080p",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "IoU averaged over the 26 level 3 classes over the whole test split; predictions and ground truth are resized to 1080p."
+        },
+        {
+          "id": "miou_l2",
+          "label": "mIoU L2",
+          "name": "mean intersection over union, level 2 ids, 1080p",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "The same score for the level 2 classes."
+        },
+        {
+          "id": "miou_l1",
+          "label": "mIoU L1",
+          "name": "mean intersection over union, level 1 ids, 1080p",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "The same score for the level 1 classes."
+        }
+      ],
+      "default_metrics": [
+        "miou_l3",
+        "miou_l2",
+        "miou_l1"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "idd": {
+          "url": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+          "page": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+          "split": "test",
+          "table": "pixel"
+        }
+      }
+    },
+    {
+      "id": "idd-instance-segmentation",
+      "dataset": "IDD",
+      "family": "IDD",
+      "task": "Instance segmentation",
+      "area": "Segmentation and occupancy",
+      "split": "test",
+      "description": "Separate masks for every instance of the living-thing and vehicle classes (level 3 ids 4 to 12) of the India Driving Dataset, scored with the Cityscapes instance segmentation protocol. Methods are ranked by AP.",
+      "primary_metric": "ap",
+      "default_sort": "ap",
+      "metrics": [
+        {
+          "id": "ap",
+          "label": "AP",
+          "name": "average precision (Cityscapes instance protocol)",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Instance average precision as defined for Cityscapes instance segmentation."
+        },
+        {
+          "id": "ap50",
+          "label": "AP50",
+          "name": "average precision at 50% overlap",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "Instance average precision at an overlap of 50%."
+        }
+      ],
+      "default_metrics": [
+        "ap",
+        "ap50"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "idd": {
+          "url": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+          "page": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+          "split": "test",
+          "table": "instance"
+        }
+      }
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it.",
