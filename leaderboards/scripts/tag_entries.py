@@ -29,6 +29,7 @@ import argparse
 import json
 import re
 import sys
+import threading
 import time
 import unicodedata
 from pathlib import Path
@@ -116,17 +117,33 @@ SPECS = {
         "answers": {
             "offline": "yes: when it runs, it takes later frames or the whole recorded sequence as input (offline, off-board, non-causal)",
             "online": "no: it uses only the current and past frames (online, causal), or the paper says it uses no future frames",
+            "both": "the paper presents or evaluates both an online and an offline version of its method",
             "unclear": "the text does not say",
         },
+        "untagged": ("both",),                 # a paper with both versions says nothing about one row, so no row is tagged
         "guidance": OWN_METHOD + " Use \"offline\" only for later frames used as input at test time. It is not offline when future frames "
                     "only appear in training (targets, labels, augmentation), when the model predicts future states or features from past "
                     "frames, when a bidirectional layer runs inside the network on something other than later frames, or when \"offline\" "
                     "is about a dataset, a map or reinforcement learning. Use \"online\" only when the text says the method is online or "
-                    "causal or uses only past frames; otherwise \"unclear\".",
+                    "causal or uses only past frames. Use \"both\" when the paper has an online and an offline version; otherwise \"unclear\".",
         # sentences of the paper body about it, picked to fit the prompt: (strong cue, weak cue)
         "cues": (re.compile(r"future (?:frames?|point clouds?|observations?|information|context)|offline|off-?board|bi-?directional|non-?causal|"
                             r"\bonline\b|\bcausal\b|past and future|(?:entire|whole|full) (?:sequence|track)", re.I),
                  re.compile(r"\bframes?\b|\bsequences?\b|\btemporal\b|\btrack", re.I)),
+    },
+    # not a dropdown of its own: the inputs of an entry whose source does not say (the Inputs column and filter)
+    "modality": {
+        "question": "Which sensors does the paper's own proposed method take as input?",
+        "answers": {
+            "camera": "cameras only", "lidar": "LiDAR only", "radar": "radar only",
+            "camera+lidar": "cameras and LiDAR", "camera+radar": "cameras and radar", "lidar+radar": "LiDAR and radar",
+            "camera+lidar+radar": "cameras, LiDAR and radar",
+            "unclear": "the text does not say",
+        },
+        "guidance": OWN_METHOD + " Name the sensors the method uses at test time. A method that only uses a LiDAR-trained teacher "
+                    "for training but runs on cameras is camera only. Maps, GPS and IMU are not sensors for this question.",
+        "cues": (re.compile(r"camera|lidar|li-dar|radar|point clouds?|multi-?view|surround-?view|image|sensor|modalit|bird.s.eye", re.I),
+                 re.compile(r"\binput|\bfus(?:e|ion)\b|\bdetect|\bbackbone", re.I)),
     },
 }
 
@@ -180,6 +197,23 @@ def entry_tags(entry, facet_ids, caches, kind="official"):
         if value:
             tags[f] = value
     return tags
+
+
+def fill_modality(per_source, source_defs, cache=None):
+    """Gives an entry whose source does not say which sensors it uses the answer found for its paper (only for the paper's
+    own method). In place; returns the number of entries filled."""
+    cache = load_cache("modality") if cache is None else cache
+    filled = 0
+    for sid, rows in per_source.items():
+        kind = source_defs.get(sid, {}).get("kind")
+        for e in rows:
+            if e.get("modality") or not e.get("arxiv_id") or not paper_level_ok(e, kind):
+                continue
+            value = (cache.get(e["arxiv_id"]) or {}).get("value")
+            if value in SPECS["modality"]["answers"] and value != "unclear":
+                e["modality"] = value.split("+")
+                filled += 1
+    return filled
 
 
 def attach(per_source, facet_ids, source_defs):
@@ -294,8 +328,8 @@ def verify(facet, t, answer):
     value, quote = str((answer or {}).get("value") or "").strip(), str((answer or {}).get("quote") or "").strip()
     if value not in SPECS[facet]["answers"]:
         return None, "unexpected value"
-    if value == "unclear":
-        return None, "model says unclear"
+    if value == "unclear" or value in SPECS[facet].get("untagged", ()):
+        return None, "model says " + value
     if not quote_in_text(quote, text):
         return None, "quote is not in the text"
     return value, ""
@@ -325,13 +359,13 @@ def facet_boards(cfg, facet, only=None):
         if only and bench["id"] not in only:
             continue
         _, defs = build.resolve_facets(bench, shared)
-        if facet in defs:
+        if facet in defs or facet == "modality":          # every board has inputs
             out.append(bench)
     return out
 
 
 def candidates(per_source, facet, source_defs):
-    """Entries that need the paper: no rule decides them, and they are the paper's own method.
+    """Entries that need the paper: nothing else decides them, and they are the paper's own method.
     Returns {arxiv id: [entry names]}."""
     caches = {facet: {}}
     out = {}
@@ -341,7 +375,10 @@ def candidates(per_source, facet, source_defs):
             aid = e.get("arxiv_id")
             if not aid or not paper_level_ok(e, kind):
                 continue
-            if entry_tags(e, [facet], caches, kind).get(facet):
+            if facet == "modality":
+                if e.get("modality"):
+                    continue
+            elif entry_tags(e, [facet], caches, kind).get(facet):
                 continue
             out.setdefault(aid, []).append(e["name"])
     return out
@@ -359,6 +396,8 @@ def run(args):
     need = {}
     for bench in boards:
         per_source, _, source_defs = build.load_sources(bench, cfg)
+        import paper_titles
+        paper_titles.fill_missing_papers(per_source)             # papers found from a link or a README
         for aid, names in candidates(per_source, args.facet, source_defs).items():
             need.setdefault(aid, []).extend(names)
     cache = load_cache(args.facet)
@@ -372,24 +411,35 @@ def run(args):
         todo.append((aid, t, kind))
     print(f"{len(need)} papers behind {len(boards)} boards, {len(need) - len(todo)} already decided, {len(todo)} to ask")
     calls = 0
+    asks = []
     for aid, t, kind in todo:
         names = ", ".join(sorted(set(need[aid]))[:3])
         if t is None:
             cache[aid] = {"value": None, "text": None, "why": "no text available", "date": time.strftime("%Y-%m-%d")}
             print(f"  {aid}: no text ({names})")
-            continue
-        if args.dry_run:
+        elif args.dry_run:
             print(f"  {aid}: would ask on the {kind} ({names})")
-            continue
-        if calls >= args.max_calls:
+        elif len(asks) >= args.max_calls:
             print(f"  stopped: {args.max_calls} model calls used")
             break
+        else:
+            asks.append((aid, t, kind, names))
+    if asks:
         import llm
-        cache[aid] = decide(args.facet, t, kind, llm.ask_json)
-        calls += 1
-        save_cache(args.facet, cache)
-        r = cache[aid]
-        print(f"  {aid}: {r['value'] or 'untagged'} ({r.get('why') or 'ok'}; {kind}; {names})")
+        from concurrent.futures import ThreadPoolExecutor
+        lock = threading.Lock()
+
+        def ask_one(item):
+            aid, t, kind, names = item
+            rec = decide(args.facet, t, kind, llm.ask_json)
+            with lock:                                  # one writer at a time: the cache file is rewritten after every answer
+                cache[aid] = rec
+                save_cache(args.facet, cache)
+                print(f"  {aid}: {rec['value'] or 'untagged'} ({rec.get('why') or 'ok'}; {kind}; {names})", flush=True)
+            return 1
+
+        with ThreadPoolExecutor(max(1, args.workers)) as pool:
+            calls = sum(pool.map(ask_one, asks))
     if not args.dry_run:
         save_cache(args.facet, cache)
     print(f"{calls} model calls; cache: {cache_path(args.facet)}")
@@ -435,14 +485,18 @@ def report(args):
 
 
 def main():
+    global MODEL
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--facet", default="supervision")
     ap.add_argument("--boards", nargs="*")
     ap.add_argument("--max-calls", type=int, default=MAX_CALLS)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=4, help="papers asked at the same time")
+    ap.add_argument("--model", default=MODEL, help="the model asked about each paper (default %s)" % MODEL)
     ap.add_argument("--report", action="store_true", help="counts per value and the untagged entries, from the built files")
     ap.add_argument("--recheck", action="store_true", help="judge the cached answers again with the current rules (no model call)")
     args = ap.parse_args()
+    MODEL = args.model
     sys.path.insert(0, str(HERE))
     (report if args.report else recheck if args.recheck else run)(args)
 

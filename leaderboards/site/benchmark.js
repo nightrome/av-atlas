@@ -11,7 +11,7 @@
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
-  const state = { q: '', sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
+  const state = { q: '', vopen: new Set(), sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
   let ranks = new Map();                                            // entry -> rank among the rows the variants setting keeps
   let allEntries = [], inputsShown = true, setupShown = false, caveatShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
@@ -138,7 +138,11 @@
     year: { label: 'Year', order: null, names: {}, atoms: e => [yearOf(e) || 'unknown'] },
     paper: { label: 'Paper', order: ['linked', 'none'], names: { linked: 'Paper linked', none: 'No paper' },
       atoms: e => [(e.paper_url || e.atlas_title) ? 'linked' : 'none'] },
-    // Both of these start with everything ticked: untick an option to leave those rows out (or tick only one to see just them).
+    // These start with everything ticked (only submissions that name neither a paper nor code are left out): untick an option to leave those rows out.
+    traceable: { label: 'Paper or code', order: ['yes', 'bare'], names: { yes: 'Has a paper or code', bare: 'No paper and no code' }, hiddenByDefault: ['bare'],
+      tips: { yes: 'The submission links a paper or code, or one was found',
+        bare: 'Nothing is linked and nothing was found, so there is nothing to check the result against; not listed until ticked' },
+      atoms: e => [(e.paper_url || e.atlas_title || e.arxiv_id || e.code_url) ? 'yes' : 'bare'] },
     agreement: { label: 'Sources', order: ['agree', 'differ'], names: { agree: 'Sources agree', differ: 'Sources differ' },
       tips: { agree: 'Every source that reports the method gives the same numbers, or only one source does',
         differ: 'Sources report different numbers for at least one metric (marked ⚠ in the table)' },
@@ -151,7 +155,7 @@
   // A board has an official list when one of its sources is an official leaderboard that carries test results.
   let officialIds = new Set(), hasOfficialTest = false;
   const notOnList = e => hasOfficialTest && e.split === 'test' && !(e.sources || []).some(s => officialIds.has(s.id));
-  const extraFilters = () => ['agreement'].concat(hasOfficialTest ? ['listing'] : []);
+  const extraFilters = () => ['traceable', 'agreement'].concat(hasOfficialTest ? ['listing'] : []);
 
   // Board-specific dropdowns: the board's JSON defines them and its entries carry tags (see facets.js).
   function registerFacets() {
@@ -180,33 +184,52 @@
     return true;
   }
 
+  // The filters about where a result comes from and how well it is backed share one menu, a section each.
+  const EVIDENCE = ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing'];
+  function filterSection(fid, atoms, withHead) {
+    const f = FILTERS[fid];
+    const sec = el('div', { class: 'sect', 'data-section': fid });
+    const all = el('div', { class: 'all' }, withHead ? [el('b', { class: 'shead', text: f.label })] : []);
+    const link = (text, title, fn) => { const a = el('a', { text, title: title || '' }); a.onclick = fn; all.appendChild(a); };
+    link('All', '', () => { state.sel[fid] = new Set(atoms); afterFilter(); });
+    link('None', '', () => { state.sel[fid] = new Set(); afterFilter(); });
+    if ((f.hiddenByDefault || []).length) link('Default', 'What is listed before anything is changed', () => { state.sel[fid] = new Set(state.def[fid]); afterFilter(); });
+    sec.appendChild(all);
+    if (f.note) sec.appendChild(el('div', { class: 'note', text: f.note }));
+    atoms.forEach(a => {
+      const cb = el('input', { type: 'checkbox' });
+      cb.checked = state.sel[fid].has(a);
+      cb.onchange = () => { cb.checked ? state.sel[fid].add(a) : state.sel[fid].delete(a); afterFilter(true); };
+      const count = el('small', { 'data-count': fid + ':' + a, text: '' });
+      sec.appendChild(el('label', { title: (f.tips || {})[a] || '' }, [cb, f.names[a] || a, count]));
+    });
+    return sec;
+  }
   function buildFilterMenus() {
     const box = document.getElementById('filter-menus');
     box.textContent = '';
-    activeFilters().forEach(fid => {
-      const f = FILTERS[fid], atoms = allAtoms(fid);
-      if (atoms.length < 2) return; // nothing to choose
+    const offered = activeFilters().filter(fid => allAtoms(fid).length >= 2);                       // nothing to choose otherwise
+    const single = offered.filter(fid => EVIDENCE.indexOf(fid) < 0), grouped = EVIDENCE.filter(fid => offered.indexOf(fid) >= 0);
+    single.forEach(fid => {
+      const f = FILTERS[fid];
       const menu = el('div', { class: 'menu', 'data-filter': fid });
       const btn = dropButton(f.label, 'pop-' + fid, f.note);
       const pop = el('div', { class: 'pop', id: 'pop-' + fid });
       btn.onclick = ev => { ev.stopPropagation(); togglePop(btn, pop); };
-      const all = el('div', { class: 'all' }, [el('a', { text: 'All' }), el('a', { text: 'None' })]);
-      all.children[0].onclick = () => { state.sel[fid] = new Set(atoms); afterFilter(); };
-      if ((f.hiddenByDefault || []).length) all.appendChild(el('a', { text: 'Default', title: 'The comparable results only' }));
-      if ((f.hiddenByDefault || []).length) all.lastChild.onclick = () => { state.sel[fid] = new Set(state.def[fid]); afterFilter(); };
-      all.children[1].onclick = () => { state.sel[fid] = new Set(); afterFilter(); };
-      pop.appendChild(all);
-      if (f.note) pop.appendChild(el('div', { class: 'note', text: f.note }));
-      atoms.forEach(a => {
-        const cb = el('input', { type: 'checkbox' });
-        cb.checked = state.sel[fid].has(a);
-        cb.onchange = () => { cb.checked ? state.sel[fid].add(a) : state.sel[fid].delete(a); afterFilter(true); };
-        const count = el('small', { 'data-count': fid + ':' + a, text: '' });
-        pop.appendChild(el('label', { title: (f.tips || {})[a] || '' }, [cb, f.names[a] || a, count]));
-      });
+      pop.appendChild(filterSection(fid, allAtoms(fid), false));
       menu.appendChild(btn); menu.appendChild(pop);
       box.appendChild(menu);
     });
+    if (grouped.length) {
+      const menu = el('div', { class: 'menu', 'data-filter': 'evidence', 'data-members': grouped.join(' ') });
+      const btn = dropButton('Evidence', 'pop-evidence', 'Paper, code and how well a result is backed');
+      const pop = el('div', { class: 'pop evidence', id: 'pop-evidence' });
+      btn.onclick = ev => { ev.stopPropagation(); togglePop(btn, pop); };
+      pop.addEventListener('click', ev => ev.stopPropagation());
+      grouped.forEach(fid => pop.appendChild(filterSection(fid, allAtoms(fid), true)));
+      menu.appendChild(btn); menu.appendChild(pop);
+      box.appendChild(menu);
+    }
     refreshMenuState();
   }
 
@@ -222,17 +245,19 @@
   }
 
   function refreshMenuState() {
-    // counts per option within the chosen split, and a highlight when the filter narrows the list
+    // counts per option within the chosen split, and a highlight when a filter narrows the list
     const inSplit = data.entries.filter(e => state.sel.split.has(e.split));
     activeFilters().forEach(fid => {
-      const menu = document.querySelector('[data-filter="' + fid + '"]');
-      if (!menu) return;
-      const atoms = allAtoms(fid);
-      menu.querySelector('.btn').classList.toggle('on', !sameSet(state.sel[fid], state.def[fid]));
-      atoms.forEach(a => {
-        const c = menu.querySelector('[data-count="' + fid + ':' + a + '"]');
+      const sec = document.querySelector('[data-section="' + fid + '"]');
+      if (!sec) return;
+      allAtoms(fid).forEach(a => {
+        const c = sec.querySelector('[data-count="' + fid + ':' + a + '"]');
         if (c) c.textContent = String((fid === 'split' ? data.entries : inSplit).filter(e => FILTERS[fid].atoms(e).includes(a)).length);
       });
+    });
+    document.querySelectorAll('#filter-menus .menu').forEach(menu => {
+      const ids = menu.getAttribute('data-members') ? menu.getAttribute('data-members').split(' ') : [menu.getAttribute('data-filter')];
+      menu.querySelector('.btn').classList.toggle('on', ids.some(fid => state.sel[fid] && !sameSet(state.sel[fid], state.def[fid])));
     });
   }
 
@@ -393,7 +418,15 @@
   function render() {
     refreshMenuState();
     const rows = shownRows();
-    caveatShown = rows.some(e => caveats(e).length);
+    // in Best mode a method with other variants has a "+n": its other rows open right under it
+    const groups = state.vmode === 'best' ? D.variantGroups(data.entries.filter(passes)) : new Map();
+    const display = [], subRows = new Set();
+    rows.forEach(e => {
+      display.push(e);
+      const g = groups.get(D.methodKey(e));
+      if (g && g.length > 1 && state.vopen.has(D.methodKey(e))) g.filter(x => x !== e).sort(byPrimary(pmDef())).forEach(x => { subRows.add(x); display.push(x); });
+    });
+    caveatShown = display.some(e => caveats(e).length);
     summary(rows);
     const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
     head(cols);
@@ -402,19 +435,22 @@
     // displayed, so equal-looking values are all bold).
     const best = {};
     cols.forEach(m => { best[m.id] = D.bestValue(rows.map(e => e.values[m.id] && e.values[m.id].v), m.direction, m.decimals); });
-    rows.slice(0, shown).forEach(e => {
-      const tr = el('tr', { class: 'row' });
-      tr.appendChild(el('td', { class: 'num muted', text: rankOf(e) != null ? String(rankOf(e)) : '' }));
+    display.slice(0, shown).forEach(e => {
+      const sub = subRows.has(e);
+      const tr = el('tr', { class: 'row' + (sub ? ' subrow' : '') });
+      tr.appendChild(el('td', { class: 'num muted', text: !sub && rankOf(e) != null ? String(rankOf(e)) : '' }));
       const mt = el('td', { class: 'method' });
       // the paper and the row it comes from are in the tooltip and in the opened row, not under the name
       const where = [e.paper_title, D.splitVariant(e.method).variant].filter(Boolean).join('\n');
       const nm = e.atlas_title ? nameNode('a', e.method, 'name', [where, 'Open the paper in AV Atlas'].filter(Boolean).join('\n')) : nameNode('span', e.method, 'name', where);
       if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
       mt.appendChild(nm);
-      const more = state.vmode === 'best' ? (groupSizes.get(D.methodKey(e)) || 1) - 1 : 0;     // the other variants of this method
+      const mg = sub ? null : groups.get(D.methodKey(e)), more = mg ? mg.length - 1 : 0;     // the other variants of this method that pass the filters
       if (more > 0) {
-        const pill = el('a', { class: 'morevar', text: '+' + more, title: more + ' more variant' + (more > 1 ? 's' : '') + ' of this method. Click to show them all.' });
-        pill.onclick = ev => { ev.stopPropagation(); showAllVariantsOf(e); };
+        const open = state.vopen.has(D.methodKey(e));
+        const pill = el('a', { class: 'morevar' + (open ? ' open' : ''), text: (open ? '\u2212' : '+') + more,
+          title: open ? 'Hide the other variants' : more + ' more variant' + (more > 1 ? 's' : '') + ' of this method. Click to show them under this row.' });
+        pill.onclick = ev => { ev.stopPropagation(); open ? state.vopen.delete(D.methodKey(e)) : state.vopen.add(D.methodKey(e)); render(); };
         mt.appendChild(pill);
       }
       if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));
@@ -443,9 +479,9 @@
       if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + (caveatShown ? 1 : 0) + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
-    const more = document.getElementById('more');
-    more.style.display = rows.length > shown ? '' : 'none';
-    more.textContent = 'Show more (' + (rows.length - shown) + ')';
+    const moreBtn = document.getElementById('more');
+    moreBtn.style.display = display.length > shown ? '' : 'none';
+    moreBtn.textContent = 'Show more (' + (display.length - shown) + ')';
     chart(rows);
   }
 
@@ -501,7 +537,7 @@
   function resetAll() {
     resetFilters();
     state.q = ''; state.preset = '';
-    state.vmode = 'best'; state.vchosen = new Set(); state.vseen = new Set();
+    state.vmode = 'best'; state.vchosen = new Set(); state.vseen = new Set(); state.vopen = new Set();
     document.getElementById('f-search').value = '';
     const pr = document.getElementById('preset'); if (pr) pr.value = '';
     shown = PAGE;
@@ -514,12 +550,10 @@
   // future frames) and, on a board with an official list, a test result that only a paper prints.
   const caveats = e => LBFacets.caveatsOf(FILTERS, e).map(text => ({ text, tip: 'Not directly comparable with results without this' }))
     .concat(notOnList(e) ? [{ text: 'Not on the official list', tip: 'The official leaderboard has no row with this name (it may be listed there under a team or submission name). The number comes from the paper.' }] : []);
-  let groupSizes = new Map();
   function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
   // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
   function shownRows() { return sorted(D.pickVariants(data.entries.filter(passes), state.vmode, state.vchosen, pmDef())); }
   function computeRanks() {
-    groupSizes = new Map(); D.variantGroups(data.entries).forEach((g, k) => groupSizes.set(k, g.length));
     ranks = D.rankEntries(D.pickVariants(data.entries, state.vmode, state.vchosen, pmDef()), pmDef());
   }
   const VMODES = [['best', 'Best', m => 'One row per method: the variant with the best ' + m.label],
@@ -543,12 +577,6 @@
     buildVariantMenu(); afterVariantChange();
   }
   function afterVariantChange() { shown = PAGE; computeRanks(); writeUrlState(); render(); }
-  function showAllVariantsOf(e) {                                    // the "+n" next to a name: that method's variants join the table
-    startManual();
-    D.variantGroups(data.entries).get(D.methodKey(e)).forEach(x => state.vchosen.add(D.variantKey(x)));
-    state.vmode = 'manual';
-    buildVariantMenu(); afterVariantChange();
-  }
   function buildVariantMenu() {
     const wrap = document.getElementById('variants-wrap'), pop = document.getElementById('variants-pop'), btn = document.getElementById('variants-btn');
     const has = D.hasVariants(data.entries);
@@ -620,7 +648,7 @@
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
       .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
-      .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
+      .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {
       const th = el('th', { class: (c.n ? 'num ' : '') + (c.icon ? 'ctr ' : '') + (c.cls ? c.cls + ' ' : '') + (c.k ? 'sortable' : ''), title: c.tip || '' });

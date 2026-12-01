@@ -126,6 +126,27 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("'Not on the official list'", js)                     # a pill in the Caveat column, the row stays listed
         self.assertNotIn("hiddenByDefault", js[js.index("agreement: {"):js.index("// A board has an official list")])
 
+    def test_paper_code_and_checks_share_one_menu_and_bare_submissions_start_out_of_the_list(self):
+        css, js = read("leaderboards.css"), read("benchmark.js")
+        self.assertIn("const EVIDENCE = ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing']", js)
+        self.assertIn("dropButton('Evidence'", js)                          # one dropdown with a section per filter
+        self.assertIn("traceable: { label: 'Paper or code'", js)
+        self.assertIn("hiddenByDefault: ['bare']", js)                       # no paper and no code: listed only when ticked
+        self.assertIn("No paper and no code", js)
+        self.assertIn(".pop.evidence", css)
+
+    def test_the_plus_n_opens_the_other_variants_right_under_the_row(self):
+        css, js = read("leaderboards.css"), read("benchmark.js")
+        self.assertIn("vopen", js)
+        self.assertIn("subRows", js)
+        self.assertIn("'row' + (sub ? ' subrow' : '')", js)
+        self.assertIn("Click to show them under this row", js)
+        self.assertNotIn("showAllVariantsOf", js)                            # it no longer switches the whole table to a manual selection
+        self.assertIn("tr.subrow", css)
+
+    def test_there_is_no_bold_footnote(self):
+        self.assertNotIn("Bold: best in", read("benchmark.html") + read("benchmark.js"))
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]

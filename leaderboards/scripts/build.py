@@ -28,6 +28,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paper_results  # noqa: E402
+import paper_titles  # noqa: E402
 import tag_entries  # noqa: E402
 
 LB = Path(__file__).resolve().parent.parent
@@ -172,6 +174,8 @@ PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "propos
 LATEX_MACRO = re.compile(r"\\[A-Za-z]+\d*")
 # "[lin2023sparse4d]" or "[12]": a citation the table cell carries after a method name
 CITATION = re.compile(r"\[(?:[A-Za-z][A-Za-z-]*\d{4}[A-Za-z0-9_:-]*|\d+(?:[,\s-]+\d+)*)\]")
+# "(Jia et al., 2023a)": a citation in author-year form after a name
+AUTHOR_YEAR = re.compile(r"\s*\(\s*[A-Z][^()]{1,60}?,?\s*(?:19|20)\d\d[a-z]?\s*\)\s*$")
 
 
 def clean_name(name):
@@ -184,6 +188,7 @@ def clean_name(name):
     name = unicodedata.normalize("NFKC", name or "")                 # bold and fullwidth letters become plain ones
     name = re.sub(r"[⁡​‌‍⁠﻿]", "", name)     # invisible characters
     name = CITATION.sub(" ", LATEX_MACRO.sub(" ", name))
+    name = AUTHOR_YEAR.sub("", name)
     name = re.sub(r"^[\s✓✔✗✘×•∙·◦▪●○†‡§¶*]+(?=\S)", "", name)   # a check or cross mark that was the row's label
     name = re.sub(r"\[\s*\]", " ", name)
     name = re.sub(r"\(\s*ours?\s*\)", " ", name, flags=re.I)
@@ -215,6 +220,10 @@ RUN = re.compile(r"^(?:run|seed|trial|setting|config|case)\s*#?\d+$", re.I)
 REGIME = re.compile(r"^(?:unsupervised|supervised|self-supervised|semi-supervised|zero-shot|few-shot|fine-?tuned|pre-?trained|"
                     r"nano|tiny|small|base|medium|large|huge|xl|average|avg|mean|median|default|full|offl\.?|offline|online)$", re.I)
 SYMBOLS = "\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2061\u200b\u00a0"
+# nuScenes submissions add "-e" to the name of an ensemble ("MV2DFusion-e" is MV2DFusion run as an ensemble)
+ENSEMBLE_SUFFIX = re.compile(r"^(?P<base>.*[A-Za-z0-9]{3})-e$")
+# the AV2 scene flow page adds the track to the name ("SeFlow-av2 unsupervised")
+TRAINING_WORD = re.compile(r"^(?P<base>.*\S)\s+(?P<word>unsupervised|supervised|self-supervised|semi-supervised)$", re.I)
 
 
 def plain(text):
@@ -280,6 +289,12 @@ def split_setup(name, own=""):
         return (own, label) if own else (text, "")
     if inner and len(plain(base)) >= 2:
         return (base, "") if plain(inner) == plain(base) else (base, unbracket(inner))      # "TF++ (TF++)" says nothing twice
+    m = ENSEMBLE_SUFFIX.match(text)
+    if m:
+        return m.group("base"), "ensemble"
+    m = TRAINING_WORD.match(text)
+    if m:
+        return m.group("base"), m.group("word").lower()
     return text, ""
 
 
@@ -957,6 +972,24 @@ def rank_entries(bench, entries):
     return kept, {s: len(r) for s, r in by_split.items()}
 
 
+def compact_paper_rows(entries, kept, primary):
+    """Every ranked entry that has an AV Atlas paper, with what the paper pages need (also the rows below the top-N cut)."""
+    names = own_names()
+    kept_ids = {id(e) for e in kept}
+    rows = []
+    for e in entries:
+        v = (e.get("values") or {}).get(primary)
+        if not e.get("atlas_title") or not v:
+            continue
+        if id(e) in kept_ids:
+            method, setup = e["method"], e.get("setup")
+        else:
+            method, setup = split_setup(e["method"], names.get(e.get("arxiv_id") or "", ""))
+        rows.append({"t": e["atlas_title"], "a": e.get("arxiv_id"), "m": method, "s": setup, "sp": e["split"], "v": v["v"],
+                     "r": e.get("rank"), "src": [x["id"] for x in e["sources"]]})
+    return rows
+
+
 def load_atlas():
     by_arxiv, by_title = {}, {}
     if not PAPERS.exists():
@@ -1016,7 +1049,9 @@ def build_benchmark(bench, cfg, atlas):
     if not per_source:
         return None
     filters, facets = resolve_facets(bench, load_facets())
+    paper_titles.fill_missing_papers(per_source)         # a title found from a link or a README (paper_titles.py)
     tag_entries.attach(per_source, list(facets), source_defs)
+    tag_entries.fill_modality(per_source, source_defs)    # the inputs of a paper's own method, where the source does not say
     merged = merge_sources(bench, per_source, source_defs)
     entries = [build_entry(bench, m, source_defs, atlas) for m in merged]
     for e in entries:
@@ -1034,6 +1069,7 @@ def build_benchmark(bench, cfg, atlas):
         filters.append("checked")
     attach_curves(bench, kept)
     apply_setups(kept, own_names())
+    paper_rows = compact_paper_rows(entries, kept, bench["primary_metric"])
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
@@ -1054,6 +1090,7 @@ def build_benchmark(bench, cfg, atlas):
         "coverage": {"entries_before_cut": sum(split_counts.values()), "by_split": split_counts,
                      "in_several_sources": multi, "with_mismatch": flagged},
         "entries": kept,
+        "paper_rows": paper_rows,                        # taken out again in main(): for the paper pages, not for the board page
     }
     if facets:
         out["coverage"]["facets"] = {f: facet_counts(kept, f, facets[f]) for f in facets}
@@ -1148,6 +1185,10 @@ def main():
         if out is None:
             print(bench["id"], "no raw data, skipped")
             continue
+        rows = out.pop("paper_rows", None)
+        if rows is not None:
+            paper_results.PAPER_ROWS.mkdir(parents=True, exist_ok=True)
+            (paper_results.PAPER_ROWS / f"{bench['id']}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
     # The overview lists every benchmark that has a built file, in the order of the config.
@@ -1159,6 +1200,9 @@ def main():
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                                                     "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if not args.ids:                                     # the paper pages' "Benchmarks" panel (paper_results.py)
+        n = paper_results.build_paper_results(OUT, lambda m, v: normalise_value(m, v, set()), is_placeholder_name, clean_name)
+        print("paper results:", n, "papers")
 
 
 if __name__ == "__main__":

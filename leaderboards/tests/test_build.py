@@ -351,6 +351,11 @@ class CheckedLevelTests(unittest.TestCase):
 
 
 class CleanNameTests(unittest.TestCase):
+    def test_an_author_year_citation_after_a_name_is_dropped(self):
+        self.assertEqual(bl.clean_name("DriveAdapter* (Jia et al., 2023a)"), "DriveAdapter*")
+        self.assertEqual(bl.clean_name("TCP-traj w/o distill. (Wu et al., 2022)"), "TCP-traj w/o distill.")
+        self.assertEqual(bl.clean_name("Hydra-MDP (ViT-L)"), "Hydra-MDP (ViT-L)")                 # a setup in brackets stays
+
     def test_what_removing_ours_leaves_in_brackets_is_tidied(self):
         self.assertEqual(bl.clean_name("AUGUstus (Ours, 3-step denoising)"), "AUGUstus (3-step denoising)")
         self.assertEqual(bl.clean_name("AUGUstus ( , 3-step denoising)"), "AUGUstus (3-step denoising)")
@@ -425,6 +430,13 @@ class SetupSplitTests(unittest.TestCase):
         self.assertEqual(bl.split_setup("V", "Foo"), ("Foo", "V"))
         self.assertEqual(bl.split_setup("Run 2"), ("Run 2", ""))
         self.assertEqual(bl.split_setup("offl. (3D)", "FutrTrack"), ("FutrTrack", "offl. (3D)"))        # a label that only says offline or online
+        self.assertEqual(bl.split_setup("MV2DFusion-e"), ("MV2DFusion", "ensemble"))                      # nuScenes submissions: "-e" is an ensemble
+        self.assertEqual(bl.split_setup("SparseLIF-e"), ("SparseLIF", "ensemble"))
+        self.assertEqual(bl.split_setup("Lift-Attend-Splat-e"), ("Lift-Attend-Splat", "ensemble"))
+        self.assertEqual(bl.split_setup("Re-e"), ("Re-e", ""))                                          # too short to be a name and a suffix
+        self.assertEqual(bl.split_setup("SeFlow-av2 unsupervised"), ("SeFlow-av2", "unsupervised"))      # the AV2 scene flow track is not part of the name
+        self.assertEqual(bl.split_setup("TrackCue + Seflow Unsupervised"), ("TrackCue + Seflow", "unsupervised"))
+        self.assertEqual(bl.split_setup("Unsupervised"), ("Unsupervised", ""))                           # a label that is only the word stays as it is
 
     def test_citation_keys_leaked_from_tables_are_dropped(self):
         self.assertEqual(bl.clean_name("Sparse4Dv3 [lin2023sparse4d]"), "Sparse4Dv3")

@@ -148,7 +148,9 @@ class BuildBenchmarkTests(unittest.TestCase):
     def test_tags_come_from_the_name_the_cache_and_own_rows_only(self):
         out = bl.build_benchmark(self.bench, self.cfg, {"by_arxiv": {}, "by_title": {}})
         tags = {e["method"]: e.get("tags", {}).get("supervision") for e in out["entries"]}
-        self.assertEqual(tags["Demo-Flow unsupervised"], "unsupervised")   # the name says so
+        self.assertEqual(tags["Demo-Flow"], "unsupervised")                # the name said so; the track then moved out of the name
+        demo = next(e for e in out["entries"] if e["method"] == "Demo-Flow")
+        self.assertEqual(demo["setup"], "unsupervised")
         self.assertEqual(tags["Alpha-Flow"], "supervised")                 # official row linking a paper with a decision
         self.assertIsNone(tags["Beta-Flow"])                               # no rule, no paper: Not stated
         self.assertEqual(tags["Gamma-Flow"], "unsupervised")               # the paper's own row

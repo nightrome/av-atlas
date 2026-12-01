@@ -181,17 +181,24 @@ def analyse(aid, bench, models, board_dir):
     return analysis, True
 
 
-def decide_results(analysis, bench, policy, refs):
+def decide_results(analysis, bench, policy, refs, compared=None):
+    """The paper's own results on the board. When `compared` is a list, the other rows of the accepted tables (the methods the
+    paper compares with) are added to it: [{"table", "row", "method", "split", "values"}]."""
     tables = {t["id"]: t for t in gp.paper_tables(analysis["arxiv_id"])["tables"]}
     results = []
     for rec in analysis["analyses"]:
         dc.normalise_analysis(rec)
-        seen = {}
+        seen, other = {}, {}
         for pol in (policy if isinstance(policy, list) else [policy]):
             res, _ = dc.decide_table(rec, tables[rec["table"]], bench, pol, refs=refs)
             for r in res:
                 seen.setdefault((r["row"], r["split"]), r)
+            for r in rec.get("_compared") or []:
+                other.setdefault((r["row"], r["split"]), r)
         results += list(seen.values())
+        if compared is not None and seen:
+            own = {k[0] for k in seen}
+            compared.extend(r for k, r in other.items() if k[0] not in own)
     return results
 
 

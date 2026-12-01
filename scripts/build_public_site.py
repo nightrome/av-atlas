@@ -488,6 +488,12 @@ def build_public_site(version):
                 shutil.copy2(f, lb_dst / f.name)
         for f in (lb_dir / "data" / "built").glob("*.json"):
             shutil.copy2(f, lb_dst / "data" / f.name)
+        # what each paper reports on the boards (the paper pages' Benchmarks panel), sharded by title
+        papers_src = lb_dir / "data" / "built" / "papers"
+        if papers_src.exists():
+            (lb_dst / "data" / "papers").mkdir(parents=True, exist_ok=True)
+            for f in papers_src.glob("*.json"):
+                shutil.copy2(f, lb_dst / "data" / "papers" / f.name)
     abstracts_dst = copy_shard_dir("abstracts")
     # Lazily fetched by index.html and friends only when the AV-relevance
     # filter is switched away from the default.

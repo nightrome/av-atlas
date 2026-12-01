@@ -378,4 +378,14 @@ def decide_table(rec, table, bench, policy, refs=None):
                 continue
             out.append({"table": table["id"], "row": i, "method": row_label(row), "split": sp, "values": vals,
                         "printed": texts[sp], "tags": tags, "anchored": anchored, "descr": row_descr(row)})
+    # the other rows of an accepted table: the methods the paper compares with (read the same way, never listed as results)
+    rec["_compared"] = []
+    if out:
+        own = set(rows or [])
+        for i in range(len(rec["hrows"]), len(grid)):
+            if i in own or not rt.is_data_row(grid[i]):
+                continue
+            by_split, _ = row_values(grid[i], cols, splits, row_split_vote(rec, policy, i))
+            for sp, vals in by_split.items():
+                rec["_compared"].append({"table": table["id"], "row": i, "method": row_label(grid[i]), "split": sp, "values": vals})
     return out, reasons
