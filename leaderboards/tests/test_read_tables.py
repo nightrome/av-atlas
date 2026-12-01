@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build as bl  # noqa: E402
 import evaluate_gold as eg  # noqa: E402
 
 try:
@@ -163,6 +164,7 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(eg.evaluate(wrong_row, gold)["fp"], 1)
 
 
+@unittest.skipIf(ht is None, "beautifulsoup4 is not installed")
 class BracketOnlyNameTests(unittest.TestCase):
     def test_a_setup_in_brackets_gets_the_papers_method_name_in_front(self):
         import read_papers as rpap
@@ -174,9 +176,7 @@ class BracketOnlyNameTests(unittest.TestCase):
 
     def test_without_an_own_name_the_start_of_the_title_stands_in(self):
         import read_papers as rpap
-        self.assertEqual(rpap.short_title(": Recipes for Training and Deploying World-Action Models"), "Recipes for Training and Deploying…")
-        self.assertEqual(rpap.short_title("A Short Title"), "A Short Title")
-        self.assertEqual(rpap.short_title(""), "")
+        self.assertIs(rpap.short_title, bl.short_title)
 
     def test_which_labels_lack_a_name(self):
         import read_papers as rpap
@@ -186,10 +186,8 @@ class BracketOnlyNameTests(unittest.TestCase):
             self.assertFalse(rpap.lacks_name(label), label)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
-
+@unittest.skipIf(ht is None, "beautifulsoup4 is not installed")
 class MethodNameTests(unittest.TestCase):
     def test_a_row_called_ours_takes_the_name_the_paper_gives_its_method(self):
         import read_papers as rpap
@@ -200,6 +198,7 @@ class MethodNameTests(unittest.TestCase):
         self.assertEqual(rpap.method_name("Ours-E", "Foo: A Detector", "Foo"), "Ours-E")                   # a variant keeps its label
 
 
+@unittest.skipIf(ht is None, "beautifulsoup4 is not installed")
 class CrossPaperReferenceTests(unittest.TestCase):
     def test_other_papers_rows_are_the_references_and_the_paper_itself_is_left_out(self):
         import read_papers as rpap
@@ -211,3 +210,7 @@ class CrossPaperReferenceTests(unittest.TestCase):
         self.assertEqual(refs[0]["method"], "A")
         self.assertAlmostEqual(refs[0]["values"]["nds"], 0.70)          # a percent put on the metric's own scale
         self.assertEqual(rpap.other_papers_refs(bench, by_paper, "2501.99999")[0]["method"], "A")
+
+
+if __name__ == "__main__":
+    unittest.main()

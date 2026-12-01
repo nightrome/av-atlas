@@ -429,6 +429,13 @@ def paper_row(name, values, table="S4.T1", row=1, split="test", arxiv="2501.0000
     return {"name": name, "values": values, "table": table, "row": row, "split": split, "arxiv_id": arxiv}
 
 
+class ShortTitleTests(unittest.TestCase):
+    def test_the_first_words_of_a_title_stand_in_for_a_missing_name(self):
+        self.assertEqual(bl.short_title(": Recipes for Training and Deploying World-Action Models"), "Recipes for Training and Deploying…")
+        self.assertEqual(bl.short_title("A Short Title"), "A Short Title")
+        self.assertEqual(bl.short_title(""), "")
+
+
 class CollapseRepeatsTests(unittest.TestCase):
     def test_the_same_row_in_two_tables_of_one_paper_counts_once_and_the_main_table_wins(self):
         rows = [paper_row("Foo", {"a": 1.5, "b": 2.5}, "A1.T9", 4), paper_row("Foo", {"a": 1.5, "b": 2.5}, "S4.T1", 7)]
