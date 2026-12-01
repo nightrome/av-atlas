@@ -51,7 +51,12 @@ prediction covers is a miss, also when the prediction abstained on the split.
 |---|---|---|---|---|
 | dev | 40 | building the reader | 100% (CI 96-100) | 84-88% |
 | test, v1 policy, frozen | 60 | one-shot measurement of v1 | 86.0% as labelled, 94.3% after settling label gaps | 89.6% |
-| test2, v2 policy, frozen | 40 | fresh set, no change based on it | see `data/overnight_report.md` | |
+| test2, v2 policy, frozen | 40 | fresh set, no change based on it | 92.7% as labelled (CI 89-95), 94.3% after settling one label gap | 85.4% |
+
+The fresh set did not reach the dev result. Of its 14 real errors, 9 are a split claimed from a dataset sentence
+("150 validation scenes") that the check accepts because the sentence occurs in the paper, and 5 are a neighbouring
+task read as the board (scene completion as LiDAR segmentation). In these cases the numbers match the table;
+what is wrong is the split or the task they are filed under. Details in `gold/ADJUDICATION.md`.
 
 Recall counts a number found but with an unstated split as a miss; without that, about 96% of the gold values
 are found. The gold labels were written by model annotators (Sonnet, with Opus labelling a quarter of the pairs

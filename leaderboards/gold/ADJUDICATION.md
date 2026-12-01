@@ -41,3 +41,26 @@ Extraction errors that stayed errors:
 Result of the frozen v1 policy on this set: 86.0% precision before adjudication, 94.3% after; recall 89.6%.
 These errors led to the v2 changes (quoted split evidence, ablation-step and efficiency-table rules), which were
 measured on a fresh held-out set (test2, 40 pairs) that no change was based on.
+
+## Fresh held-out set test2 (40 pairs), after the frozen v2 run
+
+18 values counted as false positives. They were checked against the tables the same way as above; the labels
+were not changed, so the "as labelled" number can be reproduced.
+
+Gold gap (the system read the right number):
+- 2301.06051 (waymo-detection, 4 values): Table 9 prints L2 mAP and mAPH on the validation set next to latency.
+  The labels left it out because they treat it as a latency table; Table 1 holds the same numbers in
+  two-number cells that are not read.
+
+Extraction errors (14 values):
+- 2005.02545 (5 values): the split was called test. The only quote offered, "9,041 instances in the test set",
+  describes the dataset and does not say which split the table reports.
+- 2312.01919 (4 values): same pattern, val from "150 validation scenes" in the dataset description. The numbers
+  are right and val is probably right, but the paper does not tie it to the table.
+- 2608.26737 (5 values): mIoU of semantic scene completion read as LiDAR semantic segmentation; the labels say
+  the paper does not report this benchmark.
+
+Result of the frozen v2 policy on this set: 92.7% precision as labelled, 94.3% after settling the one gap;
+recall 85.4%. Two causes, both of which the current checks do not catch: a dataset sentence accepted as split
+evidence (the check only confirms that the quote occurs in the paper), and a board whose name fits a
+neighbouring task. Both are fixed through data and checks, not per board; the fixes need a fresh set to measure.

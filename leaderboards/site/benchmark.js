@@ -584,11 +584,6 @@
       if (pts.some(p => colorOf(p) === D.OTHER_COLOR)) item(D.OTHER_COLOR, 'Other or not stated');
       foot.appendChild(legend);
     }
-    if (out.length) {
-      const names = out.slice(0, 12).map(p => D.shortName(p.e.method) + ' (' + fmt(pm, p.v) + ')');
-      if (out.length > names.length) names.push('and ' + (out.length - names.length) + ' more');
-      foot.appendChild(el('div', { class: 'note', text: out.length + (out.length === 1 ? ' method' : ' methods') + ' outside the plotted range', title: names.join('\n') + '\nStill listed in the table.' }));
-    }
     if (foot.childNodes.length) box.appendChild(foot);
   }
 
