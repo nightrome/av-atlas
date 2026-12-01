@@ -107,6 +107,19 @@
         "color": "#b45309"
       },
       "short": "Leaderboard"
+    },
+    "evalai": {
+      "id": "evalai",
+      "label": "EvalAI leaderboards",
+      "kind": "official",
+      "site": "https://eval.ai/",
+      "terms": "https://evalai.readthedocs.io/en/latest/08-reference/legal/terms-of-service.html",
+      "licence_note": "Read without a login from EvalAI's public API; the platform's terms page has no text, and each challenge's own terms apply (Argoverse data is CC BY-NC-SA 4.0, nuScenes and nuPlan data are non-commercial).",
+      "mark": {
+        "text": "Ev",
+        "color": "#b45309"
+      },
+      "short": "Leaderboard"
     }
   },
   "benchmarks": [
@@ -2082,6 +2095,46 @@
           "pwc": [
             "MR6"
           ]
+        },
+        {
+          "id": "brier_minfde6",
+          "label": "Brier-minFDE6",
+          "name": "Brier minimum final displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "minFDE6 plus the squared distance of the probability of the best mode from 1; the official ranking metric.",
+          "pwc": []
+        },
+        {
+          "id": "minfde1",
+          "label": "minFDE1",
+          "name": "final displacement error of the top prediction",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "minade1",
+          "label": "minADE1",
+          "name": "average displacement error of the top prediction",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "mr1",
+          "label": "MR1",
+          "name": "miss rate of the top prediction",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
         }
       ],
       "filters": [
@@ -2094,6 +2147,12 @@
           "task_id": "316",
           "default_split": "unknown",
           "page": "https://paperswithcode.co/sota/autonomous-driving-on-argoverse-2-motion-forecasting"
+        },
+        "evalai": {
+          "challenge": 1719,
+          "phase_split": 4098,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/1719/leaderboard/4098"
         }
       },
       "family": "Argoverse"
@@ -2345,6 +2404,12 @@
           "task_id": "316",
           "default_split": "val",
           "page": "https://paperswithcode.co/"
+        },
+        "evalai": {
+          "challenge": 2045,
+          "phase_split": 4838,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/2045/leaderboard/4838"
         }
       },
       "dataset_match": "Occ3D",
@@ -4870,6 +4935,46 @@
           "pwc": [
             "MR6"
           ]
+        },
+        {
+          "id": "brier_minfde6",
+          "label": "Brier-minFDE6",
+          "name": "Brier minimum final displacement error, 6 modes",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "minFDE6 plus the squared distance of the probability of the best mode from 1; the official ranking metric.",
+          "pwc": []
+        },
+        {
+          "id": "minfde1",
+          "label": "minFDE1",
+          "name": "final displacement error of the top prediction",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "minade1",
+          "label": "minADE1",
+          "name": "average displacement error of the top prediction",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "mr1",
+          "label": "MR1",
+          "name": "miss rate of the top prediction",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
         }
       ],
       "filters": [
@@ -4882,6 +4987,12 @@
           "task_id": "316",
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
+        },
+        "evalai": {
+          "challenge": 1719,
+          "phase_split": 4098,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/1719/leaderboard/4098"
         }
       },
       "family": "Argoverse"
@@ -9519,6 +9630,842 @@
           "table": "instance"
         }
       }
+    },
+    {
+      "id": "argoverse2-occupancy-forecasting",
+      "dataset": "Argoverse 2",
+      "task": "4D occupancy forecasting",
+      "area": "Prediction",
+      "split": "test",
+      "description": "Forecast how the scene around the ego vehicle changes over the next 3 s, scored on the expected depth along each ray direction and on point clouds made from it. Lower errors are better; the official ranking uses the L1 error.",
+      "primary_metric": "l1",
+      "default_sort": "l1",
+      "metrics": [
+        {
+          "id": "l1",
+          "label": "L1",
+          "name": "L1 error of the expected depth",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "Absolute difference between the true and the forecast expected depth along a ray, in metres.",
+          "pwc": []
+        },
+        {
+          "id": "absrel",
+          "label": "AbsRel",
+          "name": "absolute relative L1 error",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 3,
+          "description": "The L1 error divided by the true depth, so mistakes close to the vehicle weigh more.",
+          "pwc": []
+        },
+        {
+          "id": "nfcd",
+          "label": "NFCD",
+          "name": "near-field chamfer distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Bidirectional chamfer distance between the forecast and the true point cloud, kept to the near field.",
+          "pwc": []
+        },
+        {
+          "id": "cd",
+          "label": "CD",
+          "name": "chamfer distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "The same chamfer distance without the near-field limit.",
+          "pwc": []
+        }
+      ],
+      "default_metrics": [
+        "l1",
+        "absrel",
+        "nfcd",
+        "cd"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 1977,
+          "phase_split": 4662,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/1977/leaderboard/4662"
+        }
+      },
+      "family": "Argoverse"
+    },
+    {
+      "id": "argoverse2-scenario-mining",
+      "dataset": "Argoverse 2",
+      "task": "Scenario mining",
+      "area": "Scene understanding",
+      "split": "test",
+      "description": "Given a natural-language description of a driving scenario, find the matching objects in the logs of the Argoverse 2 sensor dataset and track them. The official ranking uses HOTA-Temporal, which scores the tracks of the referred objects over the time span in which the description holds.",
+      "primary_metric": "hota_temporal",
+      "default_sort": "hota_temporal",
+      "metrics": [
+        {
+          "id": "hota_temporal",
+          "label": "HOTA-Temporal",
+          "name": "HOTA on temporally localised tracks of the referred objects",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "hota_track",
+          "label": "HOTA-Track",
+          "name": "HOTA over the full length of the referred objects' tracks",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "timestamp_ba",
+          "label": "Timestamp BA",
+          "name": "timestamp-level balanced accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Balanced accuracy of deciding at each timestamp whether the description holds.",
+          "pwc": []
+        },
+        {
+          "id": "log_ba",
+          "label": "Log BA",
+          "name": "log-level balanced accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Balanced accuracy of deciding for a whole log whether the description holds.",
+          "pwc": []
+        }
+      ],
+      "default_metrics": [
+        "hota_temporal",
+        "hota_track",
+        "timestamp_ba",
+        "log_ba"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 2662,
+          "phase_split": 6908,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/2662/leaderboard/6908"
+        }
+      },
+      "family": "Argoverse"
+    },
+    {
+      "id": "argoverse2-scenario-mining-temporal",
+      "dataset": "Argoverse 2",
+      "task": "Scenario mining, temporal track",
+      "area": "Scene understanding",
+      "split": "test",
+      "description": "Decide whether a natural-language description of a driving scenario holds in a log of the Argoverse 2 sensor dataset, and at which timestamps. Scored by balanced accuracy at the level of timestamps (the ranking metric) and of whole logs; no tracks are needed.",
+      "primary_metric": "timestamp_ba",
+      "default_sort": "timestamp_ba",
+      "metrics": [
+        {
+          "id": "timestamp_ba",
+          "label": "Timestamp BA",
+          "name": "timestamp-level balanced accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Balanced accuracy of deciding at each timestamp whether the description holds.",
+          "pwc": []
+        },
+        {
+          "id": "log_ba",
+          "label": "Log BA",
+          "name": "log-level balanced accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Balanced accuracy of deciding for a whole log whether the description holds.",
+          "pwc": []
+        }
+      ],
+      "default_metrics": [
+        "timestamp_ba",
+        "log_ba"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 2662,
+          "phase_split": 6910,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/2662/leaderboard/6910"
+        }
+      },
+      "family": "Argoverse"
+    },
+    {
+      "id": "argoverse-3d-detection",
+      "dataset": "Argoverse",
+      "task": "3D object detection",
+      "area": "Detection and tracking",
+      "split": "test",
+      "description": "Detect vehicles, pedestrians and buses in 3D in the Argoverse 1 data. The official ranking is the composite detection score (CDS), averaged over the three classes.",
+      "primary_metric": "avg_cds",
+      "default_sort": "avg_cds",
+      "metrics": [
+        {
+          "id": "avg_cds",
+          "label": "AVG-CDS",
+          "name": "composite detection score, averaged over classes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Ranking"
+        },
+        {
+          "id": "cds_veh",
+          "label": "CDS veh.",
+          "name": "composite detection score, vehicles",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Composite score"
+        },
+        {
+          "id": "cds_ped",
+          "label": "CDS ped.",
+          "name": "composite detection score, pedestrians",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Composite score"
+        },
+        {
+          "id": "cds_bus",
+          "label": "CDS bus",
+          "name": "composite detection score, buses",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Composite score"
+        },
+        {
+          "id": "ap_veh",
+          "label": "AP veh.",
+          "name": "average precision, vehicles",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Average precision"
+        },
+        {
+          "id": "ap_ped",
+          "label": "AP ped.",
+          "name": "average precision, pedestrians",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Average precision"
+        },
+        {
+          "id": "ap_bus",
+          "label": "AP bus",
+          "name": "average precision, buses",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Average precision"
+        },
+        {
+          "id": "ate_veh",
+          "label": "ATE veh.",
+          "name": "average translation error, vehicles",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Translation error"
+        },
+        {
+          "id": "ate_ped",
+          "label": "ATE ped.",
+          "name": "average translation error, pedestrians",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Translation error"
+        },
+        {
+          "id": "ate_bus",
+          "label": "ATE bus",
+          "name": "average translation error, buses",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Translation error"
+        },
+        {
+          "id": "ase_veh",
+          "label": "ASE veh.",
+          "name": "average scale error, vehicles",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Scale error"
+        },
+        {
+          "id": "ase_ped",
+          "label": "ASE ped.",
+          "name": "average scale error, pedestrians",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Scale error"
+        },
+        {
+          "id": "ase_bus",
+          "label": "ASE bus",
+          "name": "average scale error, buses",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Scale error"
+        },
+        {
+          "id": "aoe_veh",
+          "label": "AOE veh.",
+          "name": "average orientation error, vehicles",
+          "direction": "lower",
+          "unit": "deg",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Orientation error"
+        },
+        {
+          "id": "aoe_ped",
+          "label": "AOE ped.",
+          "name": "average orientation error, pedestrians",
+          "direction": "lower",
+          "unit": "deg",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Orientation error"
+        },
+        {
+          "id": "aoe_bus",
+          "label": "AOE bus",
+          "name": "average orientation error, buses",
+          "direction": "lower",
+          "unit": "deg",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Orientation error"
+        }
+      ],
+      "default_metrics": [
+        "avg_cds",
+        "cds_veh",
+        "cds_ped",
+        "cds_bus"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 725,
+          "phase_split": 1974,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/725/leaderboard/1974"
+        }
+      },
+      "family": "Argoverse"
+    },
+    {
+      "id": "argoverse-3d-tracking",
+      "dataset": "Argoverse",
+      "task": "3D multi-object tracking",
+      "area": "Detection and tracking",
+      "split": "test",
+      "description": "Track vehicles and pedestrians in 3D over time in the Argoverse 1 data. The official page ranks by an average of the ranks on all metrics and both classes, which changes whenever a team submits; this page ranks by the MOTA of vehicles.",
+      "primary_metric": "mota_veh",
+      "default_sort": "mota_veh",
+      "metrics": [
+        {
+          "id": "mota_veh",
+          "label": "MOTA veh.",
+          "name": "multi-object tracking accuracy, vehicles",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "motpd_veh",
+          "label": "MOTP-D veh.",
+          "name": "tracking precision, centre distance, vehicles",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "motpo_veh",
+          "label": "MOTP-O veh.",
+          "name": "tracking precision, orientation error, vehicles",
+          "direction": "lower",
+          "unit": "deg",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "motpi_veh",
+          "label": "MOTP-I veh.",
+          "name": "tracking precision, shape error, vehicles",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "idf1_veh",
+          "label": "IDF1 veh.",
+          "name": "identity F1 score, vehicles",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "mt_veh",
+          "label": "MT veh.",
+          "name": "share of mostly tracked trajectories, vehicles",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "ml_veh",
+          "label": "ML veh.",
+          "name": "share of mostly lost trajectories, vehicles",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "fp_veh",
+          "label": "FP veh.",
+          "name": "false positives, vehicles",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "fn_veh",
+          "label": "FN veh.",
+          "name": "false negatives, vehicles",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "sw_veh",
+          "label": "IDS veh.",
+          "name": "identity switches, vehicles",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "frg_veh",
+          "label": "FRG veh.",
+          "name": "fragmentations, vehicles",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Vehicle"
+        },
+        {
+          "id": "mota_ped",
+          "label": "MOTA ped.",
+          "name": "multi-object tracking accuracy, pedestrians",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "motpd_ped",
+          "label": "MOTP-D ped.",
+          "name": "tracking precision, centre distance, pedestrians",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "motpo_ped",
+          "label": "MOTP-O ped.",
+          "name": "tracking precision, orientation error, pedestrians",
+          "direction": "lower",
+          "unit": "deg",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "motpi_ped",
+          "label": "MOTP-I ped.",
+          "name": "tracking precision, shape error, pedestrians",
+          "direction": "lower",
+          "unit": "1-IoU",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "idf1_ped",
+          "label": "IDF1 ped.",
+          "name": "identity F1 score, pedestrians",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "mt_ped",
+          "label": "MT ped.",
+          "name": "share of mostly tracked trajectories, pedestrians",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "ml_ped",
+          "label": "ML ped.",
+          "name": "share of mostly lost trajectories, pedestrians",
+          "direction": "lower",
+          "unit": "fraction",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "fp_ped",
+          "label": "FP ped.",
+          "name": "false positives, pedestrians",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "fn_ped",
+          "label": "FN ped.",
+          "name": "false negatives, pedestrians",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "sw_ped",
+          "label": "IDS ped.",
+          "name": "identity switches, pedestrians",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "frg_ped",
+          "label": "FRG ped.",
+          "name": "fragmentations, pedestrians",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [],
+          "group": "Pedestrian"
+        },
+        {
+          "id": "avg_rank",
+          "label": "Avg rank",
+          "name": "average rank over all metrics, as listed when read",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 1,
+          "description": "The official ranking: the rank on each metric, averaged. It changes whenever the board changes.",
+          "pwc": [],
+          "group": "Ranking"
+        }
+      ],
+      "default_metrics": [
+        "mota_veh",
+        "mota_ped",
+        "idf1_veh",
+        "idf1_ped",
+        "sw_veh",
+        "sw_ped"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 453,
+          "phase_split": 1278,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/453/leaderboard/1278"
+        }
+      },
+      "family": "Argoverse"
+    },
+    {
+      "id": "argoverse-stereo",
+      "dataset": "Argoverse",
+      "task": "Stereo matching",
+      "area": "Depth, flow and geometry",
+      "split": "test",
+      "description": "Disparity from stereo image pairs, scored as the share of bad pixels (as on the KITTI 2015 stereo benchmark) at error thresholds of 3, 5 and 10 pixels, over all pixels, foreground and background. The official ranking uses all pixels at 10 pixels; the 2022 competition also asked for a prediction time below 200 ms.",
+      "primary_metric": "err10_all",
+      "default_sort": "err10_all",
+      "metrics": [
+        {
+          "id": "err10_all",
+          "label": "All 10 px",
+          "name": "bad pixels over all pixels, error threshold 10 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 10 px"
+        },
+        {
+          "id": "err10_fg",
+          "label": "FG 10 px",
+          "name": "bad pixels over foreground, error threshold 10 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 10 px"
+        },
+        {
+          "id": "err10_bg",
+          "label": "BG 10 px",
+          "name": "bad pixels over background, error threshold 10 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 10 px"
+        },
+        {
+          "id": "err5_all",
+          "label": "All 5 px",
+          "name": "bad pixels over all pixels, error threshold 5 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 5 px"
+        },
+        {
+          "id": "err5_fg",
+          "label": "FG 5 px",
+          "name": "bad pixels over foreground, error threshold 5 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 5 px"
+        },
+        {
+          "id": "err5_bg",
+          "label": "BG 5 px",
+          "name": "bad pixels over background, error threshold 5 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 5 px"
+        },
+        {
+          "id": "err3_all",
+          "label": "All 3 px",
+          "name": "bad pixels over all pixels, error threshold 3 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 3 px"
+        },
+        {
+          "id": "err3_fg",
+          "label": "FG 3 px",
+          "name": "bad pixels over foreground, error threshold 3 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 3 px"
+        },
+        {
+          "id": "err3_bg",
+          "label": "BG 3 px",
+          "name": "bad pixels over background, error threshold 3 px",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": [],
+          "group": "Threshold 3 px"
+        },
+        {
+          "id": "params_m",
+          "label": "Parameters",
+          "name": "number of parameters in millions",
+          "direction": "lower",
+          "unit": "M",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Cost"
+        },
+        {
+          "id": "time_ms",
+          "label": "Time",
+          "name": "inference time in milliseconds, as reported by the team",
+          "direction": "lower",
+          "unit": "ms",
+          "decimals": 1,
+          "description": "",
+          "pwc": [],
+          "group": "Cost"
+        }
+      ],
+      "default_metrics": [
+        "err10_all",
+        "err10_fg",
+        "err10_bg",
+        "time_ms"
+      ],
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "sources": {
+        "evalai": {
+          "challenge": 1704,
+          "phase_split": 4066,
+          "default_split": "test",
+          "page": "https://eval.ai/web/challenges/challenge-page/1704/leaderboard/4066"
+        }
+      },
+      "family": "Argoverse"
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it.",

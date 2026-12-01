@@ -699,7 +699,7 @@ def entries_sceneflow_av2(bench, spec, raw):
     return out
 
 
-NO_TEAM_SOURCES = ("idd",)       # the uploader column of these pages holds personal names: not kept
+NO_TEAM_SOURCES = ("idd", "evalai")       # the uploader and team columns of these pages can hold personal names: not kept
 
 
 def entries_normalised(source_id):
