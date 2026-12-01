@@ -131,6 +131,17 @@ def to_board(draft, cand, titles):
             "extra_papers": [{"arxiv_id": a, "title": titles.get(a) or ""} for a in cand["papers"]]}
 
 
+def candidate_key(c):
+    """The identity of a candidate across runs: its dataset and the content words of its task."""
+    import discover_benchmarks as db
+    return c["dataset_key"] + "|" + " ".join(sorted(db.task_words(c["task"])))
+
+
+def load_rejected():
+    f = DISC / "rejected.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def paper_titles():
     out = {}
     for p in (DISC / "papers").glob("*.json"):
@@ -176,15 +187,21 @@ def main():
         drafts = json.loads(drafts_path.read_text(encoding="utf-8"))
         titles = paper_titles()
         added = 0
+        rejected = load_rejected()
         for d in drafts:
+            if d.get("rejected"):
+                rejected[candidate_key(d["candidate"])] = d["rejected"]            # kept, so the next run does not draft it again
             if d.get("problems") or d.get("rejected") or not d.get("draft") or any(b["id"] == d["draft"]["id"] for b in boards):
                 continue
             boards.append(to_board(d["draft"], d["candidate"], titles))
             added += 1
         CONFIG.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+        (DISC / "rejected.json").write_text(json.dumps(rejected, ensure_ascii=False, indent=1), encoding="utf-8")
         print(added, "boards added to benchmarks.json")
         return
-    cands = [c for c in json.loads((DISC / "candidates.json").read_text(encoding="utf-8")) if not c["covered_by"] and len(c["papers"]) >= args.min_papers]
+    rejected = load_rejected()
+    cands = [c for c in json.loads((DISC / "candidates.json").read_text(encoding="utf-8"))
+             if not c["covered_by"] and len(c["papers"]) >= args.min_papers and candidate_key(c) not in rejected]
     if args.limit:
         cands = cands[:args.limit]
     titles = paper_titles()
