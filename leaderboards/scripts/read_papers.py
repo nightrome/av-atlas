@@ -112,13 +112,34 @@ def own_method_name(aid, title, abstract, model="haiku"):
     return name
 
 
+def short_title(title, words=5):
+    """The first words of a paper's title, for a row that has no name at all (the paper's own name is lost or absent)."""
+    ws = re.sub(r"^[\s:\-–—]+", "", title or "").split()
+    return " ".join(ws[:words]) + ("…" if len(ws) > words else "")
+
+
+def only_a_bracket(label):
+    """True when nothing but a bracket is left of a row label once "Ours" is taken away: "(6C)", "Ours (6C)"."""
+    return bool(re.fullmatch(r"\([^()]*\)", bl.clean_name(label)))
+
+
+def lacks_name(label):
+    """The row label does not say which method it is: only "Ours" or the like, or only a setup in brackets."""
+    name = re.sub(r"\s+", " ", label).strip()
+    return bl.is_placeholder_name(name) or not bl.clean_name(name) or only_a_bracket(name)
+
+
 def method_name(label, title, own=""):
     """The row label, or the paper's own name when the row is only called "Ours" (or "Our proposed method")."""
     name = re.sub(r"\s+", " ", label).strip()
     if bl.is_placeholder_name(name) or not bl.clean_name(name):
         return own or acronym(title) or name
-    if re.fullmatch(r"\([^()]*\)", name) and own:        # only the setup in brackets, "(6C)": the method's name was lost
-        return own + " " + name
+    if only_a_bracket(name):                              # only the setup in brackets, "(6C)": the method's name was lost
+        setup = bl.clean_name(name)
+        base = own or acronym(title) or short_title(title)
+        if not base:
+            return name
+        return base if base.lower() in setup.lower() else base + " " + setup
     return name
 
 
@@ -233,7 +254,7 @@ def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_
             return aid, None, "incomplete"
         results = decide_results(analysis, bench, policy, refs)
         # the paper's own name for its method is asked for only when a row is called "Ours" or the like
-        need = any(bl.is_placeholder_name(re.sub(r"\s+", " ", r["method"]).strip()) or not bl.clean_name(r["method"]) for r in results)
+        need = any(lacks_name(r["method"]) for r in results)
         own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
         return aid, to_entries(analysis["title"], aid, results, own), "ok"
 
@@ -263,7 +284,7 @@ def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_
         if not ok_:
             continue
         results = decide_results(analysis, bench, policy, refs + other_papers_refs(bench, by_paper, aid))
-        need = any(bl.is_placeholder_name(re.sub(r"\s+", " ", r["method"]).strip()) or not bl.clean_name(r["method"]) for r in results)
+        need = any(lacks_name(r["method"]) for r in results)
         own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
         by_paper[aid] = to_entries(analysis["title"], aid, results, own)
     n = write_raw(bench, by_paper, policy_name, list(models))

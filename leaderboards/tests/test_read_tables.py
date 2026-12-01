@@ -167,8 +167,23 @@ class BracketOnlyNameTests(unittest.TestCase):
     def test_a_setup_in_brackets_gets_the_papers_method_name_in_front(self):
         import read_papers as rpap
         self.assertEqual(rpap.method_name("(6C)", "Foo: A Planner", "Foo"), "Foo (6C)")
-        self.assertEqual(rpap.method_name("(6C)", "Foo: A Planner", ""), "(6C)")                  # nothing to put in front
         self.assertEqual(rpap.method_name("Foo (6C)", "Foo: A Planner", "Foo"), "Foo (6C)")
+        self.assertEqual(rpap.method_name("(Ours) (6C)", "Foo: A Planner", "Foo"), "Foo (6C)")   # "Ours" goes, the setup stays
+        self.assertEqual(rpap.method_name("Ours (Foo)", "Bar: A Planner", "Foo"), "Foo")           # the bracket already is the name
+        self.assertEqual(rpap.method_name("(6C)", "", ""), "(6C)")                                # nothing at all to put in front
+
+    def test_without_an_own_name_the_start_of_the_title_stands_in(self):
+        import read_papers as rpap
+        self.assertEqual(rpap.short_title(": Recipes for Training and Deploying World-Action Models"), "Recipes for Training and Deploying…")
+        self.assertEqual(rpap.short_title("A Short Title"), "A Short Title")
+        self.assertEqual(rpap.short_title(""), "")
+
+    def test_which_labels_lack_a_name(self):
+        import read_papers as rpap
+        for label in ("Ours", "(6C)", "Ours (6C)", "(Ours)", "Our proposed method"):
+            self.assertTrue(rpap.lacks_name(label), label)
+        for label in ("Foo", "Foo (6C)", "DeepInteraction++"):
+            self.assertFalse(rpap.lacks_name(label), label)
 
 
 if __name__ == "__main__":
