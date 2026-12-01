@@ -316,5 +316,79 @@ class UnionBoardTests(unittest.TestCase):
         self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
+class CheckedLevelTests(unittest.TestCase):
+    def test_two_agreeing_sources_corroborate(self):
+        self.assertEqual(bl.checked_level(["paper", "aggregator"], True, False), "corroborated")
+        self.assertEqual(bl.checked_level(["official", "paper"], True, False), "corroborated")
+
+    def test_sources_that_disagree_do_not(self):
+        self.assertEqual(bl.checked_level(["paper", "aggregator"], False, False), "listed")
+
+    def test_a_table_that_matches_other_papers_corroborates_a_single_reading(self):
+        self.assertEqual(bl.checked_level(["paper"], True, True), "corroborated")
+
+    def test_one_leaderboard_entry_is_listed_and_one_paper_reading_is_single(self):
+        self.assertEqual(bl.checked_level(["official"], True, False), "listed")
+        self.assertEqual(bl.checked_level(["aggregator"], True, False), "listed")
+        self.assertEqual(bl.checked_level(["paper"], True, False), "single")
+
+    def test_the_filter_is_offered_only_when_entries_differ_in_level(self):
+        self.assertTrue(bl.levels_informative([{"checked": "single"}, {"checked": "corroborated"}]))
+        self.assertFalse(bl.levels_informative([{"checked": "single"}, {"checked": "single"}]))
+        self.assertFalse(bl.levels_informative([]))
+
+    def test_the_paper_entry_carries_the_anchor_flag(self):
+        bench = {"metrics": [{"id": "m", "unit": "score"}]}
+        e = bl.entries_paper(bench, {}, {"entries": [{"name": "Foo", "values": {"m": 1.0}, "anchored": True, "split": "val"}]})
+        self.assertTrue(e[0]["anchored"])
+
+
+class CleanNameTests(unittest.TestCase):
+    def test_what_removing_ours_leaves_in_brackets_is_tidied(self):
+        self.assertEqual(bl.clean_name("AUGUstus (Ours, 3-step denoising)"), "AUGUstus (3-step denoising)")
+        self.assertEqual(bl.clean_name("AUGUstus ( , 3-step denoising)"), "AUGUstus (3-step denoising)")
+        self.assertEqual(bl.clean_name("Marigold V2 (depth, )"), "Marigold V2 (depth)")
+        self.assertEqual(bl.clean_name("Cityscapes (Flat-Euc )"), "Cityscapes (Flat-Euc)")
+        self.assertEqual(bl.clean_name("Foo (Ours)"), "Foo")
+        self.assertEqual(bl.clean_name("Foo ()"), "Foo")
+
+    def test_a_lone_plus_at_the_end_goes_but_a_plus_in_the_name_stays(self):
+        self.assertEqual(bl.clean_name("DrivoR (+SimScale) +"), "DrivoR (+SimScale)")
+        self.assertEqual(bl.clean_name("AutoMoT +"), "AutoMoT")
+        self.assertEqual(bl.clean_name("DrivoR (+SimScale) + Ours"), "DrivoR (+SimScale)")
+        self.assertEqual(bl.clean_name("DeepInteraction++"), "DeepInteraction++")
+        self.assertEqual(bl.clean_name("DeepLabV3+"), "DeepLabV3+")
+
+    def test_latex_leftovers_go(self):
+        self.assertEqual(bl.clean_name(r"\rowcolorreportLightTint \texorpdfstring\pdfxform4SafeDriveVLA (CMD PDM-Lite)"), "SafeDriveVLA (CMD PDM-Lite)")
+
+    def test_ours_alone_is_no_name(self):
+        self.assertEqual(bl.clean_name("Ours"), "")
+        self.assertEqual(bl.clean_name("(Ours)"), "")
+
+
+class OtherRepositoriesTests(unittest.TestCase):
+    def setUp(self):
+        self._gh = dict(bl._GITHUB_LINKS)
+        bl._GITHUB_LINKS.clear()
+        bl._GITHUB_LINKS["2501.00001"] = {"checked": "2026-12-01", "candidates": [
+            {"url": "https://github.com/lab/foo", "kind": "official", "stars": 100},
+            {"url": "https://github.com/fan/foo", "kind": "community", "stars": 5},
+            {"url": "https://github.com/dev/foo", "kind": "unclear", "stars": 9},
+            {"url": "https://github.com/other/foo", "kind": "community", "stars": 40}]}
+
+    def tearDown(self):
+        bl._GITHUB_LINKS.clear()
+        bl._GITHUB_LINKS.update(self._gh)
+
+    def test_the_other_repositories_follow_the_one_shown_official_first(self):
+        alt = bl.code_alternatives("2501.00001", "https://github.com/Lab/Foo")
+        self.assertEqual([a["url"] for a in alt], ["https://github.com/dev/foo", "https://github.com/other/foo", "https://github.com/fan/foo"])
+
+    def test_no_more_than_the_limit_and_nothing_for_an_unknown_paper(self):
+        self.assertEqual(len(bl.code_alternatives("2501.00001", "https://github.com/lab/foo", limit=2)), 2)
+        self.assertEqual(bl.code_alternatives("2501.99999", "https://github.com/lab/foo"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

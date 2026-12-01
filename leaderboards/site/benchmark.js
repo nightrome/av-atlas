@@ -46,9 +46,10 @@
   // and a </> mark for any other host.
   const GITHUB_MARK = 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z';
   function isGithub(url) { try { return /(^|\.)github\.com$/i.test(new URL(url).hostname); } catch (err) { return false; } }
-  function icon(kind) {
+  function icon(kind, outline) {
     const svg = svgEl(null, 'svg', { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false', class: 'ico' });
-    if (kind === 'github') svgEl(svg, 'path', { d: GITHUB_MARK, fill: 'currentColor' });
+    if (kind === 'github' && outline) svgEl(svg, 'path', { d: GITHUB_MARK, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.1, 'stroke-linejoin': 'round' });
+    else if (kind === 'github') svgEl(svg, 'path', { d: GITHUB_MARK, fill: 'currentColor' });
     else svgEl(svg, 'path', { d: 'M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4M9.3 2.5 6.7 13.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     return svg;
   }
@@ -58,9 +59,29 @@
     if (!h) return null;
     const gh = isGithub(h), info = LBDisplay.codeKindInfo(kind, gh);
     const a = el('a', { class: 'codelink ' + info.cls, href: h, target: '_blank', rel: 'noopener noreferrer', title: info.tip, 'aria-label': info.tip });
-    a.appendChild(icon(gh ? 'github' : 'code'));
+    a.appendChild(icon(gh ? 'github' : 'code', kind === 'community'));
     if (withText) a.appendChild(document.createTextNode(info.text));
     return a;
+  }
+
+  // The code column: the repository shown for the entry and, when more were found, a "+n" that lists them with what each is.
+  const KIND_TEXT = { official: 'Official', unclear: 'Not confirmed', community: 'Community' };
+  function codeCell(e) {
+    const td = el('td', { class: 'ctr' });
+    const main = codeLink(e.code_url, false, e.code_kind);
+    if (main) td.appendChild(main);
+    const others = e.other_code || [];
+    if (main && others.length) {
+      const box = el('div', { class: 'more-list' });
+      others.forEach(r => {
+        const a = codeLink(r.url, true, r.kind);
+        if (!a) return;
+        a.lastChild.textContent = r.url.replace(/^https?:\/\/(www\.)?github\.com\//i, '');
+        box.appendChild(el('div', { class: 'more-row' }, [a, el('small', { text: (KIND_TEXT[r.kind] || '') + (r.stars ? ' \u00b7 \u2605 ' + r.stars : '') })]));
+      });
+      td.appendChild(el('details', { class: 'more-code' }, [el('summary', { text: '+' + others.length, title: 'Other repositories found for this paper' }), box]));
+    }
+    return td;
   }
 
   // A method or paper name as shown on the page: the short form, the full text kept in the tooltip.
@@ -94,6 +115,11 @@
       tips: { official: 'The paper links it, or the repository says it is the authors’ code', unclear: 'About the paper, but nothing says who wrote it',
         community: 'A reimplementation or fork by someone else', no: 'No code link found' },
       atoms: e => [LBDisplay.codeAtom(e)] },
+    checked: { label: 'Checked', order: ['corroborated', 'listed', 'single'],
+      names: { corroborated: 'Matches other sources', listed: 'On a leaderboard page', single: 'Read from one paper' },
+      tips: { corroborated: 'Two sources agree, or the other rows of its table match numbers that other papers or sources print',
+        listed: 'A leaderboard page or Papers with Code lists it; no paper reading confirms it', single: 'One reading of one paper; nothing else confirms it' },
+      atoms: e => [e.checked || 'single'] },
     modality: { label: 'Inputs', order: ['camera', 'lidar', 'radar', 'unknown'], names: { camera: 'Camera', lidar: 'LiDAR', radar: 'Radar', unknown: 'Not stated' },
       atoms: e => (e.modality && e.modality.length ? e.modality : ['unknown']) },
     external_data: { label: 'External', order: ['no', 'yes', 'unknown'], names: { no: 'None used', yes: 'Used', unknown: 'Not stated' },
@@ -307,7 +333,10 @@
     diff.onclick = () => { state.diff = !state.diff; diff.classList.toggle('on', state.diff); shown = PAGE; render(); };
     const pop = document.getElementById('metrics-pop'), mb = document.getElementById('metrics-btn');
     mb.onclick = ev => { ev.stopPropagation(); togglePop(mb, pop); };
-    document.addEventListener('click', ev => { if (!ev.target.closest('.pop')) closePops(null); });
+    document.addEventListener('click', ev => {
+      if (!ev.target.closest('.pop')) closePops(null);
+      document.querySelectorAll('details.more-code[open]').forEach(d => { if (!d.contains(ev.target)) d.removeAttribute('open'); });
+    });
     document.addEventListener('keydown', ev => {
       if (ev.key !== 'Escape') return;
       const open = document.querySelector('.pop.open'); if (!open) return;
@@ -345,16 +374,12 @@
       const tr = el('tr', { class: 'row' });
       tr.appendChild(el('td', { class: 'num muted', text: e.rank != null ? String(e.rank) : '' }));
       const mt = el('td', { class: 'method' });
-      const nm = e.atlas_title ? nameNode('a', e.method, 'name', 'Open the paper in AV Atlas') : nameNode('span', e.method, 'name');
+      // the paper and the row it comes from are in the tooltip and in the opened row, not under the name
+      const where = [e.paper_title, D.splitVariant(e.method).variant].filter(Boolean).join('\n');
+      const nm = e.atlas_title ? nameNode('a', e.method, 'name', [where, 'Open the paper in AV Atlas'].filter(Boolean).join('\n')) : nameNode('span', e.method, 'name', where);
       if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
       mt.appendChild(nm);
-      const variant = D.splitVariant(e.method).variant;       // "Table S4.T1, row 17": which row of the paper, when the paper has several of one name
-      const showPaper = e.paper_title && !D.repeatsMethod(D.splitVariant(e.method).name, e.paper_title);
-      if (variant || showPaper) {
-        const sub = showPaper ? nameNode('span', e.paper_title, 'paper') : el('span', { class: 'paper' });
-        if (variant) sub.textContent = (showPaper ? sub.textContent + ' · ' : '') + variant;
-        mt.appendChild(sub);
-      }
+
       tr.appendChild(mt);
       tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
@@ -366,12 +391,12 @@
         if (tips.length) td.title = tips.join('\n');
         tr.appendChild(td);
       });
-      const code = el('td', { class: 'ctr' }); const cl = codeLink(e.code_url, false, e.code_kind); if (cl) code.appendChild(cl); tr.appendChild(code);
+      tr.appendChild(codeCell(e));
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
       const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
       const key = e.method + '|' + e.split + '|' + (e.date || '');
-      tr.onclick = ev => { if (ev.target.closest('a')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
+      tr.onclick = ev => { if (ev.target.closest('a, details')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
       if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + cols.length));
     });
@@ -484,12 +509,13 @@
     const add = n => { if (links.childNodes.length) links.appendChild(document.createTextNode(' · ')); links.appendChild(n); };
     if (e.paper_url) add(ext('Paper', e.paper_url));
     const cl = codeLink(e.code_url, true, e.code_kind); if (cl) add(cl);
+    (e.other_code || []).forEach(r => add(codeLink(r.url, true, r.kind)));
     if (e.atlas_title) add(el('a', { text: 'AV Atlas', href: '../paper.html?title=' + encodeURIComponent(e.atlas_title) }));
     left.appendChild(links);
     // date, inputs and sources: columns of the table on a wide screen, here for everyone (a phone hides the columns)
     const inputs = (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ');
     const where = e.sources.map(s => src(s.id).label).join(', ');
-    const basics = [e.date ? 'Released ' + e.date : '', inputs, where ? 'Source: ' + where : ''].filter(Boolean).join(' · ');
+    const basics = [e.date ? 'Released ' + e.date : '', inputs, where ? 'Source: ' + where : '', e.checked && FILTERS.checked.names[e.checked] ? FILTERS.checked.names[e.checked] : ''].filter(Boolean).join(' · ');
     if (basics) left.appendChild(el('div', { class: 'facts', text: basics }));
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
     if (facts) left.appendChild(el('div', { class: 'facts', text: facts }));

@@ -163,6 +163,14 @@ class EvaluateTests(unittest.TestCase):
         self.assertEqual(eg.evaluate(wrong_row, gold)["fp"], 1)
 
 
+class BracketOnlyNameTests(unittest.TestCase):
+    def test_a_setup_in_brackets_gets_the_papers_method_name_in_front(self):
+        import read_papers as rpap
+        self.assertEqual(rpap.method_name("(6C)", "Foo: A Planner", "Foo"), "Foo (6C)")
+        self.assertEqual(rpap.method_name("(6C)", "Foo: A Planner", ""), "(6C)")                  # nothing to put in front
+        self.assertEqual(rpap.method_name("Foo (6C)", "Foo: A Planner", "Foo"), "Foo (6C)")
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -175,3 +183,16 @@ class MethodNameTests(unittest.TestCase):
         self.assertEqual(rpap.method_name("Ours (ours)", "Foo: A Detector", ""), "Foo")                    # no own name: the title head, as before
         self.assertEqual(rpap.method_name("PointPillars", "Foo: A Detector", "Foo"), "PointPillars")       # a real name stays
         self.assertEqual(rpap.method_name("Ours-E", "Foo: A Detector", "Foo"), "Ours-E")                   # a variant keeps its label
+
+
+class CrossPaperReferenceTests(unittest.TestCase):
+    def test_other_papers_rows_are_the_references_and_the_paper_itself_is_left_out(self):
+        import read_papers as rpap
+        bench = {"metrics": [{"id": "nds", "unit": "fraction"}, {"id": "map", "unit": "fraction"}]}
+        by_paper = {"2501.00001": [{"name": "A", "split": "val", "values": {"nds": 70.0, "map": 65.0}}],
+                    "2501.00002": [{"name": "B", "split": "val", "values": {"nds": 0.72, "map": 0.66}}]}
+        refs = rpap.other_papers_refs(bench, by_paper, "2501.00002")
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]["method"], "A")
+        self.assertAlmostEqual(refs[0]["values"]["nds"], 0.70)          # a percent put on the metric's own scale
+        self.assertEqual(rpap.other_papers_refs(bench, by_paper, "2501.99999")[0]["method"], "A")

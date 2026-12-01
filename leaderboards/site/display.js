@@ -27,7 +27,8 @@
   }
 
   function shortName(text) {
-    const t = splitVariant(String(text == null ? '' : text).replace(/\s+/g, ' ').trim()).name;
+    // footnote symbols (a dagger, a star) after a name mean something only with the caption beside them: not shown
+    const t = splitVariant(String(text == null ? '' : text).replace(/\s+/g, ' ').trim()).name.replace(/\s*[\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2666\u2660]+(?=\)?\s*$)/, '');
     const m = /:\s/.exec(t);
     if (m && m.index >= 2) return clip(t.slice(0, m.index).trim());
     return clip(t);

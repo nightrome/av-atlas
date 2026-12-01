@@ -154,7 +154,7 @@ class BuildBenchmarkTests(unittest.TestCase):
         self.assertEqual(tags["Gamma-Flow"], "unsupervised")               # the paper's own row
         # the paper row that agrees with the official Alpha-Flow row merged into it; it does not tag on its own
         self.assertEqual(len([e for e in out["entries"] if "Alpha" in e["method"]]), 1)
-        self.assertEqual(out["filters"], ["supervision", "year"])
+        self.assertEqual(out["filters"], ["supervision", "year", "checked"])       # the entries differ in how well they are backed
         self.assertEqual(out["facets"]["supervision"]["order"], ["supervised", "unsupervised", "test_time_opt"])
         self.assertEqual(out["coverage"]["facets"]["supervision"], {"supervised": 1, "unsupervised": 2, "test_time_opt": 0, "unknown": 1})
 

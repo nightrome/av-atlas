@@ -75,10 +75,22 @@ table.lb td a:hover { text-decoration: underline; }
 /* small icons share one look: 16 px, muted, accent on hover */
 .ico { display: block; width: 16px; height: 16px; }
 a.codelink { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+/* three states, told apart by colour and by shape: a solid indigo mark (the authors' code), a solid grey one (about the paper,
+   whose it is is not confirmed), an amber outline (someone else's: a fork or reimplementation) */
 table.lb td a.codelink { color: var(--muted); }
-table.lb td a.codelink:hover { color: var(--accent); text-decoration: none; }
-table.lb td a.codelink.community, table.lb td a.codelink.unclear { opacity: .5; }
-table.lb td a.codelink.community:hover, table.lb td a.codelink.unclear:hover { opacity: 1; }
+table.lb td a.codelink.official { color: var(--accent); }
+table.lb td a.codelink.unclear { color: #94a3b8; }
+table.lb td a.codelink.community { color: #d97706; }
+table.lb td a.codelink:hover { filter: brightness(.8); text-decoration: none; }
+details.more-code { position: relative; display: inline-block; vertical-align: middle; margin-left: 4px; }
+details.more-code > summary { list-style: none; cursor: pointer; font-size: .72em; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; line-height: 1.6; }
+details.more-code > summary::-webkit-details-marker { display: none; }
+details.more-code[open] > summary { color: var(--accent); border-color: var(--accent); }
+.more-list { position: absolute; right: 0; top: 24px; z-index: 30; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 6px; min-width: 230px; text-align: left; }
+.more-row { display: flex; align-items: center; gap: 10px; padding: 5px 6px; white-space: nowrap; }
+.more-row small { color: var(--muted); margin-left: auto; }
+.more-row a.codelink { color: var(--text); }
+.more-row a.codelink svg { color: inherit; }
 table.lb td a.codelink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 table.lb tr.detail td a.codelink { color: var(--accent); } /* in the detail it sits among text links */
 table.lb th .hico { display: inline-flex; vertical-align: middle; }

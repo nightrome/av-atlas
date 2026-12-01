@@ -117,6 +117,8 @@ def method_name(label, title, own=""):
     name = re.sub(r"\s+", " ", label).strip()
     if bl.is_placeholder_name(name) or not bl.clean_name(name):
         return own or acronym(title) or name
+    if re.fullmatch(r"\([^()]*\)", name) and own:        # only the setup in brackets, "(6C)": the method's name was lost
+        return own + " " + name
     return name
 
 
@@ -173,6 +175,23 @@ def decide_results(analysis, bench, policy, refs):
                 seen.setdefault((r["row"], r["split"]), r)
         results += list(seen.values())
     return results
+
+
+def other_papers_refs(bench, by_paper, exclude):
+    """Own-method rows read from the board's other papers, on the metric's own scale, in the form the reference check
+    wants: [{"split", "values", "method"}]. A baseline row of a table that equals what another paper printed for its
+    own method is evidence that both measure the same thing."""
+    metrics = {m["id"]: m for m in bench["metrics"]}
+    out = []
+    for aid, entries in by_paper.items():
+        if aid == exclude:
+            continue
+        for e in entries:
+            vals = {k: bl.normalise_value(metrics[k], v, set()) for k, v in e["values"].items() if k in metrics}
+            vals = {k: v for k, v in vals.items() if v is not None}
+            if vals:
+                out.append({"split": e["split"], "values": vals, "method": e["name"]})
+    return out
 
 
 def write_raw(bench, by_paper, policy_name, models):
@@ -235,6 +254,18 @@ def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_
         pending.clear()
         time.sleep(60)
         run(retry)
+    # second pass: which tables agree with what the other papers print (needs every paper of the board read first)
+    for aid in list(by_paper):
+        try:
+            analysis, ok_ = analyse(aid, bench, models, board_dir)
+        except Exception:
+            continue
+        if not ok_:
+            continue
+        results = decide_results(analysis, bench, policy, refs + other_papers_refs(bench, by_paper, aid))
+        need = any(bl.is_placeholder_name(re.sub(r"\s+", " ", r["method"]).strip()) or not bl.clean_name(r["method"]) for r in results)
+        own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
+        by_paper[aid] = to_entries(analysis["title"], aid, results, own)
     n = write_raw(bench, by_paper, policy_name, list(models))
     stopped = any(s == "budget" for _, s in pending)
     log(f"{board}: {len(by_paper)} papers read, {sum(len(v) for v in by_paper.values())} results, {n} rows in the file, "

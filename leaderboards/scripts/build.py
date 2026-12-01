@@ -125,6 +125,20 @@ def choose_code(arxiv_id, listed):
     return url, kind
 
 
+def code_alternatives(arxiv_id, chosen, limit=3):
+    """The other repositories found for a paper, besides the one shown: [{"url", "kind", "stars"}], official first, then
+    unclear, then community, the most starred first inside a kind."""
+    out, seen = [], {repo_key(chosen)}
+    for c in github_candidates(arxiv_id):
+        k = repo_key(c["url"])
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append({"url": c["url"], "kind": c["kind"], "stars": c.get("stars", 0)})
+    out.sort(key=lambda c: (CODE_KIND_RANK.get(c["kind"], 1), -c["stars"]))
+    return out[:limit]
+
+
 def round_deep(obj, places=4):
     if isinstance(obj, float):
         return round(obj, places)
@@ -153,11 +167,27 @@ PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "propos
                      "ourproposedmethod", "ourproposed", "ourproposedmodel", "proposedmethod", "proposedmodel", "ourfullmodel", "ourmethods"}
 
 
+LATEX_MACRO = re.compile(r"\\[A-Za-z]+\d*")
+
+
 def clean_name(name):
-    """Drop the \"(Ours)\" the papers put on their own row; it says nothing about the method."""
-    name = re.sub(r"\(\s*ours?\s*\)", " ", name or "", flags=re.I)
+    """The name of a method as it is shown. Drops the "(Ours)" the papers put on their own row, leftovers of LaTeX
+    (\rowcolor, \texorpdfstring), and what removing "Ours" leaves behind: empty brackets, a bracket that starts or ends
+    with a comma, spaces inside brackets, a lone "+" at the end. A plus that belongs to the name ("DeepInteraction++")
+    stays."""
+    if "\\__" in (name or ""):                       # internal LaTeX code that a table cell leaked: there is no name in it
+        return ""
+    name = LATEX_MACRO.sub(" ", name or "")
+    name = re.sub(r"\(\s*ours?\s*\)", " ", name, flags=re.I)
     name = re.sub(r"\bours\b", " ", name, flags=re.I)
-    return re.sub(r"\s+", " ", name).strip(" -:,")
+    name = re.sub(r"\(\s*[,;:]+\s*", "(", name)
+    name = re.sub(r"\s*[,;:]+\s*\)", ")", name)
+    name = re.sub(r"\(\s+", "(", name)
+    name = re.sub(r"\s+\)", ")", name)
+    name = re.sub(r"\(\s*\)", " ", name)
+    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"\s+[+\-]$", "", name)
+    return name.strip(" -:,;")
 
 
 def is_placeholder_name(name):
@@ -345,6 +375,7 @@ def entries_paper(bench, spec, raw):
             # facet tags the extraction step already knows, and whether the paper marks the row as its own method
             "tags": e.get("tags"),
             "own_row": bool(re.search(r"\bours?\b", e.get("name") or "", re.I)),
+            "anchored": bool(e.get("anchored")),        # the table's baseline rows match what other papers or sources print
         })
     return out
 
@@ -578,6 +609,9 @@ def build_entry(bench, m, source_defs, atlas):
     if not (arxiv or first("paper_url")):
         flags.append({"code": "no_paper", "text": "No paper is linked for this entry."})
     mods = first("modality") or []
+    kinds = [source_defs[s]["kind"] for s in ordered]
+    checked = checked_level(kinds, not any(f["code"] == "value_mismatch" for f in flags),
+                            any(by_source[s].get("anchored") for s in ordered))
     code_url, code_kind = choose_code(arxiv, first("code_url"))
     entry = {
         "method": first("name"),
@@ -594,6 +628,8 @@ def build_entry(bench, m, source_defs, atlas):
         "arxiv_id": arxiv,
         "code_url": code_url,
         "code_kind": code_kind,
+        "other_code": code_alternatives(arxiv, code_url) if code_url else None,
+        "checked": checked,
         "atlas_title": (paper or {}).get("title"),
         "sources": [{"id": s, "value_url": by_source[s].get("source_url")} for s in ordered],
         "values": values,
@@ -619,6 +655,21 @@ def modality_key(modality):
     have = list(modality or [])
     parts = [m for m in MODALITY_ORDER if m in have] + [m for m in have if m not in MODALITY_ORDER]
     return "+".join(dict.fromkeys(parts)) or "unknown"
+
+
+def checked_level(kinds, agree, anchored):
+    """How well an entry is backed. kinds: the kinds of its sources ("paper", "official", "aggregator"); agree: the sources
+    that report it agree; anchored: a paper row from a table whose baseline rows match what other papers or sources print.
+    "corroborated": two sources agree, or the table is anchored; "listed": a leaderboard or Papers with Code gave it and
+    nothing else did; "single": one paper reading that nothing else confirms."""
+    if (len(kinds) > 1 and agree) or anchored:
+        return "corroborated"
+    return "listed" if any(k != "paper" for k in kinds) else "single"
+
+
+def levels_informative(entries):
+    """The filter on the level says something only when the entries are not all at one level."""
+    return len({e.get("checked") for e in entries}) >= 2
 
 
 def inputs_informative(entries):
@@ -729,6 +780,9 @@ def build_benchmark(bench, cfg, atlas):
     filters = [f for f in filters if f != "modality"]
     if inputs_informative(entries):                      # the filter goes with the column: both only where the methods differ
         filters.insert(0, "modality")
+    filters = [f for f in filters if f != "checked"]
+    if levels_informative(entries):                      # how well an entry is backed: a filter only where entries differ in it
+        filters.append("checked")
     attach_curves(bench, kept)
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)

@@ -322,3 +322,12 @@ run('the inputs column is shown only when the methods differ in their inputs', (
   assert.strictEqual(D.inputsInformative([]), false);
   assert.strictEqual(D.inputsInformative([{ modality: ['lidar', 'camera'] }, { modality: ['camera', 'lidar'] }]), false);   // the same set in another order
 });
+
+run('footnote symbols after a name are not shown', () => {
+  assert.strictEqual(D.shortName('ReflectDrive\u2020'), 'ReflectDrive');
+  assert.strictEqual(D.shortName('R2SE-RS\u2021'), 'R2SE-RS');
+  assert.strictEqual(D.shortName('Hydra-MDP-C (256x1024 ViT-L*)'), 'Hydra-MDP-C (256x1024 ViT-L)');
+  assert.strictEqual(D.shortName('FSHNetbase \u2020'), 'FSHNetbase');
+  assert.strictEqual(D.shortName('DeepInteraction++'), 'DeepInteraction++');                // a plus is part of a name
+  assert.strictEqual(D.shortName('A*'), 'A');
+});

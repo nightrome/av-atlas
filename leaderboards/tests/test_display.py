@@ -74,6 +74,21 @@ class PageWiringTests(unittest.TestCase):
         for text in shown:
             self.assertNotRegex(text, r"(?i)organi[sz]er")
 
+    def test_the_three_code_states_differ_in_colour_and_shape_and_other_repositories_are_listed(self):
+        css, js = read("leaderboards.css"), read("benchmark.js")
+        for kind in ("official", "unclear", "community"):
+            self.assertIn("table.lb td a.codelink." + kind + " { color:", css)
+        self.assertNotIn("opacity: .5", css[css.index("three states"):css.index("details.more-code")])      # not a faint copy of the other
+        self.assertIn("outline", js)                                  # the community mark is an outline
+        self.assertIn("function codeCell(e)", js)
+        self.assertIn("details.more-code", css)
+        self.assertIn("e.other_code", js)
+
+    def test_the_paper_title_is_not_shown_under_a_method(self):
+        js = read("benchmark.js")
+        self.assertNotIn("nameNode('span', e.paper_title, 'paper')", js)
+        self.assertIn("e.paper_title", js)                            # it is in the tooltip
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]
