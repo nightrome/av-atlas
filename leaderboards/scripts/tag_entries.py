@@ -162,6 +162,48 @@ def supervision_check(value, quote, head, names=()):
     return False, "unknown value"
 
 
+# Future frames: does the method use frames after the one it predicts for (offline, bidirectional, non-causal)?
+OFFLINE_RE = re.compile(r"\boffline\b(?!\s*(?:rl\b|reinforcement|training|learning|dataset|data\b|evaluation|metric|map))|\boffl\.|\boff-?board\b|"
+                        r"\bnon-?causal\b|\bfuture (?:frames?|point clouds?|observations?|information|context|lidar)\b|"
+                        r"\b(?:past and future|future and past) (?:frames?|point clouds?|observations?|context|information)\b", re.I)
+# using later frames only counts when it is what the method does at test time: a bidirectional network, or future frames used
+# to build training targets, is not the use of future data
+INFER_RE = re.compile(r"\b(?:at )?(?:test|inference)(?:ing)?\b|\bduring inference\b|\bevaluat|\boffline (?:tracker|tracking|mode|setting|method|detector|detection|version|pipeline)\b|\boff-?board\b", re.I)
+ONLINE_RE = re.compile(r"\bonline\b|\bcausal\b(?!ity)|\bonly (?:the )?(?:past|previous|current)\b|\breal-?time\b", re.I)
+NO_FUTURE_RE = re.compile(r"\b(?:without|no|not|never|nor)\b[^.]{0,40}\bfuture\b|\bdoes not (?:use|need|require)\b[^.]{0,40}\bfuture\b", re.I)
+OFFLINE_NAME_RE = re.compile(r"\boffline\b(?!\s*(?:rl\b|reinforcement|training|learning|dataset|data\b|evaluation|metric|map))|\boffl\.|\boff-?board\b|\bnon-?causal\b|\bbi-?directional\b", re.I)
+
+
+def future_name_rule(text):
+    """Unambiguous words in an entry's own name or notes: "offline" (not offline RL), "offboard", "non-causal", "bidirectional"."""
+    return "offline" if OFFLINE_NAME_RE.search(text or "") else None
+
+
+def future_check(value, quote, head, names=()):
+    """(accepted, reason) for a model's answer about future frames; same shape as supervision_check."""
+    own = bool(OWN_RE.search(quote)) or any(n in letters(quote) for n in names)
+    others = bool(OTHERS_RE.search(quote)) or bool(CITED_RE.search(quote))
+    if value == "offline":
+        if not OFFLINE_RE.search(quote):
+            return False, "quote has no offline or future-frame wording"
+        if not INFER_RE.search(quote):
+            return False, "quote does not say the future frames are used at test time"
+        if NO_FUTURE_RE.search(quote) or ONLINE_RE.search(quote):
+            return False, "quote also says online or no future frames"
+        if not own or others:
+            return False, "quote is not clearly about the paper's own method"
+        return True, ""
+    if value == "online":
+        if not ONLINE_RE.search(quote) and not NO_FUTURE_RE.search(quote):
+            return False, "quote has no online or causal wording"
+        if OFFLINE_RE.search(quote) and not NO_FUTURE_RE.search(quote):
+            return False, "quote also has offline wording"
+        if not own or others:
+            return False, "quote is not clearly about the paper's own method"
+        return True, ""
+    return False, "unknown value"
+
+
 SPECS = {
     "supervision": {
         "question": "How was the paper's own proposed method trained?",
@@ -177,6 +219,19 @@ SPECS = {
         "cues": (re.compile(r"supervis|ground[- ]?truth (?:scene[- ]flow|flow|labels?|annotations?)|human[- ]annotat|label[- ]?free|"
                             r"pseudo[- ]?label|test[- ]time optimi|run[- ]?time optimi|without (?:any )?(?:human |manual )?(?:labels?|annotations?)", re.I),
                  re.compile(r"\btrain(?:ed|ing|s)?\b|\bloss\b|\blabels?\b|\bannotat", re.I)),
+    },
+    "future_frames": {
+        "question": "Does the paper's own proposed method use frames after the one it predicts for?",
+        "answers": {
+            "offline": "yes: it uses future frames or the whole sequence (offline, bidirectional, non-causal, off-board)",
+            "online": "no: it uses only the current and past frames (online, causal), or says it uses no future frames",
+            "unclear": "the text does not say",
+        },
+        "name_rule": future_name_rule,
+        "check": future_check,
+        "cues": (re.compile(r"future (?:frames?|point clouds?|observations?|information|context)|offline|off-?board|bi-?directional|non-?causal|"
+                            r"\bonline\b|\bcausal\b|past and future|(?:entire|whole|full) (?:sequence|track)", re.I),
+                 re.compile(r"\bframes?\b|\bsequences?\b|\btemporal\b|\btrack", re.I)),
     },
 }
 

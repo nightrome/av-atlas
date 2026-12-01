@@ -417,6 +417,7 @@ class SetupSplitTests(unittest.TestCase):
         self.assertEqual(bl.split_setup("Average", "Foo"), ("Foo", "Average"))
         self.assertEqual(bl.split_setup("V", "Foo"), ("Foo", "V"))
         self.assertEqual(bl.split_setup("Run 2"), ("Run 2", ""))
+        self.assertEqual(bl.split_setup("offl. (3D)", "FutrTrack"), ("FutrTrack", "offl. (3D)"))        # a label that only says offline or online
 
     def test_citation_keys_leaked_from_tables_are_dropped(self):
         self.assertEqual(bl.clean_name("Sparse4Dv3 [lin2023sparse4d]"), "Sparse4Dv3")

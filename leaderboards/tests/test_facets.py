@@ -384,5 +384,39 @@ class NotComparableTests(unittest.TestCase):
         self.assertNotIn("hidden_by_default", facets["test_time"])
 
 
+class FutureFramesTests(unittest.TestCase):
+    def test_offline_in_a_name_means_future_frames_but_offline_rl_does_not(self):
+        for name in ("Offline Re-ID (Motion + Map)", "Ours offl. (3D)", "Sparse4D-v3-offline", "Offboard detector", "Non-causal tracker"):
+            self.assertEqual(te.future_name_rule(name), "offline", name)
+        for name in ("Offline RL planner", "Offline reinforcement learning", "CenterPoint", "FutureDet", ""):
+            self.assertIsNone(te.future_name_rule(name), name)
+
+    def test_future_frames_used_at_test_time_are_accepted_for_the_papers_own_method(self):
+        quote = "Our method is an offline tracker that uses past and future frames at test time."
+        self.assertEqual(te.future_check("offline", quote, "", ("ours",)), (True, ""))
+
+    def test_a_bidirectional_network_or_future_frames_in_training_are_not_future_data(self):
+        self.assertFalse(te.future_check("offline", "We use a bidirectional GRU (BiGRU) encoder to aggregate the state encodings over the entire plan.", "", ("ours",))[0])
+        self.assertFalse(te.future_check("offline", "During training, we sample both past and future frames and apply weak supervision.", "", ("ours",))[0])
+        self.assertFalse(te.future_check("offline", "Next, we derive future-aware features for future frames based on the inferred future box.", "", ("ours",))[0])
+
+    def test_other_methods_and_contradictions_are_not_accepted(self):
+        self.assertFalse(te.future_check("offline", "Offline trackers use future frames at test time, but ours is online.", "", ("ours",))[0])
+        self.assertFalse(te.future_check("offline", "Prior work uses future frames at test time.", "", ("ours",))[0])
+        self.assertEqual(te.future_check("online", "We propose an online tracker, which is causal.", "", ("ours",)), (True, ""))
+        self.assertFalse(te.future_check("online", "Offline methods use future frames at test time.", "", ("ours",))[0])
+
+    def test_the_facet_is_a_caveat_that_stays_out_of_the_default(self):
+        shared = bl.load_facets()
+        _, facets = bl.resolve_facets({"id": "b", "filters": ["future_frames"]}, shared)
+        self.assertEqual(facets["future_frames"]["hidden_by_default"], ["offline"])
+        self.assertEqual(facets["future_frames"]["caveats"], {"offline": "Uses future frames"})
+
+    def test_waymo_and_tracking_boards_have_the_filter(self):
+        cfg = {b["id"]: b for b in json.loads(bl.CONFIG.read_text(encoding="utf-8"))["benchmarks"]}
+        for bid in ("waymo-detection", "waymo-3d-mot", "waymo-segmentation", "kitti-3d-mot", "nuscenes-tracking"):
+            self.assertIn("future_frames", cfg[bid]["filters"] + [f if isinstance(f, str) else f.get("id") for f in cfg[bid].get("facets", [])], bid)
+
+
 if __name__ == "__main__":
     unittest.main()

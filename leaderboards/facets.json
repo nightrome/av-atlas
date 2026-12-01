@@ -31,7 +31,7 @@
   },
   "future_frames": {
     "label": "Future frames",
-    "note": "Whether the method may look at frames after the one it predicts for.",
+    "note": "Whether the method may look at frames after the one it predicts for. Results that do are not comparable with causal ones (they use future data) and are not listed until ticked.",
     "values": {
       "online": "Causal / online",
       "offline": "Uses future frames (offline)"
@@ -39,7 +39,11 @@
     "tips": {
       "online": "Only past and current frames, so it could run in a vehicle",
       "offline": "Also reads frames from the future, so it cannot run online"
-    }
+    },
+    "caveats": {
+      "offline": "Uses future frames"
+    },
+    "hidden_by_default": ["offline"]
   },
   "privileged": {
     "label": "Privileged input",

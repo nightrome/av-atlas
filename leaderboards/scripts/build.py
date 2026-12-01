@@ -212,7 +212,7 @@ PROTOCOL = re.compile(r"^[A-Z](?:\s*[+/&,]\s*[A-Z]){0,6}$")          # "C+T+S+K+
 RUN = re.compile(r"^(?:run|seed|trial|setting|config|case)\s*#?\d+$", re.I)
 # one word that says how a method was trained or how big it is, not which method it is
 REGIME = re.compile(r"^(?:unsupervised|supervised|self-supervised|semi-supervised|zero-shot|few-shot|fine-?tuned|pre-?trained|"
-                    r"nano|tiny|small|base|medium|large|huge|xl|average|avg|mean|median|default|full)$", re.I)
+                    r"nano|tiny|small|base|medium|large|huge|xl|average|avg|mean|median|default|full|offl\.?|offline|online)$", re.I)
 SYMBOLS = "\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2061\u200b\u00a0"
 
 
