@@ -1,8 +1,9 @@
 # Which official leaderboards ban automated reading?
 
-Read on 2026-12-01 for about 70 datasets and benchmarks. This is a report, not a decision: nothing listed here has been crawled,
-and which sources to use is for the maintainer to decide. Terms of use are paraphrased and linked, not quoted; read the
-linked page before relying on a line.
+Read on 2026-12-01 for about 70 datasets and benchmarks. The maintainer's decision on the same day: read the leaderboards that do
+not explicitly ban automated reading (sections 2 and 3 below, as far as they can be read without working around a bot check),
+leave out those that do (section 1), and say so in one note on the leaderboards overview page. Terms of use are paraphrased and
+linked, not quoted; read the linked page before relying on a line.
 
 **How it was checked.** Four research agents read each leaderboard page, the host's robots.txt, the site's terms and the dataset
 licence (one request per page, no logins, no downloads). `scripts/check_robots.py` then checked robots.txt for 23 leaderboard

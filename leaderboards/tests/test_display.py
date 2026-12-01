@@ -148,6 +148,14 @@ class PageWiringTests(unittest.TestCase):
         self.assertNotIn("showAllVariantsOf", js)                            # it no longer switches the whole table to a manual selection
         self.assertIn("tr.subrow", css)
 
+    def test_the_overview_says_which_official_leaderboards_are_not_read_and_why(self):
+        html = read("index.html")
+        self.assertIn('id="not-included"', html)
+        note = html[html.index('id="not-included"'):html.index("</details>")]
+        for name in ("KITTI", "Waymo", "Kaggle", "WildDash", "Mapillary", "MOTChallenge", "Codabench"):
+            self.assertIn(name, note)
+        self.assertIn("forbid", note)                                        # the reason is given, in one place
+
     def test_there_is_no_bold_footnote(self):
         self.assertNotIn("Bold: best in", read("benchmark.html") + read("benchmark.js"))
 

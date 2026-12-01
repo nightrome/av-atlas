@@ -22,9 +22,11 @@ POLICIES = {
     "rules": {"role": [], "cols": ["rules"], "rows": ["rules"], "split": ["rules"]},
     "haiku": {"role": ["haiku"], "cols": ["haiku"], "rows": ["haiku"], "split": ["haiku"]},
     "sonnet": {"role": ["sonnet"], "cols": ["sonnet"], "rows": ["sonnet"], "split": ["sonnet"]},
+    "opus": {"role": ["opus"], "cols": ["opus"], "rows": ["opus"], "split": ["opus"]},
     "rules+haiku": {"role": ["haiku"], "cols": ["rules", "haiku"], "rows": ["rules", "haiku"], "split": ["rules", "haiku"]},
     "rules+sonnet": {"role": ["sonnet"], "cols": ["rules", "sonnet"], "rows": ["rules", "sonnet"], "split": ["rules", "sonnet"]},
     "haiku+sonnet": {"role": ["haiku", "sonnet"], "cols": ["haiku", "sonnet"], "rows": ["haiku", "sonnet"], "split": ["haiku", "sonnet"]},
+    "sonnet+opus": {"role": ["sonnet", "opus"], "cols": ["sonnet", "opus"], "rows": ["sonnet", "opus"], "split": ["sonnet", "opus"]},
     "all three": {"role": ["haiku", "sonnet"], "cols": ["rules", "haiku", "sonnet"], "rows": ["rules", "haiku", "sonnet"],
                   "split": ["rules", "haiku", "sonnet"]},
 }

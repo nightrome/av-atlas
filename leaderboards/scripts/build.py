@@ -699,7 +699,39 @@ def entries_sceneflow_av2(bench, spec, raw):
     return out
 
 
+def entries_normalised(source_id):
+    """A reader for a source whose fetcher (scripts/official/) already wrote the common shape: a list of
+    {"name", "date", "split", "values": {metric id: number}, "paper_url", "code_url", "team", "source_url", "notes"}.
+    The numbers are the ones the leaderboard prints; only the scale is put right (a percent printed for a fraction metric)."""
+    def read(bench, spec, raw):
+        metrics = {m["id"]: m for m in bench["metrics"]}
+        out = []
+        for r in raw:
+            notes, values = set(), {}
+            for mid, v in (r.get("values") or {}).items():
+                nv = normalise_value(metrics[mid], v, notes) if mid in metrics else None
+                if nv is not None:
+                    values[mid] = nv
+            name = clean_name(r.get("name"))
+            if not values or not name:
+                continue
+            link = r.get("paper_url") or ""
+            out.append({
+                "source": source_id, "name": name, "date": day(r.get("date")),
+                "paper_url": link or None, "arxiv_id": arxiv_of(link), "code_url": r.get("code_url") or None,
+                "affiliation": r.get("team") or None, "split": r.get("split") or "unknown",
+                "modality": list(r.get("modality") or []), "external_data": None, "map_data": None,
+                "values": values, "notes": notes, "source_url": r.get("source_url") or spec.get("page"),
+                "methodology": r.get("notes") or None,
+            })
+        return out
+    return read
+
+
 READERS = {"nuscenes_org": entries_nuscenes_org, "pwc": entries_pwc, "paper": entries_paper, "sceneflow_av2": entries_sceneflow_av2}
+# official leaderboards read by the fetchers in scripts/official/ (see docs/source-terms.md for why these and not others)
+for _sid in ("carla_leaderboard", "hf_competition", "once_benchmark", "smiyc", "idd", "vod", "evalai"):
+    READERS[_sid] = entries_normalised(_sid)
 
 
 # --- facets: board-specific dropdowns --------------------------------------------------

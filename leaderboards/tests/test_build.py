@@ -316,6 +316,26 @@ class UnionBoardTests(unittest.TestCase):
         self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
+class NormalisedReaderTests(unittest.TestCase):
+    BENCH = {"metrics": [{"id": "ds", "unit": "score"}, {"id": "rc", "unit": "fraction"}]}
+
+    def test_rows_from_a_fetcher_become_entries_with_the_scale_put_right(self):
+        raw = [{"name": "Team Alpha", "date": "2025-03-04", "split": "test", "values": {"ds": 61.2, "rc": 85.0, "other": 1},
+                "paper_url": "https://arxiv.org/abs/2401.00001", "code_url": "https://github.com/x/y", "team": "T", "source_url": "https://example.org/board"},
+               {"name": "No score", "values": {}}, {"name": "", "values": {"ds": 1.0}}]
+        rows = bl.entries_normalised("carla_leaderboard")(self.BENCH, {}, raw)
+        self.assertEqual(len(rows), 1)
+        e = rows[0]
+        self.assertEqual((e["source"], e["name"], e["split"], e["date"]), ("carla_leaderboard", "Team Alpha", "test", "2025-03-04"))
+        self.assertEqual(e["values"], {"ds": 61.2, "rc": 0.85})                 # a percent printed for a fraction metric is divided by 100
+        self.assertEqual((e["arxiv_id"], e["code_url"], e["affiliation"]), ("2401.00001", "https://github.com/x/y", "T"))
+        self.assertIn("percent_to_fraction", e["notes"])
+
+    def test_every_official_fetcher_source_has_a_reader(self):
+        for sid in ("carla_leaderboard", "hf_competition", "once_benchmark", "smiyc", "idd", "vod", "evalai"):
+            self.assertIn(sid, bl.READERS)
+
+
 class CheckedLevelTests(unittest.TestCase):
     def test_two_agreeing_sources_corroborate(self):
         self.assertEqual(bl.checked_level(["paper", "aggregator"], True, False), "corroborated")

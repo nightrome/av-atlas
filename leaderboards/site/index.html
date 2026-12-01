@@ -36,6 +36,17 @@
 </div>
 <div id="groups" aria-live="polite"></div>
 
+<details class="ov-note" id="not-included">
+  <summary>Official leaderboards that are not included</summary>
+  <p>AV Atlas reads an official leaderboard only when its terms of use and robots.txt do not forbid automated reading, one request per page.
+  These are left out because they do: KITTI and KITTI-360, the Waymo Open Dataset challenges, Kaggle competitions (the Lyft ones), WildDash,
+  Mapillary and the MOTChallenge archive, which also hosts TAO. Results on these benchmarks appear here only where a paper prints them.</p>
+  <p>Others cannot be read for a technical reason: Codabench boards (SemanticKITTI among them) answer scripted visitors with a bot check, which is
+  not worked around; some sites draw their tables with JavaScript from endpoints that are not documented; a few sites are offline (BDD100K, DAIR-V2X).
+  Many datasets have no official leaderboard at all. Terms checked on 1 December 2026; where they were unclear the source is read, and any site
+  that objects can be removed on request.</p>
+</details>
+
 <script src="../nav.js"></script>
 <script src="display.js"></script>
 <script src="overview.js"></script>
