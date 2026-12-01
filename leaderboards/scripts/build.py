@@ -573,7 +573,7 @@ def entries_pwc(bench, spec, raw):
             by_pwc_name[n] = m
     groups = {}
     for row in raw.get("results", []):
-        key = (row.get("paper_id"), norm_name(row.get("model_name")))
+        key = (row.get("paper_id"), norm_name(row.get("model_name")), row.get("_split"))     # "_split": a dataset that is one split of the board
         groups.setdefault(key, []).append(row)
     out = []
     for rows in groups.values():
@@ -607,7 +607,7 @@ def entries_pwc(bench, spec, raw):
             "arxiv_id": first.get("paper_arxiv_id") or arxiv_of(first.get("result_url")) or arxiv_of(first.get("source_url")),
             "code_url": first.get("code_url"),
             "affiliation": None,
-            "split": split_from_text(text, spec.get("default_split")),
+            "split": first.get("_split") or split_from_text(text, spec.get("default_split")),
             "modality": mods,
             "external_data": True if any(r.get("uses_additional_data") for r in rows) else None,
             "map_data": None,

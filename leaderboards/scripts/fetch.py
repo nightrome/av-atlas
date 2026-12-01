@@ -62,10 +62,10 @@ def fetch_nuscenes_org(bench, spec):
     print(f"  nuscenes_org: {len(data)} entries", flush=True)
 
 
-def fetch_pwc(bench, spec):
+def pwc_rows(dataset_id, task_id):
     rows, page = [], 1
     while True:
-        url = (f"{PWC_API}/evaluations/?dataset_id={spec['dataset_id']}&task_id={spec['task_id']}"
+        url = (f"{PWC_API}/evaluations/?dataset_id={dataset_id}&task_id={task_id}"
                f"&ordering=best_rank&page_size=100&page={page}")
         data = json.loads(get(url).decode("utf-8"))
         rows.extend(data.get("results") or [])
@@ -73,7 +73,21 @@ def fetch_pwc(bench, spec):
         if not data.get("next_page"):
             break
         page = data["next_page"]
-    out = {"dataset_id": spec["dataset_id"], "task_id": spec["task_id"], "results": rows}
+    return rows
+
+
+def fetch_pwc(bench, spec):
+    """One Papers with Code dataset, or several that are splits of one benchmark ("datasets": [{"dataset_id", "default_split"}]):
+    every row of the latter carries the split of the dataset it came from in "_split"."""
+    if spec.get("datasets"):
+        rows = []
+        for item in spec["datasets"]:
+            got = pwc_rows(item["dataset_id"], spec["task_id"])
+            rows.extend(dict(r, _split=item.get("default_split"), _dataset_id=item["dataset_id"]) for r in got)
+        out = {"datasets": spec["datasets"], "task_id": spec["task_id"], "results": rows}
+    else:
+        rows = pwc_rows(spec["dataset_id"], spec["task_id"])
+        out = {"dataset_id": spec["dataset_id"], "task_id": spec["task_id"], "results": rows}
     (RAW / f"{bench['id']}.pwc.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(f"  pwc: {len(rows)} evaluations", flush=True)
 

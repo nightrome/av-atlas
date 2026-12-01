@@ -316,6 +316,19 @@ class UnionBoardTests(unittest.TestCase):
         self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
+class PwcSplitDatasetsTests(unittest.TestCase):
+    BENCH = {"metrics": [{"id": "mmota", "unit": "percent", "pwc": ["mMOTA"]}]}
+
+    def test_rows_of_two_split_datasets_stay_apart_and_keep_their_split(self):
+        raw = {"results": [
+            {"paper_id": "p1", "model_name": "Tracker", "metrics": {"mMOTA": 40.0}, "_split": "val", "paper_title": "T"},
+            {"paper_id": "p1", "model_name": "Tracker", "metrics": {"mMOTA": 38.0}, "_split": "test", "paper_title": "T"},
+            {"paper_id": "p2", "model_name": "Other", "metrics": {"mMOTA": 30.0}, "_split": "val"}]}
+        rows = bl.entries_pwc(self.BENCH, {"default_split": "val"}, raw)
+        got = sorted((r["name"], r["split"], r["values"]["mmota"]) for r in rows)
+        self.assertEqual(got, [("Other", "val", 30.0), ("Tracker", "test", 38.0), ("Tracker", "val", 40.0)])
+
+
 class NormalisedReaderTests(unittest.TestCase):
     BENCH = {"metrics": [{"id": "ds", "unit": "score"}, {"id": "rc", "unit": "fraction"}]}
 

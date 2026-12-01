@@ -4791,12 +4791,12 @@
       "family": "BDD100K"
     },
     {
-      "id": "bdd100k-tracking-val",
-      "dataset": "BDD100K val",
+      "id": "bdd100k-tracking",
+      "dataset": "BDD100K",
       "task": "Multi-object tracking",
       "area": "Detection and tracking",
       "split": "val",
-      "description": "Multi-object tracking on the BDD100K validation set.",
+      "description": "Multi-object tracking on the BDD100K validation and test sets.",
       "primary_metric": "mmota",
       "default_sort": "mmota",
       "metrics": [
@@ -4832,59 +4832,17 @@
       ],
       "sources": {
         "pwc": {
-          "dataset_id": "850",
+          "datasets": [
+            {
+              "dataset_id": "850",
+              "default_split": "val"
+            },
+            {
+              "dataset_id": "851",
+              "default_split": "test"
+            }
+          ],
           "task_id": "320",
-          "default_split": "val",
-          "page": "https://paperswithcode.co/"
-        }
-      },
-      "family": "BDD100K"
-    },
-    {
-      "id": "bdd100k-tracking-test",
-      "dataset": "BDD100K test",
-      "task": "Multi-object tracking",
-      "area": "Detection and tracking",
-      "split": "test",
-      "description": "Multi-object tracking on the BDD100K test set.",
-      "primary_metric": "mmota",
-      "default_sort": "mmota",
-      "metrics": [
-        {
-          "id": "mmota",
-          "label": "mMOTA",
-          "name": "mean multi-object tracking accuracy",
-          "direction": "higher",
-          "unit": "score",
-          "decimals": 1,
-          "description": "",
-          "pwc": [
-            "mMOTA"
-          ]
-        },
-        {
-          "id": "midf1",
-          "label": "mIDF1",
-          "name": "mean ID F1",
-          "direction": "higher",
-          "unit": "score",
-          "decimals": 1,
-          "description": "",
-          "pwc": [
-            "mIDF1"
-          ]
-        }
-      ],
-      "filters": [
-        "paper",
-        "year",
-        "future_frames"
-      ],
-      "sources": {
-        "pwc": {
-          "dataset_id": "851",
-          "task_id": "320",
-          "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
       },
