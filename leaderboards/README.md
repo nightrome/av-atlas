@@ -13,6 +13,8 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | `scripts/fetch.py` | Raw downloads of the sources, one request at a time. |
 | `scripts/build.py` | Merge, flags, ranking, top 200 per split. |
 | `scripts/tag_entries.py` | Fills the facet tags of entries (supervision, future frames) by asking a model about each paper; see "Board-specific dropdowns". |
+| `scripts/paper_titles.py` | Finds the paper behind an entry that has no title: from the arXiv id, the paper page's meta tags, or the README of its code repository. Cached in `data/paper_titles.json`. |
+| `scripts/paper_results.py`, `scripts/compared_rows.py` | The other direction: for each paper, the benchmarks it reports on, its rank, whether it is on the official leaderboard and the methods its table compares with. Written to `data/built/papers/` and shown in the paper pages' Benchmarks panel. |
 | `scripts/extract_paper_results.py` | Optional: reads result tables from paper PDFs with a small model. |
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
 | `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |
@@ -77,11 +79,36 @@ A facet can mark its results (`caveats`: a short note shown in the Caveat column
 future frames", "Ensemble"). Everything stays in the table by default. Only a value that makes a result not
 comparable at all can be left out until it is ticked (`hidden_by_default`; today only ground-truth inputs).
 
-Two filters are built into the page and appear only where they say something. **Sources** (sources agree / sources
-differ) separates the methods whose sources report different numbers, marked ⚠. **Official list** (on the official list
-/ paper only) appears on a board whose official leaderboard carries test results; a test result that only a paper prints
-gets the caveat "Not on the official list" (the official page may list it under a team name). Both start with
-everything ticked; untick an option to leave those rows out.
+Filters about where a result comes from and how well it is backed share one **Evidence** menu, a section each: Paper or
+code (has a paper or code / has neither), Paper, Code, Checked, Sources and Official list. **Paper or code** leaves out the
+submissions that link neither a paper nor code, since there is nothing to check them against; tick it to see them. **Sources**
+(sources agree / sources differ) separates the methods whose sources report different numbers, marked ⚠. **Official list**
+(on the official list / paper only) appears on a board whose official leaderboard carries test results; a test result that
+only a paper prints gets the caveat "Not on the official list" (the official page may list it under a team name). Apart from
+the submissions with neither paper nor code, everything starts ticked; untick an option to leave those rows out.
+
+In Best mode a method that has other variants shows a "+n"; it opens those rows directly under the method. A trailing "-e" on a
+nuScenes submission is an ensemble and counts as a variant of the method; the track words of the AV2 scene flow page
+("unsupervised") move out of the name into the Variant column.
+
+## Entries without a paper, inputs from the paper
+
+An entry that links no paper still has something to start from. `paper_titles.py` looks the title up from an arXiv id (arXiv
+API), from a link to the paper on another site (its meta tags) or from the README of the code repository: a model names the
+paper the repository accompanies, and the title is only accepted when it occurs in the README word for word (an arXiv link in the
+README is taken as it stands). A page that shows nothing without scripts (IEEE Xplore) stays unresolved and is listed, so a title
+can be added by hand (`--add URL "Title" --arxiv ID`). `build.py` reads the cache and fills in the title, the arXiv id and the
+paper link, which also lets the paper be read and linked to its AV Atlas page. Entries whose source does not say which sensors
+they use (camera, LiDAR, radar) inherit the answer found for their paper (`tag_entries.py --facet modality`); that applies only
+to the paper's own method, never to a baseline row.
+
+## Paper pages
+
+`paper.html` has a Benchmarks panel: for each board the paper has own results on, its best result per split, the rank among all
+rows of that split (also below the top 200 of the board page), whether the result is on the board's official leaderboard, and the
+methods its results table compares with (`compared_rows.py` keeps the other rows of the tables the reader accepted, so no model
+is called). The data is `data/built/papers/shard-NN.json`, 64 shards by title hash like `abstracts/`. A benchmark that no board
+follows is not listed; the panel stays hidden for a paper without results.
 
 ## What the page shows
 

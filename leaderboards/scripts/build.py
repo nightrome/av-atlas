@@ -222,6 +222,7 @@ REGIME = re.compile(r"^(?:unsupervised|supervised|self-supervised|semi-supervise
 SYMBOLS = "\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2061\u200b\u00a0"
 # nuScenes submissions add "-e" to the name of an ensemble ("MV2DFusion-e" is MV2DFusion run as an ensemble)
 ENSEMBLE_SUFFIX = re.compile(r"^(?P<base>.*[A-Za-z0-9]{3})-e$")
+TTA_SUFFIX = re.compile(r"^(?P<base>.*[A-Za-z0-9]{3})[- ]TTA$")                       # "FocalFormer3D-TTA": test-time augmentation
 # the AV2 scene flow page adds the track to the name ("SeFlow-av2 unsupervised")
 TRAINING_WORD = re.compile(r"^(?P<base>.*\S)\s+(?P<word>unsupervised|supervised|self-supervised|semi-supervised)$", re.I)
 
@@ -292,6 +293,9 @@ def split_setup(name, own=""):
     m = ENSEMBLE_SUFFIX.match(text)
     if m:
         return m.group("base"), "ensemble"
+    m = TTA_SUFFIX.match(text)
+    if m:
+        return m.group("base"), "TTA"
     m = TRAINING_WORD.match(text)
     if m:
         return m.group("base"), m.group("word").lower()

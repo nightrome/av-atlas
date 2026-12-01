@@ -433,6 +433,7 @@ class SetupSplitTests(unittest.TestCase):
         self.assertEqual(bl.split_setup("MV2DFusion-e"), ("MV2DFusion", "ensemble"))                      # nuScenes submissions: "-e" is an ensemble
         self.assertEqual(bl.split_setup("SparseLIF-e"), ("SparseLIF", "ensemble"))
         self.assertEqual(bl.split_setup("Lift-Attend-Splat-e"), ("Lift-Attend-Splat", "ensemble"))
+        self.assertEqual(bl.split_setup("FocalFormer3D-TTA"), ("FocalFormer3D", "TTA"))
         self.assertEqual(bl.split_setup("Re-e"), ("Re-e", ""))                                          # too short to be a name and a suffix
         self.assertEqual(bl.split_setup("SeFlow-av2 unsupervised"), ("SeFlow-av2", "unsupervised"))      # the AV2 scene flow track is not part of the name
         self.assertEqual(bl.split_setup("TrackCue + Seflow Unsupervised"), ("TrackCue + Seflow", "unsupervised"))
