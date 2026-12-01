@@ -12,7 +12,7 @@
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
   const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '' };
-  let allEntries = [];
+  let allEntries = [], inputsShown = true;
   const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
@@ -266,6 +266,7 @@
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
     allEntries = d.entries;
+    inputsShown = D.inputsInformative(allEntries);                  // the column and its filter only where the methods differ in inputs
     if (d.variants && d.variants.length > 1) {                        // a board of several subsets (NAVSIM v2 navtest, navhard)
       const asked = params.get('variant');
       state.variant = d.variants.some(v => v.id === asked) ? asked : d.default_variant;
@@ -355,8 +356,8 @@
         mt.appendChild(sub);
       }
       tr.appendChild(mt);
-      tr.appendChild(el('td', { text: e.date || '', title: dateTip(e) }));
-      tr.appendChild(el('td', { text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
+      tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
+      if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
         const v = e.values[m.id];
         const isBest = !!v && D.isBest(v.v, best[m.id], m.decimals);
@@ -368,11 +369,11 @@
       const code = el('td', { class: 'ctr' }); const cl = codeLink(e.code_url, false, e.code_kind); if (cl) code.appendChild(cl); tr.appendChild(code);
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
-      const sm = el('td'); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
+      const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
       const key = e.method + '|' + e.split + '|' + (e.date || '');
       tr.onclick = ev => { if (ev.target.closest('a')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
-      if (expanded.has(key)) body.appendChild(detail(e, 7 + cols.length));
+      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
     const more = document.getElementById('more');
@@ -445,11 +446,12 @@
   function head(cols) {
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
-    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }, { k: null, t: 'Inputs' }]
+    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }]
+      .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
-      .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source' }]);
+      .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {
-      const th = el('th', { class: (c.n ? 'num ' : '') + (c.icon ? 'ctr ' : '') + (c.k ? 'sortable' : ''), title: c.tip || '' });
+      const th = el('th', { class: (c.n ? 'num ' : '') + (c.icon ? 'ctr ' : '') + (c.cls ? c.cls + ' ' : '') + (c.k ? 'sortable' : ''), title: c.tip || '' });
       if (c.icon) { const h = el('span', { class: 'hico', role: 'img', 'aria-label': c.t }); h.appendChild(icon(c.icon)); th.appendChild(h); }
       else th.appendChild(document.createTextNode(c.t));
       if (c.k === sortKey) th.appendChild(el('span', { class: 'arrow', text: sortDir < 0 ? '▼' : '▲' }));

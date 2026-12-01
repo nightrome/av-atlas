@@ -255,6 +255,13 @@ class ChartPointsTests(unittest.TestCase):
         rows = [self.row("2020-01-01", 0.5), {"split": "test", "date": "2020-02-01", "values": {}}]
         self.assertEqual(len(bl.chart_points(rows, "test", "m")), 1)
 
+    def test_inputs_are_informative_only_when_the_methods_differ(self):
+        cam, lid, none = {"modality": ["camera"]}, {"modality": ["camera", "lidar"]}, {}
+        self.assertTrue(bl.inputs_informative([cam, lid, none]))
+        self.assertFalse(bl.inputs_informative([cam, cam, none, none]))      # everyone camera, the rest unknown
+        self.assertFalse(bl.inputs_informative([none, none]))
+        self.assertFalse(bl.inputs_informative([]))
+
     def test_the_input_key_is_in_a_fixed_order(self):
         self.assertEqual(bl.modality_key(["radar", "camera"]), "camera+radar")
         self.assertEqual(bl.modality_key(["lidar", "camera", "radar"]), "camera+lidar+radar")

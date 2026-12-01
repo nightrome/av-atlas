@@ -49,8 +49,8 @@ class PageWiringTests(unittest.TestCase):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]
         self.assertIn(".bar-filters { display: none;", phone)
-        self.assertIn("table.lb thead th:nth-child(3)", phone)            # date and inputs
-        self.assertIn("th:last-child", phone)                              # sources
+        for cls in ("c-date", "c-inputs", "c-source"):                     # date, inputs and sources, by class, so a missing column shifts nothing
+            self.assertIn("table.lb ." + cls, phone)
         self.assertIn("NARROW", read("benchmark.js"))                      # a taller chart box on a phone
 
     def test_the_dataset_mark_does_not_reuse_the_source_badge_class(self):

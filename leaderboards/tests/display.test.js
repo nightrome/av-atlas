@@ -314,3 +314,11 @@ run('a table and row added to a method name is shown apart from the name', () =>
   assert.strictEqual(D.shortName('Student-Pointmap (table S4.T5 row 12)'), 'Student-Pointmap');
   assert.strictEqual(D.shortName(null), '');
 });
+
+run('the inputs column is shown only when the methods differ in their inputs', () => {
+  assert.strictEqual(D.inputsInformative([{ modality: ['camera'] }, { modality: ['camera', 'lidar'] }, {}]), true);
+  assert.strictEqual(D.inputsInformative([{ modality: ['camera'] }, { modality: ['camera'] }, {}, {}]), false);
+  assert.strictEqual(D.inputsInformative([{}, {}]), false);
+  assert.strictEqual(D.inputsInformative([]), false);
+  assert.strictEqual(D.inputsInformative([{ modality: ['lidar', 'camera'] }, { modality: ['camera', 'lidar'] }]), false);   // the same set in another order
+});

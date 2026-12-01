@@ -91,6 +91,14 @@
   // Which groups get a colour. Only groups that say what they use count, and a group needs at least 3
   // entries and 3% of those entries. Colours are used only when there are at least two such groups; the
   // page then shows a legend of just those. `colored` false means one colour and no legend.
+  // Does the inputs column say anything on this board: at least two different sets of inputs are known among
+  // the entries. One set for everyone (a camera-only simulator) or no information at all is no column.
+  function inputsInformative(entries) {
+    const known = new Set();
+    (entries || []).forEach(e => { const k = modalityKey(e.modality); if (k !== 'unknown') known.add(k); });
+    return known.size >= 2;
+  }
+
   function modalityGroups(items, keyOf) {
     const count = {};
     let known = 0;
@@ -265,7 +273,7 @@
   }
 
   const api = {
-    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
+    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
     AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };

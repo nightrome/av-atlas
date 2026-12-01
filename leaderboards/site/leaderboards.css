@@ -173,8 +173,7 @@ a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   .bar-filters { display: none; flex: 1 0 100%; flex-wrap: wrap; gap: 10px; order: 5; }
   .bar.open .bar-filters { display: flex; }
   #reset { order: 6; }
-  table.lb thead th:nth-child(3), table.lb thead th:nth-child(4), table.lb thead th:last-child,
-  table.lb tr.row td:nth-child(3), table.lb tr.row td:nth-child(4), table.lb tr.row td:last-child { display: none; }
+  table.lb .c-date, table.lb .c-inputs, table.lb .c-source { display: none; }
   .lb-title .dsmark { width: 38px; height: 38px; }
   /* the shared menu is 9 links: one scrolling row instead of four rows that cover a quarter of the screen */
   body .topbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

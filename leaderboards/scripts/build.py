@@ -620,6 +620,13 @@ def modality_key(modality):
     return "+".join(dict.fromkeys(parts)) or "unknown"
 
 
+def inputs_informative(entries):
+    """Do the entries differ in their inputs: at least two different known sets (camera, camera+lidar, ...). When
+    everyone uses the same inputs, or nothing is known, an inputs column and filter say nothing. The same rule
+    as inputsInformative in site/display.js, which decides the column."""
+    return len({k for k in (modality_key(e.get("modality")) for e in entries) if k != "unknown"}) >= 2
+
+
 def chart_points(entries, split, primary):
     """The points of the best-over-time picture of a board: [date, value, inputs] of every dated row of one
     split. These are the rows the board page plots, so the card on the overview can draw the same picture."""
@@ -718,6 +725,9 @@ def build_benchmark(bench, cfg, atlas):
         else:
             e.pop("tags", None)
     kept, split_counts = rank_entries(bench, entries)
+    filters = [f for f in filters if f != "modality"]
+    if inputs_informative(entries):                      # the filter goes with the column: both only where the methods differ
+        filters.insert(0, "modality")
     attach_curves(bench, kept)
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
