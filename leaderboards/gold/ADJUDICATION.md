@@ -64,3 +64,31 @@ Result of the frozen v2 policy on this set: 92.7% precision as labelled, 94.3% a
 recall 85.4%. Two causes, both of which the current checks do not catch: a dataset sentence accepted as split
 evidence (the check only confirms that the quote occurs in the paper), and a board whose name fits a
 neighbouring task. Both are fixed through data and checks, not per board; the fixes need a fresh set to measure.
+
+## Third held-out set test3 (40 pairs), after the frozen v3 run
+
+Labels: 40 pairs by Sonnet annotators, 20 of them again by Opus; the two agree on every val and test value of the 20
+pairs. The v3 reader (stricter split evidence, boards that say what they are not) was read once on this set.
+Result as labelled: 91.9% precision (13 false positives), 79.9% recall; 88% of the gold values were found at all, the
+rest of the recall gap was values the reader would not give a split. The 13 false positives, checked against the tables:
+
+Label gaps (the reader is right; 3 values):
+- 2208.11112 Table 6 row 2: the paper's own method on the nuScenes validation set (mAP, NDS), not labelled.
+- 2208.11112 Table 5 row 4: the paper's method on a pillar backbone, a variant that the guidelines count; the annotator
+  left it out as an ablation (2 values).
+
+Errors (8 values):
+- 2408.05075 Table I row 16: the authors' earlier method, published in another paper, taken as the paper's own (4).
+- 2408.05075 Table XIV: the method inside another system (end-to-end setting), not the benchmark protocol (4).
+
+Ambiguity of the board (2 values): Waymo mAPH is printed for level 1 and level 2; the annotators took level 2, the
+reader level 1. The board now says level 2 (`waymo-detection` description and metric names).
+
+False negatives: 12 of the missing values were results whose split the reader would not give. The evidence check
+demanded the words val or test; "100 secret routes on the evaluation server" (a hidden test set) and "navtest" were
+refused. After this run the check also accepts a server or leaderboard phrase as evidence of a test claim, and split
+names that a board lists as data (`split_words`, for NAVSIM navtest and navhard). Rescoring the stored answers of all
+four sets with that change, no new false positive appeared and recall rose on every set (test3 79.9% to 84.2%).
+That change was made after looking at test3, so the test3 numbers are the run as scored, not a clean second look.
+Other missing values: results in ablation tables that the annotators counted but the reader excludes by rule (8),
+two-number cells (4), a linear-probing protocol (3).

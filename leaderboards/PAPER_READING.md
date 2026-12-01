@@ -55,11 +55,14 @@ prediction covers is a miss, also when the prediction abstained on the split.
 | dev | 40 | building the reader | 100% (CI 96-100) | 84-88% |
 | test, v1 policy, frozen | 60 | one-shot measurement of v1 | 86.0% as labelled, 94.3% after settling label gaps | 89.6% |
 | test2, v2 policy, frozen | 40 | fresh set, no change based on it | 92.7% as labelled (CI 89-95), 94.3% after settling one label gap | 85.4% |
+| test3, v3 reader, frozen | 40 | fresh set, read once | 91.9% as labelled (CI 87-95), about 94% after settling label gaps | 79.9%; 84.2% with the wider evidence words |
 
 The fresh set did not reach the dev result. Of its 14 real errors, 9 are a split claimed from a dataset sentence
 ("150 validation scenes") that the check accepts because the sentence occurs in the paper, and 5 are a neighbouring
 task read as the board (scene completion as LiDAR segmentation). In these cases the numbers match the table;
 what is wrong is the split or the task they are filed under. Details in `gold/ADJUDICATION.md`.
+
+The third fresh set (test3) did not improve on the second. Its errors are an earlier version of the paper's own method taken as the paper's own, a table measured inside another system, and the Waymo difficulty level the board did not name. The wider evidence words (a server or leaderboard phrase for a test claim, split names listed in the board data) raised recall on all four sets without a new false positive. One run of the models varies by a few points of recall on a set this small: the same dev set scored 84.0% and 78.2% in two runs.
 
 Recall counts a number found but with an unstated split as a miss; without that, about 96% of the gold values
 are found. The gold labels were written by model annotators (Sonnet, with Opus labelling a quarter of the pairs
@@ -109,9 +112,31 @@ metric that only the leaderboard page can give carries `"paper": false`. Some pa
 (`"percent_above"`), and a value above it is divided by 100 when the board is built. A gold set is scored with the
 metrics its board had when the set was labelled (`gold/metric_ids.json`), so later metrics do not count against it.
 
+## Boards defined from papers
+
+Not every benchmark has a public leaderboard: a paper introduces a dataset, later papers report on it, and the
+numbers sit only in tables. Such boards are found and defined from the papers themselves, in four steps:
+
+1. `discover_benchmarks.py`: one cheap model call per paper lists the tables that compare several named methods on
+   one dataset, with the dataset, task, metrics and split, and the datasets the paper introduces. The answers are
+   cached per paper. A dataset and task pair that three or more papers report on, and that no board covers by name
+   and task, is a candidate; the report is `data/discovery/discovery_report.md`.
+2. `define_boards.py`: a cheap call judges each candidate (is it about road driving; does an existing board already
+   report the same dataset and task, which the name rule misses for "motion forecasting" next to "trajectory
+   prediction") and a stronger call drafts the board: id, dataset, task, area, description, split, the headline
+   metrics with direction, unit and decimals, the primary metric. A draft is checked (new slug id, known area, valid
+   metrics) before it is used; `--apply` adds the valid ones to `benchmarks.json` marked `"informal": true`, with
+   the papers that compare methods on it as its explicit paper list.
+3. `read_papers.py <board>`: the usual table reader, on those papers.
+4. `build.py`: the board page says "results read from papers"; its card on the overview carries a "From papers" tag.
+
+On the first 656 downloaded papers this gave 80 pairs reported in three or more papers, 39 without a board, and 18
+valid drafts (14 kept after removing near-duplicates). Papers that mention a benchmark or leaderboard are fetched
+from arXiv's HTML (`fetch_html.py`, one request every five seconds) so the search covers more of the field.
+
 ## Files
 
 `scripts/fetch_html.py`, `html_tables.py`, `triage.py`, `read_tables.py`, `decide.py`, `arbitrate.py`,
-`read_papers.py`, `overnight.py`, `llm.py`, `corpus_candidates.py`, `extract_code_links.py`, `find_code_github.py`; evaluation:
+`read_papers.py`, `overnight.py`, `llm.py`, `corpus_candidates.py`, `extract_code_links.py`, `find_code_github.py`, `discover_benchmarks.py`, `define_boards.py`; evaluation:
 `gold_prepare.py`, `evaluate_gold.py`, `eval_policies.py`, `run_pairs.py`, `compare_labels.py`, `remap_gold.py`;
 gold labels in `gold/`.

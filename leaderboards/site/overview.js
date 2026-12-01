@@ -120,7 +120,8 @@
     a.appendChild(mid);
 
     const foot = el('div', { class: 'foot' }, [el('span', { text: b.entries.toLocaleString('en-US') + ' results' })]);
-    if (b.newest) foot.appendChild(el('span', { text: 'Latest ' + D.monthLabel(b.newest) }));
+    if (b.informal) foot.appendChild(el('span', { class: 'tag', text: 'From papers', title: 'No public leaderboard: the results are read from the papers\u2019 tables' }));
+    else if (b.newest) foot.appendChild(el('span', { text: 'Latest ' + D.monthLabel(b.newest) }));
     a.appendChild(foot);
     return a;
   }

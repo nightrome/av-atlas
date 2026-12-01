@@ -734,7 +734,7 @@ def build_benchmark(bench, cfg, atlas):
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
     out = {
         "id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
-        "hidden": bool(bench.get("hidden")),
+        "hidden": bool(bench.get("hidden")), "informal": bool(bench.get("informal")),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
@@ -787,7 +787,7 @@ def index_entry(out):
             "description": out.get("description"), "primary_metric": out["primary_metric"],
             "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
-            "hidden": bool(out.get("hidden")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
+            "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
             "entries": len(tops), "sources": sorted(out["sources"]),
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],

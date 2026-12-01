@@ -144,11 +144,28 @@ def says_which_split_is_evaluated(sentence):
     return not (counted and DESCRIBES.search(sentence))
 
 
-def evidence_ok(quote, table, rec):
+# Words that show the hidden test set without saying "test": a result from an evaluation server or a leaderboard
+# is a test result. They count for a test claim only.
+TEST_HINT = re.compile(r"(?:evaluation|test|submission|online|official) server|leaderboard|hidden|held[- ]out|secret", re.I)
+
+
+def says_split(quote, split, split_words=None):
+    """Does the quoted phrase name the split it is evidence for: the words val, validation or test, for a test claim
+    also a server or leaderboard phrase, and any split name the board lists ({"test": ["navtest"]})."""
+    if SPLIT_WORD.search(quote):
+        return True
+    if split == "test" and TEST_HINT.search(quote):
+        return True
+    low = quote.lower()
+    return any(w.lower() in low for w in (split_words or {}).get(split, []))
+
+
+def evidence_ok(quote, table, rec, split=None, split_words=None):
     """The words a model gives as proof of a val or test split really occur in the table's own text (caption,
-    notes, a header or section cell) or in a sentence of the paper that is about evaluating, and they say val,
-    validation or test."""
-    if not quote or not SPLIT_WORD.search(quote):
+    notes, a header or section cell) or in a sentence of the paper that is about evaluating, and they name the
+    split: val, validation or test, a server or leaderboard phrase for a test claim, or a split name from the
+    board's data. split is the claimed split; without it only the plain words count."""
+    if not quote or not (says_split(quote, split, split_words) if split else SPLIT_WORD.search(quote)):
         return False
     q = squash_text(quote)
     if not q:
@@ -161,7 +178,7 @@ def evidence_ok(quote, table, rec):
 
 def vote(rec, model, value):
     """A model's val or test claim only counts when its evidence checks out (when the policy asks for it)."""
-    if value in ("val", "test") and rec.get("_ev") is not None and not rec["_ev"].get(model, True):
+    if value in ("val", "test") and rec.get("_ev") is not None and not rec["_ev"].get(model, {}).get(value, True):
         return "unknown"
     return value
 
@@ -270,7 +287,9 @@ def decide_table(rec, table, bench, policy, refs=None):
     grid = table["grid"]
     rec["_ev"] = None
     if policy.get("require_split_evidence"):
-        rec["_ev"] = {m: evidence_ok((model_view(rec, m) or {}).get("split_evidence"), table, rec) for m in rec.get("models", {})}
+        sw = bench.get("split_words")
+        rec["_ev"] = {m: {s: evidence_ok((model_view(rec, m) or {}).get("split_evidence"), table, rec, s, sw) for s in ("val", "test")}
+                      for m in rec.get("models", {})}
     sources = policy.get("rows", ["rules", "haiku"])
     col_sources = policy.get("cols", ["rules", "haiku"])
     roles = policy.get("role", ["haiku"])

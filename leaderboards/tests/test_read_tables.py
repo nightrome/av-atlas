@@ -106,6 +106,20 @@ class SplitEvidenceTests(unittest.TestCase):
         self.assertFalse(self.ok("the validation set", "The validation set has 6,019 samples."))
         self.assertFalse(self.ok("the test set", "The test set consists of 150 scenes."))
 
+    def test_a_server_or_leaderboard_phrase_is_evidence_of_a_test_claim_only(self):
+        ctx = "We submit to the official evaluation server, which scores the 100 secret routes."
+        self.assertTrue(dc.evidence_ok("100 secret routes", self.table, {"context": [ctx]}, "test"))
+        self.assertTrue(dc.evidence_ok("official evaluation server", self.table, {"context": [ctx]}, "test"))
+        self.assertFalse(dc.evidence_ok("official evaluation server", self.table, {"context": [ctx]}, "val"))   # no val claim from it
+        self.assertFalse(dc.evidence_ok("official evaluation server", self.table, {"context": [ctx]}))          # and no claim without a split
+
+    def test_a_split_name_from_the_board_counts_as_the_split_it_names(self):
+        ctx = "We report results on the NAVSIM navtest split."
+        words = {"test": ["navtest"]}
+        self.assertTrue(dc.evidence_ok("NAVSIM navtest split", self.table, {"context": [ctx]}, "test", words))
+        self.assertFalse(dc.evidence_ok("NAVSIM navtest split", self.table, {"context": [ctx]}, "test"))        # not a board that lists it
+        self.assertFalse(dc.evidence_ok("NAVSIM navtest split", self.table, {"context": [ctx]}, "val", words))
+
     def test_words_that_are_not_there_do_not_count(self):
         self.assertFalse(self.ok("the nuScenes validation set"))
         self.assertFalse(self.ok("", "We evaluate on the validation set."))

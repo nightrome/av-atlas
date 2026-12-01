@@ -1931,18 +1931,18 @@
       "task": "3D object detection",
       "area": "Detection and tracking",
       "split": "test",
-      "description": "3D boxes for vehicles, pedestrians and cyclists. Results here come from Papers with Code only, which rarely states the split.",
+      "description": "3D boxes for vehicles, pedestrians and cyclists, scored at difficulty level 2 (LEVEL_2) over all classes. Results here come from Papers with Code and papers; the split is rarely stated.",
       "primary_metric": "maph",
       "default_sort": "maph",
       "metrics": [
         {
           "id": "maph",
           "label": "mAPH",
-          "name": "mean average precision weighted by heading",
+          "name": "mean average precision weighted by heading, level 2",
           "direction": "higher",
           "unit": "fraction",
           "decimals": 3,
-          "description": "AP weighted by heading accuracy.",
+          "description": "AP weighted by heading accuracy, difficulty level 2, mean over the classes.",
           "pwc": [
             "mAPH"
           ]
@@ -1950,11 +1950,11 @@
         {
           "id": "map",
           "label": "mAP",
-          "name": "mean average precision",
+          "name": "mean average precision, level 2",
           "direction": "higher",
           "unit": "fraction",
           "decimals": 3,
-          "description": "",
+          "description": "Difficulty level 2, mean over the classes.",
           "pwc": [
             "mAP"
           ]
@@ -1973,7 +1973,7 @@
           "page": "https://paperswithcode.co/sota/3d-object-detection-on-waymo-open"
         }
       },
-      "not_this": "Waymo 2D detection, tracking, motion prediction or segmentation; 3D detection on other datasets.",
+      "not_this": "Level 1 numbers, results for a single class, Waymo 2D detection, tracking, motion prediction or segmentation; 3D detection on other datasets.",
       "family": "Waymo Open Dataset"
     },
     {
@@ -2075,7 +2075,12 @@
       },
       "dataset_match": "NAVSIM",
       "not_this": "nuScenes open-loop planning (L2, collision rate), CARLA closed-loop driving, NAVSIM v2 (EPDMS) or other NAVSIM splits.",
-      "family": "NAVSIM"
+      "family": "NAVSIM",
+      "split_words": {
+        "test": [
+          "navtest"
+        ]
+      }
     },
     {
       "id": "nuscenes-planning",
@@ -3178,7 +3183,12 @@
         }
       },
       "family": "NAVSIM",
-      "hidden": true
+      "hidden": true,
+      "split_words": {
+        "test": [
+          "navtest"
+        ]
+      }
     },
     {
       "id": "navsim-v2-navhard",
@@ -3216,7 +3226,12 @@
         }
       },
       "family": "NAVSIM",
-      "hidden": true
+      "hidden": true,
+      "split_words": {
+        "test": [
+          "navhard"
+        ]
+      }
     },
     {
       "id": "navsim-v2",
@@ -6788,6 +6803,1216 @@
         "dyn_far"
       ],
       "family": "Aeva"
+    },
+    {
+      "id": "kitti-3d-mot",
+      "dataset": "KITTI",
+      "family": "KITTI",
+      "task": "3D multi-object tracking",
+      "area": "Detection and tracking",
+      "informal": true,
+      "description": "Estimate 3D object boxes and keep a consistent identity for each object over time in KITTI driving sequences, mostly reported for cars. Ranking uses MOTA, which combines missed objects, false positives and identity switches; evaluation protocols, matching thresholds, object classes and 3D detectors differ between papers, so check the setup of each row.",
+      "split": "val",
+      "primary_metric": "mota",
+      "default_sort": "mota",
+      "metrics": [
+        {
+          "id": "mota",
+          "label": "MOTA",
+          "name": "multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Accuracy accounting for misses, false positives and identity switches.",
+          "pwc": []
+        },
+        {
+          "id": "samota",
+          "label": "sAMOTA",
+          "name": "scaled average multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Scaled MOTA averaged over recall thresholds. Some sources label this value AMOTA, so check the definition used.",
+          "pwc": []
+        },
+        {
+          "id": "amota",
+          "label": "AMOTA",
+          "name": "average multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "MOTA averaged over recall thresholds.",
+          "pwc": []
+        },
+        {
+          "id": "motp",
+          "label": "MOTP",
+          "name": "multi-object tracking precision",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Localisation precision of matched objects, reported as overlap.",
+          "pwc": []
+        },
+        {
+          "id": "hota",
+          "label": "HOTA",
+          "name": "higher order tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Combined measure of detection and association accuracy.",
+          "pwc": []
+        },
+        {
+          "id": "ids",
+          "label": "IDS",
+          "name": "identity switches",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "Number of times a tracked object changes identity.",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "kitti",
+      "not_this": "KITTI 2D multi-object tracking scored on image-plane boxes (including the official KITTI tracking server), KITTI 3D object detection, and tracking models evaluated on nuScenes or other datasets are not this benchmark.",
+      "extra_papers": [
+        {
+          "arxiv_id": "1907.03961",
+          "title": "3D Multi-Object Tracking: A Baseline and New Evaluation Metrics"
+        },
+        {
+          "arxiv_id": "2012.13755",
+          "title": "Probabilistic 3D Multi-Modal, Multi-Object Trackingfor Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2208.01957",
+          "title": "PolarMOT: How Far Can Geometric Relations Take Us in 3D Multi-Object Tracking?"
+        },
+        {
+          "arxiv_id": "2209.02540",
+          "title": "CAMO-MOT: Combined Appearance-Motion Optimization for 3D Multi-Object Tracking with Camera-LiDAR Fusion"
+        },
+        {
+          "arxiv_id": "2308.11607",
+          "title": "Delving into Motion-Aware Matching for Monocular 3D Object Tracking"
+        },
+        {
+          "arxiv_id": "2409.16149",
+          "title": "MCTrack: A Unified 3D Multi-Object Tracking Framework for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2510.19981",
+          "title": "FutrTrack: A Camera-LiDAR Fusion Transformer for 3D Multiple Object Tracking"
+        }
+      ]
+    },
+    {
+      "id": "nuscenes-online-mapping",
+      "dataset": "nuScenes",
+      "family": "nuScenes",
+      "task": "online mapping",
+      "area": "Scene understanding",
+      "informal": true,
+      "description": "Estimate the map elements around the ego vehicle, such as lanes, dividers, pedestrian crossings and drivable area, from onboard sensor data. Segmentation results are scored by IoU per map class, and vectorised map results by average precision; the two are not comparable.",
+      "split": "val",
+      "primary_metric": "iou_divider",
+      "default_sort": "iou_divider",
+      "metrics": [
+        {
+          "id": "iou_divider",
+          "label": "Divider IoU",
+          "name": "intersection over union for dividers",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Overlap between predicted and ground-truth divider regions.",
+          "pwc": []
+        },
+        {
+          "id": "iou_lane",
+          "label": "Lane IoU",
+          "name": "intersection over union for lanes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Overlap between predicted and ground-truth lane regions.",
+          "pwc": []
+        },
+        {
+          "id": "iou_drivable",
+          "label": "Drivable IoU",
+          "name": "intersection over union for drivable area",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Overlap between predicted and ground-truth drivable area.",
+          "pwc": []
+        },
+        {
+          "id": "iou_crossing",
+          "label": "Crossing IoU",
+          "name": "intersection over union for pedestrian crossings",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Overlap between predicted and ground-truth pedestrian crossing regions.",
+          "pwc": []
+        },
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "mean average precision of vectorised map elements",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Average precision averaged over map element classes, typically pedestrian crossing, divider and boundary.",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "nuscenes",
+      "not_this": "Bird's-eye-view semantic segmentation of vehicles, occupancy prediction, and map results on Argoverse 2 or on geographically disjoint nuScenes splits are separate benchmarks, and per-class map AP (such as AP for dividers) must not be entered as divider IoU.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2212.10156",
+          "title": "Planning-oriented Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2404.06892",
+          "title": "SparseAD: Sparse Query-Centric Paradigm for Efficient End-to-End Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2405.04390",
+          "title": "DriveWorld: 4D Pre-trained Scene Understanding via World Models for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2405.19620",
+          "title": "SparseDrive: End-to-End Autonomous Driving via Sparse Scene Representation"
+        },
+        {
+          "arxiv_id": "2409.09777",
+          "title": "EgoFSD: Ego-Centric Fully Sparse Paradigm with Uncertainty Denoising and Iterative Refinement for Efficient End-to-End Self-Driving"
+        },
+        {
+          "arxiv_id": "2503.14182",
+          "title": "Bridging Past and Future: End-to-End Autonomous Driving with Historical Prediction and Planning"
+        },
+        {
+          "arxiv_id": "2512.06865",
+          "title": "Spatial Retrieval Augmented Autonomous Driving"
+        }
+      ]
+    },
+    {
+      "id": "bench2drive-planning",
+      "dataset": "Bench2Drive",
+      "family": "Bench2Drive",
+      "task": "End-to-end planning",
+      "area": "Planning and driving",
+      "informal": true,
+      "description": "An end-to-end model drives a vehicle from sensor input in the CARLA simulator and is scored closed-loop on short routes by driving score (route completion with infraction penalties), success rate, efficiency and comfort. Many papers also report the open-loop L2 error between predicted and expert trajectories.",
+      "split": "test",
+      "primary_metric": "driving_score",
+      "default_sort": "driving_score",
+      "metrics": [
+        {
+          "id": "driving_score",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "success_rate",
+          "label": "SR",
+          "name": "success rate",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "efficiency",
+          "label": "Efficiency",
+          "name": "driving efficiency",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "comfortness",
+          "label": "Comfort",
+          "name": "driving comfortness",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "avg_l2",
+          "label": "Avg. L2",
+          "name": "average open-loop L2 trajectory error",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "bench2drive b2d",
+      "not_this": "Closed-loop results on other CARLA benchmarks such as Town05 Long or Longest6, open-loop planning on nuScenes, and the per-skill Multi-Ability scores on Bench2Drive are not this overall leaderboard.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2503.08612",
+          "title": "HiP-AD: Hierarchical and Multi-Granularity Planning with Deformable Attention for Autonomous Driving in a Single Decoder"
+        },
+        {
+          "arxiv_id": "2503.12170",
+          "title": "DiffAD: A Unified Diffusion Modeling Approach for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2511.01334",
+          "title": "Embodied Cognition Augmented End2End Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2604.02190",
+          "title": "UniDriveVLA: Unifying Understanding, Perception, and Action Planning for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2605.13646",
+          "title": "Causality-Aware End-to-End Autonomous Driving via Ego-Centric Joint Scene Modeling"
+        }
+      ]
+    },
+    {
+      "id": "semantickitti-panoptic",
+      "dataset": "SemanticKITTI",
+      "family": "SemanticKITTI",
+      "task": "LiDAR panoptic segmentation",
+      "area": "Segmentation and occupancy",
+      "informal": true,
+      "description": "Assign a semantic class to every point in a LiDAR scan and an instance identity to every point belonging to a countable object. Methods are ranked by panoptic quality (PQ), which combines segment matching accuracy and the overlap of matched segments, averaged over classes.",
+      "split": "val",
+      "primary_metric": "pq",
+      "default_sort": "pq",
+      "metrics": [
+        {
+          "id": "pq",
+          "label": "PQ",
+          "name": "panoptic quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "pq_dagger",
+          "label": "PQ†",
+          "name": "modified panoptic quality, using IoU alone for stuff classes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "rq",
+          "label": "RQ",
+          "name": "recognition quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "sq",
+          "label": "SQ",
+          "name": "segmentation quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "pq_th",
+          "label": "PQTh",
+          "name": "panoptic quality over thing classes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "semantickitti semantic-kitti semantic kitti",
+      "not_this": "LiDAR semantic segmentation (ranked by mIoU alone), 4D panoptic segmentation (ranked by LSTQ), scene flow results (EPE) and panoptic segmentation on nuScenes are separate benchmarks.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2011.10033",
+          "title": "Cylindrical and Asymmetrical 3D Convolution Networksfor LiDAR Segmentation"
+        },
+        {
+          "arxiv_id": "2205.07002",
+          "title": "Panoptic-PHNet: Towards Real-Time and High-Precision LiDAR Panoptic Segmentation via Clustering Pseudo Heatmap"
+        },
+        {
+          "arxiv_id": "2311.01520",
+          "title": "4D-Former: Multimodal 4D Panoptic Segmentation"
+        },
+        {
+          "arxiv_id": "2505.18956",
+          "title": "How Do Images Align and Complement LiDAR? Towards a Harmonized Multi-modal 3D Panoptic Segmentation"
+        },
+        {
+          "arxiv_id": "2602.19349",
+          "title": "UP-Fuse: Uncertainty-guided LiDAR-Camera Fusion for 3D Panoptic Segmentation"
+        }
+      ]
+    },
+    {
+      "id": "nuscenes-future-instance-prediction",
+      "dataset": "nuScenes",
+      "family": "nuScenes",
+      "task": "BEV future instance prediction",
+      "area": "Prediction",
+      "informal": true,
+      "description": "Predict bird's-eye-view segmentation and instance identities of road agents, mainly vehicles, over future frames from past sensor observations. Results are scored by IoU and video panoptic quality with its segmentation and recognition parts, so check the prediction horizon and evaluation range of each row.",
+      "split": "val",
+      "primary_metric": "pq",
+      "default_sort": "pq",
+      "metrics": [
+        {
+          "id": "pq",
+          "label": "VPQ",
+          "name": "video panoptic quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou",
+          "label": "IoU",
+          "name": "intersection over union of future BEV segmentation",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "sq",
+          "label": "SQ",
+          "name": "segmentation quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "rq",
+          "label": "RQ",
+          "name": "recognition quality",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "nuscenes",
+      "not_this": "Future video generation (FID, FVD), point cloud forecasting (Chamfer distance), future depth or surface normal forecasting (δ1), current-frame BEV segmentation and agent trajectory forecasting on nuScenes are different tasks and do not belong here.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2207.07601",
+          "title": "ST-P3: End-to-end Vision-based Autonomous Driving via Spatial-Temporal Feature Learning"
+        },
+        {
+          "arxiv_id": "2312.17655",
+          "title": "Visual Point Cloud Forecasting enables Scalable Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2412.11673",
+          "title": "DINO-Foresight: Looking into the Future with DINO"
+        },
+        {
+          "arxiv_id": "2506.09981",
+          "title": "ReSim: Reliable World Simulation for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2506.24113",
+          "title": "Epona: Autoregressive Diffusion World Model for Autonomous Driving"
+        }
+      ]
+    },
+    {
+      "id": "fail2drive-closed-loop",
+      "dataset": "Fail2Drive",
+      "family": "Fail2Drive",
+      "task": "closed-loop driving",
+      "area": "Planning and driving",
+      "informal": true,
+      "description": "A driving method controls the vehicle in closed loop in CARLA, on in-distribution scenarios and on out-of-distribution long-tail generalization scenarios. Each set is scored by driving score, success rate and, in some papers, the harmonic mean of the two.",
+      "split": "test",
+      "primary_metric": "gen_ds",
+      "default_sort": "gen_ds",
+      "metrics": [
+        {
+          "id": "gen_ds",
+          "label": "Gen. DS",
+          "name": "driving score on generalization scenarios",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "gen_sr",
+          "label": "Gen. SR",
+          "name": "success rate on generalization scenarios",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "gen_hm",
+          "label": "Gen. HM",
+          "name": "harmonic mean of driving score and success rate on generalization scenarios",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "id_ds",
+          "label": "ID DS",
+          "name": "driving score on in-distribution scenarios",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "id_sr",
+          "label": "ID SR",
+          "name": "success rate on in-distribution scenarios",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "id_hm",
+          "label": "ID HM",
+          "name": "harmonic mean of driving score and success rate on in-distribution scenarios",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "fail2drive",
+      "not_this": "Closed-loop CARLA results on other benchmarks, such as Bench2Drive columns shown in the same tables, do not belong on this leaderboard.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2601.01762",
+          "title": "AlignDrive: Aligned Lateral-Longitudinal Planning for End-to-End Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2605.14201",
+          "title": "MAPLE: Latent Multi-Agent Play for End-to-End Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2606.08684",
+          "title": "BLUE: Toward Better Language Use in Efficient Vision-Language-Action Models for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2608.24525",
+          "title": "RoG-DAgger: Rollout-Guided Post-Training for End-to-End Driving"
+        }
+      ]
+    },
+    {
+      "id": "semantickitti-occupancy",
+      "dataset": "SemanticKITTI",
+      "family": "KITTI",
+      "task": "3D occupancy prediction",
+      "area": "Segmentation and occupancy",
+      "informal": true,
+      "description": "Estimate which voxels of a 3D grid around the vehicle are occupied and their semantic class, also known as semantic scene completion. Scoring uses mean IoU over semantic classes, plus class-agnostic IoU, precision and recall for occupied voxels; input modality and supervision differ between papers, so check the setup of each row.",
+      "split": "test",
+      "primary_metric": "ssc_miou",
+      "default_sort": "ssc_miou",
+      "metrics": [
+        {
+          "id": "ssc_miou",
+          "label": "SSC mIoU",
+          "name": "semantic scene completion mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "sc_iou",
+          "label": "SC IoU",
+          "name": "scene completion intersection over union of occupied voxels",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "precision",
+          "label": "Prec.",
+          "name": "precision of occupied voxels",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "recall",
+          "label": "Rec.",
+          "name": "recall of occupied voxels",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "semantickitti semantic-kitti semantic kitti",
+      "not_this": "LiDAR point-cloud semantic or panoptic segmentation on SemanticKITTI, and occupancy or scene completion on SSCBench-KITTI-360 or Occ3D-nuScenes, are different benchmarks.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2302.07817",
+          "title": "Tri-Perspective View for Vision-Based 3D Semantic Occupancy Prediction"
+        },
+        {
+          "arxiv_id": "2304.05316",
+          "title": "OccFormer: Dual-path Transformer for Vision-based3D Semantic Occupancy Prediction"
+        },
+        {
+          "arxiv_id": "2311.12754",
+          "title": "SelfOcc: Self-Supervised Vision-Based 3D Occupancy Prediction"
+        },
+        {
+          "arxiv_id": "2608.26737",
+          "title": "Generative Semantic Scene Completion"
+        }
+      ]
+    },
+    {
+      "id": "semanticposs-lidar-semseg",
+      "dataset": "SemanticPOSS",
+      "family": "SemanticPOSS",
+      "task": "LiDAR semantic segmentation",
+      "area": "Segmentation and occupancy",
+      "informal": true,
+      "description": "Assign a semantic class to each point in LiDAR scans from SemanticPOSS. Methods are ranked by mean intersection over union across classes; the number of classes can differ between papers, so check the setup of each row.",
+      "split": "test",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "IoU averaged over the evaluated classes; also printed as avg IoU.",
+          "pwc": []
+        },
+        {
+          "id": "iou_person",
+          "label": "Person IoU",
+          "name": "intersection over union for the person class",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "Also printed as People.",
+          "pwc": []
+        },
+        {
+          "id": "iou_rider",
+          "label": "Rider IoU",
+          "name": "intersection over union for the rider class",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_car",
+          "label": "Car IoU",
+          "name": "intersection over union for the car class",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_bike",
+          "label": "Bike IoU",
+          "name": "intersection over union for the bike class",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 1,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "semanticposs semantic poss semantic-poss",
+      "not_this": "Domain adaptation or generalisation to SemanticPOSS from another dataset, label-efficient or pre-training experiments (such as fine-tuning on a fraction of labels), novel class discovery, and results on SemanticKITTI do not belong on this leaderboard.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2012.03762",
+          "title": "Sparse Single Sweep LiDAR Point Cloud Segmentation via Learning Contextual Shape Priors from Scene Completion"
+        },
+        {
+          "arxiv_id": "2310.17281",
+          "title": "BEVContrast: Self-Supervision in BEV Space for Automotive Lidar Point Clouds"
+        },
+        {
+          "arxiv_id": "2312.04484",
+          "title": "FRNet: Frustum-Range Networks for Scalable LiDAR Segmentation"
+        },
+        {
+          "arxiv_id": "2403.18469",
+          "title": "Density-guided Translator Boosts Synthetic-to-Real Unsupervised Domain Adaptive Segmentation of 3D Point Clouds"
+        }
+      ]
+    },
+    {
+      "id": "vod-3d-detection",
+      "dataset": "VoD",
+      "family": "VoD",
+      "task": "3D object detection",
+      "area": "Detection and tracking",
+      "informal": true,
+      "description": "Estimate 3D boxes for cars, pedestrians and cyclists in View-of-Delft scenes, scored by mean average precision at IoU 0.5 for cars and 0.25 for pedestrians and cyclists, over the entire annotated area and over the driving corridor close to the ego vehicle. Papers differ in input sensors, so check the setup of each row.",
+      "split": "val",
+      "primary_metric": "eaa_map",
+      "default_sort": "eaa_map",
+      "metrics": [
+        {
+          "id": "eaa_map",
+          "label": "EAA mAP",
+          "name": "mean average precision in the entire annotated area",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Mean of the car, pedestrian and cyclist AP over the entire annotated area.",
+          "pwc": []
+        },
+        {
+          "id": "roi_map",
+          "label": "RoI mAP",
+          "name": "mean average precision in the region of interest",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Mean of the car, pedestrian and cyclist AP within the driving corridor close to the ego vehicle.",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "vod view-of-delft view of delft",
+      "not_this": "Not 3D object tracking or other tasks on View-of-Delft, not results on the hidden test set or other split protocols, and not 3D detection on other radar datasets such as TJ4DRadSet.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2403.16440",
+          "title": "RCBEVDet: Radar-camera Fusion in Bird’s Eye View for 3D Object Detection"
+        },
+        {
+          "arxiv_id": "2412.12725",
+          "title": "RaCFormer: Towards High-Quality 3D Object Detection via Query-based Radar-Camera Fusion"
+        },
+        {
+          "arxiv_id": "2509.17712",
+          "title": "RCTDistill: Cross-Modal Knowledge Distillation Framework for Radar-Camera 3D Object Detection with Temporal Fusion"
+        },
+        {
+          "arxiv_id": "2512.15581",
+          "title": "IMKD: Intensity-Aware Multi-Level Knowledge Distillation for Camera-Radar Fusion"
+        }
+      ]
+    },
+    {
+      "id": "waymo-3d-mot",
+      "dataset": "Waymo Open Dataset",
+      "family": "Waymo",
+      "task": "3D multi-object tracking",
+      "area": "Detection and tracking",
+      "informal": true,
+      "description": "Estimate 3D boxes of objects and keep their identities consistent over time. MOTA is the ranking metric, reported with false positive, miss and mismatch rates; papers differ in object class, difficulty level and split, so check the setup of each row.",
+      "split": "val",
+      "primary_metric": "mota",
+      "default_sort": "mota",
+      "metrics": [
+        {
+          "id": "mota",
+          "label": "MOTA",
+          "name": "multi-object tracking accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "fp",
+          "label": "FP",
+          "name": "false positive rate",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "miss",
+          "label": "Miss",
+          "name": "miss (false negative) rate",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "mismatch",
+          "label": "Mismatch",
+          "name": "mismatch (identity switch) rate",
+          "direction": "lower",
+          "unit": "percent",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "waymo wod",
+      "not_this": "3D object detection on the Waymo Open Dataset, 2D camera tracking on Waymo, and 3D tracking on nuScenes or KITTI are different benchmarks.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2107.04327",
+          "title": "Score refinement for confidence-based 3D multi-object tracking"
+        },
+        {
+          "arxiv_id": "2111.13672",
+          "title": "Immortal Tracker: Tracklet Never Dies"
+        },
+        {
+          "arxiv_id": "2212.01247",
+          "title": "CC-3DT: Panoramic 3D Object Tracking via Cross-Camera Fusion"
+        },
+        {
+          "arxiv_id": "2409.16149",
+          "title": "MCTrack: A Unified 3D Multi-Object Tracking Framework for Autonomous Driving"
+        }
+      ]
+    },
+    {
+      "id": "nuscenes-video-generation",
+      "dataset": "nuScenes",
+      "family": "nuScenes",
+      "task": "driving video generation",
+      "area": "Planning and driving",
+      "informal": true,
+      "description": "Generate driving videos of nuScenes scenes, often multi-view and conditioned on inputs such as scene layout or a first frame. Realism is scored with FVD and FID, and some papers also run perception models on the generated data; conditioning and sample setup differ between papers, so check the setup of each row.",
+      "split": "val",
+      "primary_metric": "fvd",
+      "default_sort": "fvd",
+      "metrics": [
+        {
+          "id": "fvd",
+          "label": "FVD",
+          "name": "Fréchet video distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "fid",
+          "label": "FID",
+          "name": "Fréchet inception distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "map",
+          "label": "mAP",
+          "name": "3D detection mean average precision on generated data",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "nds",
+          "label": "NDS",
+          "name": "nuScenes detection score on generated data",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "lane_iou",
+          "label": "Lanes IoU",
+          "name": "lane segmentation intersection over union on generated data",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "drivable_iou",
+          "label": "Drivable IoU",
+          "name": "drivable area segmentation intersection over union on generated data",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "nuscenes",
+      "not_this": "Image-only or novel view synthesis, LiDAR or occupancy generation, and perception or planning results of models evaluated on real nuScenes data are not this benchmark.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2411.11252",
+          "title": "DrivingSphere: Building a High-fidelity 4D World for Closed-loop Simulation"
+        },
+        {
+          "arxiv_id": "2509.23402",
+          "title": "WorldSplat: Gaussian-Centric Feed-Forward 4D Scene Generation for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2602.03213",
+          "title": "ConsisDrive: Identity-Preserving Driving World Models for Video Generation by Instance Mask"
+        },
+        {
+          "arxiv_id": "2602.03242",
+          "title": "InstaDrive: Instance-Aware Driving World Models for Realistic and Consistent Video Generation"
+        }
+      ]
+    },
+    {
+      "id": "a2d2-lidar-semseg",
+      "dataset": "A2D2",
+      "family": "A2D2",
+      "task": "LiDAR semantic segmentation",
+      "area": "Segmentation and occupancy",
+      "informal": true,
+      "description": "A semantic class is estimated for each LiDAR point in A2D2 scans. Methods are ranked by mean intersection over union (mIoU) across classes; class sets and input representations may differ between papers, so check the setup of each row.",
+      "split": "test",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Intersection over union of the point labels, averaged over classes.",
+          "pwc": []
+        },
+        {
+          "id": "accuracy",
+          "label": "Acc",
+          "name": "point-wise accuracy",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "Share of points assigned the correct class, as printed by the source.",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "a2d2 audi autonomous driving dataset",
+      "not_this": "Camera image semantic segmentation or 3D object detection on A2D2, and LiDAR segmentation results on other datasets such as SemanticKITTI or nuScenes, including transfer setups evaluated on a different target dataset, do not belong here.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2003.14032",
+          "title": "PolarNet: An Improved Grid Representation for Online LiDAR Point Clouds Semantic Segmentation"
+        },
+        {
+          "arxiv_id": "2106.15277",
+          "title": "EPMF: Efficient Perception-aware Multi-sensor Fusion for 3D Semantic Segmentation"
+        },
+        {
+          "arxiv_id": "2303.12050",
+          "title": "CurveCloudNet: Processing Point Clouds with 1D Structure"
+        }
+      ]
+    },
+    {
+      "id": "dos-closed-loop-driving",
+      "dataset": "DOS",
+      "family": "DOS",
+      "task": "Closed-loop driving",
+      "area": "Planning and driving",
+      "informal": true,
+      "description": "A driving agent controls a vehicle in closed-loop simulation through four types of occlusion scenarios: parked cars, sudden brake, left turn and red light infraction. It is ranked by driving score, which combines route completion with an infraction score, and results are reported per scenario and often as an average.",
+      "split": "test",
+      "primary_metric": "driving_score",
+      "default_sort": "driving_score",
+      "metrics": [
+        {
+          "id": "driving_score",
+          "label": "DS",
+          "name": "driving score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "route_completion",
+          "label": "RC",
+          "name": "route completion",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "infraction_score",
+          "label": "IS",
+          "name": "infraction score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "dos driving in occlusion simulation",
+      "not_this": "Closed-loop driving results on other CARLA benchmarks such as Town05 Long, Longest6 or Bench2Drive, and open-loop planning or perception results under occlusion, do not belong on this leaderboard.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2505.20024",
+          "title": "ReasonPlan: Unified Scene Prediction and Decision Reasoning for Closed-loop Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2512.17370",
+          "title": "TakeAD: Preference-based Post-optimization for End-to-end Autonomous Driving with Expert Takeover Data"
+        },
+        {
+          "arxiv_id": "2603.14908",
+          "title": "PerlAD: Towards Enhanced Closed-loop End-to-end Autonomous Driving with Pseudo-simulation-based Reinforcement Learning"
+        }
+      ]
+    },
+    {
+      "id": "nuscenes-bev-map-segmentation",
+      "dataset": "nuScenes",
+      "family": "nuScenes",
+      "task": "BEV map segmentation",
+      "area": "Segmentation and occupancy",
+      "informal": true,
+      "description": "Estimate which map classes, such as drivable area, pedestrian crossing and walkway, cover each cell of a bird's-eye-view grid around the vehicle. It is scored by intersection over union (IoU) per class and by the mean over classes.",
+      "split": "val",
+      "primary_metric": "miou",
+      "default_sort": "miou",
+      "metrics": [
+        {
+          "id": "miou",
+          "label": "mIoU",
+          "name": "mean intersection over union over the map classes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_drivable",
+          "label": "Drivable",
+          "name": "drivable area intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_ped_crossing",
+          "label": "Ped. Cross.",
+          "name": "pedestrian crossing intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_walkway",
+          "label": "Walkway",
+          "name": "walkway intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_stop_line",
+          "label": "Stop Line",
+          "name": "stop line intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "iou_carpark",
+          "label": "Carpark",
+          "name": "car park area intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "nuscenes",
+      "not_this": "It is not 3D object detection on nuScenes, vectorised HD map construction scored by average precision, or BEV segmentation of vehicles or other objects, and results using a different class set, grid range or resolution are not directly comparable.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2205.13542",
+          "title": "BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird’s-Eye View Representation"
+        },
+        {
+          "arxiv_id": "2301.06051",
+          "title": "DSVT: Dynamic Sparse Voxel Transformer with Rotated Sets"
+        },
+        {
+          "arxiv_id": "2308.10421",
+          "title": "UniM2AE: Multi-modal Masked Autoencoders with Unified 3D Representation for 3D Perception in Autonomous Driving"
+        }
+      ]
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it.",

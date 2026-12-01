@@ -402,6 +402,7 @@
     }
     const newest = rows.map(e => e.date).filter(Boolean).sort().pop();
     if (newest) sub.appendChild(document.createTextNode(' · latest ' + D.monthLabel(newest)));
+    if (data.informal) sub.appendChild(document.createTextNode(' · results read from papers'));
     const changed = filtersChanged();
     document.getElementById('reset').style.display = changed ? '' : 'none';
     const tg = document.getElementById('filters-toggle');
