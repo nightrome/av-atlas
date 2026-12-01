@@ -184,8 +184,14 @@
     return true;
   }
 
-  // The filters about where a result comes from and how well it is backed share one menu, a section each.
-  const EVIDENCE = ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing'];
+  // Filters that belong together share one menu, a section each. Protocol: what the result used besides the benchmark's own
+  // training data and the current frame. Evidence: where a result comes from and how well it is backed.
+  const GROUPS = [
+    { id: 'protocol', label: 'Protocol', tip: 'What the result used: external or map data, test-time tricks, future frames, ground-truth inputs',
+      members: ['external_data', 'map_data', 'test_time', 'future_frames', 'privileged', 'extra_data'] },
+    { id: 'evidence', label: 'Evidence', tip: 'Paper, code and how well a result is backed',
+      members: ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing'] },
+  ];
   function filterSection(fid, atoms, withHead) {
     const f = FILTERS[fid];
     const sec = el('div', { class: 'sect', 'data-section': fid });
@@ -209,8 +215,8 @@
     const box = document.getElementById('filter-menus');
     box.textContent = '';
     const offered = activeFilters().filter(fid => allAtoms(fid).length >= 2);                       // nothing to choose otherwise
-    const single = offered.filter(fid => EVIDENCE.indexOf(fid) < 0), grouped = EVIDENCE.filter(fid => offered.indexOf(fid) >= 0);
-    single.forEach(fid => {
+    const inGroup = fid => GROUPS.some(g => g.members.indexOf(fid) >= 0);
+    offered.filter(fid => !inGroup(fid)).forEach(fid => {
       const f = FILTERS[fid];
       const menu = el('div', { class: 'menu', 'data-filter': fid });
       const btn = dropButton(f.label, 'pop-' + fid, f.note);
@@ -220,16 +226,18 @@
       menu.appendChild(btn); menu.appendChild(pop);
       box.appendChild(menu);
     });
-    if (grouped.length) {
-      const menu = el('div', { class: 'menu', 'data-filter': 'evidence', 'data-members': grouped.join(' ') });
-      const btn = dropButton('Evidence', 'pop-evidence', 'Paper, code and how well a result is backed');
-      const pop = el('div', { class: 'pop evidence', id: 'pop-evidence' });
+    GROUPS.forEach(g => {
+      const members = g.members.filter(fid => offered.indexOf(fid) >= 0);
+      if (!members.length) return;
+      const menu = el('div', { class: 'menu', 'data-filter': g.id, 'data-members': members.join(' ') });
+      const btn = dropButton(g.label, 'pop-' + g.id, g.tip);
+      const pop = el('div', { class: 'pop group', id: 'pop-' + g.id });
       btn.onclick = ev => { ev.stopPropagation(); togglePop(btn, pop); };
       pop.addEventListener('click', ev => ev.stopPropagation());
-      grouped.forEach(fid => pop.appendChild(filterSection(fid, allAtoms(fid), true)));
+      members.forEach(fid => pop.appendChild(filterSection(fid, allAtoms(fid), true)));
       menu.appendChild(btn); menu.appendChild(pop);
       box.appendChild(menu);
-    }
+    });
     refreshMenuState();
   }
 

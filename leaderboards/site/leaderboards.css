@@ -71,7 +71,7 @@ a.morevar:hover { color: var(--accent); border-color: var(--accent); }
 .pop label small { color: var(--muted); margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
 .pop .all { display: flex; gap: 12px; padding: 3px 8px 6px; font-size: .8em; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .pop .all a { color: var(--accent); cursor: pointer; text-decoration: none; }
-.pop.evidence { min-width: 270px; max-height: 70vh; }
+.pop.group { min-width: 270px; max-height: 70vh; }
 .pop .sect + .sect { margin-top: 8px; }
 .pop .all .shead { margin-right: auto; color: var(--text); font-size: 1.05em; }
 a.morevar.open { color: var(--accent); border-color: var(--accent); }

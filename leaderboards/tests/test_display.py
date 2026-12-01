@@ -128,12 +128,14 @@ class PageWiringTests(unittest.TestCase):
 
     def test_paper_code_and_checks_share_one_menu_and_bare_submissions_start_out_of_the_list(self):
         css, js = read("leaderboards.css"), read("benchmark.js")
-        self.assertIn("const EVIDENCE = ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing']", js)
-        self.assertIn("dropButton('Evidence'", js)                          # one dropdown with a section per filter
+        self.assertIn("members: ['traceable', 'paper', 'code', 'checked', 'agreement', 'listing']", js)
+        self.assertIn("label: 'Evidence'", js)                              # one dropdown with a section per filter
+        self.assertIn("members: ['external_data', 'map_data', 'test_time', 'future_frames', 'privileged', 'extra_data']", js)
+        self.assertIn("label: 'Protocol'", js)                              # external and map data, test-time tricks, future frames and the like in one
         self.assertIn("traceable: { label: 'Paper or code'", js)
         self.assertIn("hiddenByDefault: ['bare']", js)                       # no paper and no code: listed only when ticked
         self.assertIn("No paper and no code", js)
-        self.assertIn(".pop.evidence", css)
+        self.assertIn(".pop.group", css)
 
     def test_the_plus_n_opens_the_other_variants_right_under_the_row(self):
         css, js = read("leaderboards.css"), read("benchmark.js")
