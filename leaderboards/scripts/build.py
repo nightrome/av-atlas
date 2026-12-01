@@ -22,6 +22,7 @@ What it does, per benchmark:
 import argparse
 import json
 import re
+import unicodedata
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -168,6 +169,8 @@ PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "propos
 
 
 LATEX_MACRO = re.compile(r"\\[A-Za-z]+\d*")
+# "[lin2023sparse4d]" or "[12]": a citation the table cell carries after a method name
+CITATION = re.compile(r"\[(?:[A-Za-z][A-Za-z-]*\d{4}[A-Za-z0-9_:-]*|\d+(?:[,\s-]+\d+)*)\]")
 
 
 def clean_name(name):
@@ -177,7 +180,11 @@ def clean_name(name):
     stays."""
     if "\\__" in (name or ""):                       # internal LaTeX code that a table cell leaked: there is no name in it
         return ""
-    name = LATEX_MACRO.sub(" ", name or "")
+    name = unicodedata.normalize("NFKC", name or "")                 # bold and fullwidth letters become plain ones
+    name = re.sub(r"[⁡​‌‍⁠﻿]", "", name)     # invisible characters
+    name = CITATION.sub(" ", LATEX_MACRO.sub(" ", name))
+    name = re.sub(r"^[\s✓✔✗✘×•∙·◦▪●○†‡§¶*]+(?=\S)", "", name)   # a check or cross mark that was the row's label
+    name = re.sub(r"\[\s*\]", " ", name)
     name = re.sub(r"\(\s*ours?\s*\)", " ", name, flags=re.I)
     name = re.sub(r"\bours\b", " ", name, flags=re.I)
     name = re.sub(r"\(\s*[,;:]+\s*", "(", name)
@@ -193,6 +200,235 @@ def clean_name(name):
 def is_placeholder_name(name):
     """Extraction noise such as a row literally called "Ours" is not a method name."""
     return norm_name(name) in PLACEHOLDER_NAMES
+
+
+# --- method and setup ------------------------------------------------------------------------------
+# A row label often says two things: which method it is and which setup was measured ("RoboDistill (VoxelNet SAM)",
+# "w/o dist. (SimLingo)", "C+T", "Run 2"). The page shows them apart: `method` and a free-text `setup`.
+
+AUTO_PLACE = re.compile(r"\s*\(table ([A-Za-z0-9.]+) row (\d+)\)\s*$", re.I)       # added by the reader for rows that would read the same
+ABLATION = re.compile(r"^(?P<prefix>w/o|w/|without|with)\s+(?P<what>[^()]+?)\s*(?:\((?P<base>.+)\))?$", re.I)
+PROTOCOL = re.compile(r"^[A-Z](?:\s*[+/&,]\s*[A-Z]){0,6}$")          # "C+T+S+K+H": the training data, not a method
+RUN = re.compile(r"^(?:run|seed|trial|setting|config|case)\s*#?\d+$", re.I)
+# one word that says how a method was trained or how big it is, not which method it is
+REGIME = re.compile(r"^(?:unsupervised|supervised|self-supervised|semi-supervised|zero-shot|few-shot|fine-?tuned|pre-?trained|"
+                    r"nano|tiny|small|base|medium|large|huge|xl|average|avg|mean|median|default|full)$", re.I)
+SYMBOLS = "\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2061\u200b\u00a0"
+
+
+def plain(text):
+    """Letters and digits only, lower case: the same row written with another footnote symbol or spacing is the same."""
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def trailing_group(name):
+    """(before, inside) when the name ends with a bracket group, else None."""
+    if not name.endswith(")"):
+        return None
+    depth = 0
+    for i in range(len(name) - 1, -1, -1):
+        if name[i] == ")":
+            depth += 1
+        elif name[i] == "(":
+            depth -= 1
+            if depth == 0:
+                return name[:i].rstrip(), name[i + 1:-1].strip()
+    return None
+
+
+def short_title(title, words=5):
+    """The first words of a paper's title, for a row that has no name at all (the paper's own name is lost or absent)."""
+    ws = re.sub(r"^[\s:\-\u2013\u2014]+", "", title or "").split()
+    return " ".join(ws[:words]) + ("\u2026" if len(ws) > words else "")
+
+
+def nameless(text):
+    """A label that says no method: one letter, the training data ("C+T"), a run ("Run 2"), a size or training regime
+    ("Tiny", "Unsupervised"), an average of runs."""
+    return len(plain(text)) <= 1 or bool(PROTOCOL.match(text) or RUN.match(text) or REGIME.match(text))
+
+
+def unbracket(text):
+    """One layer of enclosing brackets taken off: "(+p)" becomes "+p"."""
+    group = trailing_group(text)
+    return group[1] if group is not None and group[0] == "" else text
+
+
+def split_setup(name, own=""):
+    """(method, setup) of a row label. The last bracket group of a name is its setup ("Hydra-MDP-C (256x1024 ViT-L)"); a
+    row that starts with w/ or w/o is a variant of a method named in its bracket, or of the paper's own method; a label
+    that names no method (the training data "C+T", a run "Run 2", one letter, an add-on "+ ALGM", only a bracket) is a setup
+    of the paper's own method (own), whose name goes in front when it is known. Anything else stays one name with no setup."""
+    text = AUTO_PLACE.sub("", re.sub(r"\s+", " ", name or "")).strip()
+    whole = trailing_group(text)
+    if whole is not None and whole[0] == "":                       # "(Online)": only a setup, the method's name is missing
+        return (own, whole[1]) if own else (text, "")
+    m = ABLATION.match(text)
+    if m:
+        setup = (m.group("prefix") + " " + m.group("what")).strip()
+        base = (m.group("base") or "").strip()
+        if len(plain(base)) >= 2:
+            return base, setup
+        return (own, setup) if own else (text, "")
+    if text.startswith("+") and len(plain(text)) > 2:              # "+ ALGM": something added to a method that is not named
+        return (own, text) if own else (text, "")
+    group = trailing_group(text)
+    base, inner = group if group and len(plain(group[0])) >= 1 and group[1] else (text, "")
+    if nameless(base):
+        label = base + (" (" + unbracket(inner) + ")" if inner else "")
+        return (own, label) if own else (text, "")
+    if inner and len(plain(base)) >= 2:
+        return (base, "") if plain(inner) == plain(base) else (base, unbracket(inner))      # "TF++ (TF++)" says nothing twice
+    return text, ""
+
+
+def name_quality(name):
+    """0 for a name that says which method it is, 1 when the reader had to add where the row is, 2 for a name that
+    says no method (one letter, the training data, a run, an ablation, an add-on, only a bracket)."""
+    text = AUTO_PLACE.sub("", name or "").strip()
+    group = trailing_group(text)
+    base = group[0] if group and group[1] else text
+    if nameless(base) or ABLATION.match(text) or text.startswith("+") or (group is not None and group[0] == ""):
+        return 2
+    return 1 if AUTO_PLACE.search(name or "") else 0
+
+
+def table_order(table):
+    """The main text before the appendix, then by table number: "S3.T2" before "S4.T6", both before "A1.T7" or "Sx3.T1"."""
+    t = table or ""
+    return (not re.match(r"S\d", t), tuple(int(x) for x in re.findall(r"\d+", t)))
+
+
+def collapse_repeats(entries):
+    """The same row printed in several tables of one paper (the main table, an ablation, the appendix) is one result:
+    rows of one paper with the same values on every metric and a compatible split count once. The one kept has the
+    clearest name, then the table nearest the front of the paper; a split that is stated beats "unknown"."""
+    dropped = set()
+    # one printed row read twice (another pass, another split guess) is one row: keep the fuller reading, add what only the
+    # other had, and take a stated split over "unknown"
+    places = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper and e.get("table") and e.get("row") is not None:
+            places.setdefault((paper, e["table"], e["row"]), []).append(e)
+    for group in places.values():
+        if len(group) < 2:
+            continue
+        group.sort(key=lambda e: (-len(e["values"]), e["split"] == "unknown"))
+        first = group[0]
+        for e in group[1:]:
+            for k, v in e["values"].items():
+                first["values"].setdefault(k, v)
+            if first["split"] == "unknown":
+                first["split"] = e["split"]
+            dropped.add(id(e))
+    entries = [e for e in entries if id(e) not in dropped]
+    groups = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper and e.get("values"):
+            groups.setdefault((paper, tuple(sorted((k, round(v, 6)) for k, v in e["values"].items()))), []).append(e)
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        group.sort(key=lambda e: (name_quality(e.get("name")), table_order(e.get("table")), e.get("row") or 0, len(e.get("name") or "")))
+        kept = []
+        for e in group:
+            same = next((k for k in kept if k["split"] == e["split"] or "unknown" in (k["split"], e["split"])), None)
+            if same is None:
+                kept.append(e)
+                continue
+            if same["split"] == "unknown":
+                same["split"] = e["split"]
+            dropped.add(id(e))
+    # the same row printed again with fewer decimals (an ablation table rounds 90.58 to 90.6) is the same row too
+    named = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper and id(e) not in dropped:
+            named.setdefault((paper, plain(AUTO_PLACE.sub("", e.get("name") or ""))), []).append(e)
+    for group in named.values():
+        if len(group) < 2:
+            continue
+        group.sort(key=lambda e: (-len(e["values"]), name_quality(e.get("name")), table_order(e.get("table")), e.get("row") or 0))
+        kept = []
+        for e in group:
+            same = next((k for k in kept if same_to_rounding(k, e)), None)
+            if same is None:
+                kept.append(e)
+                continue
+            if same["split"] == "unknown":
+                same["split"] = e["split"]
+            dropped.add(id(e))
+    return [e for e in entries if id(e) not in dropped]
+
+
+def decimals(v):
+    text = repr(round(v, 6))
+    return len(text.split(".")[1]) if "." in text and not text.endswith(".0") else 0
+
+
+def same_to_rounding(a, b):
+    """Two readings of one row: a compatible split, at least one metric in common, and every common metric equal at the
+    coarser of the two precisions."""
+    if not (a["split"] == b["split"] or "unknown" in (a["split"], b["split"])):
+        return False
+    common = [k for k in a["values"] if k in b["values"]]
+    if not common:
+        return False
+    for k in common:
+        d = min(decimals(a["values"][k]), decimals(b["values"][k]))
+        if abs(round(a["values"][k], d) - round(b["values"][k], d)) > 1e-9:
+            return False
+    return True
+
+
+def apply_setups(entries, own_names=None):
+    """Split every entry's name into method and setup (own_names: {arxiv id: the paper's own method name}). Rows of one
+    paper that would still read the same, with different values, get the table and row as the end of their setup."""
+    own_names = own_names or {}
+    for e in entries:
+        e["_label"] = e["method"]
+        method, setup = split_setup(e["method"], own_names.get(e.get("arxiv_id") or "", ""))
+        e["method"] = method
+        if setup:
+            e["setup"] = setup
+    # a label that names no method and a paper whose own name is not known: the paper's best row that does name its
+    # method (the entries are in rank order) says which method the label is a setup of
+    donors = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper and name_quality(e["_label"]) == 0:
+            donors.setdefault(paper, re.sub("[" + SYMBOLS + "]+", "", e["method"]).strip())
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if name_quality(e["_label"]) != 2 or e.get("setup") or e["method"] != AUTO_PLACE.sub("", e["_label"]).strip():
+            continue
+        base = donors.get(paper) or short_title(e.get("paper_title"))      # else the start of the paper's title
+        if base and plain(e["method"]) != plain(base):
+            e["setup"] = e["method"]
+            e["method"] = base
+    for e in entries:
+        e.pop("_label", None)
+    groups = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper and e.get("table"):
+            groups.setdefault((paper, plain(e["method"]), plain(e.get("setup")), e["split"]), []).append(e)
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        for e in group:
+            place = "table %s" % e["table"] + (", row %s" % e["row"] if e.get("row") else "")
+            e["setup"] = (e["setup"] + " \u00b7 " + place) if e.get("setup") else place
+
+
+def own_names():
+    """{arxiv id: the name the paper gives its own method}, from the reader's cache; empty when there is none."""
+    try:
+        return json.loads((LB / "data" / "analysis" / "prod" / "method_names.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def norm_title(title):
@@ -371,13 +607,13 @@ def entries_paper(bench, spec, raw):
             "code_url": e.get("code_url"), "affiliation": None, "split": e.get("split") or "unknown",
             "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
             "values": values, "notes": notes, "source_url": e.get("paper_url"),
-            "table": e.get("table"),
+            "table": e.get("table"), "row": e.get("row"),
             # facet tags the extraction step already knows, and whether the paper marks the row as its own method
             "tags": e.get("tags"),
             "own_row": bool(re.search(r"\bours?\b", e.get("name") or "", re.I)),
             "anchored": bool(e.get("anchored")),        # the table's baseline rows match what other papers or sources print
         })
-    return out
+    return collapse_repeats(out)
 
 
 def entries_sceneflow_av2(bench, spec, raw):
@@ -636,6 +872,7 @@ def build_entry(bench, m, source_defs, atlas):
         "flags": flags,
         "methodology": first("methodology"),
         "table": first("table"),
+        "row": first("row"),
         "detail": first("detail"),
         "tags": merge_tags(by_source, ordered) or None,
     }
@@ -784,6 +1021,7 @@ def build_benchmark(bench, cfg, atlas):
     if levels_informative(entries):                      # how well an entry is backed: a filter only where entries differ in it
         filters.append("checked")
     attach_curves(bench, kept)
+    apply_setups(kept, own_names())
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))

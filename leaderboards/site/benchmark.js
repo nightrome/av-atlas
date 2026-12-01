@@ -12,7 +12,7 @@
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
   const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '' };
-  let allEntries = [], inputsShown = true;
+  let allEntries = [], inputsShown = true, setupShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
@@ -163,7 +163,7 @@
       if (!FILTERS[fid].atoms(e).every(a => sel.has(a))) return false;
     }
     if (state.diff && !differs(e)) return false;
-    if (state.q && !((e.method || '') + ' ' + (e.paper_title || '')).toLowerCase().includes(state.q)) return false;
+    if (state.q && !((e.method || '') + ' ' + (e.setup || '') + ' ' + (e.paper_title || '')).toLowerCase().includes(state.q)) return false;
     return true;
   }
 
@@ -300,6 +300,7 @@
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
     allEntries = d.entries;
+    setupShown = D.setupInformative(allEntries);                      // a Variant column only where some method has a setup
     inputsShown = D.inputsInformative(allEntries);                  // the column and its filter only where the methods differ in inputs
     if (d.variants && d.variants.length > 1) {                        // a board of several subsets (NAVSIM v2 navtest, navhard)
       const asked = params.get('variant');
@@ -362,7 +363,7 @@
   }
 
   function sorted(rows) {
-    const get = e => sortKey === 'method' ? (e.method || '').toLowerCase() : sortKey === 'date' ? (e.date || '') : sortKey === 'rank' ? e.rank : (e.values[sortKey] ? e.values[sortKey].v : null);
+    const get = e => sortKey === 'method' ? (e.method || '').toLowerCase() : sortKey === 'setup' ? (e.setup || '').toLowerCase() : sortKey === 'date' ? (e.date || '') : sortKey === 'rank' ? e.rank : (e.values[sortKey] ? e.values[sortKey].v : null);
     return rows.slice().sort((a, b) => { const x = get(a), y = get(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
   }
 
@@ -387,8 +388,10 @@
       const nm = e.atlas_title ? nameNode('a', e.method, 'name', [where, 'Open the paper in AV Atlas'].filter(Boolean).join('\n')) : nameNode('span', e.method, 'name', where);
       if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
       mt.appendChild(nm);
+      if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));     // a phone has no column for it
 
       tr.appendChild(mt);
+      if (setupShown) tr.appendChild(el('td', { class: 'c-setup', text: e.setup || '', title: e.setup || '' }));
       tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
@@ -403,10 +406,10 @@
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
       const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
-      const key = e.method + '|' + e.split + '|' + (e.date || '');
+      const key = [e.method, e.setup || '', e.table || '', e.row || '', e.split, e.date || ''].join('|');
       tr.onclick = ev => { if (ev.target.closest('a, details')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
-      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + cols.length));
+      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
     const more = document.getElementById('more');
@@ -480,7 +483,9 @@
   function head(cols) {
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
-    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }, { k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }]
+    const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }]
+      .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
+      .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
@@ -523,7 +528,7 @@
     // date, inputs and sources: columns of the table on a wide screen, here for everyone (a phone hides the columns)
     const inputs = (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ');
     const where = e.sources.map(s => src(s.id).label).join(', ');
-    const basics = [e.date ? 'Released ' + e.date : '', inputs, where ? 'Source: ' + where : '', e.checked && FILTERS.checked.names[e.checked] ? FILTERS.checked.names[e.checked] : ''].filter(Boolean).join(' · ');
+    const basics = [e.setup ? 'Variant: ' + e.setup : '', e.date ? 'Released ' + e.date : '', inputs, where ? 'Source: ' + where : '', e.checked && FILTERS.checked.names[e.checked] ? FILTERS.checked.names[e.checked] : ''].filter(Boolean).join(' · ');
     if (basics) left.appendChild(el('div', { class: 'facts', text: basics }));
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
     if (facts) left.appendChild(el('div', { class: 'facts', text: facts }));
@@ -695,8 +700,8 @@
     else {
       const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
       const fids = Object.keys(data.facets || {});
-      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code', 'code_kind']).join(',')];
-      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url), q(e.code_kind)]).join(',')));
+      const lines = [['rank', 'method', 'variant', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code', 'code_kind']).join(',')];
+      rows.forEach(e => lines.push([e.rank, q(e.method), q(e.setup), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url), q(e.code_kind)]).join(',')));
       blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '.csv';
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();

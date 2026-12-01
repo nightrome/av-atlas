@@ -100,6 +100,11 @@
     return known.size >= 2;
   }
 
+  // The Variant column is there when at least one method has a setup text (a backbone, a size, an ablation, a run).
+  function setupInformative(entries) {
+    return (entries || []).some(e => e && e.setup);
+  }
+
   function modalityGroups(items, keyOf) {
     const count = {};
     let known = 0;
@@ -274,7 +279,7 @@
   }
 
   const api = {
-    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, OTHER_COLOR,
+    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
     AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };

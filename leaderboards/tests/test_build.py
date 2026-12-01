@@ -390,5 +390,112 @@ class OtherRepositoriesTests(unittest.TestCase):
         self.assertEqual(bl.code_alternatives("2501.99999", "https://github.com/lab/foo"), [])
 
 
+class SetupSplitTests(unittest.TestCase):
+    def test_the_last_bracket_group_is_the_setup(self):
+        self.assertEqual(bl.split_setup("Hydra-MDP-C (256x1024 ViT-L)"), ("Hydra-MDP-C", "256x1024 ViT-L"))
+        self.assertEqual(bl.split_setup("RoboDistill(L) (VoxelNet SAM 100.31M)"), ("RoboDistill(L)", "VoxelNet SAM 100.31M"))
+        self.assertEqual(bl.split_setup("MetricTrail ((Stereo) w/ LC)"), ("MetricTrail", "(Stereo) w/ LC"))
+        self.assertEqual(bl.split_setup("DrivoR (+SimScale)"), ("DrivoR", "+SimScale"))
+
+    def test_a_name_without_brackets_stays_whole(self):
+        self.assertEqual(bl.split_setup("DeepInteraction++"), ("DeepInteraction++", ""))
+        self.assertEqual(bl.split_setup("TFv6"), ("TFv6", ""))
+
+    def test_the_place_the_reader_added_is_not_part_of_the_name(self):
+        self.assertEqual(bl.split_setup("TFv6 (360°) (table S4.T5 row 3)"), ("TFv6", "360°"))
+        self.assertEqual(bl.split_setup("Foo (table S4.T5 row 3)"), ("Foo", ""))
+
+    def test_a_row_that_removes_a_part_is_a_setup_of_the_method_in_its_bracket_or_of_the_papers_own_method(self):
+        self.assertEqual(bl.split_setup("w/o dist. (SimLingo PDM-lite)"), ("SimLingo PDM-lite", "w/o dist."))
+        self.assertEqual(bl.split_setup("w/ TFA", "Lift-Attend-Splat"), ("Lift-Attend-Splat", "w/ TFA"))
+        self.assertEqual(bl.split_setup("w/ TFA"), ("w/ TFA", ""))                                  # no method to attach it to
+
+    def test_training_data_runs_and_sizes_name_no_method(self):
+        self.assertEqual(bl.split_setup("C+T+S+K+H", "FlowFormer"), ("FlowFormer", "C+T+S+K+H"))
+        self.assertEqual(bl.split_setup("Run 2", "AlignDrive"), ("AlignDrive", "Run 2"))
+        self.assertEqual(bl.split_setup("Tiny", "Foo"), ("Foo", "Tiny"))
+        self.assertEqual(bl.split_setup("Average", "Foo"), ("Foo", "Average"))
+        self.assertEqual(bl.split_setup("V", "Foo"), ("Foo", "V"))
+        self.assertEqual(bl.split_setup("Run 2"), ("Run 2", ""))
+
+    def test_citation_keys_leaked_from_tables_are_dropped(self):
+        self.assertEqual(bl.clean_name("Sparse4Dv3 [lin2023sparse4d]"), "Sparse4Dv3")
+        self.assertEqual(bl.clean_name("UniAD [12]"), "UniAD")
+        self.assertEqual(bl.clean_name("Foo [1, 2]"), "Foo")
+        self.assertEqual(bl.clean_name("Foo [Bar]"), "Foo [Bar]")                      # a bracket that is no citation stays
+
+
+def paper_row(name, values, table="S4.T1", row=1, split="test", arxiv="2501.00001"):
+    return {"name": name, "values": values, "table": table, "row": row, "split": split, "arxiv_id": arxiv}
+
+
+class CollapseRepeatsTests(unittest.TestCase):
+    def test_the_same_row_in_two_tables_of_one_paper_counts_once_and_the_main_table_wins(self):
+        rows = [paper_row("Foo", {"a": 1.5, "b": 2.5}, "A1.T9", 4), paper_row("Foo", {"a": 1.5, "b": 2.5}, "S4.T1", 7)]
+        out = bl.collapse_repeats(rows)
+        self.assertEqual([(e["table"], e["row"]) for e in out], [("S4.T1", 7)])
+
+    def test_a_clear_name_beats_a_label_that_names_no_method(self):
+        rows = [paper_row("C (table A2.T14 row 1)", {"a": 1.0}, "A2.T14", 1), paper_row("FAMix (table S3.T2 row 16)", {"a": 1.0}, "S3.T2", 16)]
+        out = bl.collapse_repeats(rows)
+        self.assertEqual([e["name"] for e in out], ["FAMix (table S3.T2 row 16)"])
+        rows = [paper_row("Run 1", {"a": 1.0}, "S4.T1"), paper_row("AlignDrive", {"a": 1.0}, "A1.T9")]
+        self.assertEqual([e["name"] for e in bl.collapse_repeats(rows)], ["AlignDrive"])
+
+    def test_a_stated_split_beats_unknown(self):
+        rows = [paper_row("Foo", {"a": 1.0}, "S4.T1", 1, "unknown"), paper_row("Foo", {"a": 1.0}, "S4.T3", 1, "test")]
+        out = bl.collapse_repeats(rows)
+        self.assertEqual([(e["table"], e["split"]) for e in out], [("S4.T1", "test")])
+
+    def test_different_values_other_splits_and_other_papers_stay(self):
+        rows = [paper_row("Foo", {"a": 1.0}, row=1), paper_row("Foo", {"a": 2.0}, row=2),
+                paper_row("Foo", {"a": 1.0}, "S4.T2", 1, "val"), paper_row("Foo", {"a": 1.0}, arxiv="2501.00002")]
+        self.assertEqual(len(bl.collapse_repeats(rows)), 4)
+
+    def test_one_printed_row_read_twice_is_one_row_with_the_values_of_both(self):
+        rows = [paper_row("MMFN", {"ds": 22.8, "rc": 47.22}, "S4.T3", 1, "unknown"), paper_row("MMFN", {"ds": 22.8, "rc": 47.22, "ip": 0.63}, "S4.T3", 1, "test")]
+        out = bl.collapse_repeats(rows)
+        self.assertEqual(len(out), 1)
+        self.assertEqual((out[0]["split"], sorted(out[0]["values"])), ("test", ["ds", "ip", "rc"]))
+
+    def test_a_copy_with_fewer_decimals_is_the_same_row(self):
+        rows = [paper_row("BLUE", {"ds": 90.58, "sr": 76.18}, "S3.T1", 20), paper_row("BLUE", {"ds": 90.6}, "S5.T10", 10)]
+        self.assertEqual([e["table"] for e in bl.collapse_repeats(rows)], ["S3.T1"])
+        rows = [paper_row("BLUE", {"ds": 90.58}, "S3.T1", 20), paper_row("BLUE", {"ds": 90.9}, "S5.T10", 10)]
+        self.assertEqual(len(bl.collapse_repeats(rows)), 2)
+
+
+def built_row(method, values, table="S4.T1", row=1, split="test", arxiv="2501.00001"):
+    return {"method": method, "values": values, "table": table, "row": row, "split": split, "arxiv_id": arxiv}
+
+
+class ApplySetupsTests(unittest.TestCase):
+    def test_method_and_setup_are_stored_apart(self):
+        rows = [built_row("Hydra-MDP-C (256x1024 ViT-L)", {"a": 1}), built_row("Plain", {"a": 2}, arxiv="2501.00002")]
+        bl.apply_setups(rows)
+        self.assertEqual((rows[0]["method"], rows[0]["setup"]), ("Hydra-MDP-C", "256x1024 ViT-L"))
+        self.assertEqual((rows[1]["method"], "setup" in rows[1]), ("Plain", False))
+
+    def test_rows_that_would_still_read_the_same_say_which_row_they_are(self):
+        rows = [built_row("TFv6 (360°)", {"a": 1}, "S4.T5", 8), built_row("TFv6 (360°)", {"a": 2}, "S4.T5", 6), built_row("TFv6 (140°)", {"a": 3}, "S4.T5", 7)]
+        bl.apply_setups(rows)
+        self.assertEqual([r["setup"] for r in rows], ["360° · table S4.T5, row 8", "360° · table S4.T5, row 6", "140°"])
+
+    def test_a_footnote_symbol_alone_does_not_tell_two_rows_apart(self):
+        rows = [built_row("MindDrive", {"a": 1}, "S4.T1", 27), built_row("MindDrive†", {"a": 2}, "S4.T1", 25)]
+        bl.apply_setups(rows)
+        self.assertEqual([r["setup"] for r in rows], ["table S4.T1, row 27", "table S4.T1, row 25"])
+
+    def test_the_papers_own_name_goes_in_front_of_a_label_that_names_no_method(self):
+        rows = [built_row("C+T", {"a": 1}, "S4.T1", 3)]
+        bl.apply_setups(rows, {"2501.00001": "FlowFormer"})
+        self.assertEqual((rows[0]["method"], rows[0]["setup"]), ("FlowFormer", "C+T"))
+
+    def test_without_the_papers_own_name_the_papers_best_named_row_is_borrowed(self):
+        rows = [built_row("AlignDrive", {"a": 3}, "S4.T1", 1), built_row("Run 2", {"a": 2}, "A1.T9", 2), built_row("Average", {"a": 1}, "A1.T9", 3)]
+        bl.apply_setups(rows)
+        self.assertEqual([(r["method"], r.get("setup", "")) for r in rows], [("AlignDrive", ""), ("AlignDrive", "Run 2"), ("AlignDrive", "Average")])
+
+
 if __name__ == "__main__":
     unittest.main()

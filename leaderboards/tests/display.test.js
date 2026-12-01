@@ -331,3 +331,10 @@ run('footnote symbols after a name are not shown', () => {
   assert.strictEqual(D.shortName('DeepInteraction++'), 'DeepInteraction++');                // a plus is part of a name
   assert.strictEqual(D.shortName('A*'), 'A');
 });
+
+run('the variant column is there when a method has a setup', () => {
+  assert.strictEqual(D.setupInformative([{ method: 'A' }, { method: 'B', setup: 'ViT-L' }]), true);
+  assert.strictEqual(D.setupInformative([{ method: 'A' }, { method: 'B', setup: '' }]), false);
+  assert.strictEqual(D.setupInformative([]), false);
+  assert.strictEqual(D.setupInformative(null), false);
+});

@@ -41,6 +41,18 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    none. `build.clean_name` removes what a paper leaves around the name: "(Ours)", LaTeX macros, empty brackets,
    a lone "+", footnote symbols (the page also hides those). A plus that belongs to the name ("DeepInteraction++")
    stays. The paper title is not printed under a method; it is in the tooltip.
+7. **Method and variant** (`build.split_setup`, `apply_setups`): a row label usually says which method it is and
+   which setup was measured. Each entry therefore has `method` and a free-text `setup`, and the board page shows the
+   setup in a Variant column (under the name on a phone). The last bracket group of a label is the setup
+   ("Hydra-MDP-C (256x1024 ViT-L)"). A label that names no method ("C+T", "Run 2", "Tiny", "Average", one letter, only
+   a bracket, "+ ALGM", "w/o dist.") is a setup of the paper's own method: the own name from `method_names.json` goes
+   in front (`fill_method_names.py` asks for the missing ones), else the paper's best row that does name its method,
+   else the first words of the title. The same method with the same setup twice in one paper, with different values,
+   gets the table and row at the end of the setup ("360° · table S4.T5, row 8").
+8. **Repeated rows** (`build.collapse_repeats`): one result printed in several tables of a paper (the main table, an
+   ablation, the appendix) is kept once: the same values on every metric, or equal at the coarser rounding, with a
+   compatible split; the clearest name and the table nearest the front win. A row read twice from one table position is
+   one row.
 
 **Checked.** Every entry carries a level in `checked` (`build.checked_level`), shown as a filter on boards that have
 both levels. An entry is *corroborated* when two sources report the same value for it, or when its table is

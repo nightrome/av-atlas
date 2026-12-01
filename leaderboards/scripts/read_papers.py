@@ -112,10 +112,7 @@ def own_method_name(aid, title, abstract, model="haiku"):
     return name
 
 
-def short_title(title, words=5):
-    """The first words of a paper's title, for a row that has no name at all (the paper's own name is lost or absent)."""
-    ws = re.sub(r"^[\s:\-–—]+", "", title or "").split()
-    return " ".join(ws[:words]) + ("…" if len(ws) > words else "")
+short_title = bl.short_title
 
 
 def only_a_bracket(label):

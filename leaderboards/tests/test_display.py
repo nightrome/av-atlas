@@ -91,6 +91,15 @@ class PageWiringTests(unittest.TestCase):
         self.assertNotIn("nameNode('span', e.paper_title, 'paper')", js)
         self.assertIn("e.paper_title", js)                            # it is in the tooltip
 
+    def test_the_variant_column_shows_the_setup_and_a_phone_gets_it_under_the_name(self):
+        css, js = read("leaderboards.css"), read("benchmark.js")
+        self.assertIn("setupInformative", js)
+        self.assertIn("t: 'Variant'", js)
+        self.assertIn("'c-setup'", js)
+        self.assertIn("setup-inline", js)
+        self.assertIn("table.lb .c-setup { display: none; }", css)                 # hidden in the phone layout
+        self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]
