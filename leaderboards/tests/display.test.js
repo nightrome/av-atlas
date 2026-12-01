@@ -305,3 +305,12 @@ run('the order of the areas comes from the data when it is given', () => {
   assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results', ['Planning and driving', 'Detection and tracking']).map(g => g.title), ['T1', 'T2']);
   assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results').map(g => g.title), ['T2', 'T1']);         // without an order, the built-in list
 });
+
+run('a table and row added to a method name is shown apart from the name', () => {
+  assert.deepStrictEqual(D.splitVariant('VLOD-TTA (table S4.T1 row 17)'), { name: 'VLOD-TTA', variant: 'Table S4.T1, row 17' });
+  assert.deepStrictEqual(D.splitVariant('FooNet'), { name: 'FooNet', variant: '' });
+  assert.deepStrictEqual(D.splitVariant('Foo (table A1.T2 row 3)  '), { name: 'Foo', variant: 'Table A1.T2, row 3' });
+  assert.deepStrictEqual(D.splitVariant('Foo (ResNet-50)'), { name: 'Foo (ResNet-50)', variant: '' });      // a setup remark stays
+  assert.strictEqual(D.shortName('Student-Pointmap (table S4.T5 row 12)'), 'Student-Pointmap');
+  assert.strictEqual(D.shortName(null), '');
+});

@@ -18,8 +18,16 @@
     return cut.replace(/[\s,;:(\-–]+$/, '') + '…';
   }
 
+  // A paper can have several rows with the same method name; the build then adds where the row is, as in
+  // "FooNet (table S4.T1 row 17)". The name and that place are shown apart: {name: 'FooNet', variant: 'Table S4.T1, row 17'}.
+  const VARIANT_RE = /\s*\(table ([A-Za-z0-9.]+) row (\d+)\)\s*$/i;
+  function splitVariant(method) {
+    const text = String(method == null ? '' : method), m = VARIANT_RE.exec(text);
+    return m ? { name: text.slice(0, m.index), variant: 'Table ' + m[1] + ', row ' + m[2] } : { name: text, variant: '' };
+  }
+
   function shortName(text) {
-    const t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    const t = splitVariant(String(text == null ? '' : text).replace(/\s+/g, ' ').trim()).name;
     const m = /:\s/.exec(t);
     if (m && m.index >= 2) return clip(t.slice(0, m.index).trim());
     return clip(t);
@@ -257,7 +265,7 @@
   }
 
   const api = {
-    shortName, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
+    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
     AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };

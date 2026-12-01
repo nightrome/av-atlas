@@ -20,7 +20,9 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
 1. **Tables** (`fetch_html.py`, `html_tables.py`): every table with numbers is a candidate, about 7 per paper.
 2. **Triage** (`triage.py`, Haiku): one call per paper reads the caption, header and first rows of each candidate
    and keeps the ones that could report the benchmark (about half of them).
-3. **Read** (`read_tables.py`, Haiku and Sonnet): each kept table is read independently by both. They answer with
+3. **Read** (`read_tables.py`, Haiku and Sonnet): each kept table is read independently by both. They are told
+   what the board is and, from `not_this` in `benchmarks.json`, what looks like it but is not (scene completion
+   next to point-wise segmentation; v3). They answer with
    indices only: is it a main-results table, which column is which metric, the split of each column or row with a
    quoted phrase, the standard-protocol flag, the own rows and their tags. The numbers are copied from the cells
    by code, so a model cannot misspell or invent one.
@@ -28,7 +30,9 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
 5. **Decide** (`decide.py`, policy `final2` in `eval_policies.py`): a result is written when Haiku and Sonnet
    agree, or Sonnet and Opus agree on a disputed table, and the checks pass (plausible range, the nuScenes
    detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). A val or test split counts only when the quoted
-   words really occur in the caption, notes, a header or section cell, or the paper's evaluation sentences.
+   words really occur in the table's own text (caption, notes, a header or section cell) or in a sentence of the
+   paper that is about the evaluation; a sentence that only describes the dataset ("700 training scenes and 150
+   validation scenes", "the validation set has 6,019 samples") does not count (v3).
    Everything else abstains: nothing is written, or the result is written with split unknown.
 
 `read_papers.py` runs this for the papers behind a board and writes `data/raw/<board>.paper.json`, which
@@ -99,7 +103,11 @@ A board lists every metric its sources publish, not only the main ones (`benchma
 `group` for long lists and `default_metrics` for the columns shown first). The AV2 scene flow boards carry all 15
 metrics of the challenge page in both distance ranges; the challenge board adds their mean over the five datasets.
 Per-class numbers of nuScenes.org (AP, TP errors, IoU) are charts in the detail view. Rows of the paper tables are
-read for the metrics the board lists, so adding a metric to a board also makes the paper reader look for it.
+read for the metrics the board lists, so adding a metric to a board also makes the paper reader look for it; a
+metric that only the leaderboard page can give carries `"paper": false`. Some papers print a metric times 100
+(relative depth error, the nuScenes true-positive errors, AMOTP); such a metric names a limit
+(`"percent_above"`), and a value above it is divided by 100 when the board is built. A gold set is scored with the
+metrics its board had when the set was labelled (`gold/metric_ids.json`), so later metrics do not count against it.
 
 ## Files
 

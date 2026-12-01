@@ -338,7 +338,13 @@
       const nm = e.atlas_title ? nameNode('a', e.method, 'name', 'Open the paper in AV Atlas') : nameNode('span', e.method, 'name');
       if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
       mt.appendChild(nm);
-      if (e.paper_title && !D.repeatsMethod(e.method, e.paper_title)) mt.appendChild(nameNode('span', e.paper_title, 'paper'));
+      const variant = D.splitVariant(e.method).variant;       // "Table S4.T1, row 17": which row of the paper, when the paper has several of one name
+      const showPaper = e.paper_title && !D.repeatsMethod(D.splitVariant(e.method).name, e.paper_title);
+      if (variant || showPaper) {
+        const sub = showPaper ? nameNode('span', e.paper_title, 'paper') : el('span', { class: 'paper' });
+        if (variant) sub.textContent = (showPaper ? sub.textContent + ' · ' : '') + variant;
+        mt.appendChild(sub);
+      }
       tr.appendChild(mt);
       tr.appendChild(el('td', { text: e.date || '', title: dateTip(e) }));
       tr.appendChild(el('td', { text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
