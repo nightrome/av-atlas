@@ -94,7 +94,7 @@
     const title = group.label(b);
     const mark = D.datasetMark(b.dataset);
     const a = el('a', { class: 'ovcard', href: 'benchmark.html?id=' + encodeURIComponent(b.id) });
-    const m = el('span', { class: 'mark', text: mark.text, 'aria-hidden': 'true' });
+    const m = el('span', { class: 'dsmark', text: mark.text, 'aria-hidden': 'true' });
     m.style.setProperty('--h', mark.hue);
     const names = el('div', { class: 'names' }, [el('div', { class: 'title', text: title })]);
     // under the title: the full task when it has a remark, or in the dataset view the dataset variant

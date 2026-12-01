@@ -22,19 +22,23 @@
 <div id="detail-back-container"></div>
 
 <div class="lb-head">
-  <h2 id="title">Leaderboard</h2>
-  <div class="sub" id="sub">&nbsp;</div>
+  <div class="lb-title"><span class="dsmark" id="mark" aria-hidden="true"></span><div><h2 id="title">Leaderboard</h2><div class="sub" id="sub">&nbsp;</div></div></div>
+  <p class="lb-desc" id="desc"></p>
 </div>
 
 <div class="bar" id="bar">
-  <span class="sel" id="preset-wrap" style="display:none"><select id="preset" aria-label="Track"></select></span>
-  <div id="filter-menus" style="display:contents"></div>
+  <button class="btn" id="filters-toggle" type="button" aria-expanded="false" aria-controls="bar-filters">Filters</button>
+  <div class="bar-filters" id="bar-filters">
+    <span class="sel" id="preset-wrap" style="display:none"><select id="preset" aria-label="Track"></select></span>
+    <div id="filter-menus" style="display:contents"></div>
+    <div class="menu"><button class="btn" id="diff-btn" type="button" title="Only methods where sources report different numbers">&#9888; Differs</button></div>
+  </div>
   <input type="search" id="f-search" placeholder="Search" aria-label="Search methods">
-  <div class="menu"><button class="btn" id="diff-btn" type="button" title="Only methods where sources report different numbers">&#9888; Differs</button></div>
   <div class="menu">
     <button class="btn drop" id="metrics-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="metrics-pop"><span class="lbl">Metrics</span></button>
     <div class="pop" id="metrics-pop"></div>
   </div>
+  <button class="linkbtn" id="reset" type="button" style="display:none">Reset filters</button>
 </div>
 
 <div class="panel"><div id="chart"></div></div>

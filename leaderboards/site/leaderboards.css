@@ -1,10 +1,20 @@
 /* Styles for the leaderboard pages. Uses the site's theme variables from ../theme.css. */
 body { max-width: 1240px; margin: 0 auto; padding: 24px; }
-.lb-head h2 { margin: 0; font-size: 1.5em; }
-.lb-head .sub { color: var(--muted); font-size: .9em; margin-top: 2px; min-height: 1.3em; }
+.lb-head h2 { margin: 0; font-size: 1.5em; line-height: 1.2; }
+.lb-head .sub { color: var(--muted); font-size: .9em; margin-top: 3px; min-height: 1.3em; }
+.lb-head .sub b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lb-title { display: flex; align-items: center; gap: 12px; }
+.lb-title .dsmark { width: 44px; height: 44px; border-radius: 12px; font-size: .95em; }
+.lb-desc { margin: 10px 0 0; color: var(--muted); max-width: 72ch; line-height: 1.45; }
+.lb-desc:empty { display: none; }
 
 .bar { display: flex; flex-wrap: wrap; gap: 10px 10px; align-items: center; margin: 16px 0 10px; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; flex: none; }
+.linkbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: .9em; cursor: pointer; padding: 6px 4px; }
+.linkbtn:hover { text-decoration: underline; }
+.linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+#filters-toggle { display: none; }
+.bar-filters { display: contents; }
 .seg button { background: var(--panel2); color: var(--text); border: 0; border-right: 1px solid var(--border); padding: 7px 0; width: 76px; font-size: .92em; cursor: pointer; font-family: inherit; }
 .seg button:last-child { border-right: 0; }
 .seg button.on { background: var(--accent); color: #fff; }
@@ -130,7 +140,7 @@ a.ovcard { display: flex; flex-direction: column; gap: 12px; background: var(--p
 a.ovcard:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(79, 70, 229, .12); transform: translateY(-1px); }
 a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ovcard .row1 { display: flex; align-items: center; gap: 10px; min-height: 36px; }
-.ovcard .mark { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: .8em; letter-spacing: .02em; background: hsl(var(--h) 75% 94%); color: hsl(var(--h) 55% 28%); }
+.dsmark { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: .8em; letter-spacing: .02em; background: hsl(var(--h, 230) 75% 94%); color: hsl(var(--h, 230) 55% 28%); }
 .ovcard .names { min-width: 0; }
 .ovcard .title { font-weight: 700; line-height: 1.2; }
 .ovcard .sub { color: var(--muted); font-size: .78em; margin-top: 1px; }
@@ -155,6 +165,17 @@ a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
   .chip { flex: none; }
   .ov-stats .when { margin-left: 0; width: 100%; }
   .cards { grid-template-columns: 1fr; }
+  /* a board on a phone: filters behind one button, a readable chart, a table that keeps the method and the metrics */
+  .bar input[type=search] { flex: 1 1 90px; width: auto; min-width: 0; }
+  #metrics-btn { width: 108px; }
+  #filters-toggle { display: inline-flex; width: auto; }
+  #filters-toggle.on { border-color: var(--accent); color: var(--accent); }
+  .bar-filters { display: none; flex: 1 0 100%; flex-wrap: wrap; gap: 10px; order: 5; }
+  .bar.open .bar-filters { display: flex; }
+  #reset { order: 6; }
+  table.lb thead th:nth-child(3), table.lb thead th:nth-child(4), table.lb thead th:last-child,
+  table.lb tr.row td:nth-child(3), table.lb tr.row td:nth-child(4), table.lb tr.row td:last-child { display: none; }
+  .lb-title .dsmark { width: 38px; height: 38px; }
   /* the shared menu is 9 links: one scrolling row instead of four rows that cover a quarter of the screen */
   body .topbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   body .topbar a, body .topbar button { flex: none; white-space: nowrap; }

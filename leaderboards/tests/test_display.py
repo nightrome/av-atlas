@@ -37,6 +37,27 @@ class PageWiringTests(unittest.TestCase):
             self.assertIn("p.set('%s'" % param, js)
         self.assertIn("replaceState", js)
 
+    def test_the_board_page_has_a_header_with_a_description_and_a_reset_control(self):
+        html, js = read("benchmark.html"), read("benchmark.js")
+        for ident in ('id="mark"', 'id="desc"', 'id="sub"', 'id="reset"', 'id="filters-toggle"', 'id="bar-filters"'):
+            self.assertIn(ident, html)
+        self.assertIn("function summary(rows)", js)
+        self.assertIn("Showing ", js)                 # "Showing 16 of 200 methods" when filters narrow the list
+        self.assertIn("function resetAll()", js)
+
+    def test_a_board_on_a_phone_hides_filters_and_secondary_columns(self):
+        css = read("leaderboards.css")
+        phone = css[css.index("@media (max-width: 640px)"):]
+        self.assertIn(".bar-filters { display: none;", phone)
+        self.assertIn("table.lb thead th:nth-child(3)", phone)            # date and inputs
+        self.assertIn("th:last-child", phone)                              # sources
+        self.assertIn("NARROW", read("benchmark.js"))                      # a taller chart box on a phone
+
+    def test_the_dataset_mark_does_not_reuse_the_source_badge_class(self):
+        css = read("leaderboards.css")
+        self.assertIn(".dsmark {", css)
+        self.assertEqual(css.count("\n.mark {"), 1)                        # the source badge keeps its own rule
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]

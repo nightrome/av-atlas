@@ -12,6 +12,7 @@
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
   const state = { q: '', diff: false, sel: {}, def: {}, preset: '' };
+  const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
   if (back) document.getElementById('detail-back-container').appendChild(back);
@@ -262,6 +263,9 @@
     document.title = 'AV Atlas: ' + d.dataset + ' ' + d.task + ' leaderboard';
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
+    const mk = D.datasetMark(d.family || d.dataset), mkEl = document.getElementById('mark');
+    mkEl.textContent = mk.text; mkEl.style.setProperty('--h', mk.hue);
+    document.getElementById('desc').textContent = d.description || '';
     const first = d.default_metrics && d.default_metrics.length ? d.default_metrics : d.metrics.slice(0, 2).map(m => m.id);
     d.metrics.forEach(m => { shownMetrics[m.id] = first.indexOf(m.id) >= 0; });
     sortKey = d.default_sort; sortDir = mdef(sortKey).direction === 'higher' ? -1 : 1;
@@ -300,6 +304,10 @@
       const b = popButton(open); closePops(null); if (b) b.focus();
     });
     document.getElementById('more').onclick = () => { shown += PAGE; render(); };
+    document.getElementById('reset').onclick = resetAll;
+    if (NARROW.addEventListener) NARROW.addEventListener('change', render);        // a phone turned around: draw again
+    const ft = document.getElementById('filters-toggle'), bar = document.getElementById('bar');
+    ft.onclick = () => { const open = !bar.classList.contains('open'); bar.classList.toggle('open', open); ft.setAttribute('aria-expanded', open ? 'true' : 'false'); };
     const dp = document.getElementById('dl-pop'), db = document.getElementById('dl-btn');
     db.onclick = ev => { ev.stopPropagation(); togglePop(db, dp); };
     document.getElementById('dl-json').onclick = ev => { ev.preventDefault(); closePops(null); download('json'); };
@@ -315,7 +323,7 @@
   function render() {
     refreshMenuState();
     const rows = sorted(data.entries.filter(passes));
-    document.getElementById('sub').textContent = rows.length + ' methods';
+    summary(rows);
     const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
     head(cols);
     const body = document.querySelector('#lb tbody'); body.textContent = '';
@@ -356,6 +364,42 @@
     more.style.display = rows.length > shown ? '' : 'none';
     more.textContent = 'Show more (' + (rows.length - shown) + ')';
     chart(rows);
+  }
+
+  // ---- the line under the title and the reset control -----------------------------------------
+  // How many filter groups differ from their defaults (a search, the "Differs" toggle and a track count too).
+  function filtersChanged() {
+    return activeFilters().filter(fid => !sameSet(state.sel[fid], state.def[fid])).length + (state.diff ? 1 : 0) + (state.q ? 1 : 0);
+  }
+  // "200 methods · best NDS 0.788 (MV2DFusion-e) · latest Oct 2026"; with filters: "Showing 37 of 200 methods ...".
+  function summary(rows) {
+    const total = data.entries.filter(e => activeFilters().every(fid => FILTERS[fid].atoms(e).every(a => state.def[fid].has(a)))).length;
+    const n = filtersChanged() ? 'Showing ' + rows.length.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' methods' : rows.length.toLocaleString('en-US') + ' methods';
+    const sub = document.getElementById('sub'); sub.textContent = '';
+    sub.appendChild(document.createTextNode(n));
+    const pm = mdef(data.primary_metric);
+    const bestRow = rows.filter(e => e.values[pm.id]).sort((a, b) => (pm.direction === 'higher' ? b.values[pm.id].v - a.values[pm.id].v : a.values[pm.id].v - b.values[pm.id].v))[0];
+    if (bestRow) {
+      sub.appendChild(document.createTextNode(' · best ' + pm.label + ' '));
+      sub.appendChild(el('b', { text: fmt(pm, bestRow.values[pm.id].v) }));
+      sub.appendChild(document.createTextNode(' (' + D.shortName(bestRow.method) + ')'));
+    }
+    const newest = rows.map(e => e.date).filter(Boolean).sort().pop();
+    if (newest) sub.appendChild(document.createTextNode(' · latest ' + D.monthLabel(newest)));
+    const changed = filtersChanged();
+    document.getElementById('reset').style.display = changed ? '' : 'none';
+    const tg = document.getElementById('filters-toggle');
+    tg.textContent = changed ? 'Filters (' + changed + ')' : 'Filters';
+    tg.classList.toggle('on', changed > 0);
+  }
+  function resetAll() {
+    resetFilters();
+    state.q = ''; state.diff = false; state.preset = '';
+    document.getElementById('f-search').value = '';
+    document.getElementById('diff-btn').classList.remove('on');
+    const pr = document.getElementById('preset'); if (pr) pr.value = '';
+    shown = PAGE;
+    buildFilterMenus(); writeUrlState(); render();
   }
 
   function dateTip(e) {
@@ -405,6 +449,11 @@
     const cl = codeLink(e.code_url, true, e.code_kind); if (cl) add(cl);
     if (e.atlas_title) add(el('a', { text: 'AV Atlas', href: '../paper.html?title=' + encodeURIComponent(e.atlas_title) }));
     left.appendChild(links);
+    // date, inputs and sources: columns of the table on a wide screen, here for everyone (a phone hides the columns)
+    const inputs = (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ');
+    const where = e.sources.map(s => src(s.id).label).join(', ');
+    const basics = [e.date ? 'Released ' + e.date : '', inputs, where ? 'Source: ' + where : ''].filter(Boolean).join(' · ');
+    if (basics) left.appendChild(el('div', { class: 'facts', text: basics }));
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
     if (facts) left.appendChild(el('div', { class: 'facts', text: facts }));
     const tagged = Object.keys(data.facets || {}).filter(fid => e.tags && e.tags[fid]).map(fid => data.facets[fid].label + ': ' + (data.facets[fid].values[e.tags[fid]] || e.tags[fid]));
@@ -530,7 +579,8 @@
     const box = document.getElementById('chart'); box.textContent = '';
     const pm = mdef(data.primary_metric);
     const all = rows.filter(e => e.date && e.values[pm.id]).map(e => ({ t: Date.parse(e.date), v: e.values[pm.id].v, e }));
-    const g = { W: 1000, H: 250, L: 64, R: 14, T: 10, B: 26, PADX: 10 };
+    // on a phone the same picture is drawn in a taller box, so the text and the dots stay readable
+    const g = NARROW.matches ? { W: 440, H: 300, L: 50, R: 10, T: 10, B: 26, PADX: 8 } : { W: 1000, H: 250, L: 64, R: 14, T: 10, B: 26, PADX: 10 };
     const model = D.plotModel(all, pm.direction, g);
     if (!model) { box.parentNode.style.display = 'none'; return; }
     box.parentNode.style.display = '';
