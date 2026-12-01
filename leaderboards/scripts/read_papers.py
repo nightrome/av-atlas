@@ -22,6 +22,7 @@ import argparse
 import json
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -34,6 +35,7 @@ import decide as dc  # noqa: E402
 import eval_policies as ep  # noqa: E402
 import gold_prepare as gp  # noqa: E402
 import llm  # noqa: E402
+import read_tables as rt  # noqa: E402
 import run_pairs as rp  # noqa: E402
 
 LB = HERE.parent
@@ -82,23 +84,51 @@ def facet_tags(tags):
     return out
 
 
-def method_name(label, title):
-    """The row label, or the paper's own name when the row is only called "Ours"."""
-    name = re.sub(r"\s+", " ", label).strip()
-    if bl.is_placeholder_name(name) or not bl.clean_name(name):
-        return acronym(title) or name
+NAME_PROMPT = """Paper: {title}
+Abstract: {abstract}
+
+What short name does the paper give to the method it proposes? It is usually an acronym or a model name (for example "PointPillars" or "FlowNet"), not the title and not a task. Return ONLY one JSON object: {{"name": "<name>"}}, or {{"name": null}} when the paper names none or proposes a dataset, a benchmark or an analysis."""
+NAMES_FILE = PROD / "method_names.json"
+_names_lock = threading.Lock()
+
+
+def own_method_name(aid, title, abstract, model="haiku"):
+    """The name a paper gives its own method, from one cheap call per paper, cached in data/analysis/prod/method_names.json.
+    "" when the paper names none."""
+    with _names_lock:
+        names = json.loads(NAMES_FILE.read_text(encoding="utf-8")) if NAMES_FILE.exists() else {}
+    if aid in names:
+        return names[aid]
+    ans, _, _ = rt.model_call(NAME_PROMPT.format(title=title, abstract=(abstract or "")[:1200]), model, f"name:{aid}")
+    if not isinstance(ans, dict):
+        return ""                                       # no usable answer: not cached, tried again next time
+    name = str(ans.get("name") or "").strip()
+    name = name if 2 <= len(name) <= 30 and len(name.split()) <= 4 else ""
+    with _names_lock:
+        names = json.loads(NAMES_FILE.read_text(encoding="utf-8")) if NAMES_FILE.exists() else {}
+        names[aid] = name
+        NAMES_FILE.parent.mkdir(parents=True, exist_ok=True)
+        NAMES_FILE.write_text(json.dumps(names, ensure_ascii=False, indent=0), encoding="utf-8")
     return name
 
 
-def to_entries(paper_title, arxiv_id, results):
+def method_name(label, title, own=""):
+    """The row label, or the paper's own name when the row is only called "Ours" (or "Our proposed method")."""
+    name = re.sub(r"\s+", " ", label).strip()
+    if bl.is_placeholder_name(name) or not bl.clean_name(name):
+        return own or acronym(title) or name
+    return name
+
+
+def to_entries(paper_title, arxiv_id, results, own=""):
     out = []
     # rows of one paper that would carry the same name on the same split get their setup text as a suffix
     counts = {}
     for r in results:
-        k = (method_name(r["method"], paper_title), r["split"])
+        k = (method_name(r["method"], paper_title, own), r["split"])
         counts[k] = counts.get(k, 0) + 1
     for r in results:
-        raw_name = method_name(r["method"], paper_title)
+        raw_name = method_name(r["method"], paper_title, own)
         if counts[(raw_name, r["split"])] > 1:
             raw_name = f"{raw_name} ({r.get('descr') or 'table ' + str(r['table']) + ' row ' + str(r['row'])})"
         r = dict(r, _name=raw_name)
@@ -182,7 +212,11 @@ def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_
             return aid, None, f"error {str(exc)[:80]}"
         if not ok_:
             return aid, None, "incomplete"
-        return aid, to_entries(analysis["title"], aid, decide_results(analysis, bench, policy, refs)), "ok"
+        results = decide_results(analysis, bench, policy, refs)
+        # the paper's own name for its method is asked for only when a row is called "Ours" or the like
+        need = any(bl.is_placeholder_name(re.sub(r"\s+", " ", r["method"]).strip()) or not bl.clean_name(r["method"]) for r in results)
+        own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
+        return aid, to_entries(analysis["title"], aid, results, own), "ok"
 
     def run(batch):
         with ThreadPoolExecutor(workers) as pool:

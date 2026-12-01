@@ -149,7 +149,8 @@ def norm_name(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "proposed", "baseline", "ourapproach", "method", "model"}
+PLACEHOLDER_NAMES = {"ours", "our", "ourmethod", "ourmodel", "thiswork", "proposed", "baseline", "ourapproach", "method", "model",
+                     "ourproposedmethod", "ourproposed", "ourproposedmodel", "proposedmethod", "proposedmodel", "ourfullmodel", "ourmethods"}
 
 
 def clean_name(name):

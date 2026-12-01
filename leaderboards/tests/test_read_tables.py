@@ -165,3 +165,13 @@ class EvaluateTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MethodNameTests(unittest.TestCase):
+    def test_a_row_called_ours_takes_the_name_the_paper_gives_its_method(self):
+        import read_papers as rpap
+        self.assertEqual(rpap.method_name("Ours", "3D Multi-Object Tracking: A Baseline", "AB3DMOT"), "AB3DMOT")
+        self.assertEqual(rpap.method_name("Our proposed method", "3D Multi-Object Tracking: A Baseline", "AB3DMOT"), "AB3DMOT")
+        self.assertEqual(rpap.method_name("Ours (ours)", "Foo: A Detector", ""), "Foo")                    # no own name: the title head, as before
+        self.assertEqual(rpap.method_name("PointPillars", "Foo: A Detector", "Foo"), "PointPillars")       # a real name stays
+        self.assertEqual(rpap.method_name("Ours-E", "Foo: A Detector", "Foo"), "Ours-E")                   # a variant keeps its label
