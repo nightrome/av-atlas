@@ -699,7 +699,8 @@
         "nuscenes",
         "truckscene",
         "aeva"
-      ]
+      ],
+      "family": "Argoverse"
     },
     {
       "id": "sceneflow-av2",
@@ -1250,7 +1251,8 @@
         "dyn",
         "dyn_far"
       ],
-      "not_this": "Scene flow on datasets other than Argoverse 2 (Waymo, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
+      "not_this": "Scene flow on datasets other than Argoverse 2 (Waymo, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting.",
+      "family": "Argoverse"
     },
     {
       "id": "nuscenes-detection",
@@ -1487,7 +1489,8 @@
           }
         }
       ],
-      "not_this": "nuScenes tracking, prediction, planning, LiDAR segmentation or panoptic results; nuImages 2D detection; 3D detection on other datasets."
+      "not_this": "nuScenes tracking, prediction, planning, LiDAR segmentation or panoptic results; nuImages 2D detection; 3D detection on other datasets.",
+      "family": "nuScenes"
     },
     {
       "id": "nuscenes-tracking",
@@ -1784,7 +1787,8 @@
           "note": "Any inputs and data."
         }
       ],
-      "not_this": "nuScenes detection (NDS, mAP) or prediction results; tracking on other datasets (KITTI, Waymo, MOT)."
+      "not_this": "nuScenes detection (NDS, mAP) or prediction results; tracking on other datasets (KITTI, Waymo, MOT).",
+      "family": "nuScenes"
     },
     {
       "id": "nuscenes-lidar-segmentation",
@@ -1912,7 +1916,8 @@
           "unit": "fraction"
         }
       ],
-      "not_this": "nuScenes panoptic segmentation (PQ), camera image segmentation, or segmentation on other datasets (SemanticKITTI, Waymo)."
+      "not_this": "nuScenes panoptic segmentation (PQ), camera image segmentation, or segmentation on other datasets (SemanticKITTI, Waymo).",
+      "family": "nuScenes"
     },
     {
       "id": "waymo-detection",
@@ -1962,7 +1967,8 @@
           "page": "https://paperswithcode.co/sota/3d-object-detection-on-waymo-open"
         }
       },
-      "not_this": "Waymo 2D detection, tracking, motion prediction or segmentation; 3D detection on other datasets."
+      "not_this": "Waymo 2D detection, tracking, motion prediction or segmentation; 3D detection on other datasets.",
+      "family": "Waymo Open Dataset"
     },
     {
       "id": "argoverse2-forecasting",
@@ -2022,7 +2028,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/sota/autonomous-driving-on-argoverse-2-motion-forecasting"
         }
-      }
+      },
+      "family": "Argoverse"
     },
     {
       "id": "navsim-planning",
@@ -2061,7 +2068,8 @@
         }
       },
       "dataset_match": "NAVSIM",
-      "not_this": "nuScenes open-loop planning (L2, collision rate), CARLA closed-loop driving, NAVSIM v2 (EPDMS) or other NAVSIM splits."
+      "not_this": "nuScenes open-loop planning (L2, collision rate), CARLA closed-loop driving, NAVSIM v2 (EPDMS) or other NAVSIM splits.",
+      "family": "NAVSIM"
     },
     {
       "id": "nuscenes-planning",
@@ -2164,7 +2172,8 @@
         "L2",
         "Collision"
       ],
-      "not_this": "NAVSIM or CARLA planning scores; nuScenes detection, tracking or prediction."
+      "not_this": "NAVSIM or CARLA planning scores; nuScenes detection, tracking or prediction.",
+      "family": "nuScenes"
     },
     {
       "id": "occ3d-nuscenes",
@@ -2204,7 +2213,8 @@
         }
       },
       "dataset_match": "Occ3D",
-      "not_this": "Occupancy on other datasets or with other labels (SurroundOcc, OpenOccupancy, Occ3D-Waymo); 3D detection; LiDAR segmentation."
+      "not_this": "Occupancy on other datasets or with other labels (SurroundOcc, OpenOccupancy, Occ3D-Waymo); 3D detection; LiDAR segmentation.",
+      "family": "nuScenes"
     },
     {
       "id": "semantickitti-segmentation",
@@ -2242,7 +2252,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "not_this": "SemanticKITTI semantic scene completion (voxel grid, Comp, SC or SSC columns); panoptic, 4D panoptic, moving-object or multi-scan segmentation; segmentation on other datasets."
+      "not_this": "SemanticKITTI semantic scene completion (voxel grid, Comp, SC or SSC columns); panoptic, 4D panoptic, moving-object or multi-scan segmentation; segmentation on other datasets.",
+      "family": "KITTI"
     },
     {
       "id": "kitti-3d-detection",
@@ -2306,7 +2317,8 @@
       "metric_match": [
         "AP",
         "AP3D"
-      ]
+      ],
+      "family": "KITTI"
     },
     {
       "id": "cityscapes-segmentation",
@@ -2344,7 +2356,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "not_this": "Cityscapes instance or panoptic segmentation, depth or video prediction; other datasets (ADE20K, Mapillary, ACDC); adverse-weather variants."
+      "not_this": "Cityscapes instance or panoptic segmentation, depth or video prediction; other datasets (ADE20K, Mapillary, ACDC); adverse-weather variants.",
+      "family": "Cityscapes"
     },
     {
       "id": "carla-leaderboard",
@@ -2411,7 +2424,8 @@
         "DS",
         "Driving Score"
       ],
-      "not_this": "CARLA Leaderboard 2.0, Longest6, Town05 or Bench2Drive results; open-loop numbers; other simulators."
+      "not_this": "CARLA Leaderboard 2.0, Longest6, Town05 or Bench2Drive results; open-loop numbers; other simulators.",
+      "family": "CARLA"
     },
     {
       "id": "carla-longest6",
@@ -2478,7 +2492,8 @@
         "DS",
         "Driving Score"
       ],
-      "not_this": "CARLA Leaderboard test routes, Town05, Bench2Drive or Longest6 v2 results; open-loop numbers."
+      "not_this": "CARLA Leaderboard test routes, Town05, Bench2Drive or Longest6 v2 results; open-loop numbers.",
+      "family": "CARLA"
     },
     {
       "id": "argoverse2-detection",
@@ -2529,7 +2544,8 @@
         }
       },
       "dataset_match": "Argoverse",
-      "not_this": "Argoverse 1 detection, Argoverse 2 forecasting, scene flow or map tasks; 3D detection on other datasets."
+      "not_this": "Argoverse 1 detection, Argoverse 2 forecasting, scene flow or map tasks; 3D detection on other datasets.",
+      "family": "Argoverse"
     },
     {
       "id": "nuscenes-prediction",
@@ -2637,7 +2653,8 @@
           }
         }
       },
-      "not_this": "Argoverse or Waymo motion forecasting; nuScenes detection, tracking or planning."
+      "not_this": "Argoverse or Waymo motion forecasting; nuScenes detection, tracking or planning.",
+      "family": "nuScenes"
     },
     {
       "id": "nuscenes-panoptic",
@@ -2734,7 +2751,8 @@
           }
         }
       },
-      "not_this": "nuScenes LiDAR semantic segmentation (mIoU only), detection or tracking; panoptic segmentation on other datasets (SemanticKITTI, Waymo)."
+      "not_this": "nuScenes LiDAR semantic segmentation (mIoU only), detection or tracking; panoptic segmentation on other datasets (SemanticKITTI, Waymo).",
+      "family": "nuScenes"
     },
     {
       "id": "kitti-stereo-2015",
@@ -2770,7 +2788,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-stereo-2012",
@@ -2806,7 +2825,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-flow-2015",
@@ -2842,7 +2862,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-depth",
@@ -2890,7 +2911,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-odometry",
@@ -2926,7 +2948,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "waymo-segmentation",
@@ -2962,7 +2985,8 @@
           "default_split": "val",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Waymo Open Dataset"
     },
     {
       "id": "nuscenes-lidarseg-val",
@@ -2998,7 +3022,8 @@
           "default_split": "val",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "nuScenes"
     },
     {
       "id": "carla-town05-long",
@@ -3058,7 +3083,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "carla-town05-short",
@@ -3106,7 +3132,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "navsim-v2-navtest",
@@ -3142,7 +3169,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "NAVSIM"
     },
     {
       "id": "navsim-v2-navhard",
@@ -3178,7 +3206,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "NAVSIM"
     },
     {
       "id": "bench2drive",
@@ -3226,7 +3255,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "kitti-stereo-2012-zeroshot",
@@ -3262,7 +3292,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-stereo-2015-zeroshot",
@@ -3298,7 +3329,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-flow-2012",
@@ -3346,7 +3378,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-flow-2015-unsup",
@@ -3382,7 +3415,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-flow-2012-unsup",
@@ -3418,7 +3452,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-flow-2015-train",
@@ -3466,7 +3501,8 @@
           "default_split": "train",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-depth-relative",
@@ -3514,7 +3550,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-depth-moge",
@@ -3562,7 +3599,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-depth-aligned",
@@ -3610,7 +3648,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-depth-log",
@@ -3658,7 +3697,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "kitti-registration",
@@ -3718,7 +3758,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "virtual-kitti2-depth",
@@ -3754,7 +3795,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "KITTI"
     },
     {
       "id": "foggy-cityscapes-detection",
@@ -3790,7 +3832,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Cityscapes"
     },
     {
       "id": "cityscapes-video-prediction",
@@ -3874,7 +3917,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Cityscapes"
     },
     {
       "id": "bdd100k-segmentation",
@@ -3910,7 +3954,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "BDD100K"
     },
     {
       "id": "bdd100k-detection",
@@ -3946,7 +3991,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "BDD100K"
     },
     {
       "id": "bdd100k-tracking-val",
@@ -3994,7 +4040,8 @@
           "default_split": "val",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "BDD100K"
     },
     {
       "id": "bdd100k-tracking-test",
@@ -4042,7 +4089,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "BDD100K"
     },
     {
       "id": "argoverse2-motion",
@@ -4102,7 +4150,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Argoverse"
     },
     {
       "id": "carla-longest6-privileged",
@@ -4162,7 +4211,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "carla-leaderboard-map",
@@ -4222,7 +4272,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "once-detection",
@@ -4258,7 +4309,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "ONCE"
     },
     {
       "id": "mapillary-vistas",
@@ -4294,7 +4346,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Mapillary"
     },
     {
       "id": "ddad-depth",
@@ -4330,7 +4383,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "DDAD"
     },
     {
       "id": "drivingstereo-weather",
@@ -4366,7 +4420,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "DrivingStereo weather"
     },
     {
       "id": "synthia4d-segmentation",
@@ -4402,7 +4457,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Synthia4D"
     },
     {
       "id": "bench2drive-privileged",
@@ -4450,7 +4506,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "CARLA"
     },
     {
       "id": "hugsim",
@@ -4499,7 +4556,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "HUGSIM"
     },
     {
       "id": "drivergaze360",
@@ -4571,7 +4629,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "DriverGaze360"
     },
     {
       "id": "ego3d-bench",
@@ -4619,7 +4678,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "family": "Ego3D-Bench"
     },
     {
       "id": "sceneflow-waymo",
@@ -5170,7 +5230,8 @@
         "dyn",
         "dyn_far"
       ],
-      "not_this": "Scene flow on datasets other than Waymo Open Dataset (Argoverse 2, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
+      "not_this": "Scene flow on datasets other than Waymo Open Dataset (Argoverse 2, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting.",
+      "family": "Waymo Open Dataset"
     },
     {
       "id": "sceneflow-nuscenes",
@@ -5721,7 +5782,8 @@
         "dyn",
         "dyn_far"
       ],
-      "not_this": "Scene flow on datasets other than nuScenes (Argoverse 2, Waymo, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
+      "not_this": "Scene flow on datasets other than nuScenes (Argoverse 2, Waymo, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting.",
+      "family": "nuScenes"
     },
     {
       "id": "sceneflow-truckscenes",
@@ -6188,7 +6250,8 @@
       "default_metrics": [
         "dyn",
         "dyn_far"
-      ]
+      ],
+      "family": "TruckScenes"
     },
     {
       "id": "sceneflow-aeva",
@@ -6655,7 +6718,8 @@
       "default_metrics": [
         "dyn",
         "dyn_far"
-      ]
+      ],
+      "family": "Aeva"
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it."

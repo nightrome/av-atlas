@@ -26,7 +26,21 @@ class PageWiringTests(unittest.TestCase):
         bench = read("benchmark.html")
         self.assertLess(bench.index("display.js"), bench.index("benchmark.js"))
         index = read("index.html")
-        self.assertLess(index.index("display.js"), index.index("LBDisplay.shortName"))
+        self.assertLess(index.index("display.js"), index.index("overview.js"))
+        self.assertIn("LBDisplay", read("overview.js"))
+
+    def test_the_overview_has_its_controls_and_keeps_the_choice_in_the_address(self):
+        index, js = read("index.html"), read("overview.js")
+        for ident in ('id="q"', 'id="areas"', 'id="by"', 'id="sort"', 'id="groups"', 'id="stats"'):
+            self.assertIn(ident, index)
+        for param in ("q", "area", "by", "sort"):
+            self.assertIn("p.set('%s'" % param, js)
+        self.assertIn("replaceState", js)
+
+    def test_the_menu_stays_one_row_on_a_phone(self):
+        css = read("leaderboards.css")
+        phone = css[css.index("@media (max-width: 640px)"):]
+        self.assertIn("body .topbar { flex-wrap: nowrap", phone)
 
     def test_chart_has_no_legend_line_and_no_mismatch_colour(self):
         js = read("benchmark.js")

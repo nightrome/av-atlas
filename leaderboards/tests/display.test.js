@@ -192,3 +192,76 @@ run('the code filter has one value per kind, and links that were never checked c
   assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b', code_kind: 'unclear' }), 'unclear');
   assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b' }), 'unclear');
 });
+
+// ---- the overview of all leaderboards ---------------------------------------------------
+run('a task loses a closing remark in brackets', () => {
+  assert.strictEqual(D.taskBase('LiDAR scene flow (five datasets)'), 'LiDAR scene flow');
+  assert.strictEqual(D.taskBase('3D object detection'), '3D object detection');
+  assert.strictEqual(D.taskBase(null), '');
+});
+
+run('a date becomes a month and year', () => {
+  assert.strictEqual(D.monthLabel('2026-10-21'), 'Oct 2026');
+  assert.strictEqual(D.monthLabel('2019-01-01'), 'Jan 2019');
+  assert.strictEqual(D.monthLabel(''), '');
+  assert.strictEqual(D.monthLabel('2026-13-01'), '');
+});
+
+run('a dataset mark is two capital letters and the same every time', () => {
+  assert.strictEqual(D.datasetMark('nuScenes').text, 'NS');
+  assert.strictEqual(D.datasetMark('Waymo Open Dataset').text, 'WO');
+  assert.strictEqual(D.datasetMark('KITTI 2015').text, 'KI');
+  assert.strictEqual(D.datasetMark('Argoverse 2').text, 'AR');
+  assert.strictEqual(D.datasetMark('Cityscapes').text, 'CI');
+  assert.strictEqual(D.datasetMark('').text, '?');
+  assert.strictEqual(D.datasetMark('nuScenes').hue, D.datasetMark('nuScenes').hue);
+  assert.ok(D.datasetMark('nuScenes').hue >= 0 && D.datasetMark('nuScenes').hue < 360);
+});
+
+run('the progress curve always points up for better, whatever the direction of the metric', () => {
+  const rising = D.sparkline([['2020-01-01', 0.5], ['2021-01-01', 0.6], ['2022-01-01', 0.7]], 'higher', 100, 40, 2);
+  const falling = D.sparkline([['2020-01-01', 0.5], ['2021-01-01', 0.4], ['2022-01-01', 0.3]], 'lower', 100, 40, 2);
+  assert.deepStrictEqual(rising.end, falling.end);                 // the best result is at the top right in both
+  assert.ok(rising.end[1] < 10 && rising.end[0] > 90);
+  assert.ok(/^M/.test(rising.line) && /Z$/.test(rising.area));
+});
+
+run('there is no curve to draw for fewer than two dates', () => {
+  assert.strictEqual(D.sparkline([], 'higher', 100, 40, 2), null);
+  assert.strictEqual(D.sparkline([['2020-01-01', 0.5]], 'higher', 100, 40, 2), null);
+  assert.strictEqual(D.sparkline([['2020-01-01', 0.5], ['2020-01-01', 0.6]], 'higher', 100, 40, 2), null);
+  assert.strictEqual(D.sparkline([['bad', 0.5], ['worse', 0.6]], 'higher', 100, 40, 2), null);
+});
+
+run('boards are grouped by task or by dataset, areas first, bigger groups first', () => {
+  const boards = [
+    { dataset: 'nuScenes', task: '3D object detection', area: 'Perception', entries: 200 },
+    { dataset: 'Waymo', task: '3D object detection', area: 'Perception', entries: 10 },
+    { dataset: 'nuScenes', task: 'Open-loop planning', area: 'Planning', entries: 30 },
+    { dataset: 'KITTI Odometry', task: 'Visual odometry', area: 'Localisation', entries: 20 },
+    { dataset: 'AV2 challenge', task: 'LiDAR scene flow (five datasets)', area: 'Perception', entries: 15 },
+    { dataset: 'Argoverse 2', task: 'LiDAR scene flow', area: 'Perception', entries: 23 },
+  ];
+  const byTask = D.groupBoards(boards, 'task', 'results');
+  assert.deepStrictEqual(byTask.map(g => g.title), ['3D object detection', 'LiDAR scene flow', 'Open-loop planning', 'Visual odometry']);
+  assert.deepStrictEqual(byTask[0].items.map(b => b.dataset), ['nuScenes', 'Waymo']);          // most results first
+  assert.strictEqual(byTask[1].items.length, 2);                                                  // the challenge joins its task
+  assert.strictEqual(byTask[0].label(byTask[0].items[0]), 'nuScenes');                            // the card shows the dataset
+  const byData = D.groupBoards(boards, 'dataset', 'name');
+  assert.deepStrictEqual(byData.find(g => g.title === 'nuScenes').items.map(b => b.task), ['3D object detection', 'Open-loop planning']);
+  assert.strictEqual(byData.find(g => g.title === 'nuScenes').label(byData[0].items[0]) !== '', true);
+  assert.strictEqual(D.groupBoards(boards, 'task', 'newest').length, 4);
+});
+
+run('variants of a dataset share one group in the dataset view', () => {
+  const boards = [
+    { dataset: 'KITTI 2012', family: 'KITTI', task: 'Stereo matching', area: 'Perception', entries: 25 },
+    { dataset: 'KITTI 2015', family: 'KITTI', task: 'Stereo matching', area: 'Perception', entries: 35 },
+    { dataset: 'KITTI Odometry', family: 'KITTI', task: 'Visual odometry', area: 'Localisation', entries: 20 },
+    { dataset: 'Cityscapes', task: 'Semantic segmentation', area: 'Perception', entries: 30 },
+  ];
+  const g = D.groupBoards(boards, 'dataset', 'results');
+  assert.deepStrictEqual(g.map(x => x.title).sort(), ['Cityscapes', 'KITTI']);
+  assert.strictEqual(g.find(x => x.title === 'KITTI').items.length, 3);
+  assert.strictEqual(g.find(x => x.title === 'KITTI').area, 'Perception');                       // the area most of its boards have
+});

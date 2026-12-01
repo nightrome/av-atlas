@@ -22,56 +22,22 @@
 <body>
 <nav id="topnav"></nav>
 
-<h2 style="margin:0 0 6px;font-size:1.5em;">Leaderboards</h2>
-<div style="margin:12px 0 4px;"><input type="search" id="q" placeholder="Search" aria-label="Search datasets and tasks" style="width:240px"></div>
-<div id="groups"></div>
+<header class="ov-head">
+  <h2>Leaderboards</h2>
+  <p class="ov-lead">Benchmark results for autonomous driving: the organisers' own leaderboards and results read from papers, every number linked to its source.</p>
+  <div class="ov-stats" id="stats"></div>
+</header>
+
+<div class="ov-bar">
+  <input type="search" id="q" placeholder="Search datasets, tasks, methods" aria-label="Search datasets, tasks and methods">
+  <div class="chips" id="areas" role="group" aria-label="Area"></div>
+  <div class="seg wide" id="by" role="group" aria-label="Group by"><button type="button" data-by="task">By task</button><button type="button" data-by="dataset">By dataset</button></div>
+  <div class="sel"><select id="sort" aria-label="Sort the cards"><option value="results">Most results</option><option value="newest">Newest</option><option value="name">A to Z</option></select></div>
+</div>
+<div id="groups" aria-live="polite"></div>
 
 <script src="../nav.js"></script>
 <script src="display.js"></script>
-<script>
-(function () {
-  function el(tag, props, kids) {
-    const e = document.createElement(tag);
-    Object.entries(props || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else if (k === 'class') e.className = v; else e.setAttribute(k, v); });
-    (kids || []).forEach(c => e.appendChild(c));
-    return e;
-  }
-  let index = null;
-  fetch('data/index.json').then(r => r.json()).then(d => { index = d; render(); }).catch(() => {
-    document.getElementById('groups').textContent = 'Could not load the leaderboards.';
-  });
-  document.getElementById('q').addEventListener('input', render);
-
-  function render() {
-    const q = document.getElementById('q').value.trim().toLowerCase();
-    const box = document.getElementById('groups');
-    box.textContent = '';
-    const areas = {};
-    index.benchmarks.filter(b => b.entries >= 5).filter(b => !q || (b.dataset + ' ' + b.task).toLowerCase().includes(q))
-      .forEach(b => { (areas[b.area || 'Other'] = areas[b.area || 'Other'] || []).push(b); });
-    Object.keys(areas).sort().forEach(area => {
-      const grid = el('div', { class: 'grid' });
-      areas[area].forEach(b => {
-        const card = el('a', { class: 'card', href: 'benchmark.html?id=' + encodeURIComponent(b.id) });
-        card.appendChild(el('div', { class: 'ds', text: b.dataset }));
-        card.appendChild(el('div', { class: 'task', text: b.task }));
-        if (b.top) {
-          const top = el('div', { class: 'top' });
-          top.appendChild(document.createTextNode('Best: '));
-          const nm = el('b', { text: LBDisplay.shortName(b.top.method) }); if (nm.textContent !== b.top.method) nm.title = b.top.method; top.appendChild(nm);
-          top.appendChild(document.createTextNode(' · ' + b.top.value.toFixed(b.top.decimals == null ? 3 : b.top.decimals)));
-          card.appendChild(top);
-        }
-        const meta = el('div', { class: 'meta' }, [el('span', { text: b.entries + ' methods' })]);
-        if (b.newest) meta.appendChild(el('span', { text: 'latest ' + b.newest }));
-        card.appendChild(meta);
-        grid.appendChild(card);
-      });
-      box.appendChild(el('div', { class: 'group' }, [el('h3', { text: area }), grid]));
-    });
-    if (!box.children.length) box.appendChild(el('p', { class: 'muted', text: 'No leaderboard matches.' }));
-  }
-})();
-</script>
+<script src="overview.js"></script>
 </body>
 </html>

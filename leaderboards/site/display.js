@@ -153,9 +153,83 @@
     return entry.code_kind === 'official' || entry.code_kind === 'community' ? entry.code_kind : 'unclear';
   }
 
+  // ---- the overview of all leaderboards --------------------------------------------------
+  const AREA_ORDER = ['Perception', 'Prediction', 'Planning', 'Localisation'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // "LiDAR scene flow (five datasets)" -> "LiDAR scene flow": the task without a closing remark in brackets.
+  function taskBase(task) { return String(task == null ? '' : task).replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+
+  // "2026-10-21" -> "Oct 2026"; '' for anything else.
+  function monthLabel(date) {
+    const m = /^(\d{4})-(\d{2})/.exec(String(date || ''));
+    return m && +m[2] >= 1 && +m[2] <= 12 ? MONTHS[+m[2] - 1] + ' ' + m[1] : '';
+  }
+
+  // Two letters and a hue for a dataset, the same every time: "nuScenes" NS, "Waymo Open Dataset" WO,
+  // "KITTI 2015" KI, "Argoverse 2" AR. Stands in for a logo.
+  function datasetMark(name) {
+    const words = String(name || '').match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+/g) || [];
+    let text = '?';
+    if (words.length >= 2 && !/^\d+$/.test(words[1]) && words[1].length > 1) text = words[0][0] + words[1][0];
+    else if (words.length) text = words[0].slice(0, 2);
+    let h = 5381;
+    for (let i = 0; i < String(name || '').length; i++) h = ((h * 33) ^ String(name).charCodeAt(i)) >>> 0;
+    return { text: text.toUpperCase(), hue: h % 360 };
+  }
+
+  // The curve of the best result over time as an SVG path, drawn so that up always means better (a metric
+  // where lower is better is flipped). progress: [[date, value], ...] from the build. null when there is no
+  // curve to draw (fewer than two dates).
+  function sparkline(progress, direction, w, h, pad) {
+    const pts = (progress || []).map(p => ({ t: Date.parse(p[0]), v: p[1] })).filter(p => isFinite(p.t) && isFinite(p.v));
+    if (pts.length < 2 || pts[pts.length - 1].t <= pts[0].t) return null;
+    const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+    const vs = pts.map(p => p.v), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), span = hi - lo || 1;
+    const x = t => pad + (w - 2 * pad) * (t - t0) / (t1 - t0);
+    const y = v => { const u = (v - lo) / span; return pad + (h - 2 * pad) * (1 - (direction === 'higher' ? u : 1 - u)); };
+    const f = n => Math.round(n * 10) / 10;
+    let line = '';
+    pts.forEach((p, i) => { line += (i === 0 ? 'M' : 'H') + f(x(p.t)) + (i === 0 ? ',' : 'V') + f(y(p.v)); });
+    const last = pts[pts.length - 1];
+    return { line, area: line + 'V' + f(h - pad) + 'H' + f(x(t0)) + 'Z', end: [f(x(last.t)), f(y(last.v))],
+      from: progress[0], to: progress[progress.length - 1] };
+  }
+
+  // Group the boards for the overview. mode "task" (the group is the task, the card shows the dataset) or
+  // "dataset" (the opposite); sort "results", "newest" or "name" orders the cards inside a group. Groups are
+  // ordered by area, then by how many results they hold.
+  function groupBoards(boards, mode, sort) {
+    const byDataset = mode === 'dataset';
+    const groups = new Map();
+    boards.forEach(b => {
+      const key = byDataset ? (b.family || b.dataset) : taskBase(b.task);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(b);
+    });
+    const label = b => byDataset ? taskBase(b.task) : b.dataset;
+    const cmp = {
+      results: (a, b) => b.entries - a.entries || label(a).localeCompare(label(b)),
+      newest: (a, b) => String(b.newest || '').localeCompare(String(a.newest || '')) || label(a).localeCompare(label(b)),
+      name: (a, b) => label(a).localeCompare(label(b)),
+    }[sort] || ((a, b) => b.entries - a.entries);
+    const areaRank = a => { const i = AREA_ORDER.indexOf(a); return i < 0 ? AREA_ORDER.length : i; };
+    const out = [];
+    groups.forEach((items, title) => {
+      items.sort(cmp);
+      const count = {};
+      items.forEach(b => { count[b.area || 'Other'] = (count[b.area || 'Other'] || 0) + 1; });
+      const area = Object.keys(count).sort((a, b) => count[b] - count[a] || areaRank(a) - areaRank(b))[0];
+      out.push({ title, area, items, total: items.reduce((s, b) => s + b.entries, 0), label });
+    });
+    out.sort((a, b) => areaRank(a.area) - areaRank(b.area) || b.total - a.total || a.title.localeCompare(b.title));
+    return out;
+  }
+
   const api = {
     shortName, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
+    AREA_ORDER, taskBase, monthLabel, datasetMark, sparkline, groupBoards,
   };
   root.LBDisplay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

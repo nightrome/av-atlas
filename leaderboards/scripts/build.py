@@ -597,6 +597,44 @@ def format_value(mdef, v):
     return ("%.*f" % (mdef.get("decimals", 3), v))
 
 
+def progress_points(entries, split, primary, direction, max_points=40):
+    """The state-of-the-art curve of a board: [date, value] at every date a result beat all earlier ones, from
+    the rows of one split that have a date. Far-out values are left out first (more than 3 interquartile
+    ranges beyond the quartiles, only with at least 6 values and never when that drops a quarter or more),
+    the same rule as the best-over-time chart of the board page, so one wrong number does not become the
+    curve. When there are more than max_points, the earliest points are thinned, the latest kept."""
+    pts = [(e["date"], e["values"][primary]["v"]) for e in entries
+           if e["split"] == split and e.get("date") and primary in e["values"]]
+    if len(pts) >= 6:
+        vals = sorted(v for _, v in pts)
+
+        def quantile(q):
+            pos = (len(vals) - 1) * q
+            lo = int(pos)
+            hi = min(lo + 1, len(vals) - 1)
+            return vals[lo] + (vals[hi] - vals[lo]) * (pos - lo)
+
+        q1, q3 = quantile(0.25), quantile(0.75)
+        iqr = q3 - q1
+        if iqr > 0:
+            kept = [(d, v) for d, v in pts if q1 - 3 * iqr <= v <= q3 + 3 * iqr]
+            if len(pts) - len(kept) < len(pts) * 0.25:
+                pts = kept
+    better = (lambda a, b: a > b) if direction == "higher" else (lambda a, b: a < b)
+    out, best = [], None
+    for d, v in sorted(pts):
+        if best is None or better(v, best):
+            best = v
+            if out and out[-1][0] == d:
+                out[-1][1] = round(v, 6)
+            else:
+                out.append([d, round(v, 6)])
+    if len(out) > max_points:
+        step = (len(out) - 1) / (max_points - 1)
+        out = [out[min(len(out) - 1, round(i * step))] for i in range(max_points)]
+    return out
+
+
 def rank_entries(bench, entries):
     primary = bench["primary_metric"]
     mdef = next(m for m in bench["metrics"] if m["id"] == primary)
@@ -688,12 +726,14 @@ def build_benchmark(bench, cfg, atlas):
         else:
             e.pop("tags", None)
     kept, split_counts = rank_entries(bench, entries)
+    progress = progress_points(entries, default_split(bench, kept), bench["primary_metric"],
+                               next(m["direction"] for m in bench["metrics"] if m["id"] == bench["primary_metric"]))
     attach_curves(bench, kept)
     used = {s["id"] for e in kept for s in e["sources"]}
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
     out = {
-        "id": bench["id"], "dataset": bench["dataset"], "task": bench["task"], "area": bench.get("area"),
+        "id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
@@ -705,6 +745,7 @@ def build_benchmark(bench, cfg, atlas):
         "sources": {s: {**{k: v for k, v in source_defs[s].items()}, "entries": counts.get(s, 0)} for s in per_source},
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "top_n": TOP_N,
+        "progress": progress,
         "coverage": {"entries_before_cut": sum(split_counts.values()), "by_split": split_counts,
                      "in_several_sources": multi, "with_mismatch": flagged},
         "entries": kept,
@@ -739,8 +780,11 @@ def index_entry(out):
     tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
     top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
     dates = [e["date"] for e in out["entries"] if e.get("date")]
-    return {"id": out["id"], "dataset": out["dataset"], "task": out["task"], "area": out.get("area"),
+    pdef = next(m for m in out["metrics"] if m["id"] == out["primary_metric"])
+    return {"id": out["id"], "dataset": out["dataset"], "family": out.get("family"), "task": out["task"], "area": out.get("area"),
             "description": out.get("description"), "primary_metric": out["primary_metric"],
+            "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
+            "progress": out.get("progress") or [],
             "entries": len(tops), "sources": sorted(out["sources"]),
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
