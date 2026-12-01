@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2507.00603",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 10, "method": "World4Drive (Ours)", "split": "test",
+     "values": {"pdms": 85.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet-34", "resolution": "256x1024 (stitched front, front-left, front-right views)", "frames": null,
+              "note": "Caption does not name the split; the text describes NavSim as 1192 training and 136 test scenarios and reports closed-loop PDMS on it; camera-only input (C); no perception annotations used"}}
+  ],
+  "unsure": [
+    "Split of Table 2 is not named in the caption; 'test' taken from the benchmark description in Section 4.1 (136 test scenarios), no mention of a hidden test server"
+  ],
+  "notes": "Tables 1, 3, 4, 6 are nuScenes open-loop planning (another benchmark) or ablations. The LAW (Perception-free) row in Table 2 is another paper's method (re-implemented by the authors)."
+}

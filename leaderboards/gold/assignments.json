@@ -222,5 +222,137 @@
    "2608.23405__navsim-planning.md",
    "2611.11890__cityscapes-segmentation.md"
   ]
+ },
+ "test3_1": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2001.00735__nuscenes-prediction.md",
+   "2205.15997__carla-longest6.md",
+   "2311.12754__occ3d-nuscenes.md",
+   "2504.12667__navsim-planning.md",
+   "2508.17054__sceneflow-av2.md"
+  ]
+ },
+ "test3_2": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2001.05673__nuscenes-tracking.md",
+   "2208.11112__nuscenes-detection.md",
+   "2403.05159__nuscenes-lidar-segmentation.md",
+   "2504.19580__navsim-planning.md",
+   "2508.17054__sceneflow-nuscenes.md"
+  ]
+ },
+ "test3_3": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2007.16100__nuscenes-panoptic.md",
+   "2209.02540__nuscenes-tracking.md",
+   "2403.07746__nuscenes-tracking.md",
+   "2505.21581__nuscenes-planning.md",
+   "2508.17054__sceneflow-waymo.md"
+  ]
+ },
+ "test3_4": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2102.06361__nuscenes-prediction.md",
+   "2302.03802__nuscenes-tracking.md",
+   "2405.01538__semantickitti-segmentation.md",
+   "2506.03714__argoverse2-detection.md",
+   "2602.13301__nuscenes-detection.md"
+  ]
+ },
+ "test3_5": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2109.04456__carla-leaderboard.md",
+   "2303.08316__waymo-detection.md",
+   "2407.09751__semantickitti-segmentation.md",
+   "2506.11131__cityscapes-segmentation.md",
+   "2604.06825__nuscenes-lidar-segmentation.md"
+  ]
+ },
+ "test3_6": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2110.11325__nuscenes-lidar-segmentation.md",
+   "2305.12853__nuscenes-detection.md",
+   "2408.03601__navsim-planning.md",
+   "2506.11419__nuscenes-planning.md",
+   "2606.14024__cityscapes-segmentation.md"
+  ]
+ },
+ "test3_7": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2203.09704__nuscenes-detection.md",
+   "2306.07957__carla-longest6.md",
+   "2408.05075__nuscenes-detection.md",
+   "2507.00603__navsim-planning.md",
+   "2607.12419__nuscenes-detection.md"
+  ]
+ },
+ "test3_8": {
+  "src": "test3",
+  "out": "test3",
+  "files": [
+   "2205.15997__carla-leaderboard.md",
+   "2310.20234__waymo-detection.md",
+   "2412.12725__nuscenes-detection.md",
+   "2507.17083__occ3d-nuscenes.md",
+   "2608.15230__navsim-planning.md"
+  ]
+ },
+ "test3_b1": {
+  "src": "test3",
+  "out": "test3_b",
+  "files": [
+   "2001.00735__nuscenes-prediction.md",
+   "2205.15997__carla-longest6.md",
+   "2311.12754__occ3d-nuscenes.md",
+   "2504.12667__navsim-planning.md",
+   "2508.17054__sceneflow-av2.md"
+  ]
+ },
+ "test3_b2": {
+  "src": "test3",
+  "out": "test3_b",
+  "files": [
+   "2007.16100__nuscenes-panoptic.md",
+   "2209.02540__nuscenes-tracking.md",
+   "2403.07746__nuscenes-tracking.md",
+   "2505.21581__nuscenes-planning.md",
+   "2508.17054__sceneflow-waymo.md"
+  ]
+ },
+ "test3_b3": {
+  "src": "test3",
+  "out": "test3_b",
+  "files": [
+   "2109.04456__carla-leaderboard.md",
+   "2303.08316__waymo-detection.md",
+   "2407.09751__semantickitti-segmentation.md",
+   "2506.11131__cityscapes-segmentation.md",
+   "2604.06825__nuscenes-lidar-segmentation.md"
+  ]
+ },
+ "test3_b4": {
+  "src": "test3",
+  "out": "test3_b",
+  "files": [
+   "2203.09704__nuscenes-detection.md",
+   "2306.07957__carla-longest6.md",
+   "2408.05075__nuscenes-detection.md",
+   "2507.00603__navsim-planning.md",
+   "2607.12419__nuscenes-detection.md"
+  ]
  }
 }

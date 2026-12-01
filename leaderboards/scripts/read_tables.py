@@ -272,6 +272,15 @@ def model_call(prompt, model, tag):
     return answer, usage, False
 
 
+def board_description(bench):
+    """What the reader is told about the board: its description and, when the board has one, what looks like it
+    but is not (benchmarks.json "not_this", for example scene completion next to point-wise segmentation)."""
+    text = (bench.get("description") or "")[:400]
+    if bench.get("not_this"):
+        text += " NOT this benchmark: " + bench["not_this"]
+    return text
+
+
 def metrics_text(bench):
     return "; ".join(f"{m['id']}: {m['label']}" for m in bench["metrics"] if m.get("paper", True))
 
@@ -322,7 +331,7 @@ def analyse_table(table, bench, title, ctx, models=("haiku",), call=True):
            "rule_col_split": rule_col_split(table, headers, rcols), "rule_rows": rule_own_rows(table, title, hrows), "models": {}}
     if not hrows or not call:
         return rec
-    prompt = PROMPT.format(dataset=bench["dataset"], task=bench["task"], description=(bench.get("description") or "")[:400], metrics=metrics_text(bench), title=title,
+    prompt = PROMPT.format(dataset=bench["dataset"], task=bench["task"], description=board_description(bench), metrics=metrics_text(bench), title=title,
                            context=("Evaluation context from the paper: " + " ".join(ctx) + "\n") if ctx else "",
                            table=render_for_llm(table, hrows))
     rec["prompt_chars"] = len(prompt)

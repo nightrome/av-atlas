@@ -1,0 +1,27 @@
+{
+  "arxiv_id": "2302.03802",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 7, "method": "PF-Track-S (Ours)", "split": "val",
+     "values": {"amota": 0.408, "amotp": 1.343, "recall": 50.7, "mota": 0.376, "ids": 166},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": "VoVNetV2", "resolution": "800x320 (small-resolution)", "frames": null,
+              "note": "S = small-resolution setting (caption, Sec. 4.2); recall printed as 50.7%; tracker trained on three-frame samples, online tracker with future-trajectory prediction (not future frames)"}},
+    {"table": "S4.T1", "row": 8, "method": "PF-Track-F (Ours)", "split": "val",
+     "values": {"amota": 0.479, "amotp": 1.227, "recall": 59.0, "mota": 0.435, "ids": 181},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": "VoVNetV2", "resolution": "1600x640 (full-resolution)", "frames": null,
+              "note": "F = full-resolution setting (caption, Sec. 4.2); backbone pretrained with single-frame detection (24 epochs); recall printed as 59.0%"}},
+    {"table": "S4.T1", "row": 17, "method": "PF-Track-F (Ours)", "split": "test",
+     "values": {"amota": 0.434, "amotp": 1.252, "recall": 53.8, "mota": 0.378, "ids": 249},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": "VoVNetV2", "resolution": "1600x640 (full-resolution)", "frames": null,
+              "note": "under the 'Test Split' group of Table 1 (nuScenes test server submission, Sec. E); recall printed as 53.8%"}}
+  ],
+  "unsure": [
+    "Table E (S3.T5, appendix C.5) shows PF-Track with a DETR3D detection head (VoVNetV2, full resolution), with and without past/future reasoning; per-class and 'All' AMOTA/AMOTP/IDS (All: 0.362 / 1.363 / 300 with PF-Track). Looks like a supplementary with/without-component study, not a main result; no recall/MOTA, split not stated in caption.",
+    "Tables 2, 3, 4 and Tables A, B, C (S4.T2-T4, S3.T1-T3) repeat the small-resolution PF-Track result (0.408 / 1.343 / 166) as the full model; skipped as ablations (the same result is in Table 1, row 7)."
+  ],
+  "notes": "Recall is printed as a percentage (50.7%, 59.0%, 53.8%); numbers copied as printed (50.7, 59.0, 53.8) although the metric unit of the board is a fraction. Ablation tables (Tables 2-5, A-E) not labelled."
+}

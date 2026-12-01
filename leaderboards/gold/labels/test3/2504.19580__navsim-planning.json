@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2504.19580",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S2.T1", "row": 12, "method": "Ours", "split": "test",
+     "values": {"pdms": 87.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "ResNet-34", "resolution": null, "frames": "4",
+              "note": "Table I: Navtest benchmark with original metrics; input camera and lidar (C & L); all models take ego-vehicle state as input (notes); the text calls the 136 navtest scenarios the test set"}}
+  ],
+  "unsure": [
+    "Table II (extended metrics) prints EPDMS 83.1 for 'Ours' but no PDMS, so it gives no value for this board's only metric (pdms) and is not labelled"
+  ],
+  "notes": "Split 'test' because Section III-A says the NAVSIM test set has 136 scenarios and results are reported on the navtest split, with training on navtrain. Tables III, V, VI, VII repeat the full model (PDMS 87.0) inside ablations and are not labelled; Table VIII is a training-speed table."
+}

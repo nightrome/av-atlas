@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2602.13301",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "A5.T14", "row": 6, "method": "DriveMamba", "split": "val",
+     "values": {"nds": 59.9, "map": 50.8},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Appendix text: 'compare the performance of middle tasks on nuScenes validation set as shown in Tab. 14'; the table does not say which size variant is meant, but 50.8 / 59.9 equal the ViT-L/16, 3-decoder-layer row of Table 6; compared with UniAD, VAD, SparseDrive, DriveTransformer; mAP and NDS printed as percentages"}}
+  ],
+  "unsure": [
+    "Table 6 (S3.T6, scalability study) prints detection mAP/NDS on the nuScenes val set for several DriveMamba backbone and depth combinations (e.g. ResNet-50 with 3 layers: 34.8 / 45.4, which is the default DriveMamba-Tiny setting repeated in Tables 7, 8 and 9; ViT-L/16 with 3 layers: 50.8 / 59.9). Looks like an ablation / scalability study, not a main comparison; not labelled.",
+    "Table 5 (S3.T5.2, decoder layers 3/6/9/12, ResNet-50) prints detection mAP/NDS on the nuScenes val set (48.6/59.9 ... 55.1/68.3), but the text says it evaluates perception on Closest In-Path Objects (CIPO) only, so it is not standard nuScenes detection; not labelled.",
+    "Tables 7, 8, 9 (S3.T7, S3.T9.1, S3.T9.2) report detection mAP/NDS of the default model under scan, initialization and error-sensitivity ablations; not labelled."
+  ],
+  "notes": "The paper is mainly about end-to-end planning (open-loop nuScenes planning, Bench2Drive). The only table that compares the full DriveMamba detection result with other named methods on nuScenes val is Table 14 in the appendix (one row, no size variant named). mAP and NDS are printed as percentages (50.8, 59.9) and copied as printed."
+}

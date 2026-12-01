@@ -1,0 +1,30 @@
+{
+  "arxiv_id": "2606.14024",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 11, "method": "+ Stage 2", "split": "val",
+     "values": {"miou": 66.42},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "DINOv3-S+", "resolution": "448x448", "frames": null,
+              "note": "full ViT-Up (Stage 1 with LoRA + Stage 2); linear probing on frozen features, all metrics x100; 19 classes, heads trained on the training split and evaluated on the validation split (appendix B-C); this is the headline Cityscapes result in the text"}},
+    {"table": "S4.T4", "row": 6, "method": "+ Stage 2", "split": "val",
+     "values": {"miou": 70.79},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "DINOv3-B", "resolution": "448x448", "frames": null,
+              "note": "full ViT-Up (with LoRA + Stage 2) on a larger backbone; linear probing; split taken from the general protocol statement in the appendix"}},
+    {"table": "S4.T5", "row": 8, "method": "+ Stage 2", "split": "val",
+     "values": {"miou": 67.42},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "DINOv2-S", "resolution": "448x448", "frames": null,
+              "note": "full ViT-Up (Stage 2) on DINOv2-S backbone; linear probing; split taken from the general protocol statement in the appendix"}}
+  ],
+  "unsure": [
+    "S4.T1 row 9 'ViT-Up w/o LoRA' (66.27) and row 10 '+ LoRA' (65.44): the text calls all three rows 'ViT-Up variants' that beat the baselines, but they are build-up steps of one model (Stage 2 refines the LoRA model), so only the full model (+ Stage 2) is labelled. Same for S4.T4 row 5 ('ViT-Up w/ LoRA', 69.81) and S4.T5 row 7 ('ViT-Up w/o LoRA', 65.82)",
+    "S4.T3 rows 8 to 10 (frozen-head evaluation, heads trained on native features, Cityscapes 64.73 / 64.01 / 64.17): a feature-preservation test with a different protocol, not the main probing result, not labelled",
+    "S4.T6 rows 3, 5, 6, 7, 8 (backbone-resolution comparison with ViT-Up on 28 and 56 token grids, Cityscapes 66.4, 68.7, 65.7, 70.6 and bilinear baselines, plus a timing column): looks like a resolution analysis; the 56-grid model is trained jointly on two grids; not labelled",
+    "S4.T7 and S4.T10 (output resolution sweep, ablations) are analyses and ablations, not labelled",
+    "The probing protocol (frozen backbone + linear head at 448 px) is not the standard Cityscapes benchmark protocol; I treated the Cityscapes mIoU columns as benchmark results because the paper compares named upsamplers on the validation split"
+  ],
+  "notes": "ViT-Up is a feature upsampler evaluated by dense linear probing; Cityscapes segmentation is one of four probing datasets (Table I). Split val is stated only in the appendix: 'Heads are trained on each dataset's training split and evaluated on its validation split'. Pixel accuracy (Acc) columns are not benchmark metrics here. Values are percent as printed, the green delta after the number (e.g. +3.08) is not used."
+}

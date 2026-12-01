@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2508.17054",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table 2 (id S5.F4, caption: Comparisons on Waymo validation set), row 8 'DeltaFlow (Ours)', val: prints three-way EPE in cm over the whole evaluated area (Mean 1.64, FD 4.04, FS 0.29, BS 0.58) and runtime. None of the benchmark's metric ids matches these columns (the benchmark's three-way EPE, FG dyn, FG static and BG static metrics are the far range 35-70 m ones; the paper never mentions a 35-70 m range for Waymo). The paper retrains all baselines with its own protocol (HDMap ground removal, original annotations, ego-motion compensated). So the row could count as a Waymo scene flow result, but no value can be assigned to a benchmark metric id."
+  ],
+  "notes": "The paper evaluates on Waymo only in Table 2 (validation set, own protocol) and in the cross-domain Tables 5 and 9 (Argoverse 2 to Waymo, other task protocol, not main results). No Waymo result with the benchmark's metrics (Dyn, Static, per-class, 35-70 m) is printed, so reports_benchmark is false and the result list is empty."
+}

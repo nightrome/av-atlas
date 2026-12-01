@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2007.16100",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper evaluates on SemanticKITTI (segmentation) and KITTI (detection) only; nuScenes and panoptic segmentation are not mentioned anywhere in the paper's HTML."
+}

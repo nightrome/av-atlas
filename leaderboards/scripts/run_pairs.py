@@ -60,15 +60,16 @@ def analyse_pair(arxiv_id, bench, models, tables_mode="triage"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("set", choices=["dev", "test", "test2"])
+    ap.add_argument("set", choices=["dev", "test", "test2", "test3"])
     ap.add_argument("--models", nargs="+", default=["haiku"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--tables", choices=["triage", "numeric", "rules"], default="triage")
+    ap.add_argument("--suffix", default="", help="added to the output folder name, so an earlier analysis is not overwritten")
     args = ap.parse_args()
-    cfg = gp.config()
+    cfg = gp.config(args.set)
     sample = json.loads((gp.GOLD / "sample.json").read_text(encoding="utf-8"))
     pairs = sample[args.set]
-    d = OUT / (args.set if args.tables == "rules" else f"{args.set}_{args.tables}")
+    d = OUT / ((args.set if args.tables == "rules" else f"{args.set}_{args.tables}") + args.suffix)
     d.mkdir(parents=True, exist_ok=True)
 
     def work(p):

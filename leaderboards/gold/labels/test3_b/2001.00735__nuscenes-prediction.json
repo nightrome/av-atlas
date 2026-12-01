@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2001.00735",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 9, "method": "P2T (Ours)", "split": "test",
+     "values": {"minade5": 1.45, "minade10": 1.16, "mr5": 0.64, "mr10": 0.46, "offroad": 0.03},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: 'Results on NuScenes test set for the prediction benchmark split'. MR columns printed as MR5,2 / MR10,2 (2 m threshold). Off-yaw metric (0.04) not a benchmark metric."}}
+  ],
+  "unsure": [
+    "Split taken from the caption ('NuScenes test set for the prediction benchmark split'); the text only says the official prediction challenge split is used for training and evaluation."
+  ],
+  "notes": "Table V (ablations on NuScenes) repeats the full model P2TIRL with the same numbers; not labelled as it is an ablation and the result is in the main Table III. Tables I, II, IV are on the Stanford Drone Dataset."
+}

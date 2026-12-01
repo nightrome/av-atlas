@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2505.21581",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 10, "method": "CogAD", "split": "val",
+     "values": {"l2_1s": 0.24, "l2_2s": 0.45, "l2_3s": 0.74, "col_1s": 0.00, "col_2s": 0.02, "col_3s": 0.15},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": "640x360", "frames": null,
+              "note": "Caption does not name the split; val is taken from the appendix text (nuScenes used as a 22k/6k training/validation split, L2 and collision evaluated following VAD protocol). No ego state or history input (text). BEV features from BEVFormer framework. Table also prints Avg. columns and latency, which are not benchmark metrics."}}
+  ],
+  "unsure": [
+    "Table 2 (S3.T2, rows 7, 13, 19: CogAD on 3-point turn, resume from stop and overtake) is a manually constructed long-tail validation set curated from nuScenes (following TOKEN), 3-point turn is zero-shot; it prints L2 1s/2s/3s but only an average collision rate. Looks like a different protocol, not the standard nuScenes planning evaluation, so not labelled.",
+    "The split of Table 1 is not stated in the caption; labelled val because the appendix describes the dataset as a 22k/6k training/validation split. Could be argued as unknown."
+  ],
+  "notes": "Tables 4 and 5 are ablations (their last row repeats the full model of Table 1) and are skipped; Table 3 is Bench2Drive closed-loop (another benchmark)."
+}

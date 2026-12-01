@@ -1,0 +1,22 @@
+{
+  "arxiv_id": "2001.05673",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 9, "method": "Ours", "split": "val",
+     "values": {"amota": 56.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Full final model (Mahalanobis distance, greedy matching, data-driven covariances, angular velocity); Table 1 caption says validation set; input detections are the provided MEGVII results; only overall AMOTA is used (per-class AMOTA is not a metric of this board)"}},
+    {"table": "S4.T2", "row": 1, "method": "StanfordIPRL-TRI (Ours)", "split": "test",
+     "values": {"amota": 55.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Table 2 caption: test set of NuScenes, results shared by the challenge organiser; rank 1"}}
+  ],
+  "unsure": [
+    "Table 1 row 8 'Ours w/o angular velocity' (AMOTA 56.1): removes one component of the method, so treated as an ablation step and not labelled",
+    "Table 1 rows 3-7 ('Ours w/ 3D-IOU ...', 'w/ Hungarian algorithm', 'w/ default covariance') are ablations that replace components with the baseline's; not labelled"
+  ],
+  "notes": "Table S4.T2 is not among the candidate tables of the work file; it was read from the paper HTML (row 0 is the header 'Rank | Team Name | AMOTA'). AB3DMOT rows (including the authors' re-run on MEGVII detections, marked *) belong to another method and are not labelled."
+}

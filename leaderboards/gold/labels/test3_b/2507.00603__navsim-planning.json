@@ -1,0 +1,15 @@
+{
+  "arxiv_id": "2507.00603",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 10, "method": "World4Drive (Ours)", "split": "test",
+     "values": {"pdms": 85.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-34", "resolution": "256 x 1024", "frames": null, "note": "camera only; text: NavSim has 1192 training and 136 test scenarios; backbone and resolution from implementation details"}}
+  ],
+  "unsure": [
+    "Split: the caption does not name it; the text only says the benchmark has 1192 training and 136 test scenarios, taken as 'test'."
+  ],
+  "notes": "Other tables are on the nuScenes open-loop benchmark."
+}

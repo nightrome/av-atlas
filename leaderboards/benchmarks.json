@@ -128,7 +128,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Dynamic score per dataset, 35-70 m"
+          "group": "Dynamic score per dataset, 35-70 m",
+          "paper": false
         },
         {
           "id": "waymo_far",
@@ -138,7 +139,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Dynamic score per dataset, 35-70 m"
+          "group": "Dynamic score per dataset, 35-70 m",
+          "paper": false
         },
         {
           "id": "nuscenes_far",
@@ -148,7 +150,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Dynamic score per dataset, 35-70 m"
+          "group": "Dynamic score per dataset, 35-70 m",
+          "paper": false
         },
         {
           "id": "truckscene_far",
@@ -158,7 +161,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Dynamic score per dataset, 35-70 m"
+          "group": "Dynamic score per dataset, 35-70 m",
+          "paper": false
         },
         {
           "id": "aeva_far",
@@ -168,7 +172,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Dynamic score per dataset, 35-70 m"
+          "group": "Dynamic score per dataset, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_dyn",
@@ -178,7 +183,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_static",
@@ -188,7 +194,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_epe3",
@@ -198,7 +205,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_fg_dyn",
@@ -208,7 +216,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_fg_stat",
@@ -218,7 +227,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_bg_stat",
@@ -228,7 +238,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_car",
@@ -238,7 +249,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_car_stat",
@@ -248,7 +260,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_other",
@@ -258,7 +271,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_other_stat",
@@ -268,7 +282,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_ped",
@@ -278,7 +293,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_ped_stat",
@@ -288,7 +304,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_vru",
@@ -298,7 +315,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_vru_stat",
@@ -308,7 +326,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_background",
@@ -318,7 +337,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "group": "Mean over the five datasets, 0-35 m"
+          "group": "Mean over the five datasets, 0-35 m",
+          "paper": false
         },
         {
           "id": "all_dyn_far",
@@ -328,7 +348,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_static_far",
@@ -338,7 +359,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_epe3_far",
@@ -348,7 +370,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_fg_dyn_far",
@@ -358,7 +381,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_fg_stat_far",
@@ -368,7 +392,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_bg_stat_far",
@@ -378,7 +403,8 @@
           "unit": "m",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_car_far",
@@ -388,7 +414,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_car_stat_far",
@@ -398,7 +425,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_other_far",
@@ -408,7 +436,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_other_stat_far",
@@ -418,7 +447,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_ped_far",
@@ -428,7 +458,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_ped_stat_far",
@@ -438,7 +469,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_vru_far",
@@ -448,7 +480,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_vru_stat_far",
@@ -458,7 +491,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         },
         {
           "id": "all_background_far",
@@ -468,7 +502,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Mean over the five datasets, 35-70 m"
+          "group": "Mean over the five datasets, 35-70 m",
+          "paper": false
         }
       ],
       "filters": [
@@ -848,7 +883,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "epe3_far",
@@ -858,7 +894,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_dyn_far",
@@ -868,7 +905,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_stat_far",
@@ -878,7 +916,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "bg_stat_far",
@@ -888,7 +927,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_far",
@@ -898,7 +938,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_stat_far",
@@ -908,7 +949,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_far",
@@ -918,7 +960,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_stat_far",
@@ -928,7 +971,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_far",
@@ -938,7 +982,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_stat_far",
@@ -948,7 +993,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_far",
@@ -958,7 +1004,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_stat_far",
@@ -968,7 +1015,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "background_far",
@@ -978,7 +1026,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         }
       ],
       "filters": [
@@ -1200,7 +1249,8 @@
       "default_metrics": [
         "dyn",
         "dyn_far"
-      ]
+      ],
+      "not_this": "Scene flow on datasets other than Argoverse 2 (Waymo, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
     },
     {
       "id": "nuscenes-detection",
@@ -1436,7 +1486,8 @@
             ]
           }
         }
-      ]
+      ],
+      "not_this": "nuScenes tracking, prediction, planning, LiDAR segmentation or panoptic results; nuImages 2D detection; 3D detection on other datasets."
     },
     {
       "id": "nuscenes-tracking",
@@ -1732,7 +1783,8 @@
           "filters": {},
           "note": "Any inputs and data."
         }
-      ]
+      ],
+      "not_this": "nuScenes detection (NDS, mAP) or prediction results; tracking on other datasets (KITTI, Waymo, MOT)."
     },
     {
       "id": "nuscenes-lidar-segmentation",
@@ -1859,7 +1911,8 @@
           "direction": "higher",
           "unit": "fraction"
         }
-      ]
+      ],
+      "not_this": "nuScenes panoptic segmentation (PQ), camera image segmentation, or segmentation on other datasets (SemanticKITTI, Waymo)."
     },
     {
       "id": "waymo-detection",
@@ -1908,7 +1961,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/sota/3d-object-detection-on-waymo-open"
         }
-      }
+      },
+      "not_this": "Waymo 2D detection, tracking, motion prediction or segmentation; 3D detection on other datasets."
     },
     {
       "id": "argoverse2-forecasting",
@@ -2006,7 +2060,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "dataset_match": "NAVSIM"
+      "dataset_match": "NAVSIM",
+      "not_this": "nuScenes open-loop planning (L2, collision rate), CARLA closed-loop driving, NAVSIM v2 (EPDMS) or other NAVSIM splits."
     },
     {
       "id": "nuscenes-planning",
@@ -2108,7 +2163,8 @@
       "metric_match": [
         "L2",
         "Collision"
-      ]
+      ],
+      "not_this": "NAVSIM or CARLA planning scores; nuScenes detection, tracking or prediction."
     },
     {
       "id": "occ3d-nuscenes",
@@ -2147,7 +2203,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "dataset_match": "Occ3D"
+      "dataset_match": "Occ3D",
+      "not_this": "Occupancy on other datasets or with other labels (SurroundOcc, OpenOccupancy, Occ3D-Waymo); 3D detection; LiDAR segmentation."
     },
     {
       "id": "semantickitti-segmentation",
@@ -2184,7 +2241,8 @@
           "default_split": "test",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "not_this": "SemanticKITTI semantic scene completion (voxel grid, Comp, SC or SSC columns); panoptic, 4D panoptic, moving-object or multi-scan segmentation; segmentation on other datasets."
     },
     {
       "id": "kitti-3d-detection",
@@ -2285,7 +2343,8 @@
           "default_split": "unknown",
           "page": "https://paperswithcode.co/"
         }
-      }
+      },
+      "not_this": "Cityscapes instance or panoptic segmentation, depth or video prediction; other datasets (ADE20K, Mapillary, ACDC); adverse-weather variants."
     },
     {
       "id": "carla-leaderboard",
@@ -2351,7 +2410,8 @@
       "metric_match": [
         "DS",
         "Driving Score"
-      ]
+      ],
+      "not_this": "CARLA Leaderboard 2.0, Longest6, Town05 or Bench2Drive results; open-loop numbers; other simulators."
     },
     {
       "id": "carla-longest6",
@@ -2417,7 +2477,8 @@
       "metric_match": [
         "DS",
         "Driving Score"
-      ]
+      ],
+      "not_this": "CARLA Leaderboard test routes, Town05, Bench2Drive or Longest6 v2 results; open-loop numbers."
     },
     {
       "id": "argoverse2-detection",
@@ -2467,7 +2528,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "dataset_match": "Argoverse"
+      "dataset_match": "Argoverse",
+      "not_this": "Argoverse 1 detection, Argoverse 2 forecasting, scene flow or map tasks; 3D detection on other datasets."
     },
     {
       "id": "nuscenes-prediction",
@@ -2574,7 +2636,8 @@
             "offroad": "result.0.test_split.OffRoadRate"
           }
         }
-      }
+      },
+      "not_this": "Argoverse or Waymo motion forecasting; nuScenes detection, tracking or planning."
     },
     {
       "id": "nuscenes-panoptic",
@@ -2670,7 +2733,8 @@
             "pq_dagger": "metrics_summary.segmentation.all.PQ_dagger"
           }
         }
-      }
+      },
+      "not_this": "nuScenes LiDAR semantic segmentation (mIoU only), detection or tracking; panoptic segmentation on other datasets (SemanticKITTI, Waymo)."
     },
     {
       "id": "kitti-stereo-2015",
@@ -4739,7 +4803,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "epe3_far",
@@ -4749,7 +4814,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_dyn_far",
@@ -4759,7 +4825,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_stat_far",
@@ -4769,7 +4836,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "bg_stat_far",
@@ -4779,7 +4847,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_far",
@@ -4789,7 +4858,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_stat_far",
@@ -4799,7 +4869,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_far",
@@ -4809,7 +4880,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_stat_far",
@@ -4819,7 +4891,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_far",
@@ -4829,7 +4902,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_stat_far",
@@ -4839,7 +4913,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_far",
@@ -4849,7 +4924,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_stat_far",
@@ -4859,7 +4935,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "background_far",
@@ -4869,7 +4946,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         }
       ],
       "filters": [
@@ -5091,7 +5169,8 @@
       "default_metrics": [
         "dyn",
         "dyn_far"
-      ]
+      ],
+      "not_this": "Scene flow on datasets other than Waymo Open Dataset (Argoverse 2, nuScenes, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
     },
     {
       "id": "sceneflow-nuscenes",
@@ -5275,7 +5354,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "epe3_far",
@@ -5285,7 +5365,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_dyn_far",
@@ -5295,7 +5376,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_stat_far",
@@ -5305,7 +5387,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "bg_stat_far",
@@ -5315,7 +5398,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_far",
@@ -5325,7 +5409,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_stat_far",
@@ -5335,7 +5420,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_far",
@@ -5345,7 +5431,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_stat_far",
@@ -5355,7 +5442,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_far",
@@ -5365,7 +5453,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_stat_far",
@@ -5375,7 +5464,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_far",
@@ -5385,7 +5475,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_stat_far",
@@ -5395,7 +5486,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "background_far",
@@ -5405,7 +5497,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         }
       ],
       "filters": [
@@ -5627,7 +5720,8 @@
       "default_metrics": [
         "dyn",
         "dyn_far"
-      ]
+      ],
+      "not_this": "Scene flow on datasets other than nuScenes (Argoverse 2, Waymo, TruckScenes, Aeva, KITTI, FlyingThings3D); optical flow; detection or forecasting."
     },
     {
       "id": "sceneflow-truckscenes",
@@ -5807,7 +5901,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "epe3_far",
@@ -5817,7 +5912,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_dyn_far",
@@ -5827,7 +5923,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_stat_far",
@@ -5837,7 +5934,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "bg_stat_far",
@@ -5847,7 +5945,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_far",
@@ -5857,7 +5956,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_stat_far",
@@ -5867,7 +5967,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_far",
@@ -5877,7 +5978,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_stat_far",
@@ -5887,7 +5989,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_far",
@@ -5897,7 +6000,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_stat_far",
@@ -5907,7 +6011,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_far",
@@ -5917,7 +6022,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_stat_far",
@@ -5927,7 +6033,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "background_far",
@@ -5937,7 +6044,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         }
       ],
       "filters": [
@@ -6260,7 +6368,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "epe3_far",
@@ -6270,7 +6379,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_dyn_far",
@@ -6280,7 +6390,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "fg_stat_far",
@@ -6290,7 +6401,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "bg_stat_far",
@@ -6300,7 +6412,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_far",
@@ -6310,7 +6423,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "car_stat_far",
@@ -6320,7 +6434,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_far",
@@ -6330,7 +6445,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "other_stat_far",
@@ -6340,7 +6456,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_far",
@@ -6350,7 +6467,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "ped_stat_far",
@@ -6360,7 +6478,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_far",
@@ -6370,7 +6489,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "vru_stat_far",
@@ -6380,7 +6500,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         },
         {
           "id": "background_far",
@@ -6390,7 +6511,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
-          "group": "Distance 35-70 m"
+          "group": "Distance 35-70 m",
+          "paper": false
         }
       ],
       "filters": [

@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2403.05159",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 2, "method": "Ours", "split": "test",
+     "values": {"miou": 83.8},
+     "tags": {"tta": true, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "UDeerPep + EfficientViT-b0", "resolution": null, "frames": null,
+              "note": "Table I caption: results on NuScenes test set with TTA; LVIC painting on the UDeerPep LiDAR model; per-class IoU columns are not metrics of this board"}}
+  ],
+  "unsure": [],
+  "notes": "Table S4.T1 (Table I) is not in the candidate list of the work file; it was read from the paper HTML (row 0 header, row 1 Baseline(Pep), row 2 Ours). The Baseline(Pep) row (mIoU 81.8) is a prior method of the same authors (UDeerPep) and is not labelled. No fwIoU is printed."
+}

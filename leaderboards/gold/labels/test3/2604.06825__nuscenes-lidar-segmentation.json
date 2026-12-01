@@ -1,0 +1,11 @@
+{
+  "arxiv_id": "2604.06825",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table S4.T1 row 15 RePL (Ours), Cylinder3D, nuScenes-lidarseg validation mIoU with 1% / 10% / 20% / 50% labelled data = 60.0 / 74.4 / 75.0 / 75.8 (Avg. 71.3). This is the paper's main comparison table, but every column is a semi-supervised protocol with reduced labelled data (the text says 'results on the validation sets ... with various ratio of labeled data'), and no full-label (100%) result is printed, so it was not labelled. If reduced-label runs count, these would be four results with split 'other' (the 'Avg.' column is not a separate result).",
+    "Tables S4.T3.2, S4.T7.2, S4.T8 and the other tables are ablations or analyses (loss subsets, computation cost, pseudo-label quality on unlabeled training data) and were not labelled."
+  ],
+  "notes": "The paper is about semi-supervised LiDAR semantic segmentation; all nuScenes-lidarseg numbers are with 1% to 50% labelled data on the validation set, never the standard fully supervised protocol. fwIoU is not printed anywhere. Table S4.T3.1 is ScribbleKITTI (another dataset)."
+}

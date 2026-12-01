@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2203.09704",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 8, "method": "VISTA-OHS (Ours)", "split": "test",
+     "values": {"nds": 69.8, "map": 63.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "caption: nuScenes test server"}}
+  ],
+  "unsure": [
+    "Table 3 (S6.T3, not a candidate table) reports V-CBGS 53.2/62.8, V-CenterPoint 57.6/65.6 and V-OHS 60.8/68.1 (mAP/NDS) on nuScenes val, but with the low voxelization resolution configuration 'for efficiency'; looks like a plug-in study rather than a main result, so not labelled.",
+    "Table 2 row (f) (60.8 mAP / 68.1 NDS, val) is the full model inside an ablation table; not labelled."
+  ],
+  "notes": "Only the test-server table S4.T1 is a main nuScenes table; S6.T2, A1.T5, A1.T6 are ablations; S6.T4 is Waymo."
+}

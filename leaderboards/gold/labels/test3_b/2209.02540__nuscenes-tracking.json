@@ -1,0 +1,37 @@
+{
+  "arxiv_id": "2209.02540",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T5", "row": 8, "method": "Ours", "split": "test",
+     "values": {"amota": 75.3, "fp": 17269, "fn": 18192, "ids": 324},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Detections from BEVFusion & FocalsConv; caption: nuScenes tracking benchmark test set"}},
+    {"table": "S4.T6", "row": 7, "method": "Ours", "split": "val",
+     "values": {"amota": 71.9, "amotp": 52.1, "ids": 393},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Detector variant: CenterPoint detections"}},
+    {"table": "S4.T6", "row": 8, "method": "Ours", "split": "val",
+     "values": {"amota": 76.0, "amotp": 56.1, "ids": 243},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Detector variant: BEVFusion detections"}},
+    {"table": "S4.T6", "row": 9, "method": "Ours", "split": "val",
+     "values": {"amota": 75.3, "amotp": 52.7, "ids": 337},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Detector variant: FocalsConv detections"}},
+    {"table": "S4.T6", "row": 10, "method": "Ours", "split": "val",
+     "values": {"amota": 76.3, "amotp": 52.7, "ids": 239},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Detector variant: BEVFusion & FocalsConv detections (the full model)"}}
+  ],
+  "unsure": [
+    "Table VI rows 7-9 are the tracker run on different input detectors; labelled as variants (like backbones), but they could be read as a detector ablation.",
+    "AMOTP in Table VI is printed as 52.1 etc. (apparently cm, not m); copied as printed."
+  ],
+  "notes": "Tables I-IV and VII-X are KITTI. Only own rows labelled; other trackers excluded."
+}

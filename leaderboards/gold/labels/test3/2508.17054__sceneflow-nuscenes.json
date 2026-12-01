@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2508.17054",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T3", "row": 8, "method": "ΔFlow (Ours)", "split": "val",
+     "values": {"dyn": 0.216, "car": 0.138, "other": 0.219, "ped": 0.327, "vru": 0.181},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": "5",
+              "note": "Table 3 caption: nuScenes validation set, 10 Hz LiDAR; values are the Dynamic Bucket-Normalized columns Mean, CAR, OTHER, PED, VRU; supervised method with 5 input frames"}}
+  ],
+  "unsure": [
+    "The same row also prints Three-way EPE (cm) Mean 2.33, FD 4.83, FS 1.37, BS 0.79; none of these maps clearly to a listed metric id (the near-range ids are the bucket-normalized dyn/static/class ones, the three-way ids exist only for 35-70 m), so they are left out"
+  ],
+  "notes": "Only Table 3 reports nuScenes results; Tables 1, 2, 4-9 are on Argoverse 2, Waymo or cross-domain Argoverse/Waymo and are not labelled. Metric mapping assumption: dyn = Dynamic Bucket-Normalized Mean."
+}

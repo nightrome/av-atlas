@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2507.17083",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 14, "method": "SDG-KL", "split": "val",
+     "values": {"miou": 50.16},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "R-50", "resolution": null, "frames": null,
+              "note": "Camera+LiDAR (C+L), visible mask used (check mark). Variant with fusion plus unidirectional distillation (real-time, 83 ms in the Time column). Split: the table caption does not say, but Figure 1 caption and the abstract say the Occ3D-nuScenes validation set."}},
+    {"table": "S3.T1", "row": 15, "method": "SDG-Fusion", "split": "val",
+     "values": {"miou": 51.66},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "R-50", "resolution": null, "frames": null,
+              "note": "Camera+LiDAR (C+L), visible mask used (check mark). Variant that uses fusion only (133 ms in the Time column). Split: Figure 1 caption and the abstract say the Occ3D-nuScenes validation set."}}
+  ],
+  "unsure": [],
+  "notes": "Table 2 (SDG-Fusion 31.7, SDG-KL* 50.4, SDG-Fusion* 52.2 mIoU) is on the SurroundOcc-nuScenes validation set, a different dataset/benchmark, so not labelled. Tables 3-5 are ablations; the full SDG-Fusion 51.66 in Table 3 and 4 repeats Table 1."
+}

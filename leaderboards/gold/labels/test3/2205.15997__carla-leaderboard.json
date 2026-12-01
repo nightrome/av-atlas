@@ -1,0 +1,22 @@
+{
+  "arxiv_id": "2205.15997",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 5, "method": "Latent TransFuser (Ours)", "split": "test",
+     "values": {"ds": 45.20, "rc": 66.31, "ip": 0.72},
+     "tags": {"tta": null, "ensemble": true, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Image-only version (LiDAR? column is '-'). Table III = 100 secret routes of the official evaluation server (caption). Text (IV-K) says Tables I and III use an ensemble of 3 training runs. The IS column is mapped to ip."}},
+    {"table": "S4.T3", "row": 8, "method": "TransFuser (Ours)", "split": "test",
+     "values": {"ds": 61.18, "rc": 86.69, "ip": 0.71},
+     "tags": {"tta": null, "ensemble": true, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Camera + LiDAR (LiDAR? column is a check mark). Table III = 100 secret routes of the official evaluation server (caption). Ensemble of 3 training runs (text IV-K; Table V last row prints the same 61.18/86.69/0.71 as 'Ensemble? check, Creep Only'). The IS column is mapped to ip."}}
+  ],
+  "unsure": [
+    "Table III rows 6 and 7 (Late Fusion, Geometric Fusion) are fusion baselines implemented by the authors, not the proposed method, so not labelled.",
+    "Table V (safety heuristic ablation) has Leaderboard DS/RC/IS columns for Latent TransFuser and TransFuser variants (single model / ensemble, global vs creep-only heuristic). It is an ablation of one component and text says Latent TransFuser rows come from preliminary experiments with LiDAR, so not labelled; row 7 (TransFuser, ensemble, creep only) repeats Table III exactly."
+  ],
+  "notes": "Only Table III is on the CARLA leaderboard. Tables I, VI-X are on the paper's own Longest6 benchmark (a different benchmark) and Table V's Longest6 columns likewise."
+}

@@ -1,0 +1,24 @@
+{
+  "arxiv_id": "2205.15997",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 2, "method": "Latent TransFuser (Ours)", "split": "unknown",
+     "values": {"ds": 37.31, "rc": 95.18, "ip": 0.38},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Image-only variant (no LiDAR). Mean of 3 evaluation runs over an ensemble of 3 training seeds (text of IV-H). Table I has IS (infraction score), used here for the ip metric. Safety heuristic applied during creeping only (IV-K)."}},
+    {"table": "S4.T1", "row": 6, "method": "TransFuser (Ours)", "split": "unknown",
+     "values": {"ds": 47.30, "rc": 93.38, "ip": 0.50},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Image + LiDAR. Mean of 3 evaluation runs over an ensemble of 3 training seeds (text of IV-H; Table V marks it as Ensemble with Creep Only heuristic). Table I has IS (infraction score), used here for the ip metric."}}
+  ],
+  "unsure": [
+    "Split of Table I is not stated: the Longest6 routes are the paper's own evaluation setting (also used for ablations and for tuning the safety box); no val/test wording, so split is unknown.",
+    "Table V (S4.T5) prints Longest6 DS/RC/IS for single-model Latent TransFuser and TransFuser with the global safety heuristic (e.g. TransFuser Global 49.49 / 90.67 / 0.55). This is an ablation of the heuristic, so not labelled. Its row 7 (TransFuser, ensemble, creep only 47.30 / 93.38 / 0.50) repeats Table I. Latent TransFuser rows there differ from Table I (preliminary LiDAR-based heuristic).",
+    "Tables VII to X (S4.T7 to S4.T10) and Table VI report ablations / seed variance of TransFuser on Longest6; not labelled.",
+    "Table III (S4.T3) reports TransFuser, Latent TransFuser (and LF, GF) on the official CARLA leaderboard (100 secret routes). That is a different benchmark (the official leaderboard), not Longest6, so not labelled."
+  ],
+  "notes": "Late Fusion (LF) and Geometric Fusion (GF) in Table I are baselines implemented by the authors, not the proposed method, so not labelled. Std values after the mean were dropped."
+}

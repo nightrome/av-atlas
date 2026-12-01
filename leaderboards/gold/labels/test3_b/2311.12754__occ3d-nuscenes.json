@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2311.12754",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 7, "method": "SelfOcc (BEV)", "split": "unknown",
+     "values": {"miou": 6.76},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "BEV representation variant. Self-supervised (camera/video only, Supervision 'C'); semantics learned from pseudo labels of the off-the-shelf segmentor OpenSeeD."}},
+    {"table": "S3.T1", "row": 8, "method": "SelfOcc (TPV)", "split": "unknown",
+     "values": {"miou": 9.30},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "TPV representation variant. Self-supervised (camera/video only, Supervision 'C'); semantics learned from pseudo labels of the off-the-shelf segmentor OpenSeeD."}}
+  ],
+  "unsure": [
+    "Split: neither the caption of Table 1 nor the text says val or test for Occ3D-nuScenes, so 'unknown'.",
+    "extra_data=true because semantic supervision comes from an off-the-shelf open-vocabulary segmentor (OpenSeeD) trained on other data; debatable.",
+    "Table 5 (architecture ablation on nuScenes) prints mIoU 6.94 for the full model (Lmvs + SDF), which differs from Table 1; ablation, not labelled."
+  ],
+  "notes": "Only mIoU is a benchmark metric; IoU (44.33 / 45.01) is not listed."
+}

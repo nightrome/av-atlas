@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2407.09751",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 14, "method": "TASeg (Ours)", "split": "test",
+     "values": {"miou": 76.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Single-scan track, online leaderboard (caption); uses temporal point clouds and images"}}
+  ],
+  "unsure": [
+    "S4.T2 row 7 (TASeg, 65.7 mIoU) is the SemanticKITTI multi-scan track test set (25 classes with moving/static), a different track from the single-scan semantic segmentation benchmark; not labelled",
+    "S4.T11 reports SemanticKITTI val mIoU for TASeg variants (72.7 etc.) but is an efficiency/complexity table; not labelled"
+  ],
+  "notes": "S4.T3 is nuScenes, another benchmark."
+}

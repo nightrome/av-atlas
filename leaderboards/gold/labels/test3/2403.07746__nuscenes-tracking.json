@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2403.07746",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 6, "method": "HyDRa", "split": "test",
+     "values": {"amota": 58.4, "amotp": 0.950, "fp": 13996, "fn": 32950, "ids": 791},
+     "tags": {"tta": false, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "V2-99", "resolution": "640x1600", "frames": "last eight history frames",
+              "note": "Caption: 3D Object Tracking on nuScenes test set. Row label is printed as a logo (HyDRa). Text: no test-time augmentation; V2-99 with 640x1600 input is the test-set setting; tracking follows the CenterPoint box-based tracking-by-detection."}}
+  ],
+  "unsure": [],
+  "notes": "Only one tracking table (Table IV, test set), one own row. Detection, occupancy and View-of-Delft tables are other benchmarks."
+}

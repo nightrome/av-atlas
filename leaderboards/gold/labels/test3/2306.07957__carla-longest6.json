@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2306.07957",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T6", "row": 8, "method": "TF++ (ours)", "split": "other",
+     "values": {"ds": 69, "rc": 94, "ip": 0.72},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Caption: Longest6, released models, std over 3 evaluations; text: Longest6 has 36 routes in training towns 01-06 (no separate val/test split); IS (infraction score) mapped to ip; 69 ± 0, 94 ± 2, 0.72 ± 0.01"}},
+    {"table": "A3.T13", "row": 7, "method": "TF++ WP (ours)", "split": "other",
+     "values": {"ds": 70, "rc": 94},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Waypoint-output variant of TF++, trained with the released dataset (Appendix C.1); Longest6 routes are in training towns; 70 ± 4, 94 ± 2; no IS column"}},
+    {"table": "A3.T13", "row": 8, "method": "+ ensemble", "split": "other",
+     "values": {"ds": 73, "rc": 97},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null,
+              "note": "Ensemble of the 3 training seeds of TF++ WP (previous row is the baseline); the text calls it a SotA result of 73 DS on Longest6; no IS column"}}
+  ],
+  "unsure": [
+    "Table 13 row 6 ('+ 3x data', DS 69 ± 1, RC 97 ± 1) is the build-up step that equals the final TF++ model (also in Table 6 as 69 ± 0); skipped as an ablation-table duplicate of Table 6",
+    "Split of Longest6 results: the benchmark has no validation or test split, routes are in training towns 01-06 (text), so 'other' was used",
+    "Table 17 (CARLA leaderboard, TF++ 53/71/0.76, TF++ WP 62/78/0.81, TF++ WP Ens. 66/79/0.84) is the official CARLA leaderboard, not Longest6; not labelled",
+    "Tables 7, 12, 14 (LAV validation towns) are a different benchmark (LAV routes), not labelled"
+  ],
+  "notes": "Rows 1-5 of Table 13 are ablation build-up steps (not labelled). Expert rows are the privileged data-collection agent, not the proposed method. Table 6 other rows are other papers' methods."
+}

@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--model", default="opus")
     ap.add_argument("--workers", type=int, default=3)
     args = ap.parse_args()
-    cfg = gp.config()
+    cfg = gp.config(args.analysis.split("_")[0])         # "test2_triage" -> the metrics test2 was labelled with
     files = sorted((LB / "data" / "analysis" / args.analysis).glob("*.json"))
     with ThreadPoolExecutor(args.workers) as pool:
         counts = list(pool.map(lambda p: arbitrate_pair(p, cfg, args.model), files))

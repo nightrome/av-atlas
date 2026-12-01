@@ -1,0 +1,37 @@
+{
+  "arxiv_id": "2607.12419",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T3", "row": 15, "method": "BEVFusion’22 [26] + Ours", "split": "val",
+     "values": {"map": 70.30, "nds": 72.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "DeGuNet", "resolution": "256x704", "frames": null,
+              "note": "Caption: nuScenes validation set; DeGuNet replaces the image backbone of BEVFusion (the 2022 entry, ref [26]); DeGuNet is pretrained on a depth completion task (KITTI depth in Table 1); printed 70.30 (+0.70), 72.5 (+0.4)"}},
+    {"table": "S5.T3", "row": 16, "method": "EA-LSS’23 [18] + Ours", "split": "val",
+     "values": {"map": 71.10, "nds": 72.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "DeGuNet", "resolution": "256x704", "frames": null,
+              "note": "Caption: nuScenes validation set; DeGuNet replaces the image backbone of EA-LSS; printed 71.10 (+0.20), 72.9 (+0.1)"}},
+    {"table": "S5.T3", "row": 17, "method": "GraphBEV’24 [42] + Ours", "split": "val",
+     "values": {"map": 70.40, "nds": 72.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "DeGuNet", "resolution": "256x704", "frames": null,
+              "note": "Caption: nuScenes validation set; DeGuNet replaces the image backbone of GraphBEV; printed 70.40 (+0.30), 72.9 (+0.0)"}},
+    {"table": "S5.T3", "row": 18, "method": "BEVFusion’23 [30] + Ours", "split": "val",
+     "values": {"map": 69.40, "nds": 72.7},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "DeGuNet", "resolution": "256x704", "frames": null,
+              "note": "Caption: nuScenes validation set; DeGuNet replaces the image backbone of BEVFusion (the 2023 entry, ref [30], Swin-T baseline); printed 69.40 (+0.90), 72.7 (+1.3)"}},
+    {"table": "S5.T3", "row": 19, "method": "IS-Fusion’24 [56] + Ours", "split": "val",
+     "values": {"map": 71.30, "nds": 73.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "DeGuNet", "resolution": "256x704", "frames": null,
+              "note": "Caption: nuScenes validation set; DeGuNet replaces the image backbone of IS-Fusion; printed 71.30 (+0.30), 73.0 (+0.3)"}}
+  ],
+  "unsure": [
+    "Tables 1 and 2 print mAP for DeGuNet combined with BEVFusion/GraphBEV (69.40, 70.3, 69.4, 70.4); these are the same numbers as rows 15, 17, 18 of Table 3, split not stated in their captions; treated as duplicates and ablation-style comparisons, not labelled",
+    "Whether extra_data should be true: the paper says DeGuNet is pretrained on a depth completion task (KITTI depth in Table 1), the pretraining data of the main results is not stated explicitly"
+  ],
+  "notes": "Only Table 3 holds the main val results. Tables 4 (efficiency), 5 and 6 and 7 (ablations) are not labelled."
+}

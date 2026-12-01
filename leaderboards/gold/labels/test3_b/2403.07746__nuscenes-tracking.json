@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2403.07746",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 6, "method": "HyDRa", "split": "test",
+     "values": {"amota": 58.4, "amotp": 0.950, "fp": 13996, "fn": 32950, "ids": 791},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "V2-99", "resolution": null, "frames": null,
+              "note": "Camera+radar input; method name is rendered as garbled colour codes in the work file (HyDRa logo)"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table IV is tracking; the other tables are detection, VoD and occupancy."
+}

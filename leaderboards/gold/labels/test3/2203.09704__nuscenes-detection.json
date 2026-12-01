@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2203.09704",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 8, "method": "VISTA-OHS (Ours)", "split": "test",
+     "values": {"nds": 69.8, "map": 63.0},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": "tuned-up training resolution (following CenterPoint)", "frames": "10 sweeps",
+              "note": "Caption: nuScenes test server. Text (6.2): single model, double-flip test-time augmentation, resolution tuned up; methods with ensembles or extra data are excluded from the comparison"}}
+  ],
+  "unsure": [
+    "Table 3 (S6.T3, not among the candidate tables) prints val results for V-CBGS, V-CenterPoint and V-OHS (V-OHS: mAP 60.8, NDS 68.1, low voxelization resolution config of the official codebases); it looks like a generalisation/plug-in comparison, not labelled because it is not a candidate table and the setting is a reduced-resolution protocol",
+    "Table 2 row 6 (f) (full final model of the ablation, val: mAP 60.8, NDS 68.1) is the same result as V-OHS in Table 3; skipped as an ablation-table duplicate"
+  ],
+  "notes": "Only the test-server row of VISTA-OHS in Table 1 is labelled. Table 4 is Waymo (another dataset). Tables 2, 5, 6 are ablations on the val set."
+}

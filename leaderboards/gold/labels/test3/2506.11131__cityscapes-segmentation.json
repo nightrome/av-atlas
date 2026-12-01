@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2506.11131",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table S10.T5 rows 8, 9, 10 (STT (Ours) H / L / B) print Cityscapes 'Accuracy (mIoU)' of 0.410, 0.412 and 0.393 (also Figure 7 / Table 4 / Table 6 with other Cityscapes mIoU numbers). These are mIoU over individual segments in the zero-shot 'Single Point Valid Mask Evaluation' of point-prompted segmentation (one mask per point prompt, following SAM), not Cityscapes semantic segmentation over the class labels, and the split is not stated. Treated as another task, so not labelled."
+  ],
+  "notes": "The paper proposes a point-prompted segmentation model (Segment This Thing) and uses Cityscapes, among nine datasets, only as a test of promptable mask quality against SAM, EfficientSAM and MobileSAM. It does not report Cityscapes semantic segmentation results. Table S4.T2 is an efficiency table, S7.T3 a foveation definition, S9.T4 and S11.T6 are ablations/alternative evaluation modes."
+}

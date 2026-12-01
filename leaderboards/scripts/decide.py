@@ -124,16 +124,39 @@ def squash_text(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+SPLIT_KINDS = {"train": re.compile(r"\btrain(?:ing)?\b", re.I), "val": re.compile(r"\bval(?:id(?:ation)?)?\b", re.I),
+               "test": re.compile(r"\btest(?:ing)?\b", re.I)}
+COUNT_RE = re.compile(r"\d[\d,.]*\s*k?\s+(?:[\w-]+\s+){0,2}(?:scenes?|samples?|sequences?|frames?|images?|clips?|instances?|scans?|logs?|"
+                      r"trajectories|videos?|routes?|episodes?|keyframes?|annotations?)\b", re.I)
+DESCRIBES = re.compile(r"\b(contains?|consists?\s+of|comprises?|provides?|includes?|has|have|is\s+(?:split|divided)\s+into|are\s+(?:split|divided)\s+into|"
+                       r"(?:split|divided)\s+into|composed\s+of|made\s+up\s+of)\b", re.I)
+
+
+def says_which_split_is_evaluated(sentence):
+    """A sentence of the paper's text can prove the split of a table unless it only describes the dataset. A
+    description lists how the dataset is divided ("700 training scenes and 150 validation scenes", the sizes of
+    the train, val and test parts) or says what it contains ("the validation set has 6,019 samples"); that
+    tells nothing about which part the paper's numbers are for."""
+    counted = bool(COUNT_RE.search(sentence))
+    kinds = sum(1 for p in SPLIT_KINDS.values() if p.search(sentence))
+    if counted and kinds >= 2:
+        return False
+    return not (counted and DESCRIBES.search(sentence))
+
+
 def evidence_ok(quote, table, rec):
-    """The words a model gives as proof of a val or test split really occur in the caption, notes, a cell
-    (header or section row) or the context sentences, and they say val, validation or test."""
+    """The words a model gives as proof of a val or test split really occur in the table's own text (caption,
+    notes, a header or section cell) or in a sentence of the paper that is about evaluating, and they say val,
+    validation or test."""
     if not quote or not SPLIT_WORD.search(quote):
         return False
     q = squash_text(quote)
     if not q:
         return False
-    parts = [table["caption"], table["notes"], table.get("section", "")] + [c["t"] for row in table["grid"] for c in row] + list(rec.get("context", []))
-    return f" {q} " in f" {squash_text(' '.join(parts))} "
+    own = [table["caption"], table["notes"], table.get("section", "")] + [c["t"] for row in table["grid"] for c in row]
+    if f" {q} " in f" {squash_text(' '.join(own))} ":
+        return True
+    return any(f" {q} " in f" {squash_text(s)} " and says_which_split_is_evaluated(s) for s in rec.get("context", []))
 
 
 def vote(rec, model, value):

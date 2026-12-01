@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2109.04456",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1.3", "row": 3, "method": "NEAT (Ours)", "split": "test",
+     "values": {"rc": 41.71, "ip": 0.65, "ds": 21.83},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "100 secret routes on the official CARLA Leaderboard evaluation server (caption); the paper's IS column mapped to ip"}},
+    {"table": "S4.T1.2", "row": 8, "method": "NEAT", "split": "other",
+     "values": {"rc": 79.17, "ip": 0.82, "ds": 65.10},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Internal evaluation on 42 routes (6 towns, 42 environmental conditions) designed by the authors, mean of 3 evaluations (+-1.75 DS std dropped); not the leaderboard routes; IS column mapped to ip"}}
+  ],
+  "unsure": [
+    "S4.T1.2 row 8: the 42 internal routes are the authors' own evaluation setting, labelled as split other; could be considered outside the benchmark entirely",
+    "AIM-MT and AIM-VA (S4.T1.2 rows 4-7, S4.T1.3 row 4) are baselines built by the authors, not the proposed method; not labelled",
+    "The paper's IS (infraction score) column was mapped to the benchmark metric ip"
+  ],
+  "notes": "Values with +- standard deviation copied as the mean only."
+}

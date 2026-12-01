@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2109.04456",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1.3", "row": 3, "method": "NEAT (Ours)", "split": "test",
+     "values": {"ds": 21.83, "rc": 41.71, "ip": 0.65},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet-34", "resolution": null, "frames": null,
+              "note": "Table 1(b): CARLA Leaderboard, 100 secret routes on the evaluation server (accessed July 2021). The IS column is mapped to ip."}}
+  ],
+  "unsure": [
+    "Table S4.T1.2 (Table 1(a)) row 8 NEAT, BEV Sem (RC 79.17, IS 0.82, DS 65.10, mean over 3 evaluations): this is the authors' own internal evaluation on 42 routes from Town01-Town06 ('additionally conduct an internal evaluation'), not the official CARLA Leaderboard routes, so it was not labelled. Would be split 'other' if the internal routes count for the benchmark.",
+    "Table S4.T1.3 row 4 AIM-MT (Depth+2D Sem) is the authors' own multi-task baseline variant of AIM, not the proposed method (NEAT), so it was not labelled."
+  ],
+  "notes": "Only the official leaderboard table (Table 1(b)) is labelled; the NEAT row is the only own-method row there. The Expert row of Table 1(a) and all other methods belong to other methods."
+}

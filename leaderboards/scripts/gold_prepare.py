@@ -36,8 +36,17 @@ SEED = 20261130
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
 
 
-def config():
-    return {b["id"]: b for b in json.loads((LB / "benchmarks.json").read_text(encoding="utf-8"))["benchmarks"]}
+def config(set_name=None):
+    """The boards from benchmarks.json. With the name of a gold set, each board lists only the metrics it had
+    when that set was labelled (gold/metric_ids.json): boards gain metrics over time, and a set must not
+    score a metric nobody labelled."""
+    cfg = {b["id"]: b for b in json.loads((LB / "benchmarks.json").read_text(encoding="utf-8"))["benchmarks"]}
+    snap_file = GOLD / "metric_ids.json"
+    snap = json.loads(snap_file.read_text(encoding="utf-8")) if snap_file.exists() else {}
+    for bid, ids in (snap.get(set_name) or {}).items():
+        if bid in cfg:
+            cfg[bid] = dict(cfg[bid], metrics=[m for m in cfg[bid]["metrics"] if m["id"] in set(ids)])
+    return cfg
 
 
 def html_ok():
@@ -168,10 +177,29 @@ def cmd_sample2(_):
     print(f"pool {len(pool)} pairs from unused papers; drew {len(sample['test2'])}: {c}")
 
 
-def cmd_prepare(_):
+def cmd_sample3(_):
+    """A third held-out set, for the v3 reader: papers not in dev, test or test2. The metric ids the boards
+    have now are recorded, so later metrics added to a board do not count against this set."""
     cfg = config()
     sample = json.loads((GOLD / "sample.json").read_text(encoding="utf-8"))
-    for name in [n for n in ("dev", "test", "test2") if n in sample]:
+    used = {a for name in ("dev", "test", "test2") for a, _b in sample[name]}
+    pool = [p for p in pair_universe(cfg, html_ok()) if p[0] not in used]
+    sample["test3"] = draw(pool, 40, random.Random(SEED + 2))
+    (GOLD / "sample.json").write_text(json.dumps(sample, indent=1), encoding="utf-8")
+    snap_file = GOLD / "metric_ids.json"
+    snap = json.loads(snap_file.read_text(encoding="utf-8")) if snap_file.exists() else {}
+    snap["test3"] = {b: [m["id"] for m in cfg[b]["metrics"]] for b in BOARDS}
+    snap_file.write_text(json.dumps(snap, indent=1), encoding="utf-8")
+    c = {}
+    for _a, b in sample["test3"]:
+        c[b] = c.get(b, 0) + 1
+    print(f"pool {len(pool)} pairs from unused papers; drew {len(sample['test3'])}: {c}")
+
+
+def cmd_prepare(args):
+    sample = json.loads((GOLD / "sample.json").read_text(encoding="utf-8"))
+    for name in [n for n in (args.sets or ["test3"]) if n in sample]:
+        cfg = config(name)
         d = GOLD / "work" / name
         d.mkdir(parents=True, exist_ok=True)
         for arxiv_id, bid in sample[name]:
@@ -189,7 +217,7 @@ def row_numbers(row):
 
 
 def cmd_validate(args):
-    cfg = config()
+    cfg = config(args.set)
     bad = 0
     for path in sorted((GOLD / "labels" / args.set).glob("*.json")):
         lab = json.loads(path.read_text(encoding="utf-8"))
@@ -215,10 +243,13 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sample").set_defaults(fn=cmd_sample)
-    sub.add_parser("prepare").set_defaults(fn=cmd_prepare)
+    p = sub.add_parser("prepare")
+    p.add_argument("sets", nargs="*", help="sets to write work files for (default: test3)")
+    p.set_defaults(fn=cmd_prepare)
     sub.add_parser("sample2").set_defaults(fn=cmd_sample2)
+    sub.add_parser("sample3").set_defaults(fn=cmd_sample3)
     v = sub.add_parser("validate")
-    v.add_argument("set", choices=["dev", "test", "test2", "dev_b", "test_b"])
+    v.add_argument("set", choices=["dev", "test", "test2", "test3", "dev_b", "test_b", "test3_b"])
     v.set_defaults(fn=cmd_validate)
     args = ap.parse_args()
     args.fn(args)

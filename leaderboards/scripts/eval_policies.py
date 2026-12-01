@@ -40,6 +40,10 @@ POLICIES["tier: agree, then sonnet+opus"] = [dict(AGREE, checks=True), SONNET_OP
 POLICIES["final"] = [dict(AGREE, checks=True), SONNET_OPUS]    # v1, frozen before the test set was read
 EV = {"require_split_evidence": True}
 POLICIES["final2"] = [dict(AGREE, checks=True, **EV), dict(SONNET_OPUS, **EV)]    # v2: split claims need quoted evidence
+# v3: the same agreement tiers. What changed is the evidence check in decide.py (a sentence that only describes how a
+# dataset is divided is no proof of the split) and the prompt (a board says what it is not). Named separately so the
+# frozen v2 numbers stay tied to the v2 name.
+POLICIES["final3"] = POLICIES["final2"]
 POLICIES["tier: agree, then opus"] = [dict(AGREE, checks=True), OPUS]
 POLICIES["tier: agree, sonnet+opus, haiku+opus"] = [dict(AGREE, checks=True), SONNET_OPUS, {"role": ["haiku", "opus"], "cols": ["haiku", "opus"], "rows": ["haiku", "opus"], "split": ["haiku", "opus"], "checks": True}]
 ANCHOR_SPLIT = {"anchor_split": True, "checks": True}
@@ -88,12 +92,12 @@ def predict(analyses, cfg, policy):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("set", choices=["dev", "test", "test2"])
+    ap.add_argument("set", choices=["dev", "test", "test2", "test3"])
     ap.add_argument("--errors", type=int, default=0)
     ap.add_argument("--policy", default=None)
     ap.add_argument("--analysis", default=None, help="analysis folder name, default the set name")
     args = ap.parse_args()
-    cfg = gp.config()
+    cfg = gp.config(args.set)
     gold = eg.load_gold(args.set)
     analyses = {k: v for k, v in load_analyses(args.analysis or args.set).items() if k in gold}
     print(f"{len(gold)} gold pairs, {len(analyses)} analysed; gold values: "

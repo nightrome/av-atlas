@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2408.05075",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 17, "method": "DeepInteraction++", "split": "val",
+     "values": {"map": 70.6, "nds": 73.3},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Swin-Tiny / VoxelNet", "resolution": null, "frames": null, "note": "validation column group; no dagger, so no TTA"}},
+    {"table": "S3.T1", "row": 17, "method": "DeepInteraction++", "split": "test",
+     "values": {"map": 72.0, "nds": 74.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Swin-Tiny / VoxelNet", "resolution": null, "frames": null, "note": "test column group; no dagger, so no TTA"}},
+    {"table": "S5.T3", "row": 3, "method": "DeepInteraction++", "split": "val",
+     "values": {"nds": 72.9, "map": 70.1, "mate": 26.5, "mase": 25.1, "maoe": 26.6, "mave": 24.5, "maae": 18.9},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "R50", "resolution": null, "frames": null, "note": "image backbone variant; TP errors printed in percent-like units"}},
+    {"table": "S5.T3", "row": 5, "method": "DeepInteraction++", "split": "val",
+     "values": {"nds": 73.3, "map": 70.6, "mate": 26.8, "mase": 25.3, "maoe": 26.2, "mave": 23.4, "maae": 18.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Swin-Tiny", "resolution": null, "frames": null, "note": "same model as S3.T1 row 17 (val), here with all TP metrics"}}
+  ],
+  "unsure": [
+    "S5.T12 row 7: DeepInteraction++ with a pillar LiDAR backbone, 65.6 mAP / 68.7 NDS (split not stated in the caption, section is 'Ablation on LiDAR backbones'); not labelled.",
+    "S5.T14 row 5: DeepInteraction++ detection 0.557 mAP / 0.660 NDS on nuScenes val in the VAD-base end-to-end setting (a different, camera-based protocol); not labelled, would be split 'other'.",
+    "Row 16 'DeepInteraction' in S3.T1 is the authors' earlier NeurIPS'22 method, not this paper's method; not labelled."
+  ],
+  "notes": "S5.T2 is a runtime table; S5.T4-T6, T8, T9, T11 are ablations or duplicates of the val result."
+}

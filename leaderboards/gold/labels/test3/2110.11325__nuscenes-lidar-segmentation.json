@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2110.11325",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "A1.T4", "row": 8, "method": "Ours", "split": "test",
+     "values": {"miou": 80.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "2D3DNet trained with full nuScenes lidarseg 3D supervision plus 2D features from a network trained on nuImages (Sec. 5.3); submitted to the nuScenes leaderboard, entry anonymized (caption); bold = highest published result"}},
+    {"table": "A1.T5", "row": 6, "method": "Ours", "split": "val",
+     "values": {"miou": 79.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "same 2D3DNet model as the test entry, validation split of the lidarseg task (caption); nuImages used for the 2D network"}}
+  ],
+  "unsure": [
+    "Table 3 (S5.T3): 2D pseudo-supervision added to SparseConv* with cross-city training (Boston/Singapore, same city vs other city); a generalisation protocol on nuScenes validation, not the standard benchmark results, so not labelled",
+    "Table 5 (A1.T5) row 4, SparseConv*: the 3D part of the paper's architecture trained with 3D labels only and normal features (a baseline/ablation of the method, per Sec. 5.3), not labelled",
+    "Tables 1, 2, 7, 10 report results on the paper's own new 20-city dataset, not nuScenes"
+  ],
+  "notes": "Only the appendix tables 4 (test split) and 5 (validation split) report the paper's own results on the nuScenes lidarseg benchmark. Values are printed in percent (80.0, 79.0) and copied as printed. fwIoU is not printed in these tables (it appears only in the text for a figure with a 11-class subset)."
+}

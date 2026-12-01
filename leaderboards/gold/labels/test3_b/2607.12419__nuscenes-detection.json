@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2607.12419",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T3", "row": 15, "method": "BEVFusion’22 [26] + Ours", "split": "val",
+     "values": {"map": 70.30, "nds": 72.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "DeGuNet", "resolution": null, "frames": null, "note": "DeGuNet image backbone in BEVFusion'22; numbers in brackets are differences"}},
+    {"table": "S5.T3", "row": 16, "method": "EA-LSS’23 [18] + Ours", "split": "val",
+     "values": {"map": 71.10, "nds": 72.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "DeGuNet", "resolution": null, "frames": null, "note": "DeGuNet image backbone in EA-LSS"}},
+    {"table": "S5.T3", "row": 17, "method": "GraphBEV’24 [42] + Ours", "split": "val",
+     "values": {"map": 70.40, "nds": 72.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "DeGuNet", "resolution": null, "frames": null, "note": "DeGuNet image backbone in GraphBEV"}},
+    {"table": "S5.T3", "row": 18, "method": "BEVFusion’23 [30] + Ours", "split": "val",
+     "values": {"map": 69.40, "nds": 72.7},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "DeGuNet", "resolution": null, "frames": null, "note": "DeGuNet image backbone in BEVFusion'23"}},
+    {"table": "S5.T3", "row": 19, "method": "IS-Fusion’24 [56] + Ours", "split": "val",
+     "values": {"map": 71.30, "nds": 73.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "DeGuNet", "resolution": null, "frames": null, "note": "DeGuNet image backbone in IS-Fusion"}}
+  ],
+  "unsure": [
+    "S5.T2 rows 4-6 repeat the +Ours mAP values (70.3, 69.4, 70.4) in a comparison of training strategies without a stated split; not labelled as duplicates of S5.T3.",
+    "S5.T1 row 6 (69.40 mAP downstream, backbone pretrained on KITTI depth) is a backbone comparison/ablation; not labelled."
+  ],
+  "notes": "S5.T4 is an efficiency table; S5.T5, S5.T6 and S6.T7 are ablations."
+}

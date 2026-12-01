@@ -74,6 +74,53 @@ class TableReaderTests(unittest.TestCase):
         self.assertEqual(dc.decide_table(rec, self.table, BENCH, pol)[0], [])
 
 
+@unittest.skipIf(ht is None, "beautifulsoup4 is not installed")
+class SplitEvidenceTests(unittest.TestCase):
+    """A val or test claim needs words that state which split the numbers are for. A sentence that only
+    describes how the dataset is divided does not."""
+
+    def setUp(self):
+        self.table = ht.parse_paper(HTML)["tables"][0]       # caption: "Results on the nuScenes test set."
+
+    def ok(self, quote, *context):
+        return dc.evidence_ok(quote, self.table, {"context": list(context)})
+
+    def test_words_of_the_caption_count(self):
+        self.assertTrue(self.ok("the nuScenes test set"))
+
+    def test_an_evaluation_sentence_counts(self):
+        self.assertTrue(self.ok("evaluate on the nuScenes validation set", "We evaluate on the nuScenes validation set."))
+        self.assertTrue(self.ok("validation split", "Results are reported on the validation split (6,019 samples)."))
+        self.assertTrue(self.ok("evaluate on the validation set", "We train on the training set and evaluate on the validation set."))
+
+    def test_a_description_of_the_dataset_does_not_count(self):
+        self.assertFalse(self.ok("150 validation scenes", "The dataset contains 700 training scenes and 150 validation scenes."))
+        self.assertFalse(self.ok("9,041 instances in the test set",
+                                 "We train and evaluate with 32,186 instances in the train set, 8,560 instances in the validation set and 9,041 instances in the test set."))
+
+    def test_a_sentence_about_the_evaluated_set_counts_even_with_a_number(self):
+        self.assertTrue(self.ok("6019 samples of nuScenes val split",
+                                "For 6019 samples of nuScenes val split, the number of final valid samples is 5119 (85% of all samples)."))
+
+    def test_what_a_dataset_contains_does_not_count(self):
+        self.assertFalse(self.ok("the validation set", "The validation set has 6,019 samples."))
+        self.assertFalse(self.ok("the test set", "The test set consists of 150 scenes."))
+
+    def test_words_that_are_not_there_do_not_count(self):
+        self.assertFalse(self.ok("the nuScenes validation set"))
+        self.assertFalse(self.ok("", "We evaluate on the validation set."))
+        self.assertFalse(self.ok("evaluate on the set", "We evaluate on the validation set."))
+
+
+@unittest.skipIf(ht is None, "beautifulsoup4 is not installed")
+class BoardLimitsInPromptTests(unittest.TestCase):
+    def test_the_prompt_states_what_the_board_is_not(self):
+        bench = dict(BENCH, not_this="semantic scene completion")
+        with_text = rt.board_description(bench)
+        self.assertIn("NOT this benchmark: semantic scene completion", with_text)
+        self.assertNotIn("NOT this benchmark", rt.board_description(BENCH))
+
+
 class MergeVariantTests(unittest.TestCase):
     def test_variants_of_one_paper_match_one_to_one(self):
         import build as bl

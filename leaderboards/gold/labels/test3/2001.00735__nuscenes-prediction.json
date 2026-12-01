@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2001.00735",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 9, "method": "P2T (Ours)", "split": "test",
+     "values": {"minade5": 1.45, "minade10": 1.16, "mr5": 0.64, "mr10": 0.46, "offroad": 0.03},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: NuScenes test set for the prediction benchmark split. MR columns are MR5,2 and MR10,2 (2 m threshold). Off-yaw column is not a metric of this benchmark and was left out."}}
+  ],
+  "unsure": [
+    "Table S4.T5 (ablations on NuScenes): row 4 P2TIRL is the full model and repeats the S4.T3 numbers (1.45, 1.16, 0.64, 0.46, 0.03); not labelled as it is an ablation table and the result is in the main table."
+  ],
+  "notes": "Only Table III (S4.T3) is a main comparison on nuScenes. Tables I, II and IV are on Stanford Drone, not this benchmark."
+}

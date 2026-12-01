@@ -1,0 +1,1130 @@
+{
+ "dev": {
+  "sceneflow-challenge": [
+   "mean",
+   "av2",
+   "waymo",
+   "nuscenes",
+   "truckscene",
+   "aeva"
+  ],
+  "sceneflow-av2": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "nuscenes-detection": [
+   "nds",
+   "map",
+   "mate",
+   "mase",
+   "maoe",
+   "mave",
+   "maae",
+   "pkl"
+  ],
+  "nuscenes-tracking": [
+   "amota",
+   "amotp",
+   "motar",
+   "mota",
+   "motp",
+   "recall",
+   "ids",
+   "frag"
+  ],
+  "nuscenes-lidar-segmentation": [
+   "miou",
+   "fwiou"
+  ],
+  "waymo-detection": [
+   "maph",
+   "map"
+  ],
+  "argoverse2-forecasting": [
+   "minfde6",
+   "minade6",
+   "mr6"
+  ],
+  "navsim-planning": [
+   "pdms"
+  ],
+  "nuscenes-planning": [
+   "l2_3s",
+   "l2_2s",
+   "l2_1s",
+   "col_3s",
+   "col_2s",
+   "col_1s"
+  ],
+  "occ3d-nuscenes": [
+   "miou"
+  ],
+  "semantickitti-segmentation": [
+   "miou"
+  ],
+  "kitti-3d-detection": [
+   "map",
+   "ap3d",
+   "apbev"
+  ],
+  "cityscapes-segmentation": [
+   "miou"
+  ],
+  "carla-leaderboard": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-longest6": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "argoverse2-detection": [
+   "map",
+   "cds"
+  ],
+  "nuscenes-prediction": [
+   "minade5",
+   "minade10",
+   "minfde1",
+   "mr5",
+   "mr10",
+   "offroad"
+  ],
+  "nuscenes-panoptic": [
+   "pq",
+   "sq",
+   "rq",
+   "miou"
+  ],
+  "kitti-stereo-2015": [
+   "d1all"
+  ],
+  "kitti-stereo-2012": [
+   "out_noc"
+  ],
+  "kitti-flow-2015": [
+   "flall"
+  ],
+  "kitti-depth": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-odometry": [
+   "ate"
+  ],
+  "waymo-segmentation": [
+   "miou"
+  ],
+  "nuscenes-lidarseg-val": [
+   "miou"
+  ],
+  "carla-town05-long": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-town05-short": [
+   "ds",
+   "rc"
+  ],
+  "navsim-v2-navtest": [
+   "epdms"
+  ],
+  "navsim-v2-navhard": [
+   "epdms"
+  ],
+  "bench2drive": [
+   "ds",
+   "sr"
+  ],
+  "kitti-stereo-2012-zeroshot": [
+   "d1"
+  ],
+  "kitti-stereo-2015-zeroshot": [
+   "d1"
+  ],
+  "kitti-flow-2012": [
+   "epe",
+   "out_noc"
+  ],
+  "kitti-flow-2015-unsup": [
+   "flall"
+  ],
+  "kitti-flow-2012-unsup": [
+   "epe"
+  ],
+  "kitti-flow-2015-train": [
+   "epe",
+   "f1all"
+  ],
+  "kitti-depth-relative": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-moge": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-aligned": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-log": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-registration": [
+   "rr",
+   "rre",
+   "rte"
+  ],
+  "virtual-kitti2-depth": [
+   "absrel"
+  ],
+  "foggy-cityscapes-detection": [
+   "map"
+  ],
+  "cityscapes-video-prediction": [
+   "miou",
+   "absrel",
+   "delta1"
+  ],
+  "bdd100k-segmentation": [
+   "miou"
+  ],
+  "bdd100k-detection": [
+   "map"
+  ],
+  "bdd100k-tracking-val": [
+   "mmota",
+   "midf1"
+  ],
+  "bdd100k-tracking-test": [
+   "mmota",
+   "midf1"
+  ],
+  "argoverse2-motion": [
+   "minade6",
+   "minfde6",
+   "mr6"
+  ],
+  "carla-longest6-privileged": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-leaderboard-map": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "once-detection": [
+   "map"
+  ],
+  "mapillary-vistas": [
+   "miou"
+  ],
+  "ddad-depth": [
+   "absrel"
+  ],
+  "drivingstereo-weather": [
+   "d1"
+  ],
+  "synthia4d-segmentation": [
+   "miou"
+  ],
+  "bench2drive-privileged": [
+   "ds",
+   "sr"
+  ],
+  "hugsim": [
+   "hdscore",
+   "rc"
+  ],
+  "drivergaze360": [
+   "cc",
+   "kld",
+   "nss"
+  ],
+  "ego3d-bench": [
+   "acc",
+   "rmse"
+  ],
+  "sceneflow-waymo": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-nuscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-truckscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-aeva": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ]
+ },
+ "test": {
+  "sceneflow-challenge": [
+   "mean",
+   "av2",
+   "waymo",
+   "nuscenes",
+   "truckscene",
+   "aeva"
+  ],
+  "sceneflow-av2": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "nuscenes-detection": [
+   "nds",
+   "map",
+   "mate",
+   "mase",
+   "maoe",
+   "mave",
+   "maae",
+   "pkl"
+  ],
+  "nuscenes-tracking": [
+   "amota",
+   "amotp",
+   "motar",
+   "mota",
+   "motp",
+   "recall",
+   "ids",
+   "frag"
+  ],
+  "nuscenes-lidar-segmentation": [
+   "miou",
+   "fwiou"
+  ],
+  "waymo-detection": [
+   "maph",
+   "map"
+  ],
+  "argoverse2-forecasting": [
+   "minfde6",
+   "minade6",
+   "mr6"
+  ],
+  "navsim-planning": [
+   "pdms"
+  ],
+  "nuscenes-planning": [
+   "l2_3s",
+   "l2_2s",
+   "l2_1s",
+   "col_3s",
+   "col_2s",
+   "col_1s"
+  ],
+  "occ3d-nuscenes": [
+   "miou"
+  ],
+  "semantickitti-segmentation": [
+   "miou"
+  ],
+  "kitti-3d-detection": [
+   "map",
+   "ap3d",
+   "apbev"
+  ],
+  "cityscapes-segmentation": [
+   "miou"
+  ],
+  "carla-leaderboard": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-longest6": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "argoverse2-detection": [
+   "map",
+   "cds"
+  ],
+  "nuscenes-prediction": [
+   "minade5",
+   "minade10",
+   "minfde1",
+   "mr5",
+   "mr10",
+   "offroad"
+  ],
+  "nuscenes-panoptic": [
+   "pq",
+   "sq",
+   "rq",
+   "miou"
+  ],
+  "kitti-stereo-2015": [
+   "d1all"
+  ],
+  "kitti-stereo-2012": [
+   "out_noc"
+  ],
+  "kitti-flow-2015": [
+   "flall"
+  ],
+  "kitti-depth": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-odometry": [
+   "ate"
+  ],
+  "waymo-segmentation": [
+   "miou"
+  ],
+  "nuscenes-lidarseg-val": [
+   "miou"
+  ],
+  "carla-town05-long": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-town05-short": [
+   "ds",
+   "rc"
+  ],
+  "navsim-v2-navtest": [
+   "epdms"
+  ],
+  "navsim-v2-navhard": [
+   "epdms"
+  ],
+  "bench2drive": [
+   "ds",
+   "sr"
+  ],
+  "kitti-stereo-2012-zeroshot": [
+   "d1"
+  ],
+  "kitti-stereo-2015-zeroshot": [
+   "d1"
+  ],
+  "kitti-flow-2012": [
+   "epe",
+   "out_noc"
+  ],
+  "kitti-flow-2015-unsup": [
+   "flall"
+  ],
+  "kitti-flow-2012-unsup": [
+   "epe"
+  ],
+  "kitti-flow-2015-train": [
+   "epe",
+   "f1all"
+  ],
+  "kitti-depth-relative": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-moge": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-aligned": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-log": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-registration": [
+   "rr",
+   "rre",
+   "rte"
+  ],
+  "virtual-kitti2-depth": [
+   "absrel"
+  ],
+  "foggy-cityscapes-detection": [
+   "map"
+  ],
+  "cityscapes-video-prediction": [
+   "miou",
+   "absrel",
+   "delta1"
+  ],
+  "bdd100k-segmentation": [
+   "miou"
+  ],
+  "bdd100k-detection": [
+   "map"
+  ],
+  "bdd100k-tracking-val": [
+   "mmota",
+   "midf1"
+  ],
+  "bdd100k-tracking-test": [
+   "mmota",
+   "midf1"
+  ],
+  "argoverse2-motion": [
+   "minade6",
+   "minfde6",
+   "mr6"
+  ],
+  "carla-longest6-privileged": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-leaderboard-map": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "once-detection": [
+   "map"
+  ],
+  "mapillary-vistas": [
+   "miou"
+  ],
+  "ddad-depth": [
+   "absrel"
+  ],
+  "drivingstereo-weather": [
+   "d1"
+  ],
+  "synthia4d-segmentation": [
+   "miou"
+  ],
+  "bench2drive-privileged": [
+   "ds",
+   "sr"
+  ],
+  "hugsim": [
+   "hdscore",
+   "rc"
+  ],
+  "drivergaze360": [
+   "cc",
+   "kld",
+   "nss"
+  ],
+  "ego3d-bench": [
+   "acc",
+   "rmse"
+  ],
+  "sceneflow-waymo": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-nuscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-truckscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-aeva": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ]
+ },
+ "test2": {
+  "sceneflow-challenge": [
+   "mean",
+   "av2",
+   "waymo",
+   "nuscenes",
+   "truckscene",
+   "aeva"
+  ],
+  "sceneflow-av2": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "nuscenes-detection": [
+   "nds",
+   "map",
+   "mate",
+   "mase",
+   "maoe",
+   "mave",
+   "maae",
+   "pkl"
+  ],
+  "nuscenes-tracking": [
+   "amota",
+   "amotp",
+   "motar",
+   "mota",
+   "motp",
+   "recall",
+   "ids",
+   "frag"
+  ],
+  "nuscenes-lidar-segmentation": [
+   "miou",
+   "fwiou"
+  ],
+  "waymo-detection": [
+   "maph",
+   "map"
+  ],
+  "argoverse2-forecasting": [
+   "minfde6",
+   "minade6",
+   "mr6"
+  ],
+  "navsim-planning": [
+   "pdms"
+  ],
+  "nuscenes-planning": [
+   "l2_3s",
+   "l2_2s",
+   "l2_1s",
+   "col_3s",
+   "col_2s",
+   "col_1s"
+  ],
+  "occ3d-nuscenes": [
+   "miou"
+  ],
+  "semantickitti-segmentation": [
+   "miou"
+  ],
+  "kitti-3d-detection": [
+   "map",
+   "ap3d",
+   "apbev"
+  ],
+  "cityscapes-segmentation": [
+   "miou"
+  ],
+  "carla-leaderboard": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-longest6": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "argoverse2-detection": [
+   "map",
+   "cds"
+  ],
+  "nuscenes-prediction": [
+   "minade5",
+   "minade10",
+   "minfde1",
+   "mr5",
+   "mr10",
+   "offroad"
+  ],
+  "nuscenes-panoptic": [
+   "pq",
+   "sq",
+   "rq",
+   "miou"
+  ],
+  "kitti-stereo-2015": [
+   "d1all"
+  ],
+  "kitti-stereo-2012": [
+   "out_noc"
+  ],
+  "kitti-flow-2015": [
+   "flall"
+  ],
+  "kitti-depth": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-odometry": [
+   "ate"
+  ],
+  "waymo-segmentation": [
+   "miou"
+  ],
+  "nuscenes-lidarseg-val": [
+   "miou"
+  ],
+  "carla-town05-long": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-town05-short": [
+   "ds",
+   "rc"
+  ],
+  "navsim-v2-navtest": [
+   "epdms"
+  ],
+  "navsim-v2-navhard": [
+   "epdms"
+  ],
+  "bench2drive": [
+   "ds",
+   "sr"
+  ],
+  "kitti-stereo-2012-zeroshot": [
+   "d1"
+  ],
+  "kitti-stereo-2015-zeroshot": [
+   "d1"
+  ],
+  "kitti-flow-2012": [
+   "epe",
+   "out_noc"
+  ],
+  "kitti-flow-2015-unsup": [
+   "flall"
+  ],
+  "kitti-flow-2012-unsup": [
+   "epe"
+  ],
+  "kitti-flow-2015-train": [
+   "epe",
+   "f1all"
+  ],
+  "kitti-depth-relative": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-moge": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-aligned": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-depth-log": [
+   "absrel",
+   "delta1"
+  ],
+  "kitti-registration": [
+   "rr",
+   "rre",
+   "rte"
+  ],
+  "virtual-kitti2-depth": [
+   "absrel"
+  ],
+  "foggy-cityscapes-detection": [
+   "map"
+  ],
+  "cityscapes-video-prediction": [
+   "miou",
+   "absrel",
+   "delta1"
+  ],
+  "bdd100k-segmentation": [
+   "miou"
+  ],
+  "bdd100k-detection": [
+   "map"
+  ],
+  "bdd100k-tracking-val": [
+   "mmota",
+   "midf1"
+  ],
+  "bdd100k-tracking-test": [
+   "mmota",
+   "midf1"
+  ],
+  "argoverse2-motion": [
+   "minade6",
+   "minfde6",
+   "mr6"
+  ],
+  "carla-longest6-privileged": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-leaderboard-map": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "once-detection": [
+   "map"
+  ],
+  "mapillary-vistas": [
+   "miou"
+  ],
+  "ddad-depth": [
+   "absrel"
+  ],
+  "drivingstereo-weather": [
+   "d1"
+  ],
+  "synthia4d-segmentation": [
+   "miou"
+  ],
+  "bench2drive-privileged": [
+   "ds",
+   "sr"
+  ],
+  "hugsim": [
+   "hdscore",
+   "rc"
+  ],
+  "drivergaze360": [
+   "cc",
+   "kld",
+   "nss"
+  ],
+  "ego3d-bench": [
+   "acc",
+   "rmse"
+  ],
+  "sceneflow-waymo": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-nuscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-truckscenes": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ],
+  "sceneflow-aeva": [
+   "dyn",
+   "dyn_far",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "other",
+   "ped",
+   "vru"
+  ]
+ },
+ "test3": {
+  "nuscenes-detection": [
+   "nds",
+   "map",
+   "mate",
+   "mase",
+   "maoe",
+   "mave",
+   "maae",
+   "pkl"
+  ],
+  "nuscenes-tracking": [
+   "amota",
+   "amotp",
+   "motar",
+   "mota",
+   "motp",
+   "recall",
+   "ids",
+   "frag",
+   "mt",
+   "ml",
+   "faf",
+   "tp",
+   "fp",
+   "fn",
+   "tid",
+   "lgd"
+  ],
+  "nuscenes-lidar-segmentation": [
+   "miou",
+   "fwiou"
+  ],
+  "waymo-detection": [
+   "maph",
+   "map"
+  ],
+  "navsim-planning": [
+   "pdms"
+  ],
+  "nuscenes-planning": [
+   "l2_3s",
+   "l2_2s",
+   "l2_1s",
+   "col_3s",
+   "col_2s",
+   "col_1s"
+  ],
+  "occ3d-nuscenes": [
+   "miou"
+  ],
+  "semantickitti-segmentation": [
+   "miou"
+  ],
+  "cityscapes-segmentation": [
+   "miou"
+  ],
+  "carla-leaderboard": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "carla-longest6": [
+   "ds",
+   "rc",
+   "ip"
+  ],
+  "argoverse2-detection": [
+   "map",
+   "cds"
+  ],
+  "nuscenes-prediction": [
+   "minade5",
+   "minade10",
+   "minfde1",
+   "mr5",
+   "mr10",
+   "offroad"
+  ],
+  "nuscenes-panoptic": [
+   "pq",
+   "sq",
+   "rq",
+   "miou",
+   "pq_dagger"
+  ],
+  "sceneflow-av2": [
+   "dyn",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "car_stat",
+   "other",
+   "other_stat",
+   "ped",
+   "ped_stat",
+   "vru",
+   "vru_stat",
+   "background",
+   "dyn_far",
+   "static_far",
+   "epe3_far",
+   "fg_dyn_far",
+   "fg_stat_far",
+   "bg_stat_far",
+   "car_far",
+   "car_stat_far",
+   "other_far",
+   "other_stat_far",
+   "ped_far",
+   "ped_stat_far",
+   "vru_far",
+   "vru_stat_far",
+   "background_far"
+  ],
+  "sceneflow-waymo": [
+   "dyn",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "car_stat",
+   "other",
+   "other_stat",
+   "ped",
+   "ped_stat",
+   "vru",
+   "vru_stat",
+   "background",
+   "dyn_far",
+   "static_far",
+   "epe3_far",
+   "fg_dyn_far",
+   "fg_stat_far",
+   "bg_stat_far",
+   "car_far",
+   "car_stat_far",
+   "other_far",
+   "other_stat_far",
+   "ped_far",
+   "ped_stat_far",
+   "vru_far",
+   "vru_stat_far",
+   "background_far"
+  ],
+  "sceneflow-nuscenes": [
+   "dyn",
+   "static",
+   "epe3",
+   "fg_dyn",
+   "fg_stat",
+   "bg_stat",
+   "car",
+   "car_stat",
+   "other",
+   "other_stat",
+   "ped",
+   "ped_stat",
+   "vru",
+   "vru_stat",
+   "background",
+   "dyn_far",
+   "static_far",
+   "epe3_far",
+   "fg_dyn_far",
+   "fg_stat_far",
+   "bg_stat_far",
+   "car_far",
+   "car_stat_far",
+   "other_far",
+   "other_stat_far",
+   "ped_far",
+   "ped_stat_far",
+   "vru_far",
+   "vru_stat_far",
+   "background_far"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2504.12667",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T4", "row": 10, "method": "FUMP", "split": "test",
+     "values": {"pdms": 87.8},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet-34", "resolution": null, "frames": null,
+              "note": "Camera & LiDAR input. Caption: NAVSIM navtest split; the text says training follows the standard Navtrain split. FUMP uses Transfuser as its baseline here."}}
+  ],
+  "unsure": [
+    "Table VI (S5.T6) reports FUMP on NAVSIM-LT navtest (PDMS 83.4), a long-tail subset the authors built from the NAVSIM validation set; this is not the standard NAVSIM benchmark, so not labelled.",
+    "Tables XI (S5.T11) and XII (S5.T12) are module ablations; the full model in XI (87.8) repeats Table IV.",
+    "The split word: the Table IV caption says navtest, while the conclusion calls the source of NAVSIM-LT a 'validation set'; I used test because of the 'navtest' wording."
+  ],
+  "notes": "Tables I, II, III, V, VII are on nuScenes, Bench2Drive and ADV-NuScenes, other benchmarks."
+}
