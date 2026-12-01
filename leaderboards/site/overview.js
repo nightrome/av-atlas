@@ -21,6 +21,7 @@
     Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
     return e;
   }
+  const areaOrder = () => (index.areas && index.areas.length ? index.areas : D.AREA_ORDER);
   const listed = () => index.benchmarks.filter(b => b.entries >= MIN_ENTRIES);
   const isOfficial = b => (b.sources || []).some(s => (index.sources[s] || {}).kind === 'official');
   const matchesText = b => !state.q || [b.dataset, b.task, b.top && b.top.method, b.metric && b.metric.label].join(' ').toLowerCase().includes(state.q);
@@ -58,7 +59,8 @@
     box.textContent = '';
     const base = listed().filter(matchesText), counts = {};
     base.forEach(b => { counts[b.area || 'Other'] = (counts[b.area || 'Other'] || 0) + 1; });
-    const names = Object.keys(counts).sort((a, b) => (D.AREA_ORDER.indexOf(a) + 99) % 99 - (D.AREA_ORDER.indexOf(b) + 99) % 99);
+    const order = areaOrder(), rank = a => order.indexOf(a) < 0 ? order.length : order.indexOf(a);
+    const names = Object.keys(counts).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
     const chip = (key, label, n) => {
       const b = el('button', { type: 'button', class: 'chip' + (state.area === key ? ' on' : ''), 'aria-pressed': state.area === key ? 'true' : 'false' }, [document.createTextNode(label), el('small', { text: String(n) })]);
       b.onclick = () => { state.area = key; update(); };
@@ -127,7 +129,7 @@
       box.appendChild(el('p', { class: 'muted empty', text: 'No leaderboard matches. Try fewer words, or choose All.' }));
       return;
     }
-    D.groupBoards(shown, state.by, state.sort).forEach(g => {
+    D.groupBoards(shown, state.by, state.sort, areaOrder()).forEach(g => {
       const head = el('div', { class: 'grp' }, [el('h3', { text: g.title }), el('span', { class: 'count', text: g.items.length + (g.items.length === 1 ? ' leaderboard' : ' leaderboards') })]);
       const grid = el('div', { class: 'cards' });
       g.items.forEach(b => grid.appendChild(card(b, g)));

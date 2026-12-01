@@ -189,6 +189,8 @@ def classify(repo, readme_text, owner_name=None, authors=None, title=None, metho
     said = claims(head, OFFICIAL)
     if said and (about or mentions(said, title, methods)):
         return "official", "says: " + said
+    if about and re.search(r"(?<![a-z])official(?![a-z])", repo["full"].split("/")[-1], re.I):
+        return "official", "the repository name says official"
     if VENUE_TAG.search(desc) and mentions(desc, title, methods):
         return "official", "the description has the venue tag and the paper's title"
     return "unclear", "about the paper; says nothing about who wrote it"

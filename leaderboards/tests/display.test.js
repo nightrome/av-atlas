@@ -265,3 +265,13 @@ run('variants of a dataset share one group in the dataset view', () => {
   assert.strictEqual(g.find(x => x.title === 'KITTI').items.length, 3);
   assert.strictEqual(g.find(x => x.title === 'KITTI').area, 'Perception');                       // the area most of its boards have
 });
+
+run('the order of the areas comes from the data when it is given', () => {
+  const boards = [
+    { dataset: 'A', task: 'T1', area: 'Planning and driving', entries: 50 },
+    { dataset: 'B', task: 'T2', area: 'Detection and tracking', entries: 10 },
+  ];
+  assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results', ['Detection and tracking', 'Planning and driving']).map(g => g.title), ['T2', 'T1']);
+  assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results', ['Planning and driving', 'Detection and tracking']).map(g => g.title), ['T1', 'T2']);
+  assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results').map(g => g.title), ['T1', 'T2']);         // unknown areas go last, bigger first
+});

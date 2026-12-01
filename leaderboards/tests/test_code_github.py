@@ -55,6 +55,11 @@ class OfficialOrCommunity(unittest.TestCase):
         self.assertEqual(kind(repo("lab/other", desc="[CVPR 2023] FooNet: Fast Detection of Things")), "official")
         self.assertEqual(kind(repo("lab/other", desc="[CVPR 2023] Something unrelated")), "unclear")
 
+    def test_a_repository_named_official_is_official_but_unofficial_is_not(self):
+        self.assertEqual(kind(repo("lab/foonet-official", "FooNet code")), "official")
+        self.assertEqual(kind(repo("fan/foonet-unofficial", "FooNet code")), "unclear")
+        self.assertEqual(kind(repo("lab/other-official", "something else")), "unclear")      # not about this paper
+
     def test_nothing_said_is_unclear(self):
         self.assertEqual(kind(repo(), "# FooNet\nInstall with pip."), "unclear")
 

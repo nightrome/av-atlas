@@ -154,7 +154,8 @@
   }
 
   // ---- the overview of all leaderboards --------------------------------------------------
-  const AREA_ORDER = ['Perception', 'Prediction', 'Planning', 'Localisation'];
+  // The order of the areas normally comes from benchmarks.json ("areas"); this is the fallback.
+  const AREA_ORDER = ['Detection and tracking', 'Segmentation and occupancy', 'Depth, flow and geometry', 'Prediction', 'Planning and driving', 'Localisation', 'Scene understanding'];
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   // "LiDAR scene flow (five datasets)" -> "LiDAR scene flow": the task without a closing remark in brackets.
@@ -199,7 +200,8 @@
   // Group the boards for the overview. mode "task" (the group is the task, the card shows the dataset) or
   // "dataset" (the opposite); sort "results", "newest" or "name" orders the cards inside a group. Groups are
   // ordered by area, then by how many results they hold.
-  function groupBoards(boards, mode, sort) {
+  function groupBoards(boards, mode, sort, areaOrder) {
+    const order = areaOrder && areaOrder.length ? areaOrder : AREA_ORDER;
     const byDataset = mode === 'dataset';
     const groups = new Map();
     boards.forEach(b => {
@@ -213,7 +215,7 @@
       newest: (a, b) => String(b.newest || '').localeCompare(String(a.newest || '')) || label(a).localeCompare(label(b)),
       name: (a, b) => label(a).localeCompare(label(b)),
     }[sort] || ((a, b) => b.entries - a.entries);
-    const areaRank = a => { const i = AREA_ORDER.indexOf(a); return i < 0 ? AREA_ORDER.length : i; };
+    const areaRank = a => { const i = order.indexOf(a); return i < 0 ? order.length : i; };
     const out = [];
     groups.forEach((items, title) => {
       items.sort(cmp);

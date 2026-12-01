@@ -816,7 +816,7 @@ def main():
             index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                                                    "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                                                    "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 if __name__ == "__main__":
