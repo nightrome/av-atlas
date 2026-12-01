@@ -242,15 +242,16 @@ run('boards are grouped by task or by dataset, areas first, bigger groups first'
     { dataset: 'AV2 challenge', task: 'LiDAR scene flow (five datasets)', area: 'Perception', entries: 15 },
     { dataset: 'Argoverse 2', task: 'LiDAR scene flow', area: 'Perception', entries: 23 },
   ];
-  const byTask = D.groupBoards(boards, 'task', 'results');
+  const order = ['Perception', 'Prediction', 'Planning', 'Localisation'];
+  const byTask = D.groupBoards(boards, 'task', 'results', order);
   assert.deepStrictEqual(byTask.map(g => g.title), ['3D object detection', 'LiDAR scene flow', 'Open-loop planning', 'Visual odometry']);
   assert.deepStrictEqual(byTask[0].items.map(b => b.dataset), ['nuScenes', 'Waymo']);          // most results first
   assert.strictEqual(byTask[1].items.length, 2);                                                  // the challenge joins its task
   assert.strictEqual(byTask[0].label(byTask[0].items[0]), 'nuScenes');                            // the card shows the dataset
-  const byData = D.groupBoards(boards, 'dataset', 'name');
+  const byData = D.groupBoards(boards, 'dataset', 'name', order);
   assert.deepStrictEqual(byData.find(g => g.title === 'nuScenes').items.map(b => b.task), ['3D object detection', 'Open-loop planning']);
   assert.strictEqual(byData.find(g => g.title === 'nuScenes').label(byData[0].items[0]) !== '', true);
-  assert.strictEqual(D.groupBoards(boards, 'task', 'newest').length, 4);
+  assert.strictEqual(D.groupBoards(boards, 'task', 'newest', order).length, 4);
 });
 
 run('variants of a dataset share one group in the dataset view', () => {
@@ -260,7 +261,7 @@ run('variants of a dataset share one group in the dataset view', () => {
     { dataset: 'KITTI Odometry', family: 'KITTI', task: 'Visual odometry', area: 'Localisation', entries: 20 },
     { dataset: 'Cityscapes', task: 'Semantic segmentation', area: 'Perception', entries: 30 },
   ];
-  const g = D.groupBoards(boards, 'dataset', 'results');
+  const g = D.groupBoards(boards, 'dataset', 'results', ['Perception', 'Localisation']);
   assert.deepStrictEqual(g.map(x => x.title).sort(), ['Cityscapes', 'KITTI']);
   assert.strictEqual(g.find(x => x.title === 'KITTI').items.length, 3);
   assert.strictEqual(g.find(x => x.title === 'KITTI').area, 'Perception');                       // the area most of its boards have
@@ -273,5 +274,5 @@ run('the order of the areas comes from the data when it is given', () => {
   ];
   assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results', ['Detection and tracking', 'Planning and driving']).map(g => g.title), ['T2', 'T1']);
   assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results', ['Planning and driving', 'Detection and tracking']).map(g => g.title), ['T1', 'T2']);
-  assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results').map(g => g.title), ['T1', 'T2']);         // unknown areas go last, bigger first
+  assert.deepStrictEqual(D.groupBoards(boards, 'task', 'results').map(g => g.title), ['T2', 'T1']);         // without an order, the built-in list
 });
