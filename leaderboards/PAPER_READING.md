@@ -35,6 +35,23 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    validation scenes", "the validation set has 6,019 samples") does not count (v3).
    Everything else abstains: nothing is written, or the result is written with split unknown.
 
+6. **Names** (`read_papers.py`, `build.clean_name`): the row label is the method name. A row called "Ours" gets the
+   name the paper gives its own method (one cached Haiku call per paper, `method_names.json`); a row that is only a
+   setup in brackets ("Ours (6C)") gets that name in front, or the first words of the title when the paper names
+   none. `build.clean_name` removes what a paper leaves around the name: "(Ours)", LaTeX macros, empty brackets,
+   a lone "+", footnote symbols (the page also hides those). A plus that belongs to the name ("DeepInteraction++")
+   stays. The paper title is not printed under a method; it is in the tooltip.
+
+**Checked.** Every entry carries a level in `checked` (`build.checked_level`), shown as a filter on boards that have
+both levels. An entry is *corroborated* when two sources report the same value for it, or when its table is
+*anchored*: the baseline rows of that table repeat what a leaderboard, Papers with Code or other papers print for the
+same methods on the same split. The anchor test uses the reference rows of the board plus, in a second pass of
+`read_papers.py` (`other_papers_refs`), the rows of the other papers read for the same board. Everything else is
+*listed*. Agreement of values is a strong sign that the protocol is the same, since a table measured in another
+system or on another split does not reproduce a published number. It says nothing about entries that no other
+source lists, so *listed* does not mean wrong. About a third of the entries are corroborated (878 of 2,614 on
+2026-12-01).
+
 `read_papers.py` runs this for the papers behind a board and writes `data/raw/<board>.paper.json`, which
 `build.py` reads as the "paper" source. Finished papers are cached in `data/analysis/prod/<board>/`, so a run can
 be stopped and continued. `overnight.py` runs everything unattended (board papers, further AV Atlas papers from
@@ -93,8 +110,11 @@ about this paper. Every repository then gets a kind, with the reason kept:
 - **community**: a fork, or the description or README says unofficial, reimplementation or third-party port.
 - **unclear**: about the paper, but nothing says whose code it is (no official code may exist).
 
-`build.py` shows one link per entry: the paper's own, then official, then unclear, then community, and the page
-marks community and unclear links (dimmed icon, tooltip, "Code" filter). A claim only counts when it is about this
+`build.py` shows one link per entry: the paper's own, then official, then unclear, then community. The page tells the
+three states apart by colour and shape: a solid indigo mark for official, a solid grey one for unclear, an amber
+outline for community, with the kind in the tooltip and a "Code" filter. When more repositories were found for the
+paper (`other_code`, at most three), a "+n" next to the icon opens a list with the name of each, its kind and its
+stars. A claim only counts when it is about this
 paper: a repository that says "official implementation of" a different paper is not official for this one, and a
 sentence like "built on the official implementation of X" is skipped. Measured on 49 papers whose repository was
 already known, title search plus README check found the same repository for 38, a fork or moved copy for 5, another
