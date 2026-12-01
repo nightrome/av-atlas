@@ -134,6 +134,15 @@ follows is not listed; the panel stays hidden for a paper without results.
 - **Papers with Code** (paperswithcode.co): the public read-only API, sequential requests, no key.
 - **Paper tables**: numbers read from papers by a small model; a number is kept only when it appears in the
   table text as printed.
+- **Other official leaderboards**, read by one fetcher per site in `scripts/official/` (`python scripts/fetch_official.py`):
+  the CARLA leaderboard (four public JSON files), the NAVSIM and DriveLM competition Spaces on Hugging Face (the public
+  leaderboard tab), the static ONCE tables, SegmentMeIfYouCan (its `leaderboard.json`), IDD, and the leaderboards that EvalAI's
+  public API returns without a login (Argoverse 1 and 2, nuPlan, Occ3D, OpenLane-V2). Each makes one request per page or
+  endpoint, identifies itself as `av-atlas-leaderboards`, honours a Crawl-delay, caches the raw answer in `data/raw/_cache/` and
+  reads the cache on a rerun (`--refresh` fetches again). A fetcher never logs in and never works around a bot check, and drops
+  personal data the pages carry (uploader names, e-mail addresses). `docs/source-terms.md` lists which official leaderboards are
+  read, which are left out because their terms or robots.txt forbid automated reading, and why; the overview page says the same
+  in one note.
 
 Each source's terms are repeated in `benchmarks.json` and in the badge tooltip on the page.
 
