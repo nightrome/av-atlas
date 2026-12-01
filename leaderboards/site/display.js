@@ -105,6 +105,59 @@
     return (entries || []).some(e => e && e.setup);
   }
 
+  // ---- the variants of one method -------------------------------------------------------------
+  // The rows of one method in one paper and one split are its variants (a backbone, a size, an ablation, a run). The page
+  // shows the best variant of each method, all of them, or the ones the reader ticks.
+  function variantKey(e) {
+    return [e.method, e.setup || '', e.table || '', e.row == null ? '' : e.row, e.split, e.date || ''].join('|');
+  }
+  function methodKey(e) {
+    return norm(e.arxiv_id || e.paper_url || '') + '|' + norm(e.method) + '|' + e.split;
+  }
+  function variantGroups(entries) {
+    const groups = new Map();
+    (entries || []).forEach(e => { const k = methodKey(e); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
+    return groups;
+  }
+  function hasVariants(entries) {
+    for (const g of variantGroups(entries).values()) if (g.length > 1) return true;
+    return false;
+  }
+  // The best row of a group by the primary metric pm = {id, direction}; the first row when none has a value.
+  function bestOf(group, pm) {
+    let best = null;
+    group.forEach(e => {
+      const v = e.values && e.values[pm.id] ? e.values[pm.id].v : null;
+      if (v == null) return;
+      if (best == null || (pm.direction === 'higher' ? v > best.v : v < best.v)) best = { e, v };
+    });
+    return best ? best.e : group[0];
+  }
+  // mode 'best': one row per method; 'all': every row; 'manual': the rows whose variantKey is in `chosen` (a Set) for a
+  // method with several variants, and every row of a method that has only one. The order of the input is kept.
+  function pickVariants(entries, mode, chosen, pm) {
+    const list = entries || [];
+    if (mode === 'all') return list.slice();
+    const keep = new Set();
+    variantGroups(list).forEach(g => {
+      if (g.length === 1) keep.add(g[0]);
+      else if (mode === 'manual') g.forEach(e => { if (chosen && chosen.has(variantKey(e))) keep.add(e); });
+      else keep.add(bestOf(g, pm));
+    });
+    return list.filter(e => keep.has(e));
+  }
+  // Rank by the primary metric within each split, equal values sharing a rank (the build ranks the same way): Map(entry -> rank).
+  function rankEntries(entries, pm) {
+    const ranks = new Map(), bySplit = {};
+    (entries || []).forEach(e => { if (e.values && e.values[pm.id]) (bySplit[e.split] = bySplit[e.split] || []).push(e); });
+    Object.keys(bySplit).forEach(s => {
+      const rows = bySplit[s].slice().sort((a, b) => pm.direction === 'higher' ? b.values[pm.id].v - a.values[pm.id].v : a.values[pm.id].v - b.values[pm.id].v);
+      let last = null, rank = 0;
+      rows.forEach((e, i) => { const v = Math.round(e.values[pm.id].v * 1e6) / 1e6; if (v !== last) { rank = i + 1; last = v; } ranks.set(e, rank); });
+    });
+    return ranks;
+  }
+
   function modalityGroups(items, keyOf) {
     const count = {};
     let known = 0;
@@ -279,7 +332,7 @@
   }
 
   const api = {
-    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, OTHER_COLOR,
+    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, variantKey, methodKey, variantGroups, hasVariants, bestOf, pickVariants, rankEntries, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
     AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };

@@ -100,6 +100,19 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("table.lb .c-setup { display: none; }", css)                 # hidden in the phone layout
         self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
 
+    def test_the_variants_control_is_an_icon_with_best_all_and_manual_selection(self):
+        html, css, js = read("benchmark.html"), read("leaderboards.css"), read("benchmark.js")
+        self.assertIn('id="variants-btn"', html)
+        self.assertIn("<svg", html[html.index('id="variants-btn"'):html.index('id="variants-pop"')])      # an icon, not a labelled button
+        self.assertIn("btn icononly", html)
+        self.assertIn(".bar .btn.icononly", css)
+        for label in ("'Best'", "'All'", "'Manual selection'"):
+            self.assertIn(label, js)
+        self.assertIn("vmode: 'best'", js)                                 # best is the default
+        self.assertIn("pickVariants", js)
+        self.assertIn("params.get('variants')", js)                          # "all" is kept in the address
+        self.assertIn("morevar", js)                                       # "+n" next to a name opens the other variants
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]

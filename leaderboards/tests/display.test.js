@@ -338,3 +338,51 @@ run('the variant column is there when a method has a setup', () => {
   assert.strictEqual(D.setupInformative([]), false);
   assert.strictEqual(D.setupInformative(null), false);
 });
+
+// ---- the variants of a method: best, all, manual -------------------------------------------------------------------
+const VPM = { id: 'ds', direction: 'higher' };
+const ve = (method, setup, ds, extra) => Object.assign({ method, setup, split: 'test', arxiv_id: '2501.00001', table: 'S4.T1', row: 1, date: '2025-01-01', values: { ds: { v: ds } } }, extra || {});
+
+run('rows of one method in one paper and split are its variants', () => {
+  const a = ve('TFv6', '140', 90), b = ve('TFv6', '360', 95, { row: 2 }), c = ve('TFv6', '360', 80, { arxiv_id: '2501.00002' }), d = ve('TFv6', '360', 70, { split: 'val' });
+  assert.strictEqual(D.hasVariants([a, c]), false);
+  assert.strictEqual(D.hasVariants([a, b]), true);
+  assert.strictEqual(D.variantGroups([a, b, c, d]).size, 3);                  // another paper and another split are other methods
+  assert.strictEqual(D.methodKey(ve('MindDrive\u2020', '', 1)), D.methodKey(ve('MindDrive', '', 1)));      // a footnote symbol is no other method
+});
+
+run('best keeps one row per method, the best by the primary metric in either direction', () => {
+  const a = ve('A', 'x', 90), b = ve('A', 'y', 95, { row: 2 }), c = ve('B', '', 50);
+  assert.deepStrictEqual(D.pickVariants([a, b, c], 'best', null, VPM), [b, c]);
+  assert.deepStrictEqual(D.pickVariants([a, b, c], 'best', null, { id: 'ds', direction: 'lower' }), [a, c]);
+  const none = ve('N', 'x', 0, { values: {} }), none2 = ve('N', 'y', 0, { values: {}, row: 2 });
+  assert.deepStrictEqual(D.pickVariants([none, none2], 'best', null, VPM), [none]);       // no value anywhere: the first row
+});
+
+run('all keeps every row and leaves the input alone', () => {
+  const a = ve('A', 'x', 90), b = ve('A', 'y', 95, { row: 2 }), list = [a, b];
+  const out = D.pickVariants(list, 'all', null, VPM);
+  assert.deepStrictEqual(out, [a, b]);
+  assert.notStrictEqual(out, list);
+});
+
+run('manual keeps the ticked variants of a method with several and every row of a method with one', () => {
+  const a = ve('A', 'x', 90), b = ve('A', 'y', 95, { row: 2 }), c = ve('A', 'z', 80, { row: 3 }), s = ve('S', '', 10);
+  assert.deepStrictEqual(D.pickVariants([a, b, c, s], 'manual', new Set([D.variantKey(a), D.variantKey(c)]), VPM), [a, c, s]);
+  assert.deepStrictEqual(D.pickVariants([a, b, c, s], 'manual', new Set(), VPM), [s]);      // all unticked: the method is hidden
+  assert.deepStrictEqual(D.pickVariants([a, b, c, s], 'manual', null, VPM), [s]);
+});
+
+run('variant keys tell rows of one method apart', () => {
+  const a = ve('A', 'x', 90), b = ve('A', 'x', 91, { row: 2 });
+  assert.notStrictEqual(D.variantKey(a), D.variantKey(b));
+  assert.strictEqual(D.variantKey(a), D.variantKey(Object.assign({}, a)));
+});
+
+run('ranks are per split, by the primary metric, equal values share a rank', () => {
+  const a = ve('A', '', 90), b = ve('B', '', 95), c = ve('C', '', 90), v = ve('V', '', 10, { split: 'val' });
+  const r = D.rankEntries([a, b, c, v], VPM);
+  assert.deepStrictEqual([r.get(b), r.get(a), r.get(c), r.get(v)], [1, 2, 2, 1]);
+  const low = D.rankEntries([a, b], { id: 'ds', direction: 'lower' });
+  assert.deepStrictEqual([low.get(a), low.get(b)], [1, 2]);
+});

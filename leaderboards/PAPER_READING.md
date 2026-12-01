@@ -49,6 +49,11 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    in front (`fill_method_names.py` asks for the missing ones), else the paper's best row that does name its method,
    else the first words of the title. The same method with the same setup twice in one paper, with different values,
    gets the table and row at the end of the setup ("360° · table S4.T5, row 8").
+   On the board page a layers icon next to Metrics chooses which variants of a method are listed: **Best** (default:
+   one row per method, the variant with the best primary metric among the rows that pass the filters), **All**, or
+   **Manual selection** (a checkbox per variant of every method that has several; methods with one row always show).
+   The rows of one method are those of one paper, one split and one method name (`display.js`, `pickVariants`). Next
+   to a name in Best mode a "+n" says how many more variants there are and opens them. Ranks follow the rows listed.
 8. **Repeated rows** (`build.collapse_repeats`): one result printed in several tables of a paper (the main table, an
    ablation, the appendix) is kept once: the same values on every metric, or equal at the coarser rounding, with a
    compatible split; the clearest name and the table nearest the front win. A row read twice from one table position is

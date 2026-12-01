@@ -11,7 +11,8 @@
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
-  const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '' };
+  const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
+  let ranks = new Map();                                            // entry -> rank among the rows the variants setting keeps
   let allEntries = [], inputsShown = true, setupShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
 
@@ -200,6 +201,8 @@
     document.getElementById('preset').value = '';
     shown = PAGE;
     if (!keepOpen) buildFilterMenus();
+    if (state.vmode === 'manual') { addUnseen(); buildVariantMenu(); }           // the list follows the chosen splits
+    computeRanks();
     writeUrlState();
     render();
   }
@@ -245,6 +248,7 @@
   // ---- filter state in the page address (?id=...&supervision=unsupervised&year=2025,2024) -----------
   // Only what differs from the defaults is written, so a plain board link stays plain.
   function readUrlState() {
+    if (params.get('variants') === 'all') state.vmode = 'all';
     const track = params.get('track');
     if (track && (data.presets || []).some(p => p.id === track)) applyPreset(track);
     activeFilters().forEach(fid => {
@@ -257,6 +261,7 @@
     const q = new URLSearchParams(); q.set('id', id);
     if (state.preset) q.set('track', state.preset);
     if (state.variant && state.variant !== data.default_variant) q.set('variant', state.variant);
+    if (state.vmode === 'all') q.set('variants', 'all');
     activeFilters().forEach(fid => { if (!sameSet(state.sel[fid], state.def[fid])) q.set(fid, LBFacets.encodeSelection(state.sel[fid], allAtoms(fid))); });
     try { history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/%2C/g, ',')); } catch (err) { /* no history in this context */ }
   }
@@ -318,7 +323,7 @@
     resetFilters();
     const marks = document.getElementById('marks');
     Object.keys(d.sources).forEach(sid => marks.appendChild(mark(sid)));
-    buildPresets(); readUrlState(); buildFilterMenus(); buildMetricMenu(); wire(); render();
+    buildPresets(); readUrlState(); buildFilterMenus(); buildMetricMenu(); buildVariantMenu(); computeRanks(); wire(); render();
   }
 
   function buildMetricMenu() {
@@ -351,6 +356,9 @@
       const open = document.querySelector('.pop.open'); if (!open) return;
       const b = popButton(open); closePops(null); if (b) b.focus();
     });
+    const vp = document.getElementById('variants-pop'), vb = document.getElementById('variants-btn');
+    vb.onclick = ev => { ev.stopPropagation(); togglePop(vb, vp); };
+    vp.addEventListener('click', ev => ev.stopPropagation());          // a click that rebuilds the panel must not close it
     document.getElementById('more').onclick = () => { shown += PAGE; render(); };
     document.getElementById('reset').onclick = resetAll;
     if (NARROW.addEventListener) NARROW.addEventListener('change', render);        // a phone turned around: draw again
@@ -363,14 +371,14 @@
   }
 
   function sorted(rows) {
-    const get = e => sortKey === 'method' ? (e.method || '').toLowerCase() : sortKey === 'setup' ? (e.setup || '').toLowerCase() : sortKey === 'date' ? (e.date || '') : sortKey === 'rank' ? e.rank : (e.values[sortKey] ? e.values[sortKey].v : null);
+    const get = e => sortKey === 'method' ? (e.method || '').toLowerCase() : sortKey === 'setup' ? (e.setup || '').toLowerCase() : sortKey === 'date' ? (e.date || '') : sortKey === 'rank' ? rankOf(e) : (e.values[sortKey] ? e.values[sortKey].v : null);
     return rows.slice().sort((a, b) => { const x = get(a), y = get(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
   }
 
   // ---- table ---------------------------------------------------------------------
   function render() {
     refreshMenuState();
-    const rows = sorted(data.entries.filter(passes));
+    const rows = shownRows();
     summary(rows);
     const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
     head(cols);
@@ -381,13 +389,19 @@
     cols.forEach(m => { best[m.id] = D.bestValue(rows.map(e => e.values[m.id] && e.values[m.id].v), m.direction, m.decimals); });
     rows.slice(0, shown).forEach(e => {
       const tr = el('tr', { class: 'row' });
-      tr.appendChild(el('td', { class: 'num muted', text: e.rank != null ? String(e.rank) : '' }));
+      tr.appendChild(el('td', { class: 'num muted', text: rankOf(e) != null ? String(rankOf(e)) : '' }));
       const mt = el('td', { class: 'method' });
       // the paper and the row it comes from are in the tooltip and in the opened row, not under the name
       const where = [e.paper_title, D.splitVariant(e.method).variant].filter(Boolean).join('\n');
       const nm = e.atlas_title ? nameNode('a', e.method, 'name', [where, 'Open the paper in AV Atlas'].filter(Boolean).join('\n')) : nameNode('span', e.method, 'name', where);
       if (e.atlas_title) nm.href = '../paper.html?title=' + encodeURIComponent(e.atlas_title);
       mt.appendChild(nm);
+      const more = state.vmode === 'best' ? (groupSizes.get(D.methodKey(e)) || 1) - 1 : 0;     // the other variants of this method
+      if (more > 0) {
+        const pill = el('a', { class: 'morevar', text: '+' + more, title: more + ' more variant' + (more > 1 ? 's' : '') + ' of this method. Click to show them all.' });
+        pill.onclick = ev => { ev.stopPropagation(); showAllVariantsOf(e); };
+        mt.appendChild(pill);
+      }
       if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));     // a phone has no column for it
 
       tr.appendChild(mt);
@@ -421,12 +435,15 @@
   // ---- the line under the title and the reset control -----------------------------------------
   // How many filter groups differ from their defaults (a search, the "Differs" toggle and a track count too).
   function filtersChanged() {
-    return activeFilters().filter(fid => !sameSet(state.sel[fid], state.def[fid])).length + (state.diff ? 1 : 0) + (state.q ? 1 : 0);
+    return activeFilters().filter(fid => !sameSet(state.sel[fid], state.def[fid])).length + (state.diff ? 1 : 0) + (state.q ? 1 : 0) + (state.vmode !== 'best' ? 1 : 0);
   }
   // "200 methods · best NDS 0.788 (MV2DFusion-e) · latest Oct 2026"; with filters: "Showing 37 of 200 methods ...".
   function summary(rows) {
-    const total = data.entries.filter(e => activeFilters().every(fid => FILTERS[fid].atoms(e).every(a => state.def[fid].has(a)))).length;
-    const n = filtersChanged() ? 'Showing ' + rows.length.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' methods' : rows.length.toLocaleString('en-US') + ' methods';
+    const unit = state.vmode === 'best' ? 'methods' : 'rows';
+    const total = D.pickVariants(data.entries.filter(e => activeFilters().every(fid => FILTERS[fid].atoms(e).every(a => state.def[fid].has(a)))), state.vmode, state.vchosen, pmDef()).length;
+    const others = filtersChanged() - (state.vmode !== 'best' ? 1 : 0);
+    const methodsNote = state.vmode === 'best' ? '' : ' of ' + D.variantGroups(rows).size.toLocaleString('en-US') + ' methods';
+    const n = others > 0 ? 'Showing ' + rows.length.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' ' + unit + methodsNote : rows.length.toLocaleString('en-US') + ' ' + unit + methodsNote;
     const sub = document.getElementById('sub'); sub.textContent = '';
     sub.appendChild(document.createTextNode(n));
     const pm = mdef(data.primary_metric);
@@ -467,11 +484,106 @@
   function resetAll() {
     resetFilters();
     state.q = ''; state.diff = false; state.preset = '';
+    state.vmode = 'best'; state.vchosen = new Set(); state.vseen = new Set();
     document.getElementById('f-search').value = '';
     document.getElementById('diff-btn').classList.remove('on');
     const pr = document.getElementById('preset'); if (pr) pr.value = '';
     shown = PAGE;
-    buildFilterMenus(); writeUrlState(); render();
+    buildFilterMenus(); buildVariantMenu(); computeRanks(); writeUrlState(); render();
+  }
+
+  // ---- the variants of a method: best of each (default), all, or a manual choice ---------------------------
+  const pmDef = () => mdef(data.primary_metric);
+  let groupSizes = new Map();
+  function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
+  // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
+  function shownRows() { return sorted(D.pickVariants(data.entries.filter(passes), state.vmode, state.vchosen, pmDef())); }
+  function computeRanks() {
+    groupSizes = new Map(); D.variantGroups(data.entries).forEach((g, k) => groupSizes.set(k, g.length));
+    ranks = D.rankEntries(D.pickVariants(data.entries, state.vmode, state.vchosen, pmDef()), pmDef());
+  }
+  const VMODES = [['best', 'Best', m => 'One row per method: the variant with the best ' + m.label],
+                  ['all', 'All', () => 'Every row of every variant'],
+                  ['manual', 'Manual selection', () => 'Choose which variants to show']];
+  const MODE_TITLE = { best: 'Variants: best of each method', all: 'Variants: all rows', manual: 'Variants: your selection' };
+  // Where the chosen variants start: the best of every method (what the page shows in Best mode), among the chosen splits.
+  function startManual() {
+    const pool = data.entries.filter(e => state.sel.split.has(e.split));
+    state.vchosen = new Set(D.pickVariants(pool, 'best', null, pmDef()).map(D.variantKey));
+    state.vseen = new Set(Array.from(D.variantGroups(pool).keys()));
+  }
+  // A split ticked after the choice began brings methods the reader has not seen yet: their best variant starts ticked.
+  function addUnseen() {
+    const pool = data.entries.filter(e => state.sel.split.has(e.split));
+    D.variantGroups(pool).forEach((g, k) => { if (!state.vseen.has(k)) { state.vseen.add(k); if (g.length > 1) state.vchosen.add(D.variantKey(D.bestOf(g, pmDef()))); } });
+  }
+  function setVMode(mode) {
+    if (mode === 'manual' && state.vmode !== 'manual') startManual();
+    state.vmode = mode;
+    buildVariantMenu(); afterVariantChange();
+  }
+  function afterVariantChange() { shown = PAGE; computeRanks(); writeUrlState(); render(); }
+  function showAllVariantsOf(e) {                                    // the "+n" next to a name: that method's variants join the table
+    startManual();
+    D.variantGroups(data.entries).get(D.methodKey(e)).forEach(x => state.vchosen.add(D.variantKey(x)));
+    state.vmode = 'manual';
+    buildVariantMenu(); afterVariantChange();
+  }
+  function buildVariantMenu() {
+    const wrap = document.getElementById('variants-wrap'), pop = document.getElementById('variants-pop'), btn = document.getElementById('variants-btn');
+    const has = D.hasVariants(data.entries);
+    wrap.style.display = has ? '' : 'none';
+    if (!has) return;
+    btn.classList.toggle('on', state.vmode !== 'best');
+    btn.title = MODE_TITLE[state.vmode]; btn.setAttribute('aria-label', MODE_TITLE[state.vmode]);
+    pop.textContent = '';
+    pop.appendChild(el('div', { class: 'grp', text: 'Variants of a method' }));
+    VMODES.forEach(([mode, label, hint]) => {
+      const rb = el('input', { type: 'radio', name: 'vmode' });
+      rb.checked = state.vmode === mode;
+      rb.onchange = () => { if (rb.checked) setVMode(mode); };
+      pop.appendChild(el('label', { class: 'vopt' }, [rb, el('span', {}, [el('b', { text: label }), el('small', { class: 'hint', text: hint(pmDef()) })])]));
+    });
+    if (state.vmode === 'manual') pop.appendChild(variantList());
+  }
+  // The manual list: every method that has several variants, with a checkbox for each; methods with one row are always shown.
+  // best first by the primary metric, rows without a value last
+  const byPrimary = pm => (a, b) => {
+    const x = a.values[pm.id] ? a.values[pm.id].v : null, y = b.values[pm.id] ? b.values[pm.id].v : null;
+    if (x == null || y == null) return x == null && y == null ? 0 : x == null ? 1 : -1;
+    return pm.direction === 'higher' ? y - x : x - y;
+  };
+  function variantList() {
+    const pm = pmDef();
+    const groups = Array.from(D.variantGroups(data.entries.filter(e => state.sel.split.has(e.split))).values()).filter(g => g.length > 1)
+      .sort((a, b) => a[0].method.toLowerCase() < b[0].method.toLowerCase() ? -1 : 1);
+    const box = el('div', { class: 'vlist' });
+    const tools = el('div', { class: 'vtools' });
+    const find = el('input', { type: 'search', placeholder: 'Find a method', 'aria-label': 'Find a method' });
+    const set = (fn) => { groups.forEach(g => g.forEach(e => fn(e, g))); box.querySelectorAll('input[type=checkbox]').forEach(cb => { cb.checked = state.vchosen.has(cb.getAttribute('data-key')); }); afterVariantChange(); };
+    const lnk = (text, fn) => { const a = el('a', { text }); a.onclick = fn; return a; };
+    tools.appendChild(find);
+    tools.appendChild(lnk('Best', () => set((e, g) => { if (e === D.bestOf(g, pm)) state.vchosen.add(D.variantKey(e)); else state.vchosen.delete(D.variantKey(e)); })));
+    tools.appendChild(lnk('All', () => set(e => state.vchosen.add(D.variantKey(e)))));
+    tools.appendChild(lnk('None', () => set(e => state.vchosen.delete(D.variantKey(e)))));
+    box.appendChild(tools);
+    box.appendChild(el('div', { class: 'vnote', text: groups.length + ' methods have several variants. Others are always shown.' }));
+    const list = el('div', { class: 'vbox' });
+    groups.forEach(g => {
+      const head = el('div', { class: 'vgroup', 'data-name': g[0].method.toLowerCase() }, [D.shortName(g[0].method), el('small', { text: ' · ' + g.length + ' variants' })]);
+      list.appendChild(head);
+      g.slice().sort(byPrimary(pm)).forEach(e => {
+        const cb = el('input', { type: 'checkbox', 'data-key': D.variantKey(e) });
+        cb.checked = state.vchosen.has(D.variantKey(e));
+        cb.onchange = () => { cb.checked ? state.vchosen.add(D.variantKey(e)) : state.vchosen.delete(D.variantKey(e)); afterVariantChange(); };
+        const v = e.values[pm.id];
+        const row = el('label', { class: 'vrow', 'data-name': g[0].method.toLowerCase(), title: [e.method, e.setup, e.paper_title].filter(Boolean).join('\n') }, [cb, e.setup || 'Unlabelled', el('small', { text: v ? fmt(pm, v.v) : '–' })]);
+        list.appendChild(row);
+      });
+    });
+    find.oninput = () => { const q = find.value.trim().toLowerCase(); list.querySelectorAll('[data-name]').forEach(n => { n.style.display = !q || n.getAttribute('data-name').includes(q) ? '' : 'none'; }); };
+    box.appendChild(list);
+    return box;
   }
 
   function dateTip(e) {
@@ -695,13 +807,13 @@
 
   // ---- downloads ---------------------------------------------------------------------
   function download(kind) {
-    const rows = sorted(data.entries.filter(passes)); let blob, name;
+    const rows = shownRows(); let blob, name;
     if (kind === 'json') { blob = new Blob([JSON.stringify({ benchmark: data.id, splits: Array.from(state.sel.split), sources: data.sources, entries: rows }, null, 1)], { type: 'application/json' }); name = data.id + '.json'; }
     else {
       const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
       const fids = Object.keys(data.facets || {});
       const lines = [['rank', 'method', 'variant', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code', 'code_kind']).join(',')];
-      rows.forEach(e => lines.push([e.rank, q(e.method), q(e.setup), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url), q(e.code_kind)]).join(',')));
+      rows.forEach(e => lines.push([rankOf(e), q(e.method), q(e.setup), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url), q(e.code_kind)]).join(',')));
       blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '.csv';
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();

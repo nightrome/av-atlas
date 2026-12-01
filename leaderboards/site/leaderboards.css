@@ -46,10 +46,28 @@ select:focus-visible, input[type=search]:focus-visible, .btn:focus-visible, .ico
 .pop.open { display: block; }
 .pop label { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: .92em; white-space: nowrap; }
 .pop label:hover { background: var(--panel2); }
-.pop .grp { padding: 8px 8px 3px; color: var(--muted); font-size: .75em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.pop .grp { display: block; margin: 0; padding: 8px 8px 3px; color: var(--muted); font-size: .75em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .pop .grp:first-child { padding-top: 3px; }
 tr.detail table.vals tr.grp th { padding-top: 10px; font-size: .78em; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
 tr.detail table.vals tr.grp:first-child th { padding-top: 0; }
+.bar .btn.icononly { width: var(--ctl-h); padding: 0; justify-content: center; }
+.pop.right { left: auto; right: 0; }
+.pop.variants { width: 310px; max-height: none; overflow: visible; }
+.pop .vopt { align-items: flex-start; white-space: normal; }
+.pop .vopt input { margin-top: 3px; }
+.pop .vopt b { font-weight: 600; }
+.pop .vopt .hint { display: block; margin: 0; padding: 0; color: var(--muted); font-size: .85em; }
+.vlist { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 4px; }
+.vlist .vtools { display: flex; align-items: center; gap: 10px; padding: 2px 8px 4px; font-size: .8em; }
+.vlist .vtools a { color: var(--accent); cursor: pointer; }
+.vlist .vtools input[type=search] { flex: 1 1 auto; width: auto; min-width: 0; height: 26px; font-size: 1em; }
+.vlist .vbox { max-height: 240px; overflow-y: auto; }
+.vlist .vnote { padding: 2px 8px 4px; color: var(--muted); font-size: .8em; }
+.pop .vgroup { padding: 6px 8px 1px; font-size: .8em; font-weight: 700; }
+.pop .vgroup small { color: var(--muted); font-weight: 400; }
+.pop label.vrow { white-space: normal; padding-left: 14px; }
+a.morevar { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; font-size: .78em; line-height: 1.6; color: var(--muted); cursor: pointer; text-decoration: none; vertical-align: 1px; }
+a.morevar:hover { color: var(--accent); border-color: var(--accent); }
 .pop label small { color: var(--muted); margin-left: auto; padding-left: 14px; font-variant-numeric: tabular-nums; }
 .pop .all { display: flex; gap: 12px; padding: 3px 8px 6px; font-size: .8em; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
 .pop .all a { color: var(--accent); cursor: pointer; text-decoration: none; }
