@@ -1298,7 +1298,8 @@
           "description": "2D centre distance of matched boxes.",
           "pwc": [
             "mATE"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "mase",
@@ -1310,7 +1311,8 @@
           "description": "One minus the 3D IoU after aligning centre and orientation.",
           "pwc": [
             "mASE"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "maoe",
@@ -1322,7 +1324,8 @@
           "description": "Smallest yaw difference between prediction and ground truth.",
           "pwc": [
             "mAOE"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "mave",
@@ -1334,7 +1337,8 @@
           "description": "Absolute velocity error.",
           "pwc": [
             "mAVE"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "maae",
@@ -1346,7 +1350,8 @@
           "description": "One minus the attribute classification accuracy.",
           "pwc": [
             "mAAE"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "pkl",
@@ -1524,7 +1529,8 @@
           "description": "Position error of matched tracks, averaged over recall thresholds.",
           "pwc": [
             "AMOTP"
-          ]
+          ],
+          "percent_above": 5
         },
         {
           "id": "motar",
@@ -2885,7 +2891,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -3524,7 +3531,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -3573,7 +3581,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -3622,7 +3631,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -3671,7 +3681,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -3781,7 +3792,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         }
       ],
       "filters": [
@@ -3867,7 +3879,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         },
         {
           "id": "delta1",
@@ -4369,7 +4382,8 @@
           "description": "",
           "pwc": [
             "AbsRel"
-          ]
+          ],
+          "percent_above": 1.5
         }
       ],
       "filters": [

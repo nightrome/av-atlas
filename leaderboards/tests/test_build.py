@@ -46,6 +46,19 @@ class HelperTests(unittest.TestCase):
         self.assertAlmostEqual(bl.normalise_value(BENCH["metrics"][1], 12.5, notes), 12.5)
         self.assertFalse(notes)
 
+    def test_a_metric_can_name_its_own_percent_limit(self):
+        absrel = {"id": "absrel", "unit": "score", "percent_above": 1.5}
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(absrel, "4.21", notes), 0.0421)      # printed in percent
+        self.assertIn("percent_to_fraction", notes)
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(absrel, 0.039, notes), 0.039)        # already a fraction
+        self.assertFalse(notes)
+        mate = {"id": "mate", "unit": "m", "percent_above": 5}
+        self.assertAlmostEqual(bl.normalise_value(mate, 24.1, set()), 0.241)
+        self.assertAlmostEqual(bl.normalise_value(mate, 0.62, set()), 0.62)
+        self.assertAlmostEqual(bl.normalise_value({"id": "x", "unit": "score"}, 24.1, set()), 24.1)    # no limit, nothing converted
+
     def test_agreement_allows_rounding_only(self):
         score = BENCH["metrics"][0]
         self.assertTrue(bl.agree(score, 0.7612, 0.761))

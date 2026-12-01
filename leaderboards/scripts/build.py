@@ -209,7 +209,11 @@ def normalise_value(metric, value, notes):
     v = to_float(value)
     if v is None:
         return None
-    if metric["unit"] == "fraction" and v > 1.5:
+    # A fraction metric printed as a percent is divided by 100. A metric can name its own limit ("percent_above" in
+    # benchmarks.json) when it is no fraction but papers print it times 100 all the same (relative depth error,
+    # the nuScenes true-positive errors): no real value is above the limit, so a value above it is one of those.
+    limit = metric.get("percent_above", 1.5 if metric["unit"] == "fraction" else None)
+    if limit is not None and v > limit:
         notes.add("percent_to_fraction")
         v = v / 100.0
     return v
@@ -547,7 +551,7 @@ def build_entry(bench, m, source_defs, atlas):
                               "%s %s" % (source_defs[s]["label"], format_value(mdef, v)) for s, v in reported))})
     notes = set().union(*[by_source[s]["notes"] for s in ordered])
     if "percent_to_fraction" in notes:
-        flags.append({"code": "unit_converted", "text": "One source printed a fraction metric as a percent; converted to the metric's own scale."})
+        flags.append({"code": "unit_converted", "text": "One source printed a metric times 100 (as a percent); converted to the metric's own scale."})
     if "pwc_rows_disagree" in notes:
         flags.append({"code": "source_rows_disagree", "text": "A source lists this method twice with different values for the same metric."})
     split = base["split"]
