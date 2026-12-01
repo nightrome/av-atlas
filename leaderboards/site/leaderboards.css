@@ -87,6 +87,7 @@ details.more-code > summary { list-style: none; cursor: pointer; font-size: .72e
 details.more-code > summary::-webkit-details-marker { display: none; }
 details.more-code[open] > summary { color: var(--accent); border-color: var(--accent); }
 .more-list { position: absolute; right: 0; top: 24px; z-index: 30; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 6px; min-width: 230px; text-align: left; }
+.more-list.up { top: auto; bottom: 24px; }
 .more-row { display: flex; align-items: center; gap: 10px; padding: 5px 6px; white-space: nowrap; }
 .more-row small { color: var(--muted); margin-left: auto; }
 .more-row a.codelink { color: var(--text); }

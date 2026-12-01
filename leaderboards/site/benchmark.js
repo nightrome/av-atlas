@@ -79,7 +79,15 @@
         a.lastChild.textContent = r.url.replace(/^https?:\/\/(www\.)?github\.com\//i, '');
         box.appendChild(el('div', { class: 'more-row' }, [a, el('small', { text: (KIND_TEXT[r.kind] || '') + (r.stars ? ' \u00b7 \u2605 ' + r.stars : '') })]));
       });
-      td.appendChild(el('details', { class: 'more-code' }, [el('summary', { text: '+' + others.length, title: 'Other repositories found for this paper' }), box]));
+      const det = el('details', { class: 'more-code' }, [el('summary', { text: '+' + others.length, title: 'Other repositories found for this paper' }), box]);
+      // the table sits in a scrolling box that cuts off what hangs out of it: near its bottom edge the list opens upward
+      det.addEventListener('toggle', () => {
+        box.classList.remove('up');
+        if (!det.open) return;
+        const wrap = det.closest('.table-wrap, .table-scroll');
+        if (wrap && box.getBoundingClientRect().bottom > wrap.getBoundingClientRect().bottom) box.classList.add('up');
+      });
+      td.appendChild(det);
     }
     return td;
   }

@@ -82,6 +82,8 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("outline", js)                                  # the community mark is an outline
         self.assertIn("function codeCell(e)", js)
         self.assertIn("details.more-code", css)
+        self.assertIn(".more-list.up", css)                           # near the bottom of the scrolling table the list opens upward
+        self.assertIn("classList.add('up')", js)
         self.assertIn("e.other_code", js)
 
     def test_the_paper_title_is_not_shown_under_a_method(self):
