@@ -10466,6 +10466,159 @@
         }
       },
       "family": "Argoverse"
+    },
+    {
+      "id": "drivelm-driving-qa",
+      "dataset": "DriveLM",
+      "family": "DriveLM",
+      "task": "driving question answering",
+      "area": "Scene understanding",
+      "informal": false,
+      "description": "Generate free-text answers to questions about driving scenes. Answers are compared with reference answers using text-similarity metrics such as BLEU-4, ROUGE-L and CIDEr, and some papers also report GPT-based scores or accuracy.",
+      "split": "test",
+      "primary_metric": "bleu4",
+      "default_sort": "bleu4",
+      "metrics": [
+        {
+          "id": "bleu4",
+          "label": "BLEU-4",
+          "name": "bilingual evaluation understudy with up to 4-grams",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "rouge_l",
+          "label": "ROUGE-L",
+          "name": "ROUGE based on the longest common subsequence",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "cider",
+          "label": "CIDEr",
+          "name": "consensus-based image description evaluation",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "meteor",
+          "label": "METEOR",
+          "name": "metric for evaluation of translation with explicit ordering",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "gpt_score",
+          "label": "GPT Score",
+          "name": "answer quality rated by a GPT model",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "accuracy",
+          "label": "Accuracy",
+          "name": "share of correctly answered questions",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "final_score",
+          "label": "Final score",
+          "name": "challenge ranking score",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 4,
+          "description": "The ranking number of the challenge (0-1): 0.4 GPT score, 0.2 language score, 0.2 match score and 0.2 accuracy, each scaled to 0-1.",
+          "pwc": []
+        },
+        {
+          "id": "match",
+          "label": "Match",
+          "name": "match score for object questions",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 2,
+          "description": "Mean of an F1 score on matched objects and a GPT rating, 0-100.",
+          "pwc": []
+        },
+        {
+          "id": "bleu3",
+          "label": "BLEU-3",
+          "name": "bilingual evaluation understudy with up to 3-grams",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "bleu2",
+          "label": "BLEU-2",
+          "name": "bilingual evaluation understudy with up to 2-grams",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        },
+        {
+          "id": "bleu1",
+          "label": "BLEU-1",
+          "name": "bilingual evaluation understudy with up to 1-grams",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "",
+          "pwc": []
+        }
+      ],
+      "sources": {
+        "hf_competition": {
+          "page": "https://huggingface.co/spaces/AGC2024/driving-with-language-official"
+        }
+      },
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "drivelm drivelm-nuscenes drivelm-gvqa",
+      "not_this": "Results on other driving question answering datasets such as nuScenes-QA or DriveLM-CARLA, and trajectory planning or perception results on DriveLM data, do not belong to this leaderboard.",
+      "extra_papers": [
+        {
+          "arxiv_id": "2512.06096",
+          "title": "BeLLA: End-to-End Birds Eye View Large Language Assistant for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2512.24331",
+          "title": "Spatial-aware Vision Language Model for Autonomous Driving"
+        },
+        {
+          "arxiv_id": "2602.04256",
+          "title": "AppleVLM: End-to-end Autonomous Driving with Advanced Perception and Planning-Enhanced Vision-Language Models"
+        },
+        {
+          "arxiv_id": "2610.25734",
+          "title": "Think Densely, Act Sparsely: Latent Expert Cognitive Chains for Vision-Language-Action Autonomous Driving"
+        }
+      ]
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it.",
