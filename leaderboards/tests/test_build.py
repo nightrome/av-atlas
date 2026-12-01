@@ -332,6 +332,13 @@ class CheckedLevelTests(unittest.TestCase):
         self.assertEqual(bl.checked_level(["aggregator"], True, False), "listed")
         self.assertEqual(bl.checked_level(["paper"], True, False), "single")
 
+    def test_the_paper_source_is_called_extracted_and_counts_as_a_paper(self):
+        # the kind build.py gives the paper tables; once this was taken for a leaderboard and every paper reading showed as "listed"
+        self.assertEqual(bl.checked_level(["extracted"], True, False), "single")
+        self.assertEqual(bl.checked_level(["extracted"], True, True), "corroborated")
+        self.assertEqual(bl.checked_level(["extracted", "official"], True, False), "corroborated")
+        self.assertEqual(bl.checked_level(["extracted", "aggregator"], False, False), "listed")
+
     def test_the_filter_is_offered_only_when_entries_differ_in_level(self):
         self.assertTrue(bl.levels_informative([{"checked": "single"}, {"checked": "corroborated"}]))
         self.assertFalse(bl.levels_informative([{"checked": "single"}, {"checked": "single"}]))

@@ -12,7 +12,7 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | `facets.json` | Reusable board-specific dropdowns ("facets": supervision, test-time tricks, future frames, privileged input, extra data). |
 | `scripts/fetch.py` | Raw downloads of the sources, one request at a time. |
 | `scripts/build.py` | Merge, flags, ranking, top 200 per split. |
-| `scripts/tag_entries.py` | Fills the facet tags of entries (supervision so far) from names, notes and the papers; see "Board-specific dropdowns". |
+| `scripts/tag_entries.py` | Fills the facet tags of entries (supervision, future frames) by asking a model about each paper; see "Board-specific dropdowns". |
 | `scripts/extract_paper_results.py` | Optional: reads result tables from paper PDFs with a small model. |
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
 | `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |
@@ -60,16 +60,28 @@ lets the board override label, values or note, or define a facet only it has):
 
 Entries carry `tags: {"supervision": "unsupervised"}` in the built file; an entry without a value shows as
 "Not stated", so a missing tag never hides a method. A tag comes from, in this order: the raw source entry
-(`tags` in a `<board>.paper.json` row), a rule on the entry's own name or notes, then the cached decision about
-the entry's paper (only for rows that are that paper's own method). The built file also carries the facet
+(`tags` in a `<board>.paper.json` row; the table reader sets test-time, future-frames and privileged tags per row),
+the track named in an official entry's name (the AV2 scene flow page), then the cached decision about the entry's
+paper (only for rows that are that paper's own method). The built file also carries the facet
 definitions, so the page never reads `benchmarks.json`. The page keeps the choice in its address
 (`?id=sceneflow-av2&supervision=unsupervised`).
 
-`scripts/tag_entries.py` makes the paper decisions for the supervision facet. It shows a small model the title,
-abstract and the most relevant sentences of the paper (from the arXiv HTML when downloaded) and keeps the answer
-only when the quote the model gives is really in that text and a keyword rule agrees; anything else stays
-untagged. Decisions are cached per arXiv id in `data/tags_supervision.json`, so reruns cost nothing, and
-`--recheck` judges the cached answers again after a rule change.
+`scripts/tag_entries.py` makes the paper decisions for the supervision and future-frames facets. A model reads the
+title, abstract and the most relevant sentences of the paper (from the arXiv HTML when downloaded) and answers with a
+value and a sentence copied from that text. What the paper says is the model's call, and the prompt says what counts
+(for example that future frames only count when used as input at test time); the code only checks that the value is an
+allowed one and that the sentence is really in the text. An unclear paper stays untagged. Decisions are cached per
+arXiv id in `data/tags_<facet>.json`, so reruns cost nothing, and `--recheck` re-applies the quote check to the cache.
+
+A facet can mark its results (`caveats`: a short note shown in the Caveat column, for example "Oracle inputs", "Uses
+future frames", "Ensemble"). Everything stays in the table by default. Only a value that makes a result not
+comparable at all can be left out until it is ticked (`hidden_by_default`; today only ground-truth inputs).
+
+Two filters are built into the page and appear only where they say something. **Sources** (sources agree / sources
+differ) separates the methods whose sources report different numbers, marked ⚠. **Official list** (on the official list
+/ paper only) appears on a board whose official leaderboard carries test results; a test result that only a paper prints
+gets the caveat "Not on the official list" (the official page may list it under a team name). Both start with
+everything ticked; untick an option to leave those rows out.
 
 ## What the page shows
 

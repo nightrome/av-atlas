@@ -47,6 +47,7 @@ ARXIV_DATES_FILE = RAW / "arxiv_dates.json"
 FRACTION_TOLERANCE = 0.0015
 RELATIVE_TOLERANCE = 0.01
 SOURCE_ORDER = {"official": 0, "extracted": 1, "aggregator": 2}
+PAPER_KINDS = ("extracted", "paper")     # the source kind of a reading of a paper's own tables
 
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
 TEST_RE = re.compile(r"official[^.;]*test|hidden test|test split|test set|test server|leaderboard test|\btest\b", re.I)
@@ -906,13 +907,13 @@ def modality_key(modality):
 
 
 def checked_level(kinds, agree, anchored):
-    """How well an entry is backed. kinds: the kinds of its sources ("paper", "official", "aggregator"); agree: the sources
-    that report it agree; anchored: a paper row from a table whose baseline rows match what other papers or sources print.
-    "corroborated": two sources agree, or the table is anchored; "listed": a leaderboard or Papers with Code gave it and
-    nothing else did; "single": one paper reading that nothing else confirms."""
+    """How well an entry is backed. kinds: the kinds of its sources ("extracted" is the paper reading, "official", "aggregator");
+    agree: the sources that report it agree; anchored: a paper row from a table whose baseline rows match what other papers or
+    sources print. "corroborated": two sources agree, or the table is anchored; "listed": a leaderboard or Papers with Code gave
+    it and nothing else did; "single": one paper reading that nothing else confirms."""
     if (len(kinds) > 1 and agree) or anchored:
         return "corroborated"
-    return "listed" if any(k != "paper" for k in kinds) else "single"
+    return "listed" if any(k not in PAPER_KINDS for k in kinds) else "single"
 
 
 def levels_informative(entries):

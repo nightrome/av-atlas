@@ -1,5 +1,5 @@
 {
-  "_comment": "Reusable board-specific dropdowns. A board switches one on by naming its id in `filters` (and optionally in `facets`, where a board can override label, values or note) in benchmarks.json. Entries carry `tags: {facet id: value id}`; an entry without a value shows as Not stated. scripts/tag_entries.py fills `supervision`; the others wait for a process that reads them from the paper tables.",
+  "_comment": "Reusable board-specific dropdowns. A board switches one on by naming its id in `filters` (and optionally in `facets`, where a board can override label, values or note) in benchmarks.json. Entries carry `tags: {facet id: value id}`; an entry without a value shows as Not stated. scripts/tag_entries.py fills `supervision` and `future_frames` by asking a model about each paper; the table reader sets the tags of a paper's own rows (test_time, future_frames, privileged). A facet may list `caveats` (a short note shown next to a result that has the value) and `hidden_by_default` (values left unticked until the reader ticks them; only for results that cannot be compared at all).",
   "supervision": {
     "label": "Supervision",
     "note": "How the method was trained. Read from the entry's name or notes, or from the paper when it says so; otherwise Not stated.",
@@ -31,7 +31,7 @@
   },
   "future_frames": {
     "label": "Future frames",
-    "note": "Whether the method may look at frames after the one it predicts for. Results that do are not comparable with causal ones (they use future data) and are not listed until ticked.",
+    "note": "Whether the method may look at frames after the one it predicts for. Results that do are marked and cannot be compared with causal ones; untick them to leave them out.",
     "values": {
       "online": "Causal / online",
       "offline": "Uses future frames (offline)"
@@ -42,8 +42,7 @@
     },
     "caveats": {
       "offline": "Uses future frames"
-    },
-    "hidden_by_default": ["offline"]
+    }
   },
   "privileged": {
     "label": "Privileged input",

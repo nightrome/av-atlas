@@ -113,6 +113,19 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("params.get('variants')", js)                          # "all" is kept in the address
         self.assertIn("morevar", js)                                       # "+n" next to a name opens the other variants
 
+    def test_sources_that_differ_and_paper_only_results_are_filters_that_start_with_everything_shown(self):
+        html, js = read("benchmark.html"), read("benchmark.js")
+        self.assertNotIn("diff-btn", html)                                  # no longer a button that can only show the rows that differ
+        self.assertNotIn("state.diff", js)
+        self.assertIn("agreement: { label: 'Sources'", js)
+        self.assertIn("differ: 'Sources differ'", js)
+        self.assertIn("listing: { label: 'Official list'", js)
+        self.assertIn("paper: 'Paper only'", js)
+        self.assertIn("extraFilters", js)                                   # switched on by the page itself, only where it says something
+        self.assertIn("hasOfficialTest", js)                                # the official list matters on a board whose official source has test results
+        self.assertIn("'Not on the official list'", js)                     # a pill in the Caveat column, the row stays listed
+        self.assertNotIn("hiddenByDefault", js[js.index("agreement: {"):js.index("// A board has an official list")])
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]

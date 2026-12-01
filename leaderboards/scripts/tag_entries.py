@@ -6,17 +6,19 @@ Fills the facet tags of leaderboard entries (facets.json: supervision, test_time
 A tag is only set when there is evidence for it, so a wrong tag is rarer than a missing one. An entry
 without a tag shows as "Not stated" on the page. Evidence, in this order:
 
-  1. Tags the source itself carries (a raw paper-table entry may hold `tags`).
-  2. A rule on the entry's own name and notes ("... unsupervised", "self-supervised", "test-time
-     optimisation"). The AV2 scene flow page marks its unsupervised track in the name.
-  3. The paper behind the entry (arXiv id), for entries that are the paper's own method: a small model is
-     shown the title and abstract (and the start of the paper when the arXiv HTML has been downloaded) and
-     must answer with a value AND a sentence copied from that text. The answer is kept only when the
-     sentence really occurs in the text and a keyword rule agrees with the value; else the paper stays
-     untagged. Decisions are cached per arXiv id in leaderboards/data/tags_<facet>.json, so a rerun costs
-     nothing and the file shows why a paper was left out.
+  1. Tags the source itself carries (a raw paper-table entry may hold `tags`; the table reader sets the
+     test-time, future-frames and privileged tags of a paper's own rows).
+  2. The AV2 scene flow page writes its track into the method's name ("... unsupervised"); that is read as
+     it stands. It is the only text rule.
+  3. The paper behind the entry (arXiv id), for entries that are the paper's own method: a model is shown
+     the title and abstract (and the most relevant sentences of the paper when the arXiv HTML has been
+     downloaded) and must answer with a value AND a sentence copied from that text. The model decides what
+     the paper says; the code only checks that the value is an allowed one and that the sentence really
+     occurs in the text. A paper the model finds unclear stays untagged. Decisions are cached per arXiv id
+     in leaderboards/data/tags_<facet>.json, so a rerun costs nothing and the file shows why a paper was
+     left out.
 
-build.py reads the cache; it never calls the model. Only the supervision facet has rules so far.
+build.py reads the cache; it never calls the model. Facets with a question: supervision, future_frames.
 
 Usage:
   python leaderboards/scripts/tag_entries.py [--facet supervision] [--boards ID ...] [--max-calls 60] [--dry-run]
@@ -39,14 +41,13 @@ TABLES = DATA / "tables"
 BUILT = DATA / "built"
 CORPUS = BASE / "data" / "papers_full.json"
 HTML_DIR = Path("C:/Users/hcaesar/av-atlas-pdfs/html")
-MODEL = "haiku"
-MAX_CALLS = 60
+MODEL = "sonnet"
+MAX_CALLS = 100
 MIN_QUOTE = 25          # characters; a shorter "proof" proves nothing
-HEAD_LIMIT = 2500       # title + abstract, where a conflicting statement counts against the answer
 SENTENCE_LIMIT = 420    # characters kept per selected sentence
 SELECT = 16             # sentences of the paper body shown next to the abstract
 TEXT_RANK = {None: 0, "abstract": 1, "html": 2}
-PROMPT_VERSION = 2      # a paper left untagged is asked again when this has gone up
+PROMPT_VERSION = 3      # a paper left untagged is asked again when this has gone up
 
 
 # --- text helpers ------------------------------------------------------------------
@@ -59,150 +60,40 @@ def norm(text):
     return re.sub(r"\s+", " ", t).strip().lower()
 
 
-def letters(text):
-    """Only letters and digits, lower case, with the Greek delta that papers use for "Delta" spelled out."""
-    t = norm(text).replace("Δ", "delta").replace("∆", "delta").replace("δ", "delta")
-    return re.sub(r"[^a-z0-9]", "", t)
-
-
-def own_names(t):
-    """The method name in a title of the form "Name: what it does", else []."""
-    first, sep, _ = (t.get("title") or "").partition(":")
-    first = first.strip()
-    return [letters(first)] if sep and len(first.split()) == 1 and len(first) >= 3 else []
-
-
 def quote_in_text(quote, text):
     """True when the quote occurs verbatim in the text (whitespace, case and typographic marks aside)."""
     q = norm(quote)
     return len(q) >= MIN_QUOTE and q in norm(text)
 
 
-# --- supervision: rules ------------------------------------------------------------
+# --- what a name says --------------------------------------------------------------
 
-UNSUP_RE = re.compile(
-    r"self[- ]?supervis|\bunsupervis|label[- ]?free|annotation[- ]?free|\bzero (?:human )?labels?\b|"
-    r"\b(?:without|free of|free from|no need for|not require|does not require|do not require|does not need)\s+"
-    r"(?:any |using |requiring |the use of |the need for )?(?:human[- ]|manual |ground[- ]?truth |scene[- ]flow )?"
-    r"(?:labels?|labell?ing|annotations?|supervision)\b|"
-    r"\b(?:no|zero) (?:human )?(?:labels?|annotations?)\b", re.I)
+# The official AV2 scene flow page writes the track into the method's name ("SeFlow unsupervised"). That is read as it
+# stands; it is the only text rule here. Everything that needs reading a paper is decided by a model (below).
+UNSUP_RE = re.compile(r"self[- ]?supervis|\bunsupervis", re.I)
 # "supervised" on its own; self-/un-/semi-/weakly-supervised do not count
 NOT_SUP_RE = re.compile(r"\b(?:un|self[- ]?|semi[- ]?|weakly[- ]?|partially[- ]?)supervis\w*", re.I)
 SUP_RE = re.compile(r"(?<![\w-])supervised\b", re.I)
-# ground truth is also what results are measured against, so it only shows supervision next to a training word
-GT_RE = re.compile(r"ground[- ]?truth (?:scene[- ]flow|flow|labels?|annotations?)|human[- ]annotat\w+|"
-                   r"annotated (?:scene[- ]flow|flow|data|labels)", re.I)
-TRAIN_RE = re.compile(r"\b(?:train(?:ed|ing|s)?|supervis\w+|loss|learn(?:ed|s|ing)?)\b", re.I)
-TTO_RE = re.compile(r"test[- ]time optimi[sz]ation|run[- ]?time optimi[sz]ation|per[- ]scene optimi[sz]ation|"
-                    r"optimi[sz]ation[- ]based", re.I)
-# the sentence speaks for the paper's own method ...
-OWN_RE = re.compile(r"\b(?:we|our|ours)\b|\bthis (?:paper|work|method|approach)\b|\bthe proposed\b|\b(?:is|are) trained\b|"
-                    r"\btrained (?:with|using|on|from|end-to-end)\b", re.I)
-CITED_RE = re.compile(r"\[\s*\d+\s*[,\]]")  # a sentence with reference numbers is about somebody else's work
-# ... and not for somebody else's
-OTHERS_RE = re.compile(r"outperform|\bthan\b|compared (?:to|with)|\bversus\b|\bvs\b|unlike|whereas|\bprior\b|\bprevious\b|"
-                       r"\bexisting\b|\bmost\b|\brecent\b|\bother\b|\bstate-of-the-art (?:methods|approaches)\b|"
-                       r"\brequire(?:s)? expensive\b|\bleading\b|\bcommon\b|\btypically\b", re.I)
-
-
-def has_unsup(text):
-    return bool(UNSUP_RE.search(text or ""))
-
-
-def has_sup(text):
-    """The word "supervised" for the thing itself (not un-, self-, semi- or weakly-supervised)."""
-    return bool(SUP_RE.search(NOT_SUP_RE.sub(" ", text or "")))
-
-
-def shows_supervision(text):
-    return has_sup(text) or (bool(GT_RE.search(text or "")) and bool(TRAIN_RE.search(text or "")))
+TTO_RE = re.compile(r"test[- ]time optimi[sz]ation", re.I)
 
 
 def supervision_name_rule(text):
-    """Unambiguous words in an entry's own name or notes; None when they are absent or contradict each other."""
+    """The word in an entry's own name or notes; None when there is none or the words contradict each other."""
     t = text or ""
     found = []
-    if has_unsup(t):
+    if UNSUP_RE.search(t):
         found.append("unsupervised")
-    if has_sup(t):
+    if SUP_RE.search(NOT_SUP_RE.sub(" ", t)):
         found.append("supervised")
     if TTO_RE.search(t):
         found.append("test_time_opt")
     return found[0] if len(found) == 1 else None
 
 
-def supervision_check(value, quote, head, names=()):
-    """(accepted, reason) for a model's answer. `quote` is already known to occur in the paper text, `head` is
-    its title + abstract and `names` the letters-only method names that count as "the paper's own method".
-    A keyword rule has to agree with the value."""
-    own = bool(OWN_RE.search(quote)) or any(n in letters(quote) for n in names)
-    others = bool(OTHERS_RE.search(quote)) or bool(CITED_RE.search(quote))
-    if value == "unsupervised":
-        if not has_unsup(quote):
-            return False, "quote has no unsupervised wording"
-        if others and not own:
-            return False, "quote is about other methods"
-        return True, ""
-    if value == "supervised":
-        if not shows_supervision(quote):
-            return False, "quote has no supervised wording"
-        if has_unsup(quote):
-            return False, "quote also has unsupervised wording"
-        if not own or others:
-            return False, "quote is not clearly about the paper's own method"
-        if has_unsup(head):
-            return False, "title or abstract also mention unsupervised learning"
-        return True, ""
-    if value == "test_time_opt":
-        if not TTO_RE.search(quote):
-            return False, "quote has no test-time optimisation wording"
-        if not own or others:
-            return False, "quote is not clearly about the paper's own method"
-        return True, ""
-    return False, "unknown value"
+# --- what a model is asked about a paper ---------------------------------------------------
 
-
-# Future frames: does the method use frames after the one it predicts for (offline, bidirectional, non-causal)?
-OFFLINE_RE = re.compile(r"\boffline\b(?!\s*(?:rl\b|reinforcement|training|learning|dataset|data\b|evaluation|metric|map))|\boffl\.|\boff-?board\b|"
-                        r"\bnon-?causal\b|\bfuture (?:frames?|point clouds?|observations?|information|context|lidar)\b|"
-                        r"\b(?:past and future|future and past) (?:frames?|point clouds?|observations?|context|information)\b", re.I)
-# using later frames only counts when it is what the method does at test time: a bidirectional network, or future frames used
-# to build training targets, is not the use of future data
-INFER_RE = re.compile(r"\b(?:at )?(?:test|inference)(?:ing)?\b|\bduring inference\b|\bevaluat|\boffline (?:tracker|tracking|mode|setting|method|detector|detection|version|pipeline)\b|\boff-?board\b", re.I)
-ONLINE_RE = re.compile(r"\bonline\b|\bcausal\b(?!ity)|\bonly (?:the )?(?:past|previous|current)\b|\breal-?time\b", re.I)
-NO_FUTURE_RE = re.compile(r"\b(?:without|no|not|never|nor)\b[^.]{0,40}\bfuture\b|\bdoes not (?:use|need|require)\b[^.]{0,40}\bfuture\b", re.I)
-OFFLINE_NAME_RE = re.compile(r"\boffline\b(?!\s*(?:rl\b|reinforcement|training|learning|dataset|data\b|evaluation|metric|map))|\boffl\.|\boff-?board\b|\bnon-?causal\b|\bbi-?directional\b", re.I)
-
-
-def future_name_rule(text):
-    """Unambiguous words in an entry's own name or notes: "offline" (not offline RL), "offboard", "non-causal", "bidirectional"."""
-    return "offline" if OFFLINE_NAME_RE.search(text or "") else None
-
-
-def future_check(value, quote, head, names=()):
-    """(accepted, reason) for a model's answer about future frames; same shape as supervision_check."""
-    own = bool(OWN_RE.search(quote)) or any(n in letters(quote) for n in names)
-    others = bool(OTHERS_RE.search(quote)) or bool(CITED_RE.search(quote))
-    if value == "offline":
-        if not OFFLINE_RE.search(quote):
-            return False, "quote has no offline or future-frame wording"
-        if not INFER_RE.search(quote):
-            return False, "quote does not say the future frames are used at test time"
-        if NO_FUTURE_RE.search(quote) or ONLINE_RE.search(quote):
-            return False, "quote also says online or no future frames"
-        if not own or others:
-            return False, "quote is not clearly about the paper's own method"
-        return True, ""
-    if value == "online":
-        if not ONLINE_RE.search(quote) and not NO_FUTURE_RE.search(quote):
-            return False, "quote has no online or causal wording"
-        if OFFLINE_RE.search(quote) and not NO_FUTURE_RE.search(quote):
-            return False, "quote also has offline wording"
-        if not own or others:
-            return False, "quote is not clearly about the paper's own method"
-        return True, ""
-    return False, "unknown value"
-
+OWN_METHOD = ("Answer for the method the paper proposes, not for methods it compares with or cites: a sentence about other "
+              "methods does not count.")
 
 SPECS = {
     "supervision": {
@@ -213,8 +104,8 @@ SPECS = {
             "test_time_opt": "not trained: the result is found by optimisation on every test scene",
             "unclear": "the text does not say",
         },
+        "guidance": OWN_METHOD + " Ground truth that results are measured against is not supervision; only labels used for training count.",
         "name_rule": supervision_name_rule,
-        "check": supervision_check,
         # sentences of the paper body that say something about it: (strong cue, weak cue)
         "cues": (re.compile(r"supervis|ground[- ]?truth (?:scene[- ]flow|flow|labels?|annotations?)|human[- ]annotat|label[- ]?free|"
                             r"pseudo[- ]?label|test[- ]time optimi|run[- ]?time optimi|without (?:any )?(?:human |manual )?(?:labels?|annotations?)", re.I),
@@ -223,12 +114,16 @@ SPECS = {
     "future_frames": {
         "question": "Does the paper's own proposed method use frames after the one it predicts for?",
         "answers": {
-            "offline": "yes: it uses future frames or the whole sequence (offline, bidirectional, non-causal, off-board)",
-            "online": "no: it uses only the current and past frames (online, causal), or says it uses no future frames",
+            "offline": "yes: when it runs, it takes later frames or the whole recorded sequence as input (offline, off-board, non-causal)",
+            "online": "no: it uses only the current and past frames (online, causal), or the paper says it uses no future frames",
             "unclear": "the text does not say",
         },
-        "name_rule": future_name_rule,
-        "check": future_check,
+        "guidance": OWN_METHOD + " Use \"offline\" only for later frames used as input at test time. It is not offline when future frames "
+                    "only appear in training (targets, labels, augmentation), when the model predicts future states or features from past "
+                    "frames, when a bidirectional layer runs inside the network on something other than later frames, or when \"offline\" "
+                    "is about a dataset, a map or reinforcement learning. Use \"online\" only when the text says the method is online or "
+                    "causal or uses only past frames; otherwise \"unclear\".",
+        # sentences of the paper body about it, picked to fit the prompt: (strong cue, weak cue)
         "cues": (re.compile(r"future (?:frames?|point clouds?|observations?|information|context)|offline|off-?board|bi-?directional|non-?causal|"
                             r"\bonline\b|\bcausal\b|past and future|(?:entire|whole|full) (?:sequence|track)", re.I),
                  re.compile(r"\bframes?\b|\bsequences?\b|\btemporal\b|\btrack", re.I)),
@@ -237,8 +132,8 @@ SPECS = {
 
 
 def name_rule(facet, text):
-    spec = SPECS.get(facet)
-    return spec["name_rule"](text) if spec else None
+    rule = (SPECS.get(facet) or {}).get("name_rule")
+    return rule(text) if rule else None
 
 
 # --- cache -------------------------------------------------------------------------
@@ -384,18 +279,18 @@ def join_text(t, facet="supervision"):
 def build_prompt(facet, text):
     spec = SPECS[facet]
     answers = "\n".join(f"{k}: {v}" for k, v in spec["answers"].items())
-    return (f"{spec['question']}\nAnswer with one of these values:\n{answers}\n\n"
+    return (f"{spec['question']}\n{spec['guidance']}\nAnswer with one of these values:\n{answers}\n\n"
             'Reply with JSON only: {"value": "<one value>", "quote": "<sentence>"}.\n'
             '"quote" must be one sentence copied exactly, character for character, from the text below, that shows the '
-            "value for the paper's own method (not for other methods). If the value is unclear, use an empty quote.\n\n"
+            "value for the paper's own method. If the value is unclear, use an empty quote.\n\n"
             f"TEXT:\n{text}")
 
 
 def verify(facet, t, answer):
-    """Checks a model answer ({"value", "quote"}) against the text the model was shown.
+    """A model answer ({"value", "quote"}) stands when the value is one of the allowed ones and the quote it gives
+    really occurs in the text it was shown. Whether the quote means what the model says is the model's call.
     Returns (accepted value or None, reason)."""
     text = join_text(t, facet)
-    head = ((t.get("title") or "") + " " + (t.get("abstract") or ""))[:HEAD_LIMIT]
     value, quote = str((answer or {}).get("value") or "").strip(), str((answer or {}).get("quote") or "").strip()
     if value not in SPECS[facet]["answers"]:
         return None, "unexpected value"
@@ -403,8 +298,7 @@ def verify(facet, t, answer):
         return None, "model says unclear"
     if not quote_in_text(quote, text):
         return None, "quote is not in the text"
-    ok, why = SPECS[facet]["check"](value, quote, head, own_names(t))
-    return (value, "") if ok else (None, why)
+    return value, ""
 
 
 def decide(facet, t, kind, ask):

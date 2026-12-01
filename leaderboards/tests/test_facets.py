@@ -194,33 +194,12 @@ class SupervisionRuleTests(unittest.TestCase):
         self.assertFalse(te.quote_in_text("we train our model with pseudo-labels", text))
         self.assertFalse(te.quote_in_text("we train", text))  # too short to prove anything
 
-    def test_keyword_rule_must_agree_with_the_value(self):
-        check = te.supervision_check
-        self.assertTrue(check("unsupervised", "Demo-Flow is a self-supervised scene flow estimator.", "", ("demoflow",))[0])
-        self.assertTrue(check("unsupervised", "We reach this using zero human labels on unlabeled data.", "")[0])
-        self.assertFalse(check("unsupervised", "We use supervised training with ground-truth flow labels.", "")[0])
-        self.assertTrue(check("supervised", "We propose Demo-Flow, a simple supervised scene flow baseline.", "")[0])
-        self.assertTrue(check("supervised", "We train the model with ground-truth flow labels from the training set.", "")[0])
-        self.assertTrue(check("test_time_opt", "Our method uses test-time optimization on every scene.", "")[0])
-
-    def test_sentences_about_other_methods_are_not_accepted(self):
-        check = te.supervision_check
-        self.assertFalse(check("supervised", "Existing methods are supervised and need labels.", "")[0])
-        self.assertFalse(check("supervised", "We outperform supervised methods by a wide margin.", "")[0])
-        self.assertFalse(check("supervised", "Feedforward models need human annotations [ 11 , 15 ] .", "")[0])
-        self.assertFalse(check("unsupervised", "Leading self-supervised methods minimize the Chamfer loss.", "")[0])
-        self.assertFalse(check("test_time_opt", "State-of-the-art methods rely on test-time optimization.", "")[0])
-
-    def test_ground_truth_alone_is_evaluation_not_supervision(self):
-        self.assertFalse(te.supervision_check("supervised", "We report the error against the ground-truth flow.", "")[0])
-
-    def test_a_supervised_answer_is_refused_when_the_abstract_talks_about_unsupervised_learning(self):
-        quote = "We train the model with ground-truth flow labels."
-        self.assertTrue(te.supervision_check("supervised", quote, "A fast flow model")[0])
-        self.assertFalse(te.supervision_check("supervised", quote, "Unlike unsupervised methods, a fast flow model")[0])
-
-    def test_unknown_values_are_refused(self):
-        self.assertFalse(te.supervision_check("maybe", "We train it.", "")[0])
+    def test_there_are_no_keyword_rules_that_judge_a_models_answer(self):
+        # what a paper says is the model's call; the code keeps no list of words that second-guesses it
+        for gone in ("supervision_check", "future_check", "future_name_rule", "OWN_RE", "OTHERS_RE", "OFFLINE_RE", "ONLINE_RE"):
+            self.assertFalse(hasattr(te, gone), gone)
+        for facet in te.SPECS.values():
+            self.assertNotIn("check", facet)
 
 
 class DecisionTests(unittest.TestCase):
@@ -241,8 +220,9 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(rec["value"], "supervised")
         self.assertEqual((rec["text"], rec["v"]), ("abstract", te.PROMPT_VERSION))
         self.assertNotIn("why", rec)
-        self.assertEqual(ask.calls[0][1:], ("haiku", "tag:supervision"))
+        self.assertEqual(ask.calls[0][1:], ("sonnet", "tag:supervision"))
         self.assertIn("TEXT:", ask.calls[0][0])
+        self.assertIn("not for methods it compares with or cites", ask.calls[0][0])           # the judgement is asked for in the prompt
 
     def test_invented_quote_is_refused(self):
         rec = te.decide("supervision", self.PAPER, "abstract", self.ask({"value": "supervised", "quote": "The model is trained with ground-truth labels only."}))
@@ -254,11 +234,13 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(te.decide("supervision", self.PAPER, "abstract", self.ask({"value": "whatever", "quote": "x"}))["why"], "unexpected value")
         self.assertIn("no usable answer", te.decide("supervision", self.PAPER, "abstract", self.ask(None))["why"])
 
-    def test_keyword_disagreement_leaves_the_paper_untagged(self):
-        ask = self.ask({"value": "unsupervised", "quote": "We train Demo-Flow with ground-truth flow labels from the training set."})
-        rec = te.decide("supervision", self.PAPER, "abstract", ask)
-        self.assertIsNone(rec["value"])
-        self.assertEqual(rec["answer"], "unsupervised")
+    def test_a_real_quote_is_enough_the_model_decides_what_it_means(self):
+        paper = {"title": "Demo-Track: Fast Tracking", "abstract": "Demo-Track is run offline over the whole recorded sequence, so every frame sees the frames after it.", "body": ""}
+        ask = self.ask({"value": "offline", "quote": "Demo-Track is run offline over the whole recorded sequence, so every frame sees the frames after it."})
+        rec = te.decide("future_frames", paper, "abstract", ask)
+        self.assertEqual(rec["value"], "offline")
+        self.assertIn("only for later frames used as input at test time", ask.calls[0][0])       # what counts is spelled out for the model
+        self.assertIn("training", ask.calls[0][0])
 
     def test_sentences_about_the_facet_are_picked_from_the_body(self):
         body = ("Intro text about driving. Filler sentence is about nothing. "
@@ -385,31 +367,14 @@ class NotComparableTests(unittest.TestCase):
 
 
 class FutureFramesTests(unittest.TestCase):
-    def test_offline_in_a_name_means_future_frames_but_offline_rl_does_not(self):
-        for name in ("Offline Re-ID (Motion + Map)", "Ours offl. (3D)", "Sparse4D-v3-offline", "Offboard detector", "Non-causal tracker"):
-            self.assertEqual(te.future_name_rule(name), "offline", name)
-        for name in ("Offline RL planner", "Offline reinforcement learning", "CenterPoint", "FutureDet", ""):
-            self.assertIsNone(te.future_name_rule(name), name)
+    def test_future_frames_have_no_name_rule(self):
+        self.assertIsNone(te.name_rule("future_frames", "Sparse4D-v3-offline"))      # the reader and the paper question decide, not a word in the name
+        self.assertIn("name_rule", te.SPECS["supervision"])
 
-    def test_future_frames_used_at_test_time_are_accepted_for_the_papers_own_method(self):
-        quote = "Our method is an offline tracker that uses past and future frames at test time."
-        self.assertEqual(te.future_check("offline", quote, "", ("ours",)), (True, ""))
-
-    def test_a_bidirectional_network_or_future_frames_in_training_are_not_future_data(self):
-        self.assertFalse(te.future_check("offline", "We use a bidirectional GRU (BiGRU) encoder to aggregate the state encodings over the entire plan.", "", ("ours",))[0])
-        self.assertFalse(te.future_check("offline", "During training, we sample both past and future frames and apply weak supervision.", "", ("ours",))[0])
-        self.assertFalse(te.future_check("offline", "Next, we derive future-aware features for future frames based on the inferred future box.", "", ("ours",))[0])
-
-    def test_other_methods_and_contradictions_are_not_accepted(self):
-        self.assertFalse(te.future_check("offline", "Offline trackers use future frames at test time, but ours is online.", "", ("ours",))[0])
-        self.assertFalse(te.future_check("offline", "Prior work uses future frames at test time.", "", ("ours",))[0])
-        self.assertEqual(te.future_check("online", "We propose an online tracker, which is causal.", "", ("ours",)), (True, ""))
-        self.assertFalse(te.future_check("online", "Offline methods use future frames at test time.", "", ("ours",))[0])
-
-    def test_the_facet_is_a_caveat_that_stays_out_of_the_default(self):
+    def test_the_facet_is_a_caveat_and_stays_in_the_default(self):
         shared = bl.load_facets()
         _, facets = bl.resolve_facets({"id": "b", "filters": ["future_frames"]}, shared)
-        self.assertEqual(facets["future_frames"]["hidden_by_default"], ["offline"])
+        self.assertNotIn("hidden_by_default", facets["future_frames"])
         self.assertEqual(facets["future_frames"]["caveats"], {"offline": "Uses future frames"})
 
     def test_waymo_and_tracking_boards_have_the_filter(self):

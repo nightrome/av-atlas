@@ -11,7 +11,7 @@
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
-  const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
+  const state = { q: '', sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
   let ranks = new Map();                                            // entry -> rank among the rows the variants setting keeps
   let allEntries = [], inputsShown = true, setupShown = false, caveatShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
@@ -138,13 +138,26 @@
     year: { label: 'Year', order: null, names: {}, atoms: e => [yearOf(e) || 'unknown'] },
     paper: { label: 'Paper', order: ['linked', 'none'], names: { linked: 'Paper linked', none: 'No paper' },
       atoms: e => [(e.paper_url || e.atlas_title) ? 'linked' : 'none'] },
+    // Both of these start with everything ticked: untick an option to leave those rows out (or tick only one to see just them).
+    agreement: { label: 'Sources', order: ['agree', 'differ'], names: { agree: 'Sources agree', differ: 'Sources differ' },
+      tips: { agree: 'Every source that reports the method gives the same numbers, or only one source does',
+        differ: 'Sources report different numbers for at least one metric (marked ⚠ in the table)' },
+      atoms: e => [differs(e) ? 'differ' : 'agree'] },
+    listing: { label: 'Official list', order: ['listed', 'paper'], names: { listed: 'On the official list', paper: 'Paper only' },
+      tips: { listed: 'A row of the official leaderboard (or a result from a split it does not cover)',
+        paper: 'A test result printed in a paper; the official leaderboard has no row with this name' },
+      atoms: e => [notOnList(e) ? 'paper' : 'listed'] },
   };
+  // A board has an official list when one of its sources is an official leaderboard that carries test results.
+  let officialIds = new Set(), hasOfficialTest = false;
+  const notOnList = e => hasOfficialTest && e.split === 'test' && !(e.sources || []).some(s => officialIds.has(s.id));
+  const extraFilters = () => ['agreement'].concat(hasOfficialTest ? ['listing'] : []);
 
   // Board-specific dropdowns: the board's JSON defines them and its entries carry tags (see facets.js).
   function registerFacets() {
     Object.keys(data.facets || {}).forEach(fid => { if (!FILTERS[fid]) FILTERS[fid] = LBFacets.facetFilter(fid, data.facets[fid]); });
   }
-  const activeFilters = () => LBFacets.activeFilterIds(data.filters, FILTERS);
+  const activeFilters = () => LBFacets.activeFilterIds((data.filters || []).concat(extraFilters()), FILTERS);
   const allAtoms = fid => LBFacets.atomList(FILTERS[fid], data.entries);
   function resetFilters() {
     activeFilters().forEach(fid => {
@@ -163,7 +176,6 @@
       const sel = state.sel[fid];
       if (!FILTERS[fid].atoms(e).every(a => sel.has(a))) return false;
     }
-    if (state.diff && !differs(e)) return false;
     if (state.q && !((e.method || '') + ' ' + (e.setup || '') + ' ' + (e.paper_title || '')).toLowerCase().includes(state.q)) return false;
     return true;
   }
@@ -307,7 +319,9 @@
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
     allEntries = d.entries;
-    setupShown = D.setupInformative(allEntries);                      // a Variant column only where some method has a setup
+    officialIds = new Set(Object.keys(d.sources || {}).filter(s => d.sources[s].kind === 'official'));
+    hasOfficialTest = allEntries.some(e => e.split === 'test' && (e.sources || []).some(s => officialIds.has(s.id)));      // the Official list filter and its caveat
+    setupShown =D.setupInformative(allEntries);                      // a Variant column only where some method has a setup
     inputsShown = D.inputsInformative(allEntries);                  // the column and its filter only where the methods differ in inputs
     if (d.variants && d.variants.length > 1) {                        // a board of several subsets (NAVSIM v2 navtest, navhard)
       const asked = params.get('variant');
@@ -345,8 +359,6 @@
 
   function wire() {
     document.getElementById('f-search').addEventListener('input', ev => { state.q = ev.target.value.trim().toLowerCase(); shown = PAGE; render(); });
-    const diff = document.getElementById('diff-btn');
-    diff.onclick = () => { state.diff = !state.diff; diff.classList.toggle('on', state.diff); shown = PAGE; render(); };
     const pop = document.getElementById('metrics-pop'), mb = document.getElementById('metrics-btn');
     mb.onclick = ev => { ev.stopPropagation(); togglePop(mb, pop); };
     document.addEventListener('click', ev => {
@@ -406,11 +418,11 @@
         mt.appendChild(pill);
       }
       if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));
-      if (caveatShown && caveats(e).length) mt.appendChild(el('span', { class: 'caveat-inline', text: caveats(e).join(' · ') }));     // a phone has no column for it
+      if (caveatShown && caveats(e).length) mt.appendChild(el('span', { class: 'caveat-inline', text: caveats(e).map(c => c.text).join(' · ') }));     // a phone has no column for it
 
       tr.appendChild(mt);
       if (setupShown) tr.appendChild(el('td', { class: 'c-setup', text: e.setup || '', title: e.setup || '' }));
-      if (caveatShown) { const ct = el('td', { class: 'c-caveat' }); caveats(e).forEach(c => ct.appendChild(el('span', { class: 'caveat', text: c, title: 'Not directly comparable with results without this' }))); tr.appendChild(ct); }
+      if (caveatShown) { const ct = el('td', { class: 'c-caveat' }); caveats(e).forEach(c => ct.appendChild(el('span', { class: 'caveat', text: c.text, title: c.tip }))); tr.appendChild(ct); }
       tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
@@ -438,9 +450,9 @@
   }
 
   // ---- the line under the title and the reset control -----------------------------------------
-  // How many filter groups differ from their defaults (a search, the "Differs" toggle and a track count too).
+  // How many filter groups differ from their defaults (a search and the variants setting count too).
   function filtersChanged() {
-    return activeFilters().filter(fid => !sameSet(state.sel[fid], state.def[fid])).length + (state.diff ? 1 : 0) + (state.q ? 1 : 0) + (state.vmode !== 'best' ? 1 : 0);
+    return activeFilters().filter(fid => !sameSet(state.sel[fid], state.def[fid])).length + (state.q ? 1 : 0) + (state.vmode !== 'best' ? 1 : 0);
   }
   // "200 methods · best NDS 0.788 (MV2DFusion-e) · latest Oct 2026"; with filters: "Showing 37 of 200 methods ...".
   function summary(rows) {
@@ -488,10 +500,9 @@
   }
   function resetAll() {
     resetFilters();
-    state.q = ''; state.diff = false; state.preset = '';
+    state.q = ''; state.preset = '';
     state.vmode = 'best'; state.vchosen = new Set(); state.vseen = new Set();
     document.getElementById('f-search').value = '';
-    document.getElementById('diff-btn').classList.remove('on');
     const pr = document.getElementById('preset'); if (pr) pr.value = '';
     shown = PAGE;
     buildFilterMenus(); buildVariantMenu(); computeRanks(); writeUrlState(); render();
@@ -499,7 +510,10 @@
 
   // ---- the variants of a method: best of each (default), all, or a manual choice ---------------------------
   const pmDef = () => mdef(data.primary_metric);
-  const caveats = e => LBFacets.caveatsOf(FILTERS, e);
+  // What makes a result not directly comparable: [{text, tip}] from the board's facets (oracle inputs, test-time augmentation,
+  // future frames) and, on a board with an official list, a test result that only a paper prints.
+  const caveats = e => LBFacets.caveatsOf(FILTERS, e).map(text => ({ text, tip: 'Not directly comparable with results without this' }))
+    .concat(notOnList(e) ? [{ text: 'Not on the official list', tip: 'The official leaderboard has no row with this name (it may be listed there under a team or submission name). The number comes from the paper.' }] : []);
   let groupSizes = new Map();
   function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
   // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
@@ -605,7 +619,7 @@
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
-      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble.' }] : [])
+      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {
