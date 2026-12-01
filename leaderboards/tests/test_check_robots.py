@@ -34,6 +34,10 @@ class RobotsTests(unittest.TestCase):
     def test_other_pages_are_allowed(self):
         self.assertEqual(self.check("https://example.org/leaderboard")["result"], "allowed")
 
+    def test_a_web_page_answered_in_place_of_the_file_is_no_robots_txt(self):
+        r = self.check("https://example.org/x", text="<!doctype html><html><head><title>App</title></head></html>")
+        self.assertEqual(r["result"], "no_robots_txt")
+
     def test_a_missing_file_forbids_nothing_and_a_refusal_counts_as_unreadable(self):
         self.assertEqual(self.check("https://example.org/x", status=404, text="")["result"], "no_robots_txt")
         for status in (0, 401, 403, 500):

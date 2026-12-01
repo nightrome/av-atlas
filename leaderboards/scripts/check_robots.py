@@ -12,7 +12,7 @@ still have to be read (see sources_catalog.json, where each source records the s
 One request per host (the robots.txt), nothing else is fetched. The answer is one of
   "allowed"            robots.txt exists and no rule keeps our agent (or any agent) from the page
   "disallowed"         a rule matches; "rule" says which
-  "no_robots_txt"      the file is missing (404): nothing forbids it, nothing allows it either
+  "no_robots_txt"      the file is missing (404, or the host answers with its web page): nothing forbids it, nothing allows it either
   "unreadable"         the file could not be fetched or the server refused (401, 403, timeout): treated as not allowed
 """
 import argparse
@@ -94,6 +94,10 @@ def verdict(url, fetch=fetch_robots):
         return out
     if status != 200:
         out["result"] = "unreadable"
+        return out
+    if text.lstrip().lower().startswith(("<!doctype", "<html", "<head", "<script")):      # a single-page app answers every path with its page
+        out["result"] = "no_robots_txt"
+        out["rule"] = "the host answers with a web page, not a robots.txt"
         return out
     rule = matching_rule(text, AGENT, (u.path or "/") + ("?" + u.query if u.query else ""))
     out["result"] = "disallowed" if rule.startswith("Disallow") else "allowed"
