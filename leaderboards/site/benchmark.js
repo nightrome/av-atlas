@@ -13,7 +13,7 @@
   const expanded = new Set();
   const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
   let ranks = new Map();                                            // entry -> rank among the rows the variants setting keeps
-  let allEntries = [], inputsShown = true, setupShown = false;
+  let allEntries = [], inputsShown = true, setupShown = false, caveatShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
@@ -149,7 +149,7 @@
   function resetFilters() {
     activeFilters().forEach(fid => {
       const atoms = allAtoms(fid);
-      state.sel[fid] = new Set(fid === 'split' ? [defaultSplit(atoms)] : atoms);
+      state.sel[fid] = new Set(fid === 'split' ? [defaultSplit(atoms)] : LBFacets.defaultAtoms(FILTERS[fid], atoms));
       state.def[fid] = new Set(state.sel[fid]);
     });
   }
@@ -180,6 +180,8 @@
       btn.onclick = ev => { ev.stopPropagation(); togglePop(btn, pop); };
       const all = el('div', { class: 'all' }, [el('a', { text: 'All' }), el('a', { text: 'None' })]);
       all.children[0].onclick = () => { state.sel[fid] = new Set(atoms); afterFilter(); };
+      if ((f.hiddenByDefault || []).length) all.appendChild(el('a', { text: 'Default', title: 'The comparable results only' }));
+      if ((f.hiddenByDefault || []).length) all.lastChild.onclick = () => { state.sel[fid] = new Set(state.def[fid]); afterFilter(); };
       all.children[1].onclick = () => { state.sel[fid] = new Set(); afterFilter(); };
       pop.appendChild(all);
       if (f.note) pop.appendChild(el('div', { class: 'note', text: f.note }));
@@ -379,6 +381,7 @@
   function render() {
     refreshMenuState();
     const rows = shownRows();
+    caveatShown = rows.some(e => caveats(e).length);
     summary(rows);
     const cols = data.metrics.filter(m => m.id === data.primary_metric || shownMetrics[m.id]);
     head(cols);
@@ -402,10 +405,12 @@
         pill.onclick = ev => { ev.stopPropagation(); showAllVariantsOf(e); };
         mt.appendChild(pill);
       }
-      if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));     // a phone has no column for it
+      if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));
+      if (caveatShown && caveats(e).length) mt.appendChild(el('span', { class: 'caveat-inline', text: caveats(e).join(' · ') }));     // a phone has no column for it
 
       tr.appendChild(mt);
       if (setupShown) tr.appendChild(el('td', { class: 'c-setup', text: e.setup || '', title: e.setup || '' }));
+      if (caveatShown) { const ct = el('td', { class: 'c-caveat' }); caveats(e).forEach(c => ct.appendChild(el('span', { class: 'caveat', text: c, title: 'Not directly comparable with results without this' }))); tr.appendChild(ct); }
       tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
       cols.forEach(m => {
@@ -423,7 +428,7 @@
       const key = [e.method, e.setup || '', e.table || '', e.row || '', e.split, e.date || ''].join('|');
       tr.onclick = ev => { if (ev.target.closest('a, details')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
-      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + cols.length));
+      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + (caveatShown ? 1 : 0) + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
     const more = document.getElementById('more');
@@ -440,7 +445,7 @@
   // "200 methods · best NDS 0.788 (MV2DFusion-e) · latest Oct 2026"; with filters: "Showing 37 of 200 methods ...".
   function summary(rows) {
     const unit = state.vmode === 'best' ? 'methods' : 'rows';
-    const total = D.pickVariants(data.entries.filter(e => activeFilters().every(fid => FILTERS[fid].atoms(e).every(a => state.def[fid].has(a)))), state.vmode, state.vchosen, pmDef()).length;
+    const total = D.pickVariants(data.entries.filter(e => state.sel.split.has(e.split)), state.vmode, state.vchosen, pmDef()).length;      // everything in the chosen splits
     const others = filtersChanged() - (state.vmode !== 'best' ? 1 : 0);
     const methodsNote = state.vmode === 'best' ? '' : ' of ' + D.variantGroups(rows).size.toLocaleString('en-US') + ' methods';
     const n = others > 0 ? 'Showing ' + rows.length.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' ' + unit + methodsNote : rows.length.toLocaleString('en-US') + ' ' + unit + methodsNote;
@@ -494,6 +499,7 @@
 
   // ---- the variants of a method: best of each (default), all, or a manual choice ---------------------------
   const pmDef = () => mdef(data.primary_metric);
+  const caveats = e => LBFacets.caveatsOf(FILTERS, e);
   let groupSizes = new Map();
   function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
   // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
@@ -599,6 +605,7 @@
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
+      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble.' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '. Bold: best in the column.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {

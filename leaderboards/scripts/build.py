@@ -341,12 +341,13 @@ def collapse_repeats(entries):
             if same["split"] == "unknown":
                 same["split"] = e["split"]
             dropped.add(id(e))
-    # the same row printed again with fewer decimals (an ablation table rounds 90.58 to 90.6) is the same row too
+    # the same row printed again with fewer decimals (an ablation table rounds 90.58 to 90.6) is the same row too, and so is
+    # a variant of one method with the same result as another variant (two valid variants hardly ever agree to the digit)
     named = {}
     for e in entries:
         paper = e.get("arxiv_id") or e.get("paper_url")
         if paper and id(e) not in dropped:
-            named.setdefault((paper, plain(AUTO_PLACE.sub("", e.get("name") or ""))), []).append(e)
+            named.setdefault((paper, plain(split_setup(AUTO_PLACE.sub("", e.get("name") or ""))[0])), []).append(e)
     for group in named.values():
         if len(group) < 2:
             continue
@@ -421,6 +422,16 @@ def apply_setups(entries, own_names=None):
         for e in group:
             place = "table %s" % e["table"] + (", row %s" % e["row"] if e.get("row") else "")
             e["setup"] = (e["setup"] + " \u00b7 " + place) if e.get("setup") else place
+    # the same method and variant from different papers (two papers call their own methods alike): say which paper
+    papers = {}
+    for e in entries:
+        papers.setdefault((plain(e["method"]), plain(e.get("setup")), e["split"]), []).append(e)
+    for group in papers.values():
+        if len({e.get("arxiv_id") or e.get("paper_url") for e in group}) < 2:
+            continue
+        for e in group:
+            if e.get("arxiv_id"):
+                e["setup"] = (e["setup"] + " \u00b7 " if e.get("setup") else "") + "arXiv " + e["arxiv_id"]
 
 
 def own_names():
@@ -698,7 +709,7 @@ def resolve_facets(bench, shared):
         if not fid or fid in CORE_FILTERS or not isinstance(values, dict) or not values:
             raise ValueError("%s: facet %r has no values (define it in facets.json or give `values`)" % (bench.get("id"), fid))
         facets[fid] = {"label": spec.get("label") or fid.replace("_", " ").capitalize(), "values": dict(values), "order": list(values)}
-        for key in ("tips", "note"):
+        for key in ("tips", "note", "caveats", "hidden_by_default"):
             if spec.get(key):
                 facets[fid][key] = spec[key]
         if fid not in filters:

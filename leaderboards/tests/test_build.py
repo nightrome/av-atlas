@@ -504,5 +504,31 @@ class ApplySetupsTests(unittest.TestCase):
         self.assertEqual([(r["method"], r.get("setup", "")) for r in rows], [("AlignDrive", ""), ("AlignDrive", "Run 2"), ("AlignDrive", "Average")])
 
 
+class SameResultVariantsTests(unittest.TestCase):
+    def test_two_variants_of_one_method_with_the_same_result_are_one_row(self):
+        rows = [paper_row("Foo (ViT-B)", {"a": 1.5, "b": 2.5}, "S4.T1", 3), paper_row("Foo (ViT-L)", {"a": 1.5, "b": 2.5}, "S4.T2", 4)]
+        self.assertEqual([e["name"] for e in bl.collapse_repeats(rows)], ["Foo (ViT-B)"])
+
+    def test_variants_with_another_result_stay(self):
+        rows = [paper_row("Foo (ViT-B)", {"a": 1.5}, "S4.T1", 3), paper_row("Foo (ViT-L)", {"a": 1.7}, "S4.T2", 4)]
+        self.assertEqual(len(bl.collapse_repeats(rows)), 2)
+
+    def test_two_names_in_one_paper_with_the_same_result_to_the_digit_are_one_result(self):
+        rows = [paper_row("Foo", {"a": 1.5}, "S4.T1", 3), paper_row("Bar", {"a": 1.5}, "S4.T1", 4)]
+        self.assertEqual(len(bl.collapse_repeats(rows)), 1)
+
+
+class SamePaperNameAcrossPapersTests(unittest.TestCase):
+    def test_the_same_method_and_variant_from_two_papers_say_which_paper(self):
+        rows = [built_row("Conservative", {"a": 1}, arxiv="2501.00001"), built_row("Conservative", {"a": 2}, arxiv="2501.00002")]
+        bl.apply_setups(rows)
+        self.assertEqual([r["setup"] for r in rows], ["arXiv 2501.00001", "arXiv 2501.00002"])
+
+    def test_different_names_or_one_paper_are_left_alone(self):
+        rows = [built_row("Foo", {"a": 1}, arxiv="2501.00001"), built_row("Bar", {"a": 2}, arxiv="2501.00002")]
+        bl.apply_setups(rows)
+        self.assertEqual(["setup" in r for r in rows], [False, False])
+
+
 if __name__ == "__main__":
     unittest.main()

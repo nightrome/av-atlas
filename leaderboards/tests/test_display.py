@@ -97,7 +97,7 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("t: 'Variant'", js)
         self.assertIn("'c-setup'", js)
         self.assertIn("setup-inline", js)
-        self.assertIn("table.lb .c-setup { display: none; }", css)                 # hidden in the phone layout
+        self.assertIn("table.lb .c-setup, table.lb .c-caveat { display: none; }", css)                 # hidden in the phone layout
         self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
 
     def test_the_variants_control_is_an_icon_with_best_all_and_manual_selection(self):

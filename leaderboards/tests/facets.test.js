@@ -86,4 +86,22 @@ run('an empty address value means none ticked; a stale one falls back to the def
   assert.deepStrictEqual(Array.from(F.decodeSelection('supervised,gone', atoms)), ['supervised']);
 });
 
+run('a facet can keep values out of the default selection until they are ticked', () => {
+  const f = F.facetFilter('privileged', { values: { no: 'None', yes: 'Oracle' }, hidden_by_default: ['yes'] });
+  assert.deepStrictEqual(F.defaultAtoms(f, ['no', 'yes', 'unknown']), ['no', 'unknown']);
+  assert.deepStrictEqual(F.defaultAtoms(F.facetFilter('x', { values: { a: 'A' } }), ['a', 'unknown']), ['a', 'unknown']);
+  assert.deepStrictEqual(F.defaultAtoms(f, ['yes']), ['yes']);                      // never an empty default
+});
+
+run('the caveats of an entry come from the facet values that say it is not comparable', () => {
+  const filters = {
+    privileged: F.facetFilter('privileged', { values: { no: 'None', yes: 'Oracle' }, caveats: { yes: 'Oracle inputs' } }),
+    test_time: F.facetFilter('test_time', { values: { none: 'None', tta: 'TTA' }, caveats: { tta: 'Test-time augmentation' } }),
+    year: { atoms: () => ['2025'] },
+  };
+  assert.deepStrictEqual(F.caveatsOf(filters, { tags: { privileged: 'yes', test_time: 'tta' } }), ['Oracle inputs', 'Test-time augmentation']);
+  assert.deepStrictEqual(F.caveatsOf(filters, { tags: { privileged: 'no', test_time: 'none' } }), []);
+  assert.deepStrictEqual(F.caveatsOf(filters, {}), []);
+});
+
 console.log('\nAll facet tests passed.');

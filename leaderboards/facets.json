@@ -22,6 +22,11 @@
       "tta": "Test-time augmentation",
       "ensemble": "Model ensemble",
       "both": "Augmentation + ensemble"
+    },
+    "caveats": {
+      "tta": "Test-time augmentation",
+      "ensemble": "Ensemble",
+      "both": "Augmentation + ensemble"
     }
   },
   "future_frames": {
@@ -38,7 +43,7 @@
   },
   "privileged": {
     "label": "Privileged input",
-    "note": "Ground truth or oracle information given to the method at test time.",
+    "note": "Ground truth or oracle information given to the method at test time. These results are not comparable with the others and are not listed until ticked.",
     "values": {
       "no": "None",
       "yes": "Ground truth / oracle inputs"
@@ -46,7 +51,11 @@
     "tips": {
       "no": "Only what a real vehicle would have",
       "yes": "Uses ground-truth boxes, maps, states or other oracle inputs at test time"
-    }
+    },
+    "caveats": {
+      "yes": "Oracle inputs"
+    },
+    "hidden_by_default": ["yes"]
   },
   "extra_data": {
     "label": "Extra data",

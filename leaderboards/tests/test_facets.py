@@ -370,5 +370,19 @@ class FacetsJsTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+class NotComparableTests(unittest.TestCase):
+    def test_ground_truth_inputs_are_kept_out_of_the_default_and_marked_as_a_caveat(self):
+        shared = bl.load_facets()
+        _, facets = bl.resolve_facets({"id": "b", "filters": ["privileged"]}, shared)
+        self.assertEqual(facets["privileged"]["hidden_by_default"], ["yes"])
+        self.assertEqual(facets["privileged"]["caveats"], {"yes": "Oracle inputs"})
+
+    def test_test_time_tricks_are_a_caveat_but_stay_in_the_default(self):
+        shared = bl.load_facets()
+        _, facets = bl.resolve_facets({"id": "b", "filters": ["test_time"]}, shared)
+        self.assertIn("tta", facets["test_time"]["caveats"])
+        self.assertNotIn("hidden_by_default", facets["test_time"])
+
+
 if __name__ == "__main__":
     unittest.main()

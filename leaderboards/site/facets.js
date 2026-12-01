@@ -17,8 +17,29 @@
     const tips = Object.assign({ unknown: 'Neither the source nor the paper says' }, (def && def.tips) || {});
     return {
       label: (def && def.label) || id, order, names, tips, note: (def && def.note) || '', open: true,
+      hiddenByDefault: ((def && def.hidden_by_default) || []).slice(), caveats: Object.assign({}, (def && def.caveats) || {}), id,
       atoms: e => [(e && e.tags && e.tags[id]) || UNKNOWN],
     };
+  }
+
+  // The options a filter starts with: all of them except the ones the facet keeps out until the reader ticks them
+  // (ground-truth inputs are not comparable with the rest).
+  function defaultAtoms(filter, atoms) {
+    const off = (filter && filter.hiddenByDefault) || [];
+    const on = atoms.filter(a => off.indexOf(a) < 0);
+    return on.length ? on : atoms.slice();
+  }
+
+  // The caveats of an entry: what its facet values say makes the number not directly comparable ("Oracle inputs").
+  function caveatsOf(filters, entry) {
+    const out = [];
+    Object.keys(filters || {}).forEach(fid => {
+      const f = filters[fid];
+      if (!f || !f.caveats) return;
+      const v = entry && entry.tags && entry.tags[fid];
+      if (v && f.caveats[v]) out.push(f.caveats[v]);
+    });
+    return out;
   }
 
   // Filters shown for a board, in order: split first, the board's own list, code last.
@@ -51,7 +72,7 @@
     return want.length ? new Set(want) : null;
   }
 
-  const api = { UNKNOWN, facetFilter, activeFilterIds, atomList, encodeSelection, decodeSelection };
+  const api = { UNKNOWN, facetFilter, activeFilterIds, atomList, defaultAtoms, caveatsOf, encodeSelection, decodeSelection };
   root.LBFacets = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
