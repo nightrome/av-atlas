@@ -639,9 +639,11 @@ def entries_paper(bench, spec, raw):
             "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
             "values": values, "notes": notes, "source_url": e.get("paper_url"),
             "table": e.get("table"), "row": e.get("row"),
-            # facet tags the extraction step already knows, and whether the paper marks the row as its own method
+            # facet tags the extraction step already knows
             "tags": e.get("tags"),
-            "own_row": bool(re.search(r"\bours?\b", e.get("name") or "", re.I)),
+            # the table reader keeps only the paper's own rows (its method and the variants of it), so a row is the paper's own unless
+            # the raw row says "own": false (the name used to decide: only a row still called "Ours" counted, 40% of them)
+            "own_row": e.get("own", True) is not False,
             "anchored": bool(e.get("anchored")),        # the table's baseline rows match what other papers or sources print
         })
     return collapse_repeats(out)

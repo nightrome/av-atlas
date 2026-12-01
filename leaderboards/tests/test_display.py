@@ -100,12 +100,14 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("table.lb .c-setup, table.lb .c-caveat { display: none; }", css)                 # hidden in the phone layout
         self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
 
-    def test_the_variants_control_is_an_icon_with_best_all_and_manual_selection(self):
+    def test_the_variants_control_is_a_labelled_menu_with_best_all_and_manual_selection(self):
         html, css, js = read("benchmark.html"), read("leaderboards.css"), read("benchmark.js")
         self.assertIn('id="variants-btn"', html)
-        self.assertIn("<svg", html[html.index('id="variants-btn"'):html.index('id="variants-pop"')])      # an icon, not a labelled button
-        self.assertIn("btn icononly", html)
-        self.assertIn(".bar .btn.icononly", css)
+        button = html[html.index('id="variants-btn"'):html.index('id="variants-pop"')]
+        self.assertIn('<span class="lbl">Variants</span>', button)            # written out, not an icon nobody finds
+        self.assertNotIn("<svg", button)
+        self.assertNotIn("icononly", html + css)
+        self.assertIn("'Variants: '", js)                                      # the setting shows on the button once it is not Best
         for label in ("'Best'", "'All'", "'Manual selection'"):
             self.assertIn(label, js)
         self.assertIn("vmode: 'best'", js)                                 # best is the default

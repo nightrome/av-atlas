@@ -591,7 +591,8 @@
     wrap.style.display = has ? '' : 'none';
     if (!has) return;
     btn.classList.toggle('on', state.vmode !== 'best');
-    btn.title = MODE_TITLE[state.vmode]; btn.setAttribute('aria-label', MODE_TITLE[state.vmode]);
+    btn.title = MODE_TITLE[state.vmode];
+    btn.querySelector('.lbl').textContent = state.vmode === 'best' ? 'Variants' : 'Variants: ' + (state.vmode === 'all' ? 'All' : 'Manual');     // the setting is on the button once it is not the default
     pop.textContent = '';
     pop.appendChild(el('div', { class: 'grp', text: 'Variants of a method' }));
     VMODES.forEach(([mode, label, hint]) => {

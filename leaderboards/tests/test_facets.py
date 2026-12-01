@@ -92,9 +92,11 @@ class TagHandlingTests(unittest.TestCase):
         bench = {"metrics": [{"id": "dyn", "unit": "m"}]}
         raw = {"entries": [
             {"name": "Demo-Flow (Ours)", "values": {"dyn": 0.1}, "arxiv_id": "2401.00001", "tags": {"supervision": "supervised"}},
-            {"name": "Baseline-Flow", "values": {"dyn": 0.2}, "arxiv_id": "2401.00001"}]}
-        own, other = bl.entries_paper(bench, {}, raw)
+            {"name": "Baseline-Flow", "values": {"dyn": 0.2}, "arxiv_id": "2401.00001", "own": False}]}
+        raw["entries"].insert(1, {"name": "Demo-Flow-large", "values": {"dyn": 0.12}, "arxiv_id": "2401.00001"})     # no "Ours" in the name: still the paper's own
+        own, large, other = bl.entries_paper(bench, {}, raw)
         self.assertTrue(own["own_row"])
+        self.assertTrue(large["own_row"])
         self.assertEqual(own["tags"], {"supervision": "supervised"})
         self.assertFalse(other["own_row"])
         self.assertIsNone(other["tags"])
@@ -127,7 +129,7 @@ class BuildBenchmarkTests(unittest.TestCase):
         (self.root / "raw" / "toy.sceneflow_av2.json").write_text(json.dumps(rows), encoding="utf-8")
         papers = {"entries": [
             {"name": "Gamma-Flow (ours)", "values": {"mean": 0.5}, "arxiv_id": "2401.00003", "split": "test"},
-            {"name": "Alpha-Flow baseline", "values": {"mean": 0.3}, "arxiv_id": "2401.00002", "split": "test"}]}
+            {"name": "Alpha-Flow baseline", "values": {"mean": 0.3}, "arxiv_id": "2401.00002", "split": "test", "own": False}]}
         (self.root / "raw" / "toy.paper.json").write_text(json.dumps(papers), encoding="utf-8")
         cache = {"2401.00002": {"value": "supervised", "quote": "q"}, "2401.00003": {"value": "unsupervised", "quote": "q"}}
         (self.root / "tags_supervision.json").write_text(json.dumps(cache), encoding="utf-8")
@@ -162,7 +164,7 @@ class BuildBenchmarkTests(unittest.TestCase):
 
     def test_a_baseline_row_of_a_paper_is_not_tagged_by_the_paper_decision(self):
         raw = json.loads((self.root / "raw" / "toy.paper.json").read_text(encoding="utf-8"))
-        raw["entries"] = [{"name": "Delta-Flow", "values": {"mean": 0.7}, "arxiv_id": "2401.00003", "split": "test"}]
+        raw["entries"] = [{"name": "Delta-Flow", "values": {"mean": 0.7}, "arxiv_id": "2401.00003", "split": "test", "own": False}]
         (self.root / "raw" / "toy.paper.json").write_text(json.dumps(raw), encoding="utf-8")
         out = bl.build_benchmark(self.bench, self.cfg, {"by_arxiv": {}, "by_title": {}})
         delta = next(e for e in out["entries"] if e["method"] == "Delta-Flow")

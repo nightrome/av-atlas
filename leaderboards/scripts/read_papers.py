@@ -158,7 +158,7 @@ def to_entries(paper_title, arxiv_id, results, own=""):
             "date": f"20{arxiv_id[:2]}-{arxiv_id[2:4]}-01", "split": r["split"], "values": r["values"],
             "table": r["table"], "row": r["row"], "paper_url": f"https://arxiv.org/abs/{arxiv_id}",
             "tags": facet_tags(raw_tags), "external_data": raw_tags.get("extra_data"),
-            "anchored": bool(r.get("anchored")),
+            "anchored": bool(r.get("anchored")), "own": True,          # the reader keeps only the paper's own rows
         })
     return out
 

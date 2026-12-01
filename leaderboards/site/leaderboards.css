@@ -50,7 +50,6 @@ select:focus-visible, input[type=search]:focus-visible, .btn:focus-visible, .ico
 .pop .grp:first-child { padding-top: 3px; }
 tr.detail table.vals tr.grp th { padding-top: 10px; font-size: .78em; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
 tr.detail table.vals tr.grp:first-child th { padding-top: 0; }
-.bar .btn.icononly { width: var(--ctl-h); padding: 0; justify-content: center; }
 .pop.right { left: auto; right: 0; }
 .pop.variants { width: 310px; max-height: none; overflow: visible; }
 .pop .vopt { align-items: flex-start; white-space: normal; }
