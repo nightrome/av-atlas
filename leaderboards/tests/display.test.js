@@ -218,19 +218,48 @@ run('a dataset mark is two capital letters and the same every time', () => {
   assert.ok(D.datasetMark('nuScenes').hue >= 0 && D.datasetMark('nuScenes').hue < 360);
 });
 
-run('the progress curve always points up for better, whatever the direction of the metric', () => {
-  const rising = D.sparkline([['2020-01-01', 0.5], ['2021-01-01', 0.6], ['2022-01-01', 0.7]], 'higher', 100, 40, 2);
-  const falling = D.sparkline([['2020-01-01', 0.5], ['2021-01-01', 0.4], ['2022-01-01', 0.3]], 'lower', 100, 40, 2);
-  assert.deepStrictEqual(rising.end, falling.end);                 // the best result is at the top right in both
-  assert.ok(rising.end[1] < 10 && rising.end[0] > 90);
-  assert.ok(/^M/.test(rising.line) && /Z$/.test(rising.area));
+const BOX = { W: 1000, H: 250, L: 64, R: 14, T: 10, B: 26, PADX: 10 };
+const day = d => Date.parse(d);
+
+run('the best-over-time picture needs at least three points', () => {
+  assert.strictEqual(D.plotModel([], 'higher', BOX), null);
+  assert.strictEqual(D.plotModel([{ t: day('2020-01-01'), v: 1 }, { t: day('2021-01-01'), v: 2 }], 'higher', BOX), null);
 });
 
-run('there is no curve to draw for fewer than two dates', () => {
-  assert.strictEqual(D.sparkline([], 'higher', 100, 40, 2), null);
-  assert.strictEqual(D.sparkline([['2020-01-01', 0.5]], 'higher', 100, 40, 2), null);
-  assert.strictEqual(D.sparkline([['2020-01-01', 0.5], ['2020-01-01', 0.6]], 'higher', 100, 40, 2), null);
-  assert.strictEqual(D.sparkline([['bad', 0.5], ['worse', 0.6]], 'higher', 100, 40, 2), null);
+run('values go up the page as they grow, so a lower-is-better metric falls over time', () => {
+  const pts = [['2020-01-01', 0.5], ['2021-01-01', 0.4], ['2022-01-01', 0.3], ['2023-01-01', 0.2]].map(p => ({ t: day(p[0]), v: p[1] }));
+  const m = D.plotModel(pts, 'lower', BOX);
+  assert.ok(m.y(0.2) > m.y(0.5));                       // the best (lowest) value is lower on the page
+  const up = D.plotModel(pts.map(p => ({ t: p.t, v: 1 - p.v })), 'higher', BOX);
+  assert.ok(up.y(0.8) < up.y(0.5));                     // a higher-is-better value rises
+});
+
+run('the curve starts at the first result and runs on level to the right edge', () => {
+  const pts = [['2020-01-01', 0.5], ['2021-01-01', 0.6], ['2022-01-01', 0.7], ['2023-01-01', 0.65]].map(p => ({ t: day(p[0]), v: p[1] }));
+  const m = D.plotModel(pts, 'higher', BOX);
+  const first = /^M([\d.]+) ([\d.]+)/.exec(m.curve);
+  assert.ok(Math.abs(+first[1] - m.x(day('2020-01-01'))) < 0.01 && Math.abs(+first[2] - m.y(0.5)) < 0.01);
+  const last = m.curve.trim().split(' ').slice(-2).map(Number);
+  assert.ok(Math.abs(last[0] - (BOX.W - BOX.R)) < 0.01 && Math.abs(last[1] - m.y(0.7)) < 0.01);   // level at the best value
+  assert.ok(!/[Zz]/.test(m.curve));                                                               // never closed down to a baseline
+});
+
+run('one far-out value is left out of the picture and reported', () => {
+  const vals = [0.50, 0.52, 0.51, 0.53, 0.54, 0.55, 9.0];
+  const pts = vals.map((v, i) => ({ t: day('2020-0' + (i + 1) + '-01'), v }));
+  const m = D.plotModel(pts, 'higher', BOX);
+  assert.strictEqual(m.pts.length, 6);
+  assert.strictEqual(m.out.length, 1);
+  assert.ok(m.v1 < 1);                                  // the axis is not stretched to the wrong number
+});
+
+run('the card and the board page draw from one model', () => {
+  const MINI = { W: 136, H: 34, L: 2, R: 3, T: 3, B: 3, PADX: 3 };
+  const pts = [['2020-01-01', 0.5], ['2021-01-01', 0.6], ['2022-01-01', 0.7]].map(p => ({ t: day(p[0]), v: p[1] }));
+  const big = D.plotModel(pts, 'higher', BOX), small = D.plotModel(pts, 'higher', MINI);
+  const rel = (m, g, v) => (m.y(v) - g.T) / (g.H - g.T - g.B);
+  assert.ok(Math.abs(rel(big, BOX, 0.6) - rel(small, MINI, 0.6)) < 1e-9);      // the same height on the page, in proportion
+  assert.strictEqual(big.pts.length, small.pts.length);
 });
 
 run('boards are grouped by task or by dataset, areas first, bigger groups first', () => {

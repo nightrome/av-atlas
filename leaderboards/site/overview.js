@@ -70,16 +70,24 @@
     names.forEach(a => box.appendChild(chip(a, a, counts[a])));
   }
 
-  function sparkle(b) {
-    const w = 112, h = 40, c = D.sparkline(b.progress, b.metric && b.metric.direction, w, h, 3);
-    const svg = svgEl('svg', { class: 'spark', viewBox: '0 0 ' + w + ' ' + h, width: w, height: h, role: 'img' });
-    if (!c) return svg;
-    const dir = b.metric && b.metric.direction === 'higher' ? 'rising' : 'falling';
-    svg.setAttribute('aria-label', 'Best ' + (b.metric ? b.metric.label : 'result') + ' over time, from ' + c.from[1] + ' in ' + D.monthLabel(c.from[0]) + ' to ' + c.to[1] + ' in ' + D.monthLabel(c.to[0]) + ' (' + dir + ' is better)');
-    svg.appendChild(svgEl('path', { class: 'area', d: c.area }));
-    svg.appendChild(svgEl('path', { class: 'line', d: c.line }));
-    svg.appendChild(svgEl('circle', { class: 'end', cx: c.end[0], cy: c.end[1], r: 2.8 }));
-    return svg;
+  // The card's picture is the board's own best-over-time chart in small: the same points, the same outlier rule,
+  // the same curve and the same dot colours (D.plotModel, as on the board page), without axes.
+  const MINI = { W: 136, H: 34, L: 2, R: 3, T: 3, B: 3, PADX: 3 };
+  function miniChart(b) {
+    const svg = svgEl('svg', { class: 'spark', viewBox: '0 0 ' + MINI.W + ' ' + MINI.H, width: MINI.W, height: MINI.H, role: 'img' });
+    const dir = b.metric && b.metric.direction;
+    const pts = (b.points || []).map(p => ({ t: Date.parse(p[0]), v: p[1], k: p[2] || 'unknown' })).filter(p => isFinite(p.t) && isFinite(p.v));
+    const m = D.plotModel(pts, dir, MINI);
+    if (!m) return { svg, span: '' };
+    const mg = D.modalityGroups(m.pts, p => p.k);
+    const colorOf = p => (mg.colored ? D.modalityColor(p.k, mg.groups) : 'var(--accent)');
+    svg.setAttribute('aria-label', (b.metric ? b.metric.label : 'Result') + ' of the methods over time, from ' + D.monthLabel(new Date(m.t0).toISOString()) + ' to ' + D.monthLabel(new Date(m.t1).toISOString()) + ' (' + (dir === 'higher' ? 'higher' : 'lower') + ' is better)');
+    svg.appendChild(svgEl('path', { class: 'line', d: m.curve, style: mg.colored ? 'stroke: currentColor; stroke-opacity: .3' : '' }));
+    m.pts.slice().sort((a, c) => (colorOf(c) === D.OTHER_COLOR) - (colorOf(a) === D.OTHER_COLOR)).forEach(p => {
+      svg.appendChild(svgEl('circle', { class: 'dot', cx: Math.round(m.x(p.t) * 10) / 10, cy: Math.round(m.y(p.v) * 10) / 10, r: 1.7, fill: colorOf(p) }));
+    });
+    const y0 = new Date(m.t0).getUTCFullYear(), y1 = new Date(m.t1).getUTCFullYear();
+    return { svg, span: y0 === y1 ? String(y0) : y0 + '–' + y1 };
   }
 
   function card(b, group) {
@@ -107,11 +115,9 @@
       best.appendChild(nm);
     }
     mid.appendChild(best);
-    const side = el('div', { class: 'curve' }, [sparkle(b)]);
-    if (b.progress && b.progress.length > 1) {
-      const y0 = b.progress[0][0].slice(0, 4), y1 = b.progress[b.progress.length - 1][0].slice(0, 4);
-      side.appendChild(el('div', { class: 'span', text: y0 === y1 ? y0 : y0 + '–' + y1 }));
-    }
+    const chart = miniChart(b);
+    const side = el('div', { class: 'curve' }, [chart.svg]);
+    if (chart.span) side.appendChild(el('div', { class: 'span', text: chart.span }));
     mid.appendChild(side);
     a.appendChild(mid);
 

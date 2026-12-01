@@ -97,6 +97,52 @@
     return MODALITY_COLORS[key] || OTHER_COLOR;
   }
 
+  // ---- the best-over-time picture: one geometry for the board page and the overview cards -------------
+  // A smooth, non-overshooting curve (monotone cubic) through points given as [x, y] pairs.
+  function smooth(pts) {
+    const r = n => Math.round(n * 100) / 100;
+    const n = pts.length;
+    if (n < 3) return pts.map((p, i) => (i ? 'L' : 'M') + r(p[0]) + ' ' + r(p[1])).join(' ');
+    const dx = [], m = [];
+    for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1)); }
+    const t = [m[0]];
+    for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2);
+    t.push(m[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+      if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+      if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+    }
+    let d = 'M' + r(pts[0][0]) + ' ' + r(pts[0][1]);
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      d += ' C' + r(pts[i][0] + h) + ' ' + r(pts[i][1] + t[i] * h) + ' ' + r(pts[i + 1][0] - h) + ' ' + r(pts[i + 1][1] - t[i + 1] * h) + ' ' + r(pts[i + 1][0]) + ' ' + r(pts[i + 1][1]);
+    }
+    return d;
+  }
+
+  // The geometry of the picture. points: [{t (a time in ms), v (the value), ...}], direction of the metric,
+  // g: the drawing box {W, H, L, R, T, B, PADX}. A value far outside the rest (splitOutliers) is left out.
+  // Values go up the page as they grow, whatever the direction of the metric, so a lower-is-better metric
+  // falls over time. The curve is the best-so-far frontier, from the first result on, running on level to
+  // the right edge. Returns null with fewer than three points left. The board page draws its axes and dots
+  // from this, and so does the miniature on the overview: the two always show the same picture.
+  function plotModel(points, direction, g) {
+    const sp = splitOutliers(points, p => p.v);
+    const pts = sp.kept;
+    if (pts.length < 3) return null;
+    const t0 = Math.min.apply(null, pts.map(p => p.t)), t1 = Math.max.apply(null, pts.map(p => p.t));
+    let v0 = Math.min.apply(null, pts.map(p => p.v)), v1 = Math.max.apply(null, pts.map(p => p.v));
+    const pad = (v1 - v0) * .06 || .01; v0 -= pad; v1 += pad;
+    const x = t => g.L + g.PADX + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (g.W - g.L - g.R - 2 * g.PADX);
+    const y = v => g.T + (1 - (v - v0) / (v1 - v0)) * (g.H - g.T - g.B);
+    const order = pts.slice().sort((a, b) => a.t - b.t || (direction === 'higher' ? b.v - a.v : a.v - b.v));
+    let best = null; const front = [];
+    order.forEach(p => { if (best == null || (direction === 'higher' ? p.v > best : p.v < best)) { front.push([x(p.t), y(p.v)]); best = p.v; } });
+    front.push([g.W - g.R, front[front.length - 1][1]]);
+    return { pts, out: sp.dropped, t0, t1, v0, v1, x, y, curve: smooth(front) };
+  }
+
   // ---- "best in this column" -------------------------------------------------------------
   const roundTo = (v, decimals) => Number(v.toFixed(decimals == null ? 3 : decimals));
 
@@ -179,24 +225,6 @@
     return { text: text.toUpperCase(), hue: h % 360 };
   }
 
-  // The curve of the best result over time as an SVG path, drawn so that up always means better (a metric
-  // where lower is better is flipped). progress: [[date, value], ...] from the build. null when there is no
-  // curve to draw (fewer than two dates).
-  function sparkline(progress, direction, w, h, pad) {
-    const pts = (progress || []).map(p => ({ t: Date.parse(p[0]), v: p[1] })).filter(p => isFinite(p.t) && isFinite(p.v));
-    if (pts.length < 2 || pts[pts.length - 1].t <= pts[0].t) return null;
-    const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
-    const vs = pts.map(p => p.v), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), span = hi - lo || 1;
-    const x = t => pad + (w - 2 * pad) * (t - t0) / (t1 - t0);
-    const y = v => { const u = (v - lo) / span; return pad + (h - 2 * pad) * (1 - (direction === 'higher' ? u : 1 - u)); };
-    const f = n => Math.round(n * 10) / 10;
-    let line = '';
-    pts.forEach((p, i) => { line += (i === 0 ? 'M' : 'H') + f(x(p.t)) + (i === 0 ? ',' : 'V') + f(y(p.v)); });
-    const last = pts[pts.length - 1];
-    return { line, area: line + 'V' + f(h - pad) + 'H' + f(x(t0)) + 'Z', end: [f(x(last.t)), f(y(last.v))],
-      from: progress[0], to: progress[progress.length - 1] };
-  }
-
   // Group the boards for the overview. mode "task" (the group is the task, the card shows the dataset) or
   // "dataset" (the opposite); sort "results", "newest" or "name" orders the cards inside a group. Groups are
   // ordered by area, then by how many results they hold.
@@ -231,7 +259,7 @@
   const api = {
     shortName, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
-    AREA_ORDER, taskBase, monthLabel, datasetMark, sparkline, groupBoards,
+    AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };
   root.LBDisplay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -218,36 +218,25 @@ class DefaultSplitTests(unittest.TestCase):
         self.assertEqual(bl.default_split({"split": "test"}, kept), "unknown")
 
 
-class ProgressCurveTests(unittest.TestCase):
-    def row(self, date, v, split="test"):
-        return {"split": split, "date": date, "values": {"m": {"v": v}}}
+class ChartPointsTests(unittest.TestCase):
+    def row(self, date, v, split="test", modality=None):
+        return {"split": split, "date": date, "modality": modality or [], "values": {"m": {"v": v}}}
 
-    def test_only_results_that_beat_all_earlier_ones_are_points(self):
-        rows = [self.row("2020-01-01", 0.5), self.row("2020-06-01", 0.4), self.row("2021-01-01", 0.6), self.row("2022-01-01", 0.55)]
-        self.assertEqual(bl.progress_points(rows, "test", "m", "higher"), [["2020-01-01", 0.5], ["2021-01-01", 0.6]])
+    def test_the_rows_the_page_plots_are_the_points(self):
+        rows = [self.row("2020-01-01", 0.5, modality=["lidar", "camera"]), self.row("2021-01-01", 0.6),
+                self.row("2021-02-01", 0.7, "val"), self.row(None, 0.9)]
+        self.assertEqual(bl.chart_points(rows, "test", "m"), [["2020-01-01", 0.5, "camera+lidar"], ["2021-01-01", 0.6, "unknown"]])
 
-    def test_lower_is_better_is_respected(self):
-        rows = [self.row("2020-01-01", 0.5), self.row("2020-06-01", 0.4), self.row("2021-01-01", 0.6)]
-        self.assertEqual(bl.progress_points(rows, "test", "m", "lower"), [["2020-01-01", 0.5], ["2020-06-01", 0.4]])
+    def test_rows_without_the_metric_are_left_out(self):
+        rows = [self.row("2020-01-01", 0.5), {"split": "test", "date": "2020-02-01", "values": {}}]
+        self.assertEqual(len(bl.chart_points(rows, "test", "m")), 1)
 
-    def test_other_splits_and_undated_rows_are_left_out(self):
-        rows = [self.row("2020-01-01", 0.5, "val"), self.row(None, 0.9), self.row("2021-01-01", 0.6)]
-        self.assertEqual(bl.progress_points(rows, "test", "m", "higher"), [["2021-01-01", 0.6]])
-
-    def test_one_far_out_value_does_not_become_the_curve(self):
-        rows = [self.row("2020-0%d-01" % i, v) for i, v in enumerate([0.50, 0.52, 0.51, 0.53, 0.54, 0.55, 9.0], 1)]
-        curve = bl.progress_points(rows, "test", "m", "higher")
-        self.assertEqual(curve[-1][1], 0.55)
-
-    def test_a_day_with_two_results_keeps_the_better_one(self):
-        rows = [self.row("2020-01-01", 0.5), self.row("2020-01-01", 0.6)]
-        self.assertEqual(bl.progress_points(rows, "test", "m", "higher"), [["2020-01-01", 0.6]])
-
-    def test_long_curves_are_thinned_and_keep_the_last_point(self):
-        rows = [self.row("2020-%02d-%02d" % (1 + i // 28, 1 + i % 28), 0.1 + i / 1000) for i in range(100)]
-        curve = bl.progress_points(rows, "test", "m", "higher", max_points=10)
-        self.assertEqual(len(curve), 10)
-        self.assertEqual(curve[-1][1], 0.1 + 99 / 1000)
+    def test_the_input_key_is_in_a_fixed_order(self):
+        self.assertEqual(bl.modality_key(["radar", "camera"]), "camera+radar")
+        self.assertEqual(bl.modality_key(["lidar", "camera", "radar"]), "camera+lidar+radar")
+        self.assertEqual(bl.modality_key(["event"]), "event")
+        self.assertEqual(bl.modality_key([]), "unknown")
+        self.assertEqual(bl.modality_key(None), "unknown")
 
 
 if __name__ == "__main__":

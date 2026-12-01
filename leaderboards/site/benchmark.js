@@ -522,28 +522,6 @@
   }
 
   // ---- best over time ---------------------------------------------------------------
-  // Smooth, non-overshooting curve through the best-so-far points (monotone cubic).
-  function smooth(pts) {
-    const n = pts.length;
-    if (n < 3) return pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-    const dx = [], m = [];
-    for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1)); }
-    const t = [m[0]];
-    for (let i = 1; i < n - 1; i++) t.push(m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2);
-    t.push(m[n - 2]);
-    for (let i = 0; i < n - 1; i++) {
-      if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
-      const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
-      if (s > 9) { const k = 3 / Math.sqrt(s); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
-    }
-    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
-    for (let i = 0; i < n - 1; i++) {
-      const h = dx[i] / 3;
-      d += ' C' + (pts[i][0] + h) + ' ' + (pts[i][1] + t[i] * h) + ' ' + (pts[i + 1][0] - h) + ' ' + (pts[i + 1][1] - t[i + 1] * h) + ' ' + pts[i + 1][0] + ' ' + pts[i + 1][1];
-    }
-    return d;
-  }
-
   // The best-so-far frontier is drawn through every plotted method; a method far outside the rest (see
   // LBDisplay.splitOutliers) is left out of the picture and counted under it, and stays in the table. Dots are
   // coloured by inputs only when the plotted methods fall into at least two sizeable groups (then a small
@@ -552,19 +530,15 @@
     const box = document.getElementById('chart'); box.textContent = '';
     const pm = mdef(data.primary_metric);
     const all = rows.filter(e => e.date && e.values[pm.id]).map(e => ({ t: Date.parse(e.date), v: e.values[pm.id].v, e }));
-    const sp = D.splitOutliers(all, p => p.v);
-    const pts = sp.kept, out = sp.dropped;
-    if (pts.length < 3) { box.parentNode.style.display = 'none'; return; }
+    const g = { W: 1000, H: 250, L: 64, R: 14, T: 10, B: 26, PADX: 10 };
+    const model = D.plotModel(all, pm.direction, g);
+    if (!model) { box.parentNode.style.display = 'none'; return; }
     box.parentNode.style.display = '';
+    const pts = model.pts, x = model.x, y = model.y, t0 = model.t0, t1 = model.t1, v0 = model.v0, v1 = model.v1;
+    const { W, H, L, R, T, B } = g;
     const keyOf = p => D.modalityKey(p.e.modality);
     const mg = D.modalityGroups(pts, keyOf);
     const colorOf = p => (mg.colored ? D.modalityColor(keyOf(p), mg.groups) : 'var(--accent)');
-    const W = 1000, H = 250, L = 64, R = 14, T = 10, B = 26, PADX = 10;
-    const t0 = Math.min.apply(null, pts.map(p => p.t)), t1 = Math.max.apply(null, pts.map(p => p.t));
-    let v0 = Math.min.apply(null, pts.map(p => p.v)), v1 = Math.max.apply(null, pts.map(p => p.v));
-    const pad = (v1 - v0) * .06 || .01; v0 -= pad; v1 += pad;
-    const x = t => L + PADX + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (W - L - R - 2 * PADX);
-    const y = v => T + (1 - (v - v0) / (v1 - v0)) * (H - T - B);
     const svg = svgEl(null, 'svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': pm.label + ' of the methods over time' });
     const nt = D.niceTicks(v0, v1, 4);
     nt.ticks.forEach(v => {
@@ -574,11 +548,7 @@
     const label = D.axisLabel(pm), plotH = H - T - B;
     svgEl(svg, 'text', { transform: 'translate(13 ' + (T + plotH / 2) + ') rotate(-90)', 'text-anchor': 'middle', 'font-size': Math.min(11.5, plotH / (label.length * .56)), fill: 'currentColor', 'fill-opacity': .7 }, label);
     for (let yr = new Date(t0).getFullYear(); yr <= new Date(t1).getFullYear() + 1; yr++) { const t = Date.UTC(yr, 0, 1); if (t >= t0 && t <= t1 + 3e9) svgEl(svg, 'text', { x: x(t), y: H - 7, 'text-anchor': 'middle', 'font-size': 11, fill: 'currentColor', 'fill-opacity': .55 }, String(yr)); }
-    const order = pts.slice().sort((a, b) => a.t - b.t || (pm.direction === 'higher' ? b.v - a.v : a.v - b.v));
-    let bv = null; const front = [];
-    order.forEach(p => { if (bv == null || (pm.direction === 'higher' ? p.v > bv : p.v < bv)) { front.push([x(p.t), y(p.v)]); bv = p.v; } });
-    front.push([W - R, front[front.length - 1][1]]);
-    svgEl(svg, 'path', { d: smooth(front), fill: 'none', stroke: mg.colored ? 'currentColor' : 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': mg.colored ? .3 : .6 });
+    svgEl(svg, 'path', { d: model.curve, fill: 'none', stroke: mg.colored ? 'currentColor' : 'var(--accent)', 'stroke-width': 2.2, 'stroke-opacity': mg.colored ? .3 : .6 });
     // grey dots first, so the coloured groups are never hidden behind them
     pts.slice().sort((a, b) => (colorOf(b) === D.OTHER_COLOR) - (colorOf(a) === D.OTHER_COLOR)).forEach(p => {
       const c = svgEl(svg, 'circle', { cx: x(p.t), cy: y(p.v), r: 3.8, fill: colorOf(p), 'fill-opacity': .85, stroke: '#fff', 'stroke-width': 1 });
