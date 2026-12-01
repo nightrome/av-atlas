@@ -11,7 +11,7 @@
         "text": "nu",
         "color": "#0f766e"
       },
-      "short": "Official leaderboard"
+      "short": "Leaderboard"
     },
     "pwc": {
       "label": "Papers with Code",
@@ -46,7 +46,7 @@
         "text": "AV2",
         "color": "#0369a1"
       },
-      "short": "Official leaderboard"
+      "short": "Leaderboard"
     }
   },
   "benchmarks": [
@@ -1260,7 +1260,7 @@
       "task": "3D object detection",
       "area": "Detection and tracking",
       "split": "test",
-      "description": "Detect 10 object classes with 3D boxes, velocity and attributes in 1000 driving scenes. The official test set is scored by the organisers' evaluation server.",
+      "description": "Detect 10 object classes with 3D boxes, velocity and attributes in 1000 driving scenes. Test set results come from a public evaluation server.",
       "primary_metric": "nds",
       "default_sort": "nds",
       "metrics": [
@@ -2559,7 +2559,7 @@
       "task": "Trajectory prediction",
       "area": "Prediction",
       "split": "test",
-      "description": "Predict the future path of other road users; the official leaderboard ranks by minADE over 5 modes.",
+      "description": "Predict the future path of other road users; the leaderboard ranks by minADE over 5 modes.",
       "primary_metric": "minade5",
       "default_sort": "minade5",
       "metrics": [
@@ -3177,7 +3177,8 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "family": "NAVSIM"
+      "family": "NAVSIM",
+      "hidden": true
     },
     {
       "id": "navsim-v2-navhard",
@@ -3214,7 +3215,50 @@
           "page": "https://paperswithcode.co/"
         }
       },
-      "family": "NAVSIM"
+      "family": "NAVSIM",
+      "hidden": true
+    },
+    {
+      "id": "navsim-v2",
+      "dataset": "NAVSIM v2",
+      "family": "NAVSIM",
+      "task": "End-to-end planning",
+      "area": "Planning and driving",
+      "description": "Extended PDM score on NAVSIM v2. Choose the navtest split or the harder navhard split.",
+      "split": "test",
+      "primary_metric": "epdms",
+      "default_sort": "epdms",
+      "metrics": [
+        {
+          "id": "epdms",
+          "label": "EPDMS",
+          "name": "extended predictive driver model score",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "EPDMS"
+          ]
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "union_of": [
+        {
+          "board": "navsim-v2-navtest",
+          "variant": "navtest",
+          "label": "navtest"
+        },
+        {
+          "board": "navsim-v2-navhard",
+          "variant": "navhard",
+          "label": "navhard"
+        }
+      ]
     },
     {
       "id": "bench2drive",
@@ -4539,11 +4583,12 @@
           "name": "HUGSIM driving score",
           "direction": "higher",
           "unit": "score",
-          "decimals": 3,
+          "decimals": 1,
           "description": "",
           "pwc": [
             "HD-Score"
-          ]
+          ],
+          "fraction_up_to": 1.0
         },
         {
           "id": "rc",
@@ -4556,7 +4601,8 @@
           "pwc": [
             "Route Completion",
             "RC"
-          ]
+          ],
+          "fraction_up_to": 1.0
         }
       ],
       "filters": [
@@ -4674,7 +4720,7 @@
           "name": "distance error",
           "direction": "lower",
           "unit": "m",
-          "decimals": 2,
+          "decimals": 1,
           "description": "",
           "pwc": [
             "RMSE (m)"

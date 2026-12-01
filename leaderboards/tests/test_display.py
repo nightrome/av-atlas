@@ -58,6 +58,22 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn(".dsmark {", css)
         self.assertEqual(css.count("\n.mark {"), 1)                        # the source badge keeps its own rule
 
+    def test_a_board_with_variants_has_a_switch_and_its_parts_are_hidden_from_the_overview(self):
+        self.assertIn('id="variant-seg"', read("benchmark.html"))
+        js = read("benchmark.js")
+        self.assertIn("function setVariant(", js)
+        self.assertIn("q.set('variant'", js)                       # the choice is kept in the address
+        self.assertIn("!b.hidden", read("overview.js"))
+
+    def test_the_pages_never_mention_the_organisers(self):
+        import json
+        for name in ("index.html", "benchmark.html", "overview.js", "benchmark.js", "display.js", "leaderboards.css"):
+            self.assertNotRegex(read(name), r"(?i)organi[sz]er", name)
+        cfg = json.loads(read("../benchmarks.json"))
+        shown = [b.get("description") or "" for b in cfg["benchmarks"]] + [json.dumps(v) for v in cfg["sources"].values()]
+        for text in shown:
+            self.assertNotRegex(text, r"(?i)organi[sz]er")
+
     def test_the_menu_stays_one_row_on_a_phone(self):
         css = read("leaderboards.css")
         phone = css[css.index("@media (max-width: 640px)"):]

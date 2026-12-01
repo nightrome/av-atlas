@@ -59,6 +59,17 @@ class HelperTests(unittest.TestCase):
         self.assertAlmostEqual(bl.normalise_value(mate, 0.62, set()), 0.62)
         self.assertAlmostEqual(bl.normalise_value({"id": "x", "unit": "score"}, 24.1, set()), 24.1)    # no limit, nothing converted
 
+    def test_a_percent_metric_printed_as_a_fraction_is_scaled_up(self):
+        hd = {"id": "hdscore", "unit": "score", "fraction_up_to": 1.0}
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(hd, 0.361, notes), 36.1)
+        self.assertIn("fraction_to_percent", notes)
+        notes = set()
+        self.assertAlmostEqual(bl.normalise_value(hd, 46.6, notes), 46.6)
+        self.assertAlmostEqual(bl.normalise_value(hd, 2.4, notes), 2.4)               # a low score stays what it is
+        self.assertFalse(notes)
+        self.assertIsNone(bl.normalise_value(hd, None, notes))
+
     def test_agreement_allows_rounding_only(self):
         score = BENCH["metrics"][0]
         self.assertTrue(bl.agree(score, 0.7612, 0.761))
@@ -250,6 +261,52 @@ class ChartPointsTests(unittest.TestCase):
         self.assertEqual(bl.modality_key(["event"]), "event")
         self.assertEqual(bl.modality_key([]), "unknown")
         self.assertEqual(bl.modality_key(None), "unknown")
+
+
+class UnionBoardTests(unittest.TestCase):
+    def setUp(self):
+        import json
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old_out = bl.OUT
+        bl.OUT = Path(self.tmp.name)
+
+        def member(board, names):
+            entries = [{"method": n, "split": "test", "rank": i + 1, "values": {"epdms": {"v": 90 - i}}} for i, n in enumerate(names)]
+            (bl.OUT / (board + ".json")).write_text(json.dumps({
+                "id": board, "primary_metric": "epdms", "default_sort": "epdms", "default_split": "test", "metrics": [{"id": "epdms", "label": "EPDMS", "direction": "higher", "unit": "score"}],
+                "filters": ["paper"], "facets": {}, "generated": "2026-12-01", "sources": {"pwc": {"label": "PwC", "entries": len(names)}},
+                "coverage": {"entries_before_cut": len(names), "by_split": {"test": len(names)}, "in_several_sources": 1, "with_mismatch": 0},
+                "entries": entries}), encoding="utf-8")
+        member("m-a", ["A1", "A2", "A3"])
+        member("m-b", ["B1", "B2"])
+        self.bench = {"id": "u", "dataset": "Data", "task": "Task", "area": "Area", "family": "Fam",
+                      "union_of": [{"board": "m-a", "variant": "a", "label": "Part A"}, {"board": "m-b", "variant": "b", "label": "Part B"}]}
+
+    def tearDown(self):
+        bl.OUT = self.old_out
+        self.tmp.cleanup()
+
+    def test_rows_of_the_members_are_tagged_with_their_variant_and_keep_their_rank(self):
+        out = bl.build_union(self.bench)
+        self.assertEqual([(e["method"], e["variant"], e["rank"]) for e in out["entries"]],
+                         [("A1", "a", 1), ("A2", "a", 2), ("A3", "a", 3), ("B1", "b", 1), ("B2", "b", 2)])
+
+    def test_the_first_member_is_the_default_and_the_variants_are_listed(self):
+        out = bl.build_union(self.bench)
+        self.assertEqual(out["default_variant"], "a")
+        self.assertEqual([v["label"] for v in out["variants"]], ["Part A", "Part B"])
+        self.assertEqual(out["sources"]["pwc"]["entries"], 5)
+        self.assertEqual(out["coverage"]["by_split"], {"test": 5})
+
+    def test_the_index_shows_the_default_variant_only(self):
+        entry = bl.index_entry(bl.build_union(self.bench))
+        self.assertEqual(entry["entries"], 3)
+        self.assertEqual(entry["top"]["method"], "A1")
+        self.assertEqual([v["id"] for v in entry["variants"]], ["a", "b"])
+
+    def test_a_union_of_boards_that_were_not_built_is_nothing(self):
+        self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
 if __name__ == "__main__":

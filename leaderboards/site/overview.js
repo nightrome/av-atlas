@@ -22,8 +22,7 @@
     return e;
   }
   const areaOrder = () => (index.areas && index.areas.length ? index.areas : D.AREA_ORDER);
-  const listed = () => index.benchmarks.filter(b => b.entries >= MIN_ENTRIES);
-  const isOfficial = b => (b.sources || []).some(s => (index.sources[s] || {}).kind === 'official');
+  const listed = () => index.benchmarks.filter(b => b.entries >= MIN_ENTRIES && !b.hidden);          // a hidden board is a part of another
   const matchesText = b => !state.q || [b.dataset, b.task, b.top && b.top.method, b.metric && b.metric.label].join(' ').toLowerCase().includes(state.q);
 
   // ---- the address ------------------------------------------------------------------------
@@ -48,8 +47,8 @@
   function renderStats() {
     const boards = listed(), box = document.getElementById('stats');
     box.textContent = '';
-    const results = boards.reduce((s, b) => s + b.entries, 0), official = boards.filter(isOfficial).length;
-    [[boards.length, 'leaderboards'], [results.toLocaleString('en-US'), 'results'], [official, 'with the organisers’ own leaderboard']]
+    const results = boards.reduce((s, b) => s + b.entries, 0);
+    [[boards.length, 'leaderboards'], [results.toLocaleString('en-US'), 'results']]
       .forEach(([n, t]) => box.appendChild(el('span', {}, [el('b', { text: String(n) }), document.createTextNode(' ' + t)])));
     if (index.generated) box.appendChild(el('span', { class: 'when', text: 'Updated ' + (D.monthLabel(index.generated) || index.generated) }));
   }
@@ -98,10 +97,9 @@
     m.style.setProperty('--h', mark.hue);
     const names = el('div', { class: 'names' }, [el('div', { class: 'title', text: title })]);
     // under the title: the full task when it has a remark, or in the dataset view the dataset variant
-    const sub = state.by === 'task' ? (D.taskBase(b.task) !== b.task ? b.task : '') : (b.family && b.dataset !== b.family ? b.dataset : '');
+    const sub = b.variants && b.variants.length > 1 ? b.variants.map(v => v.label).join(' · ') : state.by === 'task' ? (D.taskBase(b.task) !== b.task ? b.task : '') : (b.family && b.dataset !== b.family ? b.dataset : '');
     if (sub) names.appendChild(el('div', { class: 'sub', text: sub }));
     const top = el('div', { class: 'row1' }, [m, names]);
-    if (isOfficial(b)) top.appendChild(el('span', { class: 'badge', text: 'Official', title: 'Includes the organisers’ own leaderboard' }));
     a.appendChild(top);
 
     const mid = el('div', { class: 'mid' });

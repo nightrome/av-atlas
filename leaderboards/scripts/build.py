@@ -216,6 +216,12 @@ def normalise_value(metric, value, notes):
     if limit is not None and v > limit:
         notes.add("percent_to_fraction")
         v = v / 100.0
+    # The opposite case: a metric that is a percentage (0 to 100) and printed as a fraction (0 to 1) by some source.
+    # "fraction_up_to" names the largest value that is taken for a fraction; no real score is that small.
+    up = metric.get("fraction_up_to")
+    if up is not None and 0 < v <= up:
+        notes.add("fraction_to_percent")
+        v = round(v * 100.0, 6)
     return v
 
 
@@ -552,6 +558,8 @@ def build_entry(bench, m, source_defs, atlas):
     notes = set().union(*[by_source[s]["notes"] for s in ordered])
     if "percent_to_fraction" in notes:
         flags.append({"code": "unit_converted", "text": "One source printed a metric times 100 (as a percent); converted to the metric's own scale."})
+    if "fraction_to_percent" in notes:
+        flags.append({"code": "unit_converted", "text": "One source printed a percent metric as a fraction (0 to 1); converted to the metric's own scale."})
     if "pwc_rows_disagree" in notes:
         flags.append({"code": "source_rows_disagree", "text": "A source lists this method twice with different values for the same metric."})
     split = base["split"]
@@ -716,6 +724,7 @@ def build_benchmark(bench, cfg, atlas):
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
     out = {
         "id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
+        "hidden": bool(bench.get("hidden")),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
@@ -758,19 +767,56 @@ def default_split(bench, kept):
 
 
 def index_entry(out):
-    tops = [e for e in out["entries"] if e["split"] == out["default_split"]] or out["entries"]
+    dv = out.get("default_variant")
+    rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
+    tops = [e for e in rows if e["split"] == out["default_split"]] or rows
     top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
-    dates = [e["date"] for e in out["entries"] if e.get("date")]
+    dates = [e["date"] for e in rows if e.get("date")]
     pdef = next(m for m in out["metrics"] if m["id"] == out["primary_metric"])
     return {"id": out["id"], "dataset": out["dataset"], "family": out.get("family"), "task": out["task"], "area": out.get("area"),
             "description": out.get("description"), "primary_metric": out["primary_metric"],
             "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
-            "points": chart_points(out["entries"], out["default_split"], out["primary_metric"]),
+            "points": chart_points(rows, out["default_split"], out["primary_metric"]),
+            "hidden": bool(out.get("hidden")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
             "entries": len(tops), "sources": sorted(out["sources"]),
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
                     "decimals": next(m.get("decimals", 3) for m in out["metrics"] if m["id"] == out["primary_metric"])} if top else None,
             "with_mismatch": out["coverage"]["with_mismatch"]}
+
+
+def build_union(bench):
+    """A board made of the boards of one family, one per variant (the NAVSIM v2 navtest and navhard splits): its rows are
+    the rows of the member boards, built before, each tagged with its variant and keeping its rank within the member.
+    The page lets the visitor choose the variant. Returns None when no member has been built."""
+    members, entries, sources = [], [], {}
+    coverage = {"entries_before_cut": 0, "by_split": {}, "in_several_sources": 0, "with_mismatch": 0}
+    first = None
+    for m in bench["union_of"]:
+        f = OUT / f"{m['board']}.json"
+        if not f.exists():
+            continue
+        sub = json.loads(f.read_text(encoding="utf-8"))
+        first = first or sub
+        members.append({"id": m["variant"], "label": m.get("label") or m["variant"], "board": m["board"], "entries": len(sub["entries"])})
+        entries += [dict(e, variant=m["variant"]) for e in sub["entries"]]
+        for sid, sd in sub["sources"].items():
+            cur = sources.setdefault(sid, dict(sd, entries=0))
+            cur["entries"] += sd.get("entries", 0)
+        c = sub["coverage"]
+        coverage["entries_before_cut"] += c.get("entries_before_cut", 0)
+        coverage["in_several_sources"] += c.get("in_several_sources", 0)
+        coverage["with_mismatch"] += c.get("with_mismatch", 0)
+        for split, n in c.get("by_split", {}).items():
+            coverage["by_split"][split] = coverage["by_split"].get(split, 0) + n
+    if not first:
+        return None
+    return {"id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
+            "hidden": False, "description": bench.get("description"), "primary_metric": first["primary_metric"],
+            "default_sort": first["default_sort"], "default_split": first["default_split"], "default_variant": members[0]["id"],
+            "variants": members, "metrics": first["metrics"], "default_metrics": first.get("default_metrics"), "filters": first["filters"],
+            "facets": first["facets"], "presets": first.get("presets", []), "breakdowns": first.get("breakdowns", []), "sources": sources,
+            "generated": first["generated"], "top_n": TOP_N, "coverage": coverage, "entries": entries}
 
 
 def main():
@@ -780,10 +826,10 @@ def main():
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     atlas = load_atlas()
     OUT.mkdir(parents=True, exist_ok=True)
-    for bench in cfg["benchmarks"]:
+    for bench in sorted(cfg["benchmarks"], key=lambda b: "union_of" in b):         # boards made of other boards come last
         if args.ids and bench["id"] not in args.ids:
             continue
-        out = build_benchmark(bench, cfg, atlas)
+        out = build_union(bench) if "union_of" in bench else build_benchmark(bench, cfg, atlas)
         if out is None:
             print(bench["id"], "no raw data, skipped")
             continue

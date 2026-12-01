@@ -11,7 +11,8 @@
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
   const expanded = new Set();
-  const state = { q: '', diff: false, sel: {}, def: {}, preset: '' };
+  const state = { q: '', diff: false, sel: {}, def: {}, preset: '', variant: '' };
+  let allEntries = [];
   const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
@@ -86,7 +87,7 @@
   // ---- filters: every filter is a set of atoms; an entry passes when all its atoms are ticked
   const FILTERS = {
     split: { label: 'Split', order: ['test', 'val', 'unknown'], names: { test: 'Test', val: 'Val', unknown: 'Not stated' },
-      tips: { test: 'Scored by the organisers on the hidden test set', val: 'Validation set, usually reported by the authors', unknown: 'No source says which split these numbers are for' },
+      tips: { test: 'Results on the test set', val: 'Validation set, usually reported by the authors', unknown: 'No source says which split these numbers are for' },
       atoms: e => [e.split] },
     code: { label: 'Code', order: ['official', 'unclear', 'community', 'no'],
       names: { official: 'Official code', unclear: 'Code, author not confirmed', community: 'Community code', no: 'No code' },
@@ -221,6 +222,7 @@
   function writeUrlState() {
     const q = new URLSearchParams(); q.set('id', id);
     if (state.preset) q.set('track', state.preset);
+    if (state.variant && state.variant !== data.default_variant) q.set('variant', state.variant);
     activeFilters().forEach(fid => { if (!sameSet(state.sel[fid], state.def[fid])) q.set(fid, LBFacets.encodeSelection(state.sel[fid], allAtoms(fid))); });
     try { history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/%2C/g, ',')); } catch (err) { /* no history in this context */ }
   }
@@ -263,6 +265,13 @@
     document.title = 'AV Atlas: ' + d.dataset + ' ' + d.task + ' leaderboard';
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
+    allEntries = d.entries;
+    if (d.variants && d.variants.length > 1) {                        // a board of several subsets (NAVSIM v2 navtest, navhard)
+      const asked = params.get('variant');
+      state.variant = d.variants.some(v => v.id === asked) ? asked : d.default_variant;
+      data.entries = allEntries.filter(e => e.variant === state.variant);
+      buildVariantSwitch();
+    }
     const mk = D.datasetMark(d.family || d.dataset), mkEl = document.getElementById('mark');
     mkEl.textContent = mk.text; mkEl.style.setProperty('--h', mk.hue);
     document.getElementById('desc').textContent = d.description || '';
@@ -397,6 +406,25 @@
     const tg = document.getElementById('filters-toggle');
     tg.textContent = changed ? 'Filters (' + changed + ')' : 'Filters';
     tg.classList.toggle('on', changed > 0);
+  }
+  // The switch between the subsets of a board that has variants: one button each, the choice kept in the address.
+  function buildVariantSwitch() {
+    const box = document.getElementById('variant-seg');
+    box.style.display = ''; box.textContent = '';
+    data.variants.forEach(v => {
+      const on = v.id === state.variant;
+      const b = el('button', { type: 'button', text: v.label, 'aria-pressed': on ? 'true' : 'false' });
+      b.className = on ? 'on' : '';
+      b.title = allEntries.filter(e => e.variant === v.id).length + ' methods';
+      b.onclick = () => { if (state.variant !== v.id) setVariant(v.id); };
+      box.appendChild(b);
+    });
+  }
+  function setVariant(id) {
+    state.variant = id;
+    data.entries = allEntries.filter(e => e.variant === id);
+    buildVariantSwitch();
+    resetAll();
   }
   function resetAll() {
     resetFilters();
