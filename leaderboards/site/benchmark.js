@@ -51,13 +51,13 @@
     return svg;
   }
   // The code link of an entry: an icon with a tooltip and an accessible label (null when there is no link).
-  function codeLink(url, withText) {
+  function codeLink(url, withText, kind) {
     const h = safe(url);
     if (!h) return null;
-    const gh = isGithub(h), label = gh ? 'Code on GitHub' : 'Code';
-    const a = el('a', { class: 'codelink', href: h, target: '_blank', rel: 'noopener noreferrer', title: label, 'aria-label': label });
+    const gh = isGithub(h), info = LBDisplay.codeKindInfo(kind, gh);
+    const a = el('a', { class: 'codelink ' + info.cls, href: h, target: '_blank', rel: 'noopener noreferrer', title: info.tip, 'aria-label': info.tip });
     a.appendChild(icon(gh ? 'github' : 'code'));
-    if (withText) a.appendChild(document.createTextNode('Code'));
+    if (withText) a.appendChild(document.createTextNode(info.text));
     return a;
   }
 
@@ -87,7 +87,11 @@
     split: { label: 'Split', order: ['test', 'val', 'unknown'], names: { test: 'Test', val: 'Val', unknown: 'Not stated' },
       tips: { test: 'Scored by the organisers on the hidden test set', val: 'Validation set, usually reported by the authors', unknown: 'No source says which split these numbers are for' },
       atoms: e => [e.split] },
-    code: { label: 'Code', order: ['yes', 'no'], names: { yes: 'Code linked', no: 'No code' }, atoms: e => [e.code_url ? 'yes' : 'no'] },
+    code: { label: 'Code', order: ['official', 'unclear', 'community', 'no'],
+      names: { official: 'Official code', unclear: 'Code, author not confirmed', community: 'Community code', no: 'No code' },
+      tips: { official: 'The paper links it, or the repository says it is the authors’ code', unclear: 'About the paper, but nothing says who wrote it',
+        community: 'A reimplementation or fork by someone else', no: 'No code link found' },
+      atoms: e => [LBDisplay.codeAtom(e)] },
     modality: { label: 'Inputs', order: ['camera', 'lidar', 'radar', 'unknown'], names: { camera: 'Camera', lidar: 'LiDAR', radar: 'Radar', unknown: 'Not stated' },
       atoms: e => (e.modality && e.modality.length ? e.modality : ['unknown']) },
     external_data: { label: 'External', order: ['no', 'yes', 'unknown'], names: { no: 'None used', yes: 'Used', unknown: 'Not stated' },
@@ -258,7 +262,8 @@
     document.title = 'AV Atlas: ' + d.dataset + ' ' + d.task + ' leaderboard';
     if (window.setDetailPageMeta) setDetailPageMeta(d.dataset + ' ' + d.task + ' leaderboard', 'Results for ' + d.task + ' on ' + d.dataset + '.');
     document.getElementById('title').textContent = d.dataset + ' · ' + d.task;
-    d.metrics.forEach((m, i) => { shownMetrics[m.id] = i < 2; });
+    const first = d.default_metrics && d.default_metrics.length ? d.default_metrics : d.metrics.slice(0, 2).map(m => m.id);
+    d.metrics.forEach(m => { shownMetrics[m.id] = first.indexOf(m.id) >= 0; });
     sortKey = d.default_sort; sortDir = mdef(sortKey).direction === 'higher' ? -1 : 1;
     registerFacets();
     resetFilters();
@@ -270,7 +275,10 @@
   function buildMetricMenu() {
     const pop = document.getElementById('metrics-pop');
     pop.textContent = '';
+    let group = null;
     data.metrics.forEach(m => {
+      if (m.group && m.group !== group) pop.appendChild(el('div', { class: 'grp', text: m.group }));
+      group = m.group || group;
       const cb = el('input', { type: 'checkbox' });
       cb.checked = m.id === data.primary_metric || !!shownMetrics[m.id];
       cb.disabled = m.id === data.primary_metric;
@@ -334,7 +342,7 @@
         if (tips.length) td.title = tips.join('\n');
         tr.appendChild(td);
       });
-      const code = el('td', { class: 'ctr' }); const cl = codeLink(e.code_url); if (cl) code.appendChild(cl); tr.appendChild(code);
+      const code = el('td', { class: 'ctr' }); const cl = codeLink(e.code_url, false, e.code_kind); if (cl) code.appendChild(cl); tr.appendChild(code);
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
       const sm = el('td'); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
@@ -381,8 +389,10 @@
     const ids = e.sources.map(s => s.id);
     const t = el('table', { class: 'vals' });
     if (ids.length > 1) t.appendChild(el('tr', {}, [el('th', { text: '' })].concat(ids.map(s => el('th', { text: src(s).label })))));
+    let shownGroup = null;
     data.metrics.forEach(m => {
       const v = e.values[m.id]; if (!v) return;
+      if (m.group && m.group !== shownGroup) { shownGroup = m.group; t.appendChild(el('tr', { class: 'grp' }, [el('th', { colspan: String(Math.max(ids.length, 1) + 1), text: m.group })])); }
       const r = el('tr', {}, [el('th', { text: m.label })]);
       if (ids.length > 1) ids.forEach(s => r.appendChild(el('td', { class: !v.agree && v.by[s] != null ? 'bad' : '', text: v.by[s] != null ? fmt(m, v.by[s]) : '–' })));
       else r.appendChild(el('td', { text: fmt(m, v.v) }));
@@ -392,7 +402,7 @@
     const links = el('div', { class: 'links' });
     const add = n => { if (links.childNodes.length) links.appendChild(document.createTextNode(' · ')); links.appendChild(n); };
     if (e.paper_url) add(ext('Paper', e.paper_url));
-    const cl = codeLink(e.code_url, true); if (cl) add(cl);
+    const cl = codeLink(e.code_url, true, e.code_kind); if (cl) add(cl);
     if (e.atlas_title) add(el('a', { text: 'AV Atlas', href: '../paper.html?title=' + encodeURIComponent(e.atlas_title) }));
     left.appendChild(links);
     const facts = [e.affiliation, e.methodology].filter(Boolean).join(' — ');
@@ -594,8 +604,8 @@
     else {
       const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
       const fids = Object.keys(data.facets || {});
-      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code']).join(',')];
-      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url)]).join(',')));
+      const lines = [['rank', 'method', 'date', 'inputs', 'split'].concat(data.metrics.map(m => m.id), fids, ['sources', 'paper', 'code', 'code_kind']).join(',')];
+      rows.forEach(e => lines.push([e.rank, q(e.method), e.date || '', q((e.modality || []).join('+')), e.split].concat(data.metrics.map(m => e.values[m.id] ? e.values[m.id].v : ''), fids.map(f => (e.tags && e.tags[f]) || ''), [q(e.sources.map(s => src(s.id).label).join('; ')), q(e.paper_url), q(e.code_url), q(e.code_kind)]).join(',')));
       blob = new Blob([lines.join('\n')], { type: 'text/csv' }); name = data.id + '.csv';
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();

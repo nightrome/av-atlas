@@ -173,3 +173,22 @@ run('the axis names the metric, its unit and which way is better', () => {
   assert.strictEqual(D.axisLabel({ label: 'Fl-all', direction: 'lower', unit: 'percent' }), 'Fl-all (%, lower is better)');
   assert.strictEqual(D.axisLabel({ label: 'X', direction: 'higher' }), 'X (higher is better)');
 });
+
+// ---- code links -------------------------------------------------------------------------
+run('a code link says whose code it is', () => {
+  assert.strictEqual(D.codeKindInfo('official', true).tip, 'Official code on GitHub');
+  assert.strictEqual(D.codeKindInfo('official', false).tip, 'Official code');
+  assert.ok(/Community code on GitHub/.test(D.codeKindInfo('community', true).tip));
+  assert.strictEqual(D.codeKindInfo('community', true).text, 'Community code');
+  assert.ok(/not confirmed/.test(D.codeKindInfo('unclear', true).tip));
+  assert.strictEqual(D.codeKindInfo(undefined, true).tip, 'Code on GitHub');
+  assert.strictEqual(D.codeKindInfo(undefined, true).cls, '');
+});
+
+run('the code filter has one value per kind, and links that were never checked count as unconfirmed', () => {
+  assert.strictEqual(D.codeAtom({}), 'no');
+  assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b', code_kind: 'official' }), 'official');
+  assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b', code_kind: 'community' }), 'community');
+  assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b', code_kind: 'unclear' }), 'unclear');
+  assert.strictEqual(D.codeAtom({ code_url: 'https://github.com/a/b' }), 'unclear');
+});

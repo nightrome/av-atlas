@@ -47,6 +47,39 @@ class SceneFlowTests(unittest.TestCase):
         self.assertEqual(e["modality"], ["lidar"])
 
 
+PAGE_FAR = PAGE.replace("NOTE: only 0-35m scores are valid", "trained on everything")
+
+
+class MetricCoverageTests(unittest.TestCase):
+    def test_a_metric_can_name_another_datasets_column(self):
+        bench = {"metrics": [{"id": "av2_far"}, {"id": "all_far"}]}
+        spec = {"page": "https://example.org/", "dataset": "Overall",
+                "metrics": {"av2_far": ["35-70 m", "mean Dynamic", "av2"], "all_far": ["35-70 m", "mean Dynamic"]}}
+        e = bl.entries_sceneflow_av2(bench, spec, sf.parse(PAGE_FAR))[0]
+        self.assertEqual(e["values"], {"av2_far": 0.9, "all_far": 0.95})
+
+    def test_every_scene_flow_board_lists_all_metrics_of_the_challenge_page(self):
+        import json
+        cfg = {b["id"]: b for b in json.loads((Path(__file__).resolve().parent.parent / "benchmarks.json").read_text(encoding="utf-8"))["benchmarks"]}
+        for bid, b in cfg.items():
+            if not bid.startswith("sceneflow-"):
+                continue
+            ids = [m["id"] for m in b["metrics"]]
+            self.assertEqual(len(ids), len(set(ids)), bid)
+            spec = b["sources"]["sceneflow_av2"]["metrics"]
+            self.assertEqual(set(spec), set(ids), bid)
+            self.assertTrue(all(m.get("group") for m in b["metrics"]), bid)
+            self.assertTrue(set(b.get("default_metrics", [])) <= set(ids), bid)
+            self.assertIn(b["primary_metric"], ids)
+            far = [m for m in ids if m.endswith("_far")]
+            if bid == "sceneflow-challenge":
+                self.assertEqual(len(ids), 41)
+                self.assertEqual(len(far), 20)           # five datasets plus fifteen mean-over-datasets metrics
+            else:
+                self.assertEqual(len(ids), 30)           # fifteen metrics in two distance ranges
+                self.assertEqual(len(far), 15)
+
+
 class PaperFlagTests(unittest.TestCase):
     def test_metric_in_other_unit_is_not_read_from_papers(self):
         try:

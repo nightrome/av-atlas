@@ -84,6 +84,47 @@ def announced_code(arxiv_id):
     return (_CODE_LINKS.get(arxiv_id) or {}).get("url") if arxiv_id else None
 
 
+_GITHUB_LINKS = {}
+CODE_KIND_RANK = {"official": 0, "unclear": 1, "community": 2}
+
+
+def github_candidates(arxiv_id):
+    """Repositories found by scripts/find_code_github.py for a paper, best first:
+    [{"url", "kind" (official, unclear or community), "why", "origin", "stars"}]."""
+    if not _GITHUB_LINKS:
+        try:
+            _GITHUB_LINKS.update(json.loads((LB / "data" / "code_links_github.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            _GITHUB_LINKS["_"] = {}
+    return (_GITHUB_LINKS.get(arxiv_id) or {}).get("candidates", []) if arxiv_id else []
+
+
+def repo_key(url):
+    m = CODE_HOSTS.match(url or "")
+    return re.sub(r"\.git$", "", "/".join((url or "").lower().rstrip("/").split("/")[2:5])) if m else (url or "").lower()
+
+
+def choose_code(arxiv_id, listed):
+    """(url, kind) of the code link to show: the repository the paper links, then the better of the one the
+    sources list and the ones found on GitHub, official before unclear before community. The kind is None
+    when the link was never checked."""
+    options = []
+    announced = announced_code(arxiv_id)
+    if announced:
+        options.append((0, 0, announced, "official"))
+    cands = github_candidates(arxiv_id)
+    known = {repo_key(c["url"]): c["kind"] for c in cands}
+    if listed:
+        kind = known.get(repo_key(listed))
+        options.append((CODE_KIND_RANK.get(kind, 1), 1, listed, kind))
+    for i, c in enumerate(cands):
+        options.append((CODE_KIND_RANK.get(c["kind"], 1), 2 + i, c["url"], c["kind"]))
+    if not options:
+        return None, None
+    _, _, url, kind = min(options, key=lambda o: o[:2])
+    return url, kind
+
+
 def round_deep(obj, places=4):
     if isinstance(obj, float):
         return round(obj, places)
@@ -299,14 +340,17 @@ def entries_paper(bench, spec, raw):
 
 def entries_sceneflow_av2(bench, spec, raw):
     """Rows of the AV2 scene flow leaderboard. spec["metrics"] maps a metric id to
-    [distance range, metric name] (read in spec["dataset"]'s column) or ["summary", column]."""
+    [distance range, metric name] (read in spec["dataset"]'s column; a third item names another dataset's
+    column) or ["summary", column]."""
     metric_ids = {m["id"] for m in bench["metrics"]}
     out = []
     for r in raw:
         notes_text = r.get("notes") or ""
         only_near = bool(re.search(r"only\s+0-35\s*m", notes_text, re.I))
         values = {}
-        for mid, (rng, name) in spec["metrics"].items():
+        for mid, ref in spec["metrics"].items():
+            rng, name = ref[0], ref[1]
+            dataset = ref[2] if len(ref) > 2 else spec["dataset"]
             if mid not in metric_ids:
                 continue
             if rng == "summary":
@@ -314,7 +358,7 @@ def entries_sceneflow_av2(bench, spec, raw):
             else:
                 if only_near and rng != "0-35 m":
                     continue
-                v = ((r.get("details") or {}).get(rng) or {}).get(name, {}).get(spec["dataset"])
+                v = ((r.get("details") or {}).get(rng) or {}).get(name, {}).get(dataset)
             v = to_float(v)
             if v is not None:
                 values[mid] = v
@@ -521,6 +565,7 @@ def build_entry(bench, m, source_defs, atlas):
     if not (arxiv or first("paper_url")):
         flags.append({"code": "no_paper", "text": "No paper is linked for this entry."})
     mods = first("modality") or []
+    code_url, code_kind = choose_code(arxiv, first("code_url"))
     entry = {
         "method": first("name"),
         "date": released[0]["date"] if released else first("date"),
@@ -534,7 +579,8 @@ def build_entry(bench, m, source_defs, atlas):
         "paper_url": first("paper_url"),
         "paper_title": title or (paper or {}).get("title"),
         "arxiv_id": arxiv,
-        "code_url": first("code_url") or announced_code(arxiv),
+        "code_url": code_url,
+        "code_kind": code_kind,
         "atlas_title": (paper or {}).get("title"),
         "sources": [{"id": s, "value_url": by_source[s].get("source_url")} for s in ordered],
         "values": values,
@@ -651,6 +697,7 @@ def build_benchmark(bench, cfg, atlas):
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
         "metrics": bench["metrics"],
+        "default_metrics": bench.get("default_metrics"),
         "filters": filters,
         "facets": facets,
         "presets": bench.get("presets", []),

@@ -30,6 +30,50 @@ class CodeUrlTests(unittest.TestCase):
         self.assertFalse(bl.is_code_url(None))
 
 
+class ChooseCodeTests(unittest.TestCase):
+    def setUp(self):
+        self._links, self._gh = dict(bl._CODE_LINKS), dict(bl._GITHUB_LINKS)
+        bl._CODE_LINKS.clear()
+        bl._CODE_LINKS["_"] = {}
+        bl._GITHUB_LINKS.clear()
+        bl._GITHUB_LINKS["_"] = {}
+
+    def tearDown(self):
+        for target, old in ((bl._CODE_LINKS, self._links), (bl._GITHUB_LINKS, self._gh)):
+            target.clear()
+            target.update(old)
+
+    def found(self, *cands):
+        bl._GITHUB_LINKS["2501.00001"] = {"checked": "2026-12-01", "candidates": [
+            {"url": "https://github.com/" + r, "kind": k, "why": "", "origin": "search", "stars": 1} for r, k in cands]}
+
+    def test_an_official_repository_beats_a_listed_community_one(self):
+        self.found(("lab/foo", "official"), ("fan/foo", "community"))
+        self.assertEqual(bl.choose_code("2501.00001", "https://github.com/fan/foo"), ("https://github.com/lab/foo", "official"))
+
+    def test_the_listed_link_keeps_its_place_when_it_is_as_good(self):
+        self.found(("lab/foo", "official"), ("lab/foo-lite", "official"))
+        self.assertEqual(bl.choose_code("2501.00001", "https://github.com/Lab/Foo-Lite/"), ("https://github.com/Lab/Foo-Lite/", "official"))
+
+    def test_only_community_code_is_shown_as_community(self):
+        self.found(("fan/foo", "community"))
+        self.assertEqual(bl.choose_code("2501.00001", None), ("https://github.com/fan/foo", "community"))
+
+    def test_the_paper_announced_link_is_official(self):
+        bl._CODE_LINKS["2501.00001"] = {"url": "https://github.com/lab/foo"}
+        self.found(("fan/foo", "unclear"))
+        self.assertEqual(bl.choose_code("2501.00001", "https://github.com/fan/foo"), ("https://github.com/lab/foo", "official"))
+
+    def test_a_listed_link_that_was_never_checked_has_no_kind(self):
+        self.assertEqual(bl.choose_code("2501.99999", "https://github.com/lab/foo"), ("https://github.com/lab/foo", None))
+        self.assertEqual(bl.choose_code("2501.99999", None), (None, None))
+        self.assertEqual(bl.choose_code(None, None), (None, None))
+
+    def test_unclear_beats_community(self):
+        self.found(("fan/foo", "community"), ("dev/foo", "unclear"))
+        self.assertEqual(bl.choose_code("2501.00001", None), ("https://github.com/dev/foo", "unclear"))
+
+
 @unittest.skipIf(ecl is None, "beautifulsoup4 is not installed")
 class ExtractTests(unittest.TestCase):
     def test_abstract_link_wins_and_is_normalised(self):

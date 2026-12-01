@@ -135,9 +135,27 @@
     return metric.label + ' (' + (u ? u + ', ' : '') + (metric.direction === 'higher' ? 'higher' : 'lower') + ' is better)';
   }
 
+  // ---- code links ------------------------------------------------------------------------
+  // What a code link says about whose code it is. kind is "official", "unclear" (about the paper, but nothing
+  // says who wrote it) or "community" (a fork or reimplementation); none when the link was never checked.
+  // Returns the tooltip, the text next to the icon in the detail view and a CSS class for the icon.
+  function codeKindInfo(kind, onGithub) {
+    const where = onGithub ? ' on GitHub' : '';
+    if (kind === 'official') return { tip: 'Official code' + where, text: 'Code', cls: 'official' };
+    if (kind === 'community') return { tip: 'Community code' + where + ' (a reimplementation or fork, not by the authors)', text: 'Community code', cls: 'community' };
+    if (kind === 'unclear') return { tip: 'Code' + where + ' (not confirmed as the authors’)', text: 'Code (author not confirmed)', cls: 'unclear' };
+    return { tip: 'Code' + where, text: 'Code', cls: '' };
+  }
+
+  // The value of the "Code" filter for an entry.
+  function codeAtom(entry) {
+    if (!entry.code_url) return 'no';
+    return entry.code_kind === 'official' || entry.code_kind === 'community' ? entry.code_kind : 'unclear';
+  }
+
   const api = {
     shortName, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, OTHER_COLOR,
-    MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel,
+    MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
   };
   root.LBDisplay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

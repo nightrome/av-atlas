@@ -38,8 +38,7 @@ be stopped and continued. `overnight.py` runs everything unattended (board paper
 
 Calls go through `llm.py`, which starts `claude -p` with a short system prompt, no tools, no skills and no project
 files: about 1,000 prompt tokens per call instead of about 83,000 with the default context. Rate limits are waited
-out. Code links are a separate step (`extract_code_links.py`): the repository a paper announces in its abstract or
-front matter, or in a sentence about its code, never from the bibliography.
+out.
 
 ## How well it works
 
@@ -72,9 +71,39 @@ Measured on 60 (paper, board) pairs: $0.075 per pair, about 27,000 input and 5,5
 85% of it. Papers whose triage keeps nothing cost about $0.001. A monthly update of about 250 new arXiv AV papers
 costs on the order of $5-20.
 
+## Code links
+
+Two steps, both free of model calls. `extract_code_links.py` takes the repository a paper announces in its abstract
+or front matter, or in a sentence about its code, never from the bibliography. `find_code_github.py` searches
+GitHub for the paper's exact title and its arXiv id (30 searches a minute, results cached) and keeps a hit only when
+its README names this paper, the README is not a list of many papers, and the repository's name or description is
+about this paper. Every repository then gets a kind, with the reason kept:
+
+- **official**: the paper links it, or the repository calls itself the official code of this paper ("Official code
+  of ...", "code for our paper"), or its description has a venue tag and the paper's title, or the owner's profile
+  name is one of the authors. When several repositories claim to be official, the paper's own link wins, else the
+  one with most stars; the others are marked as copies.
+- **community**: a fork, or the description or README says unofficial, reimplementation or third-party port.
+- **unclear**: about the paper, but nothing says whose code it is (no official code may exist).
+
+`build.py` shows one link per entry: the paper's own, then official, then unclear, then community, and the page
+marks community and unclear links (dimmed icon, tooltip, "Code" filter). A claim only counts when it is about this
+paper: a repository that says "official implementation of" a different paper is not official for this one, and a
+sentence like "built on the official implementation of X" is skipped. Measured on 49 papers whose repository was
+already known, title search plus README check found the same repository for 38, a fork or moved copy for 5, another
+one for 2 and none for 4. It cannot find code that is not public or lives on another host.
+
+## Metrics
+
+A board lists every metric its sources publish, not only the main ones (`benchmarks.json`, `metrics`, with a
+`group` for long lists and `default_metrics` for the columns shown first). The AV2 scene flow boards carry all 15
+metrics of the challenge page in both distance ranges; the challenge board adds their mean over the five datasets.
+Per-class numbers of nuScenes.org (AP, TP errors, IoU) are charts in the detail view. Rows of the paper tables are
+read for the metrics the board lists, so adding a metric to a board also makes the paper reader look for it.
+
 ## Files
 
 `scripts/fetch_html.py`, `html_tables.py`, `triage.py`, `read_tables.py`, `decide.py`, `arbitrate.py`,
-`read_papers.py`, `overnight.py`, `llm.py`, `corpus_candidates.py`, `extract_code_links.py`; evaluation:
+`read_papers.py`, `overnight.py`, `llm.py`, `corpus_candidates.py`, `extract_code_links.py`, `find_code_github.py`; evaluation:
 `gold_prepare.py`, `evaluate_gold.py`, `eval_policies.py`, `run_pairs.py`, `compare_labels.py`, `remap_gold.py`;
 gold labels in `gold/`.

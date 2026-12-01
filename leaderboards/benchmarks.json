@@ -56,18 +56,19 @@
       "task": "LiDAR scene flow (five datasets)",
       "area": "Perception",
       "split": "test",
-      "description": "Overall ranking of the Argoverse 2 scene flow challenge: one model evaluated on Argoverse 2, Waymo, nuScenes, TruckScenes and Aeva. Lower is better.",
+      "description": "Overall ranking of the Argoverse 2 scene flow challenge: one model evaluated on Argoverse 2, Waymo, nuScenes, TruckScenes and Aeva. Lower is better. Besides the ranking number and the dynamic score of each dataset, every metric of the challenge page is listed as its mean over the five datasets, in both distance ranges; the per-dataset boards hold all metrics of one dataset.",
       "primary_metric": "mean",
       "default_sort": "mean",
       "metrics": [
         {
           "id": "mean",
           "label": "Mean dyn",
-          "name": "mean dynamic bucketed normalised EPE over five datasets",
+          "name": "mean dynamic bucketed normalised EPE over five datasets and two distance ranges",
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "The challenge's overall ranking number."
+          "description": "The challenge's ranking number: the average of the dynamic score over the five datasets, taken for 0-35 m and for 35-70 m and then averaged.",
+          "group": "Ranking"
         },
         {
           "id": "av2",
@@ -76,7 +77,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Dynamic score per dataset, 0-35 m"
         },
         {
           "id": "waymo",
@@ -85,7 +87,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Dynamic score per dataset, 0-35 m"
         },
         {
           "id": "nuscenes",
@@ -94,7 +97,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Dynamic score per dataset, 0-35 m"
         },
         {
           "id": "truckscene",
@@ -103,7 +107,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Dynamic score per dataset, 0-35 m"
         },
         {
           "id": "aeva",
@@ -112,7 +117,358 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Dynamic score per dataset, 0-35 m"
+        },
+        {
+          "id": "av2_far",
+          "label": "Argoverse 2 35-70",
+          "name": "dynamic EPE on Argoverse 2, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Dynamic score per dataset, 35-70 m"
+        },
+        {
+          "id": "waymo_far",
+          "label": "Waymo Open 35-70",
+          "name": "dynamic EPE on Waymo Open Dataset, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Dynamic score per dataset, 35-70 m"
+        },
+        {
+          "id": "nuscenes_far",
+          "label": "nuScenes 35-70",
+          "name": "dynamic EPE on nuScenes, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Dynamic score per dataset, 35-70 m"
+        },
+        {
+          "id": "truckscene_far",
+          "label": "TruckScenes 35-70",
+          "name": "dynamic EPE on TruckScenes, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Dynamic score per dataset, 35-70 m"
+        },
+        {
+          "id": "aeva_far",
+          "label": "Aeva 35-70",
+          "name": "dynamic EPE on Aeva, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Dynamic score per dataset, 35-70 m"
+        },
+        {
+          "id": "all_dyn",
+          "label": "All: Dyn",
+          "name": "mean dynamic bucketed normalised EPE, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_static",
+          "label": "All: Static",
+          "name": "mean static bucketed normalised EPE, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_epe3",
+          "label": "All: 3-way EPE",
+          "name": "three-way end-point error (m), mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_fg_dyn",
+          "label": "All: FG dyn",
+          "name": "three-way EPE, moving foreground (m), mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_fg_stat",
+          "label": "All: FG static",
+          "name": "three-way EPE, static foreground (m), mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_bg_stat",
+          "label": "All: BG static",
+          "name": "three-way EPE, static background (m), mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_car",
+          "label": "All: Car",
+          "name": "dynamic bucketed normalised EPE, cars, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_car_stat",
+          "label": "All: Car static",
+          "name": "static bucketed normalised EPE, cars, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_other",
+          "label": "All: Other veh.",
+          "name": "dynamic bucketed normalised EPE, other vehicles, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_other_stat",
+          "label": "All: Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_ped",
+          "label": "All: Pedestrian",
+          "name": "dynamic bucketed normalised EPE, pedestrians, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_ped_stat",
+          "label": "All: Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_vru",
+          "label": "All: Wheeled VRU",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_vru_stat",
+          "label": "All: Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_background",
+          "label": "All: Background",
+          "name": "static bucketed normalised EPE, background, mean over the five datasets, 0-35 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Mean over the five datasets, 0-35 m"
+        },
+        {
+          "id": "all_dyn_far",
+          "label": "All: Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_static_far",
+          "label": "All: Static 35-70",
+          "name": "mean static bucketed normalised EPE, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_epe3_far",
+          "label": "All: 3-way EPE 35-70",
+          "name": "three-way end-point error (m), mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_fg_dyn_far",
+          "label": "All: FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_fg_stat_far",
+          "label": "All: FG static 35-70",
+          "name": "three-way EPE, static foreground (m), mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_bg_stat_far",
+          "label": "All: BG static 35-70",
+          "name": "three-way EPE, static background (m), mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "m",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_car_far",
+          "label": "All: Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_car_stat_far",
+          "label": "All: Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_other_far",
+          "label": "All: Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_other_stat_far",
+          "label": "All: Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_ped_far",
+          "label": "All: Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_ped_stat_far",
+          "label": "All: Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_vru_far",
+          "label": "All: Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_vru_stat_far",
+          "label": "All: Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
+        },
+        {
+          "id": "all_background_far",
+          "label": "All: Background 35-70",
+          "name": "static bucketed normalised EPE, background, mean over the five datasets, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Mean over the five datasets, 35-70 m"
         }
       ],
       "filters": [
@@ -152,10 +508,163 @@
             "aeva": [
               "summary",
               "Aeva [0-35] Dyn"
+            ],
+            "av2_far": [
+              "35-70 m",
+              "mean Dynamic",
+              "av2"
+            ],
+            "waymo_far": [
+              "35-70 m",
+              "mean Dynamic",
+              "waymo"
+            ],
+            "nuscenes_far": [
+              "35-70 m",
+              "mean Dynamic",
+              "nuscenes"
+            ],
+            "truckscene_far": [
+              "35-70 m",
+              "mean Dynamic",
+              "truckscene"
+            ],
+            "aeva_far": [
+              "35-70 m",
+              "mean Dynamic",
+              "aeva"
+            ],
+            "all_dyn": [
+              "0-35 m",
+              "mean Dynamic"
+            ],
+            "all_static": [
+              "0-35 m",
+              "mean Static"
+            ],
+            "all_epe3": [
+              "0-35 m",
+              "Threeway EPE"
+            ],
+            "all_fg_dyn": [
+              "0-35 m",
+              "Threeway FG Dynamic"
+            ],
+            "all_fg_stat": [
+              "0-35 m",
+              "Threeway FG Static"
+            ],
+            "all_bg_stat": [
+              "0-35 m",
+              "Threeway BG Static"
+            ],
+            "all_car": [
+              "0-35 m",
+              "CAR Dynamic"
+            ],
+            "all_car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
+            "all_other": [
+              "0-35 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "all_other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "all_ped": [
+              "0-35 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "all_ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
+            "all_vru": [
+              "0-35 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "all_vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "all_background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "all_dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "all_static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "all_epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "all_fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "all_fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "all_bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "all_car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "all_car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "all_other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "all_other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "all_ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "all_ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "all_vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "all_vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "all_background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
-      }
+      },
+      "default_metrics": [
+        "mean",
+        "av2",
+        "waymo",
+        "nuscenes",
+        "truckscene",
+        "aeva"
+      ]
     },
     {
       "id": "sceneflow-av2",
@@ -174,16 +683,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
-        },
-        {
-          "id": "dyn_far",
-          "label": "Dyn 35-70",
-          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
-          "direction": "lower",
-          "unit": "score",
-          "decimals": 4,
-          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "static",
@@ -192,7 +693,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Error on points that do not move; 0 is perfect."
+          "description": "Error on points that do not move; 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "epe3",
@@ -202,7 +704,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_dyn",
@@ -212,7 +715,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_stat",
@@ -222,7 +726,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "bg_stat",
@@ -232,7 +737,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "car",
@@ -241,7 +747,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "car_stat",
+          "label": "Car static",
+          "name": "static bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "other",
@@ -250,7 +767,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "other_stat",
+          "label": "Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "ped",
@@ -259,7 +787,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "ped_stat",
+          "label": "Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "vru",
@@ -268,7 +807,178 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "vru_stat",
+          "label": "Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "name": "static bucketed normalised EPE, background",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "static_far",
+          "label": "Static 35-70",
+          "name": "mean static bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "epe3_far",
+          "label": "3-way EPE 35-70",
+          "name": "three-way end-point error (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_dyn_far",
+          "label": "FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_stat_far",
+          "label": "FG static 35-70",
+          "name": "three-way EPE, static foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "bg_stat_far",
+          "label": "BG static 35-70",
+          "name": "three-way EPE, static background (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_far",
+          "label": "Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_stat_far",
+          "label": "Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_far",
+          "label": "Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_stat_far",
+          "label": "Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_far",
+          "label": "Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_stat_far",
+          "label": "Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_far",
+          "label": "Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_stat_far",
+          "label": "Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "background_far",
+          "label": "Background 35-70",
+          "name": "static bucketed normalised EPE, background, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
         }
       ],
       "filters": [
@@ -287,10 +997,6 @@
           "metrics": {
             "dyn": [
               "0-35 m",
-              "mean Dynamic"
-            ],
-            "dyn_far": [
-              "35-70 m",
               "mean Dynamic"
             ],
             "static": [
@@ -317,17 +1023,97 @@
               "0-35 m",
               "CAR Dynamic"
             ],
+            "car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
             "other": [
               "0-35 m",
               "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
             ],
             "ped": [
               "0-35 m",
               "PEDESTRIAN Dynamic"
             ],
+            "ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
             "vru": [
               "0-35 m",
               "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
@@ -410,6 +1196,10 @@
         "Bucket",
         "Three-way",
         "Threeway"
+      ],
+      "default_metrics": [
+        "dyn",
+        "dyn_far"
       ]
     },
     {
@@ -754,6 +1544,102 @@
           "pwc": [
             "FRAG"
           ]
+        },
+        {
+          "id": "mt",
+          "label": "MT",
+          "name": "mostly tracked trajectories",
+          "direction": "higher",
+          "unit": "count",
+          "decimals": 0,
+          "description": "Ground-truth trajectories that are tracked for at least 80% of their length.",
+          "pwc": [
+            "MT"
+          ]
+        },
+        {
+          "id": "ml",
+          "label": "ML",
+          "name": "mostly lost trajectories",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "Ground-truth trajectories that are tracked for at most 20% of their length.",
+          "pwc": [
+            "ML"
+          ]
+        },
+        {
+          "id": "faf",
+          "label": "FAF",
+          "name": "false alarms per frame",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 1,
+          "description": "",
+          "pwc": [
+            "FAF"
+          ]
+        },
+        {
+          "id": "tp",
+          "label": "TP",
+          "name": "true positives",
+          "direction": "higher",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [
+            "TP"
+          ]
+        },
+        {
+          "id": "fp",
+          "label": "FP",
+          "name": "false positives",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [
+            "FP"
+          ]
+        },
+        {
+          "id": "fn",
+          "label": "FN",
+          "name": "false negatives",
+          "direction": "lower",
+          "unit": "count",
+          "decimals": 0,
+          "description": "",
+          "pwc": [
+            "FN"
+          ]
+        },
+        {
+          "id": "tid",
+          "label": "TID",
+          "name": "track initialisation duration",
+          "direction": "lower",
+          "unit": "s",
+          "decimals": 2,
+          "description": "Average time until a track is started for a ground-truth object.",
+          "pwc": [
+            "TID"
+          ]
+        },
+        {
+          "id": "lgd",
+          "label": "LGD",
+          "name": "longest gap duration",
+          "direction": "lower",
+          "unit": "s",
+          "decimals": 2,
+          "description": "Average longest gap in a track, in seconds.",
+          "pwc": [
+            "LGD"
+          ]
         }
       ],
       "filters": [
@@ -790,7 +1676,15 @@
             "motp": "metrics_summary.motp",
             "recall": "metrics_summary.recall",
             "ids": "metrics_summary.ids",
-            "frag": "metrics_summary.frag"
+            "frag": "metrics_summary.frag",
+            "mt": "metrics_summary.mt",
+            "ml": "metrics_summary.ml",
+            "faf": "metrics_summary.faf",
+            "tp": "metrics_summary.tp",
+            "fp": "metrics_summary.fp",
+            "fn": "metrics_summary.fn",
+            "tid": "metrics_summary.tid",
+            "lgd": "metrics_summary.lgd"
           }
         },
         "pwc": {
@@ -1731,6 +2625,16 @@
           "decimals": 3,
           "description": "",
           "pwc": []
+        },
+        {
+          "id": "pq_dagger",
+          "label": "PQ†",
+          "name": "panoptic quality with IoU for stuff classes",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
+          "description": "PQ where the stuff classes are scored by their IoU.",
+          "pwc": []
         }
       ],
       "filters": [
@@ -1762,7 +2666,8 @@
             "pq": "metrics_summary.segmentation.all.PQ",
             "sq": "metrics_summary.segmentation.all.SQ",
             "rq": "metrics_summary.segmentation.all.RQ",
-            "miou": "metrics_summary.segmentation.all.mIoU"
+            "miou": "metrics_summary.segmentation.all.mIoU",
+            "pq_dagger": "metrics_summary.segmentation.all.PQ_dagger"
           }
         }
       }
@@ -2868,6 +3773,30 @@
           "pwc": [
             "delta1"
           ]
+        },
+        {
+          "id": "fid",
+          "label": "FID",
+          "name": "Fréchet inception distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "FID"
+          ]
+        },
+        {
+          "id": "fvd",
+          "label": "FVD",
+          "name": "Fréchet video distance",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 2,
+          "description": "",
+          "pwc": [
+            "FVD"
+          ]
         }
       ],
       "filters": [
@@ -3490,7 +4419,8 @@
           "decimals": 1,
           "description": "",
           "pwc": [
-            "Route Completion"
+            "Route Completion",
+            "RC"
           ]
         }
       ],
@@ -3551,6 +4481,18 @@
           "description": "",
           "pwc": [
             "NSS"
+          ]
+        },
+        {
+          "id": "sim",
+          "label": "SIM",
+          "name": "similarity (histogram intersection)",
+          "direction": "higher",
+          "unit": "score",
+          "decimals": 3,
+          "description": "",
+          "pwc": [
+            "SIM"
           ]
         }
       ],
@@ -3632,16 +4574,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
-        },
-        {
-          "id": "dyn_far",
-          "label": "Dyn 35-70",
-          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
-          "direction": "lower",
-          "unit": "score",
-          "decimals": 4,
-          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "static",
@@ -3650,7 +4584,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Error on points that do not move; 0 is perfect."
+          "description": "Error on points that do not move; 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "epe3",
@@ -3660,7 +4595,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_dyn",
@@ -3670,7 +4606,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_stat",
@@ -3680,7 +4617,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "bg_stat",
@@ -3690,7 +4628,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "car",
@@ -3699,7 +4638,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "car_stat",
+          "label": "Car static",
+          "name": "static bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "other",
@@ -3708,7 +4658,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "other_stat",
+          "label": "Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "ped",
@@ -3717,7 +4678,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "ped_stat",
+          "label": "Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "vru",
@@ -3726,7 +4698,178 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "vru_stat",
+          "label": "Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "name": "static bucketed normalised EPE, background",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "static_far",
+          "label": "Static 35-70",
+          "name": "mean static bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "epe3_far",
+          "label": "3-way EPE 35-70",
+          "name": "three-way end-point error (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_dyn_far",
+          "label": "FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_stat_far",
+          "label": "FG static 35-70",
+          "name": "three-way EPE, static foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "bg_stat_far",
+          "label": "BG static 35-70",
+          "name": "three-way EPE, static background (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_far",
+          "label": "Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_stat_far",
+          "label": "Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_far",
+          "label": "Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_stat_far",
+          "label": "Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_far",
+          "label": "Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_stat_far",
+          "label": "Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_far",
+          "label": "Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_stat_far",
+          "label": "Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "background_far",
+          "label": "Background 35-70",
+          "name": "static bucketed normalised EPE, background, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
         }
       ],
       "filters": [
@@ -3745,10 +4888,6 @@
           "metrics": {
             "dyn": [
               "0-35 m",
-              "mean Dynamic"
-            ],
-            "dyn_far": [
-              "35-70 m",
               "mean Dynamic"
             ],
             "static": [
@@ -3775,17 +4914,97 @@
               "0-35 m",
               "CAR Dynamic"
             ],
+            "car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
             "other": [
               "0-35 m",
               "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
             ],
             "ped": [
               "0-35 m",
               "PEDESTRIAN Dynamic"
             ],
+            "ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
             "vru": [
               "0-35 m",
               "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
@@ -3868,6 +5087,10 @@
         "Bucket",
         "Three-way",
         "Threeway"
+      ],
+      "default_metrics": [
+        "dyn",
+        "dyn_far"
       ]
     },
     {
@@ -3887,16 +5110,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
-        },
-        {
-          "id": "dyn_far",
-          "label": "Dyn 35-70",
-          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
-          "direction": "lower",
-          "unit": "score",
-          "decimals": 4,
-          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "static",
@@ -3905,7 +5120,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Error on points that do not move; 0 is perfect."
+          "description": "Error on points that do not move; 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "epe3",
@@ -3915,7 +5131,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_dyn",
@@ -3925,7 +5142,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_stat",
@@ -3935,7 +5153,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "bg_stat",
@@ -3945,7 +5164,8 @@
           "unit": "score",
           "decimals": 4,
           "description": "",
-          "paper": false
+          "paper": false,
+          "group": "Distance 0-35 m"
         },
         {
           "id": "car",
@@ -3954,7 +5174,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "car_stat",
+          "label": "Car static",
+          "name": "static bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "other",
@@ -3963,7 +5194,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "other_stat",
+          "label": "Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "ped",
@@ -3972,7 +5214,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "ped_stat",
+          "label": "Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "vru",
@@ -3981,7 +5234,178 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "vru_stat",
+          "label": "Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "name": "static bucketed normalised EPE, background",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "static_far",
+          "label": "Static 35-70",
+          "name": "mean static bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "epe3_far",
+          "label": "3-way EPE 35-70",
+          "name": "three-way end-point error (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_dyn_far",
+          "label": "FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_stat_far",
+          "label": "FG static 35-70",
+          "name": "three-way EPE, static foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "bg_stat_far",
+          "label": "BG static 35-70",
+          "name": "three-way EPE, static background (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_far",
+          "label": "Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_stat_far",
+          "label": "Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_far",
+          "label": "Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_stat_far",
+          "label": "Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_far",
+          "label": "Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_stat_far",
+          "label": "Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_far",
+          "label": "Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_stat_far",
+          "label": "Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "background_far",
+          "label": "Background 35-70",
+          "name": "static bucketed normalised EPE, background, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
         }
       ],
       "filters": [
@@ -4000,10 +5424,6 @@
           "metrics": {
             "dyn": [
               "0-35 m",
-              "mean Dynamic"
-            ],
-            "dyn_far": [
-              "35-70 m",
               "mean Dynamic"
             ],
             "static": [
@@ -4030,17 +5450,97 @@
               "0-35 m",
               "CAR Dynamic"
             ],
+            "car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
             "other": [
               "0-35 m",
               "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
             ],
             "ped": [
               "0-35 m",
               "PEDESTRIAN Dynamic"
             ],
+            "ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
             "vru": [
               "0-35 m",
               "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
@@ -4123,6 +5623,10 @@
         "Bucket",
         "Three-way",
         "Threeway"
+      ],
+      "default_metrics": [
+        "dyn",
+        "dyn_far"
       ]
     },
     {
@@ -4142,16 +5646,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
-        },
-        {
-          "id": "dyn_far",
-          "label": "Dyn 35-70",
-          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
-          "direction": "lower",
-          "unit": "score",
-          "decimals": 4,
-          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "static",
@@ -4160,7 +5656,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Error on points that do not move; 0 is perfect."
+          "description": "Error on points that do not move; 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "epe3",
@@ -4169,7 +5666,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_dyn",
@@ -4178,7 +5676,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_stat",
@@ -4187,7 +5686,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "bg_stat",
@@ -4196,7 +5696,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "car",
@@ -4205,7 +5706,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "car_stat",
+          "label": "Car static",
+          "name": "static bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "other",
@@ -4214,7 +5726,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "other_stat",
+          "label": "Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "ped",
@@ -4223,7 +5746,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "ped_stat",
+          "label": "Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "vru",
@@ -4232,7 +5766,178 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "vru_stat",
+          "label": "Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "name": "static bucketed normalised EPE, background",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "static_far",
+          "label": "Static 35-70",
+          "name": "mean static bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "epe3_far",
+          "label": "3-way EPE 35-70",
+          "name": "three-way end-point error (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_dyn_far",
+          "label": "FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_stat_far",
+          "label": "FG static 35-70",
+          "name": "three-way EPE, static foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "bg_stat_far",
+          "label": "BG static 35-70",
+          "name": "three-way EPE, static background (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_far",
+          "label": "Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_stat_far",
+          "label": "Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_far",
+          "label": "Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_stat_far",
+          "label": "Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_far",
+          "label": "Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_stat_far",
+          "label": "Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_far",
+          "label": "Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_stat_far",
+          "label": "Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "background_far",
+          "label": "Background 35-70",
+          "name": "static bucketed normalised EPE, background, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
         }
       ],
       "filters": [
@@ -4253,10 +5958,6 @@
               "0-35 m",
               "mean Dynamic"
             ],
-            "dyn_far": [
-              "35-70 m",
-              "mean Dynamic"
-            ],
             "static": [
               "0-35 m",
               "mean Static"
@@ -4281,21 +5982,105 @@
               "0-35 m",
               "CAR Dynamic"
             ],
+            "car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
             "other": [
               "0-35 m",
               "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
             ],
             "ped": [
               "0-35 m",
               "PEDESTRIAN Dynamic"
             ],
+            "ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
             "vru": [
               "0-35 m",
               "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
-      }
+      },
+      "default_metrics": [
+        "dyn",
+        "dyn_far"
+      ]
     },
     {
       "id": "sceneflow-aeva",
@@ -4314,16 +6099,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect."
-        },
-        {
-          "id": "dyn_far",
-          "label": "Dyn 35-70",
-          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
-          "direction": "lower",
-          "unit": "score",
-          "decimals": 4,
-          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m."
+          "description": "Main ranking metric: error of moving points, normalised by how far the object moved, averaged over classes. 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "static",
@@ -4332,7 +6109,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Error on points that do not move; 0 is perfect."
+          "description": "Error on points that do not move; 0 is perfect.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "epe3",
@@ -4341,7 +6119,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres."
+          "description": "Mean of the error on moving foreground, static foreground and static background points, in metres.",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_dyn",
@@ -4350,7 +6129,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "fg_stat",
@@ -4359,7 +6139,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "bg_stat",
@@ -4368,7 +6149,8 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "car",
@@ -4377,7 +6159,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "car_stat",
+          "label": "Car static",
+          "name": "static bucketed normalised EPE, cars",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "other",
@@ -4386,7 +6179,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "other_stat",
+          "label": "Other veh. static",
+          "name": "static bucketed normalised EPE, other vehicles",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "ped",
@@ -4395,7 +6199,18 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "ped_stat",
+          "label": "Pedestrian static",
+          "name": "static bucketed normalised EPE, pedestrians",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
         },
         {
           "id": "vru",
@@ -4404,7 +6219,178 @@
           "direction": "lower",
           "unit": "score",
           "decimals": 4,
-          "description": ""
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "vru_stat",
+          "label": "Wheeled VRU static",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "background",
+          "label": "Background",
+          "name": "static bucketed normalised EPE, background",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "",
+          "group": "Distance 0-35 m"
+        },
+        {
+          "id": "dyn_far",
+          "label": "Dyn 35-70",
+          "name": "mean dynamic bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "static_far",
+          "label": "Static 35-70",
+          "name": "mean static bucketed normalised EPE, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "epe3_far",
+          "label": "3-way EPE 35-70",
+          "name": "three-way end-point error (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_dyn_far",
+          "label": "FG dyn 35-70",
+          "name": "three-way EPE, moving foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "fg_stat_far",
+          "label": "FG static 35-70",
+          "name": "three-way EPE, static foreground (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "bg_stat_far",
+          "label": "BG static 35-70",
+          "name": "three-way EPE, static background (m), 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_far",
+          "label": "Car 35-70",
+          "name": "dynamic bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "car_stat_far",
+          "label": "Car static 35-70",
+          "name": "static bucketed normalised EPE, cars, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_far",
+          "label": "Other veh. 35-70",
+          "name": "dynamic bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "other_stat_far",
+          "label": "Other veh. static 35-70",
+          "name": "static bucketed normalised EPE, other vehicles, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_far",
+          "label": "Pedestrian 35-70",
+          "name": "dynamic bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "ped_stat_far",
+          "label": "Pedestrian static 35-70",
+          "name": "static bucketed normalised EPE, pedestrians, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_far",
+          "label": "Wheeled VRU 35-70",
+          "name": "dynamic bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "vru_stat_far",
+          "label": "Wheeled VRU static 35-70",
+          "name": "static bucketed normalised EPE, wheeled vulnerable road users, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
+        },
+        {
+          "id": "background_far",
+          "label": "Background 35-70",
+          "name": "static bucketed normalised EPE, background, 35-70 m",
+          "direction": "lower",
+          "unit": "score",
+          "decimals": 4,
+          "description": "Same metric for points 35-70 m away. Not available for methods that only ran up to 35 m.",
+          "group": "Distance 35-70 m"
         }
       ],
       "filters": [
@@ -4425,10 +6411,6 @@
               "0-35 m",
               "mean Dynamic"
             ],
-            "dyn_far": [
-              "35-70 m",
-              "mean Dynamic"
-            ],
             "static": [
               "0-35 m",
               "mean Static"
@@ -4453,21 +6435,105 @@
               "0-35 m",
               "CAR Dynamic"
             ],
+            "car_stat": [
+              "0-35 m",
+              "CAR Static"
+            ],
             "other": [
               "0-35 m",
               "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat": [
+              "0-35 m",
+              "OTHER_VEHICLES Static"
             ],
             "ped": [
               "0-35 m",
               "PEDESTRIAN Dynamic"
             ],
+            "ped_stat": [
+              "0-35 m",
+              "PEDESTRIAN Static"
+            ],
             "vru": [
               "0-35 m",
               "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat": [
+              "0-35 m",
+              "WHEELED_VRU Static"
+            ],
+            "background": [
+              "0-35 m",
+              "BACKGROUND Static"
+            ],
+            "dyn_far": [
+              "35-70 m",
+              "mean Dynamic"
+            ],
+            "static_far": [
+              "35-70 m",
+              "mean Static"
+            ],
+            "epe3_far": [
+              "35-70 m",
+              "Threeway EPE"
+            ],
+            "fg_dyn_far": [
+              "35-70 m",
+              "Threeway FG Dynamic"
+            ],
+            "fg_stat_far": [
+              "35-70 m",
+              "Threeway FG Static"
+            ],
+            "bg_stat_far": [
+              "35-70 m",
+              "Threeway BG Static"
+            ],
+            "car_far": [
+              "35-70 m",
+              "CAR Dynamic"
+            ],
+            "car_stat_far": [
+              "35-70 m",
+              "CAR Static"
+            ],
+            "other_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Dynamic"
+            ],
+            "other_stat_far": [
+              "35-70 m",
+              "OTHER_VEHICLES Static"
+            ],
+            "ped_far": [
+              "35-70 m",
+              "PEDESTRIAN Dynamic"
+            ],
+            "ped_stat_far": [
+              "35-70 m",
+              "PEDESTRIAN Static"
+            ],
+            "vru_far": [
+              "35-70 m",
+              "WHEELED_VRU Dynamic"
+            ],
+            "vru_stat_far": [
+              "35-70 m",
+              "WHEELED_VRU Static"
+            ],
+            "background_far": [
+              "35-70 m",
+              "BACKGROUND Static"
             ]
           }
         }
-      }
+      },
+      "default_metrics": [
+        "dyn",
+        "dyn_far"
+      ]
     }
   ],
   "_comment_logos": "Sources show a neutral monogram badge, not the owner's logo. nuScenes' terms forbid using Motional's name, marks or logo without written consent, so a logo is only added (as 'logo': 'assets/...') where the owner allows it."
