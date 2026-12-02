@@ -8,7 +8,10 @@ Per paper (arXiv HTML must be downloaded, see fetch_html.py):
   1. triage     one cheap model call keeps the tables that could report the benchmark;
   2. read       two readers (sonnet, opus) read each kept table: which columns are which metrics, which split
                 (with quoted evidence), which rows are the paper's own method and its variants, tags such as
-                test-time augmentation;
+                test-time augmentation. Sonnet reads every kept table and opus only the tables on which sonnet's
+                reading gives a result (--no-gate: all of them): where sonnet claims nothing, two agreeing readers
+                cannot either, so the decisions are the same and most opus calls are saved (four of five on
+                the dev set, three of four on the stored papers);
   3. decide     a result is written only where the decision policy accepts it, by default (final4) where both
                 readers agree (see decide.py / eval_policies.py).
 Numbers are copied from the table cells as printed, never typed by a model.
@@ -45,6 +48,7 @@ RAW = LB / "data" / "raw"
 PROD = LB / "data" / "analysis" / "prod"
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
 DEFAULT_MODELS = ("sonnet", "opus")
+GATE = "sonnet"                    # reads every kept table; the others only those it claims (ab.add_models)
 DEFAULT_POLICY = "final4"          # sonnet and opus must agree, see eval_policies.py
 LEGACY_POLICY = "final3"           # haiku and sonnet agree, then sonnet and opus on the disputed tables: papers read before the switch
 SOURCE_DEFAULTS = {"role": ("haiku",), "cols": ("rules", "haiku"), "rows": ("rules", "haiku"), "split": ("rules", "haiku")}   # as in decide.decide_table
@@ -187,20 +191,24 @@ def to_entries(paper_title, arxiv_id, results, own=""):
 
 
 def complete(analysis, models):
-    """Every kept table was read by every model: a failed call leaves answer None and the paper is retried."""
-    return all(all((rec["models"].get(m) or {}).get("answer") for m in models) for rec in analysis["analyses"])
+    """Every kept table was read by every model, or a model was left out of it on purpose (ab.answered): a failed call
+    leaves answer None and the paper is retried."""
+    return all(all(ab.answered(rec, m) for m in models) for rec in analysis["analyses"])
 
 
-def analyse(aid, bench, models, board_dir):
+def analyse(aid, bench, models, board_dir, gate=GATE):
     """The paper's stored analysis, read first when there is none. A stored analysis that lacks an answer of one of
     `models` (the paper was read with the earlier readers) is completed by asking those models for the tables
-    they have not seen; if that fails the paper counts as incomplete and the stored file stays as it was."""
+    they have not seen; if that fails the paper counts as incomplete and the stored file stays as it was.
+    With a `gate` model among `models` (see ab.add_models), that model reads every kept table and the others only the
+    tables it claims; a new paper is read that way too."""
+    gate = gate if gate in models and "opus" in models and gate != "opus" else None      # it saves opus calls, nothing else
     f = board_dir / f"{aid}.json"
     stored = f.exists()
-    analysis = json.loads(f.read_text(encoding="utf-8")) if stored else rp.analyse_pair(aid, bench, tuple(models), "triage")
+    analysis = json.loads(f.read_text(encoding="utf-8")) if stored else rp.analyse_pair(aid, bench, (gate,) if gate else tuple(models), "triage")
     changed = not stored
-    if stored and not complete(analysis, models):
-        changed = ab.add_models(analysis, bench, models) > 0
+    if (stored or gate) and not complete(analysis, models):
+        changed = ab.add_models(analysis, bench, models, gate) > 0 or changed
     if not complete(analysis, models):
         return analysis, False
     if not stored and "opus" not in models:          # with opus as a reader the arbiter has nothing left to add
@@ -266,7 +274,7 @@ def write_raw(bench, by_paper, policy_name, models):
 
 
 def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLICY, limit=0, workers=5,
-               max_cost=0.0, log=print):
+               max_cost=0.0, log=print, gate=GATE):
     cfg = gp.config()
     bench = cfg[board]
     policy = ep.POLICIES[policy_name]
@@ -288,7 +296,7 @@ def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLIC
         if max_cost and llm.total_usage()["cost"] - start_cost > max_cost:
             return aid, None, "budget"
         try:
-            analysis, ok_ = analyse(aid, bench, models, board_dir)
+            analysis, ok_ = analyse(aid, bench, models, board_dir, gate)
         except Exception as exc:           # one broken paper must not stop the night
             return aid, None, f"error {str(exc)[:80]}"
         if not ok_:
@@ -319,7 +327,7 @@ def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLIC
     # second pass: which tables agree with what the other papers print (needs every paper of the board read first)
     for aid in list(by_paper):
         try:
-            analysis, ok_ = analyse(aid, bench, models, board_dir)
+            analysis, ok_ = analyse(aid, bench, models, board_dir, gate)
         except Exception:
             continue
         if not ok_:
@@ -345,12 +353,13 @@ def main():
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--max-cost", type=float, default=0.0)
     ap.add_argument("--ids-file", default=None, help="a file with one arXiv id per line instead of the papers behind the board")
+    ap.add_argument("--no-gate", action="store_true", help="ask every model about every kept table, not only about the tables sonnet claims")
     args = ap.parse_args()
     ids = None
     if args.ids_file:
         ids = [l.strip() for l in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if l.strip()]
     res = read_board(args.board, ids, tuple(args.models), args.policy, args.limit, args.workers, args.max_cost,
-                     log=lambda m: print(m, flush=True))
+                     log=lambda m: print(m, flush=True), gate=None if args.no_gate else GATE)
     print(json.dumps(res))
 
 

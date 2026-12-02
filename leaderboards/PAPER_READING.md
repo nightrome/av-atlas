@@ -20,7 +20,11 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
 1. **Tables** (`fetch_html.py`, `html_tables.py`): every table with numbers is a candidate, about 7 per paper.
 2. **Triage** (`triage.py`, Haiku): one call per paper reads the caption, header and first rows of each candidate
    and keeps the ones that could report the benchmark (about half of them).
-3. **Read** (`read_tables.py`, Sonnet and Opus; until 2026-12-02 Haiku and Sonnet): each kept table is read independently by both. They are told
+3. **Read** (`read_tables.py`, Sonnet and Opus; until 2026-12-02 Haiku and Sonnet): each kept table is read independently by both,
+   Opus only where Sonnet's reading claims the table, that is gives at least one result after the checks (`add_models`
+   with `gate`, `--no-gate` asks Opus about every table). Two readers that must agree cannot write a result on a table
+   one of them claims nothing on, so the decisions do not change; Sonnet claimed 34 of the 177 dev tables (19%) and
+   no decision differed when Opus was left out of the other 143. They are told
    what the board is and, from `not_this` in `benchmarks.json`, what looks like it but is not (scene completion
    next to point-wise segmentation; v3). They answer with
    indices only: is it a main-results table, which column is which metric, the split of each column or row with a
@@ -126,9 +130,11 @@ Measured on 60 (paper, board) pairs with the earlier readers (Haiku and Sonnet):
 and 5,500 output tokens. Sonnet reading is 85% of it. Papers whose triage keeps nothing cost about $0.001. A monthly
 update of about 250 new arXiv AV papers costs on the order of $5-20.
 
-With Sonnet and Opus reading every kept table, a table costs about $0.05 ($0.017 Sonnet, $0.033 Opus; Haiku was
-$0.001), so a pair with the usual 3 to 4 kept tables (3.8 on average) costs roughly $0.19 instead of $0.075. These are API prices; the
-calls run under a subscription, where the limit that matters is the usage window.
+Sonnet reads every kept table ($0.017) and Opus only the claimed ones ($0.033; Haiku was $0.001 a table). A pair has 3.8
+kept tables on average and Sonnet claims about a fifth to a quarter of them, so a pair costs roughly $0.10 instead of
+$0.075; asking Opus about every table (`--no-gate`) would be about $0.19. Topping up the 4,165 kept tables of the
+stored papers that lack an Opus answer takes about 1,100 Opus calls (about $37) instead of 4,165 ($138). These are API
+prices; the calls run under a subscription, where the limit that matters is the usage window.
 
 ## Code links
 

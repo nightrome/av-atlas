@@ -94,7 +94,7 @@ class AnalyseTests(unittest.TestCase):
     def test_a_stored_paper_gets_the_answers_it_lacks_and_is_stored_again(self):
         self.store(answered("haiku", "sonnet"))
 
-        def fill(analysis, bench, models):
+        def fill(analysis, bench, models, gate=None):
             for rec in analysis["analyses"]:
                 rec["models"]["opus"] = {"answer": {"role": "main_results"}}
             return len(analysis["analyses"])
@@ -104,6 +104,7 @@ class AnalyseTests(unittest.TestCase):
         self.assertTrue(ok)
         add.assert_called_once()
         self.assertEqual(add.call_args.args[2], ("sonnet", "opus"))
+        self.assertEqual(add.call_args.args[3], "sonnet")                       # opus only asked where sonnet claims a result
         self.assertTrue(all("opus" in rec["models"] for rec in self.stored()["analyses"]))
         self.assertEqual(self.stored()["read_by"], ["opus", "sonnet"])
         self.assertEqual(rpap.policy_for(self.stored()), "final4")
@@ -134,13 +135,30 @@ class AnalyseTests(unittest.TestCase):
         self.assertEqual((self.dir / "2501.00001.json").stat().st_mtime_ns, stamp)
         self.assertEqual(self.stored(), before)
 
-    def test_a_new_paper_is_read_by_both_readers_and_needs_no_arbiter(self):
+    def test_a_new_paper_is_read_by_sonnet_and_then_by_opus_where_sonnet_claims_a_result(self):
+        def fill(analysis, bench, models, gate=None):
+            for rec in analysis["analyses"]:
+                rec["models"]["opus"] = {"answer": None, "skipped": "no result in the reading of sonnet"}
+            return len(analysis["analyses"])
+
+        with mock.patch.object(rpap.rp, "analyse_pair", return_value=answered("sonnet")) as read, \
+                mock.patch.object(ab, "add_models", side_effect=fill) as add, mock.patch.object(ab, "arbitrate_analysis") as arbiter:
+            analysis, ok = rpap.analyse("2501.00001", self.bench, ("sonnet", "opus"), self.dir)
+        self.assertTrue(ok)
+        self.assertEqual(read.call_args.args[2], ("sonnet",))
+        self.assertEqual(add.call_args.args[2:], (("sonnet", "opus"), "sonnet"))
+        arbiter.assert_not_called()
+        self.assertEqual(self.stored()["read_by"], ["opus", "sonnet"])
+        self.assertEqual(rpap.policy_for(self.stored()), "final4")             # a table opus was left out of on purpose counts as read
+
+    def test_without_the_gate_both_readers_read_every_table_of_a_new_paper(self):
         fresh = answered("sonnet", "opus")
-        with mock.patch.object(rpap.rp, "analyse_pair", return_value=fresh) as read, \
+        with mock.patch.object(rpap.rp, "analyse_pair", return_value=fresh) as read, mock.patch.object(ab, "add_models") as add, \
                 mock.patch.object(ab, "arbitrate_analysis") as arbiter:
-            _, ok = rpap.analyse("2501.00001", self.bench, ("sonnet", "opus"), self.dir)
+            _, ok = rpap.analyse("2501.00001", self.bench, ("sonnet", "opus"), self.dir, gate=None)
         self.assertTrue(ok)
         self.assertEqual(read.call_args.args[2], ("sonnet", "opus"))
+        add.assert_not_called()
         arbiter.assert_not_called()
         self.assertEqual(self.stored(), fresh)
 
@@ -155,9 +173,22 @@ class AnalyseTests(unittest.TestCase):
         broken = answered("sonnet", "opus")
         broken["analyses"][0]["models"]["opus"] = {"answer": None}
         with mock.patch.object(rpap.rp, "analyse_pair", return_value=broken):
+            _, ok = rpap.analyse("2501.00001", self.bench, ("sonnet", "opus"), self.dir, gate=None)
+        self.assertFalse(ok)
+        self.assertFalse((self.dir / "2501.00001.json").exists())
+        failed_gate = answered("sonnet")
+        failed_gate["analyses"][0]["models"]["sonnet"] = {"answer": None}
+        with mock.patch.object(rpap.rp, "analyse_pair", return_value=failed_gate), mock.patch.object(ab, "add_models", return_value=0):
             _, ok = rpap.analyse("2501.00001", self.bench, ("sonnet", "opus"), self.dir)
         self.assertFalse(ok)
         self.assertFalse((self.dir / "2501.00001.json").exists())
+
+    def test_the_gate_is_only_used_when_opus_reads(self):
+        with mock.patch.object(rpap.rp, "analyse_pair", return_value=answered("haiku", "sonnet")) as read, \
+                mock.patch.object(ab, "add_models") as add, mock.patch.object(ab, "arbitrate_analysis"):
+            rpap.analyse("2501.00001", self.bench, ("haiku", "sonnet"), self.dir)
+        self.assertEqual(read.call_args.args[2], ("haiku", "sonnet"))
+        add.assert_not_called()
 
     def test_a_policy_whose_readers_are_not_among_the_models_is_refused_before_any_call(self):
         with mock.patch.object(rpap.gp, "config", return_value={"b": {"id": "b"}}), mock.patch.object(rpap.rp, "analyse_pair") as read:
@@ -188,6 +219,39 @@ class AddModelsTests(unittest.TestCase):
         self.assertEqual(analysis["analyses"][0]["models"]["opus"]["answer"], {"role": "y"})          # untouched
         self.assertEqual(analysis["analyses"][1]["models"]["opus"]["answer"], {"role": "new"})
         self.assertEqual(analysis["analyses"][2]["models"]["sonnet"]["answer"], {"role": "new"})       # a failed answer is asked again
+
+    def test_with_a_gate_opus_is_asked_only_where_sonnet_claims_a_result(self):
+        analysis = {"arxiv_id": "2501.00001", "board": "b", "analyses": [
+            {"table": "T1", "models": {"sonnet": {"answer": {"role": "x"}}}},            # claimed
+            {"table": "T2", "models": {"sonnet": {"answer": {"role": "x"}}}},            # not claimed
+            {"table": "T3", "models": {}}]}                                              # sonnet's call fails
+        paper = {"title": "Demo", "body": "", "tables": [{"id": t} for t in ("T1", "T2", "T3")]}
+        asked = []
+
+        def read(table, bench, title, ctx, models=("haiku",), call=True):
+            asked.append((table["id"], tuple(models)))
+            answer = None if table["id"] == "T3" else {"role": "new"}
+            return {"models": {m: {"answer": answer} for m in models}}
+
+        with mock.patch.object(ab.gp, "paper_tables", return_value=paper), mock.patch.object(ab.rt, "analyse_table", side_effect=read), \
+                mock.patch.object(ab.ep, "refs_for", return_value=[]), \
+                mock.patch.object(ab, "claims", side_effect=lambda rec, table, bench, refs, model: table["id"] == "T1"):
+            n = ab.add_models(analysis, {"id": "b", "dataset": "nuScenes"}, ("sonnet", "opus"), gate="sonnet")
+        self.assertEqual(n, 3)
+        self.assertEqual(asked, [("T1", ("opus",)), ("T3", ("sonnet",))])                # nothing for T2, no opus for T3
+        t1, t2, t3 = (r["models"] for r in analysis["analyses"])
+        self.assertEqual(t1["opus"]["answer"], {"role": "new"})
+        self.assertEqual(t2["opus"], {"answer": None, "skipped": "no result in the reading of sonnet"})
+        self.assertNotIn("opus", t3)                                                        # a failed gate call skips nothing
+
+    def test_a_table_opus_was_left_out_of_on_purpose_counts_as_answered(self):
+        rec = {"models": {"sonnet": {"answer": {"role": "x"}}, "opus": {"answer": None, "skipped": "no result in the reading of sonnet"}}}
+        self.assertTrue(ab.answered(rec, "opus"))
+        self.assertFalse(ab.answered({"models": {"opus": {"answer": None}}}, "opus"))       # a failed call does not
+        self.assertFalse(ab.answered({"models": {}}, "opus"))
+        paper = {"arxiv_id": "2501.00001", "read_by": ["opus", "sonnet"], "analyses": [rec]}
+        self.assertTrue(rpap.complete(paper, ("sonnet", "opus")))
+        self.assertEqual(rpap.policy_for(paper), "final4")
 
 
 if __name__ == "__main__":

@@ -44,18 +44,48 @@ def table_setup(d, bench):
     return paper, tables, rt.context_sentences(paper.get("body", ""), words)
 
 
-def add_models(d, bench, models):
-    """Ask every model that has no usable answer for a table of one paper's analysis (in place); returns how many
-    tables were asked about. An answer already in the call cache costs nothing."""
+def answered(rec, model):
+    """The table's record holds a usable answer of the model, or the model was left out of it on purpose (see add_models)."""
+    entry = rec["models"].get(model) or {}
+    return bool(entry.get("answer")) or bool(entry.get("skipped"))
+
+
+def claims(rec, table, bench, refs, model="sonnet"):
+    """The model's own reading of the table, with the plausibility checks, gives at least one result: it claims the table."""
+    view = dc.normalise_analysis(json.loads(json.dumps(rec)))
+    res, _ = dc.decide_table(view, table, bench, dict(ep.POLICIES[model], checks=True), refs=refs)
+    return bool(res)
+
+
+def add_models(d, bench, models, gate=None):
+    """Ask every model that has no answer for a table of one paper's analysis (in place); returns how many tables
+    needed a call. An answer already in the call cache costs nothing.
+
+    With `gate` (a model name that is among `models`), that model reads the table first and the others are asked only when
+    its reading claims the table. Where it claims nothing they are not asked and the record says so ("skipped"). Policies that
+    need the gate model and another one to agree cannot write a result on such a table, so no decision changes; on the dev
+    set (177 tables) the gate model claims 19% of the tables and the Opus calls on the rest are saved."""
     paper, tables, ctx = table_setup(d, bench)
+    refs = ep.refs_for(bench) if gate else None
     n = 0
     for rec in d["analyses"]:
-        missing = tuple(m for m in models if not (rec["models"].get(m) or {}).get("answer"))
+        missing = [m for m in models if not answered(rec, m)]
         if not missing:
             continue
-        extra = rt.analyse_table(tables[rec["table"]], bench, paper["title"], ctx, models=missing)
-        rec["models"].update(extra["models"])
         n += 1
+        table = tables[rec["table"]]
+        if gate in models:
+            if gate in missing:
+                rec["models"].update(rt.analyse_table(table, bench, paper["title"], ctx, models=(gate,))["models"])
+                missing.remove(gate)
+            if not (rec["models"].get(gate) or {}).get("answer"):
+                continue                                # the gate model's call failed: ask again next time, skip nothing
+            if not claims(rec, table, bench, refs, gate):
+                for m in missing:
+                    rec["models"][m] = {"answer": None, "skipped": f"no result in the reading of {gate}"}
+                continue
+        if missing:
+            rec["models"].update(rt.analyse_table(table, bench, paper["title"], ctx, models=tuple(missing))["models"])
     return n
 
 
