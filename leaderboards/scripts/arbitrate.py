@@ -35,12 +35,33 @@ def disputed(rec, table, bench, refs):
     return bool(keys(sonnet) - keys(agree))
 
 
-def arbitrate_analysis(d, bench, model="opus"):
-    """Add the arbiter's answer to every disputed table of one paper's analysis (in place); returns how many."""
+def table_setup(d, bench):
+    """The paper, its tables by id and the evaluation sentences that go into a table's prompt: the same
+    inputs run_pairs.analyse_pair uses, so an answer asked for later is the cached answer of the first run."""
     paper = gp.paper_tables(d["arxiv_id"])
     tables = {t["id"]: t for t in paper["tables"]}
     words = [w.lower() for w in {bench["dataset"].split()[0], bench.get("dataset_match", bench["dataset"]).split()[0]} if w]
-    ctx = rt.context_sentences(paper.get("body", ""), words)
+    return paper, tables, rt.context_sentences(paper.get("body", ""), words)
+
+
+def add_models(d, bench, models):
+    """Ask every model that has no usable answer for a table of one paper's analysis (in place); returns how many
+    tables were asked about. An answer already in the call cache costs nothing."""
+    paper, tables, ctx = table_setup(d, bench)
+    n = 0
+    for rec in d["analyses"]:
+        missing = tuple(m for m in models if not (rec["models"].get(m) or {}).get("answer"))
+        if not missing:
+            continue
+        extra = rt.analyse_table(tables[rec["table"]], bench, paper["title"], ctx, models=missing)
+        rec["models"].update(extra["models"])
+        n += 1
+    return n
+
+
+def arbitrate_analysis(d, bench, model="opus"):
+    """Add the arbiter's answer to every disputed table of one paper's analysis (in place); returns how many."""
+    paper, tables, ctx = table_setup(d, bench)
     refs = ep.refs_for(bench)
     n = 0
     for rec in d["analyses"]:

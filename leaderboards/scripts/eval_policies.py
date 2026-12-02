@@ -46,6 +46,10 @@ POLICIES["final2"] = [dict(AGREE, checks=True, **EV), dict(SONNET_OPUS, **EV)]  
 # dataset is divided is no proof of the split) and the prompt (a board says what it is not). Named separately so the
 # frozen v2 numbers stay tied to the v2 name.
 POLICIES["final3"] = POLICIES["final2"]
+# v4: no cheap first reader. Opus and sonnet both read every kept table and a (row, split, metric) is accepted where
+# the two agree, with the same checks and the same quoted-evidence rule as v2/v3. Only meaningful on analyses where both
+# models answered every table (read_papers.py with models ("sonnet", "opus"), or data/analysis/dev_cmp).
+POLICIES["final4"] = dict(SONNET_OPUS, **EV)
 POLICIES["tier: agree, then opus"] = [dict(AGREE, checks=True), OPUS]
 POLICIES["tier: agree, sonnet+opus, haiku+opus"] = [dict(AGREE, checks=True), SONNET_OPUS, {"role": ["haiku", "opus"], "cols": ["haiku", "opus"], "rows": ["haiku", "opus"], "split": ["haiku", "opus"], "checks": True}]
 ANCHOR_SPLIT = {"anchor_split": True, "checks": True}

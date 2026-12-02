@@ -6,15 +6,17 @@ the file build.py reads as the "paper" source.
 
 Per paper (arXiv HTML must be downloaded, see fetch_html.py):
   1. triage     one cheap model call keeps the tables that could report the benchmark;
-  2. read       two readers (haiku, sonnet) read each kept table: which columns are which metrics, which split
+  2. read       two readers (sonnet, opus) read each kept table: which columns are which metrics, which split
                 (with quoted evidence), which rows are the paper's own method and its variants, tags such as
                 test-time augmentation;
-  3. arbitrate  where sonnet claims more than the two agree on, opus reads that table;
-  4. decide     a result is written only where the decision policy accepts it (see decide.py / eval_policies.py).
+  3. decide     a result is written only where the decision policy accepts it, by default (final4) where both
+                readers agree (see decide.py / eval_policies.py).
 Numbers are copied from the table cells as printed, never typed by a model.
 
 Safe to stop and restart: every finished paper is stored in data/analysis/prod/<board>/ and skipped next time. A
-paper whose model calls failed is not stored and is tried again at the end of the board.
+paper whose model calls failed is not stored and is tried again at the end of the board. A paper that was stored
+when haiku and sonnet were the readers is read again only by asking the readers it lacks (opus on each kept table;
+answers already cached cost nothing); until then it keeps being decided with the earlier policy (LEGACY_POLICY).
 
   python leaderboards/scripts/read_papers.py nuscenes-detection [--limit 20] [--max-cost 40]
 """
@@ -42,7 +44,28 @@ LB = HERE.parent
 RAW = LB / "data" / "raw"
 PROD = LB / "data" / "analysis" / "prod"
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
-DEFAULT_POLICY = "final2"
+DEFAULT_MODELS = ("sonnet", "opus")
+DEFAULT_POLICY = "final4"          # sonnet and opus must agree, see eval_policies.py
+LEGACY_POLICY = "final3"           # haiku and sonnet agree, then sonnet and opus on the disputed tables: papers read before the switch
+SOURCE_DEFAULTS = {"role": ("haiku",), "cols": ("rules", "haiku"), "rows": ("rules", "haiku"), "split": ("rules", "haiku")}   # as in decide.decide_table
+
+
+def policy_readers(policy):
+    """The models whose answers a policy (one dict, or a list of tiers) reads. "rules" is code, not a model."""
+    out = set()
+    for pol in (policy if isinstance(policy, list) else [policy]):
+        for key, default in SOURCE_DEFAULTS.items():
+            out.update(pol.get(key, default))
+    out.discard("rules")
+    return out
+
+
+def policy_for(analysis, policy_name=DEFAULT_POLICY):
+    """The policy a stored analysis is decided with: the one asked for when analyse() has recorded (key "read_by") that the
+    readers it needs read every kept table, else LEGACY_POLICY. A paper stored before the switch has no record, so it keeps
+    its earlier decision until read_papers.py reads it again, even when opus happens to have answered all its tables."""
+    needed = policy_readers(ep.POLICIES[policy_name])
+    return policy_name if needed <= set(analysis.get("read_by", ())) and complete(analysis, needed) else LEGACY_POLICY
 
 
 def board_papers(bench):
@@ -169,15 +192,26 @@ def complete(analysis, models):
 
 
 def analyse(aid, bench, models, board_dir):
+    """The paper's stored analysis, read first when there is none. A stored analysis that lacks an answer of one of
+    `models` (the paper was read with the earlier readers) is completed by asking those models for the tables
+    they have not seen; if that fails the paper counts as incomplete and the stored file stays as it was."""
     f = board_dir / f"{aid}.json"
-    if f.exists():
-        return json.loads(f.read_text(encoding="utf-8")), True
-    analysis = rp.analyse_pair(aid, bench, tuple(models), "triage")
+    stored = f.exists()
+    analysis = json.loads(f.read_text(encoding="utf-8")) if stored else rp.analyse_pair(aid, bench, tuple(models), "triage")
+    changed = not stored
+    if stored and not complete(analysis, models):
+        changed = ab.add_models(analysis, bench, models) > 0
     if not complete(analysis, models):
         return analysis, False
-    ab.arbitrate_analysis(analysis, bench, "opus")
-    board_dir.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(analysis, ensure_ascii=False), encoding="utf-8")
+    if not stored and "opus" not in models:          # with opus as a reader the arbiter has nothing left to add
+        ab.arbitrate_analysis(analysis, bench, "opus")
+    read_by = set(analysis.get("read_by", ()))
+    if not read_by >= set(models):                   # remember who read every table: policy_for decides with it
+        analysis["read_by"] = sorted(read_by | set(models))
+        changed = True
+    if changed:
+        board_dir.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(analysis, ensure_ascii=False), encoding="utf-8")
     return analysis, True
 
 
@@ -231,11 +265,14 @@ def write_raw(bench, by_paper, policy_name, models):
     return len(rows)
 
 
-def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_POLICY, limit=0, workers=5,
+def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLICY, limit=0, workers=5,
                max_cost=0.0, log=print):
     cfg = gp.config()
     bench = cfg[board]
     policy = ep.POLICIES[policy_name]
+    lacking = policy_readers(policy) - set(models)
+    if lacking:
+        raise ValueError(f"policy {policy_name} reads {sorted(policy_readers(policy))}, so {sorted(lacking)} must be among --models")
     papers = board_papers(bench) if ids is None else {a: None for a in ids}
     ok = gp.html_ok()
     todo = [a for a in papers if a in ok]
@@ -302,7 +339,7 @@ def read_board(board, ids=None, models=("haiku", "sonnet"), policy_name=DEFAULT_
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("board")
-    ap.add_argument("--models", nargs="+", default=["haiku", "sonnet"])
+    ap.add_argument("--models", nargs="+", default=list(DEFAULT_MODELS))
     ap.add_argument("--policy", default=DEFAULT_POLICY)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=5)

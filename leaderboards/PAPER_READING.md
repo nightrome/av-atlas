@@ -20,16 +20,22 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
 1. **Tables** (`fetch_html.py`, `html_tables.py`): every table with numbers is a candidate, about 7 per paper.
 2. **Triage** (`triage.py`, Haiku): one call per paper reads the caption, header and first rows of each candidate
    and keeps the ones that could report the benchmark (about half of them).
-3. **Read** (`read_tables.py`, Haiku and Sonnet): each kept table is read independently by both. They are told
+3. **Read** (`read_tables.py`, Sonnet and Opus; until 2026-12-02 Haiku and Sonnet): each kept table is read independently by both. They are told
    what the board is and, from `not_this` in `benchmarks.json`, what looks like it but is not (scene completion
    next to point-wise segmentation; v3). They answer with
    indices only: is it a main-results table, which column is which metric, the split of each column or row with a
    quoted phrase, the standard-protocol flag, the own rows and their tags. The numbers are copied from the cells
    by code, so a model cannot misspell or invent one.
-4. **Arbitrate** (`arbitrate.py`, Opus): where Sonnet claims more than the two agree on, Opus reads that table.
-5. **Decide** (`decide.py`, policy `final2` in `eval_policies.py`): a result is written when Haiku and Sonnet
-   agree, or Sonnet and Opus agree on a disputed table, and the checks pass (plausible range, the nuScenes
-   detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). A val or test split counts only when the quoted
+4. **Top up** (`arbitrate.py`, `add_models`): a paper read before the switch holds Haiku and Sonnet answers, and
+   Opus answers only on the tables where the two disagreed (an arbiter, `arbitrate_analysis`, which the earlier
+   policy used). `read_papers.py` asks the readers a stored paper lacks, so only the missing Opus calls are made;
+   answers already in the call cache are free. A paper records which readers read all its tables (`read_by` in
+   its stored analysis) and is decided with the new policy only after that; until then it keeps the earlier one
+   (`policy_for`), so nothing on a board or paper page changes until a paper has been read again.
+5. **Decide** (`decide.py`, policy `final4` in `eval_policies.py`): a result is written when Sonnet and Opus
+   agree on the row, the columns and the split, and the checks pass (plausible range, the nuScenes
+   detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). The earlier policy `final2`/`final3` (Haiku and
+   Sonnet agree, or Sonnet and Opus agree on a disputed table) is kept for papers not yet read again. A val or test split counts only when the quoted
    words really occur in the table's own text (caption, notes, a header or section cell) or in a sentence of the
    paper that is about the evaluation; a sentence that only describes the dataset ("700 training scenes and 150
    validation scenes", "the validation set has 6,019 samples") does not count (v3).
@@ -87,6 +93,7 @@ prediction covers is a miss, also when the prediction abstained on the split.
 | Set | Papers (pairs) | Used for | Precision | Recall |
 |---|---|---|---|---|
 | dev | 40 | building the reader | 100% (CI 96-100) | 84-88% |
+| dev, final4 (Sonnet and Opus agree) | 40 | the dev tables, both models on all 177 | 100% (CI 96-100), 101 of 101 values right | 84.9% (CI 77-90) |
 | test, v1 policy, frozen | 60 | one-shot measurement of v1 | 86.0% as labelled, 94.3% after settling label gaps | 89.6% |
 | test2, v2 policy, frozen | 40 | fresh set, no change based on it | 92.7% as labelled (CI 89-95), 94.3% after settling one label gap | 85.4% |
 | test3, v3 reader, frozen | 40 | fresh set, read once | 91.9% as labelled (CI 87-95), about 94% after settling label gaps | 79.9%; 84.2% with the wider evidence words |
@@ -98,6 +105,13 @@ what is wrong is the split or the task they are filed under. Details in `gold/AD
 
 The third fresh set (test3) did not improve on the second. Its errors are an earlier version of the paper's own method taken as the paper's own, a table measured inside another system, and the Waymo difficulty level the board did not name. The wider evidence words (a server or leaderboard phrase for a test claim, split names listed in the board data) raised recall on all four sets without a new false positive. One run of the models varies by a few points of recall on a set this small: the same dev set scored 84.0% and 78.2% in two runs.
 
+The switch to Sonnet and Opus was decided on the dev set alone, with the same tables and prompts for every reader
+(`data/analysis/dev_cmp`, 177 tables, both models on all of them). Scored as above: Sonnet alone 100% precision, 74.8%
+recall; Opus alone 97.2% (3 wrong of 106) and 86.6%; Sonnet and Opus agreeing (`final4`) 100% and 84.9%. So the pair
+keeps the precision of Sonnet and gains about ten points of recall over it, and about the recall of the earlier policy
+on that set. It has not been measured on the frozen test sets: they hold Opus answers only for the few tables the
+arbiter read, and nothing was tuned on them. Re-reading them with Opus (about 630 tables) would give that number.
+
 Recall counts a number found but with an unstated split as a miss; without that, about 96% of the gold values
 are found. The gold labels were written by model annotators (Sonnet, with Opus labelling a quarter of the pairs
 again) and settled where the table decides; see `gold/GUIDELINES.md` and `gold/ADJUDICATION.md`. Treat all numbers
@@ -108,9 +122,13 @@ Known limits: cells holding two numbers ("72.3/71.7", Waymo level 1/level 2) are
 
 ## Cost
 
-Measured on 60 (paper, board) pairs: $0.075 per pair, about 27,000 input and 5,500 output tokens. Sonnet reading is
-85% of it. Papers whose triage keeps nothing cost about $0.001. A monthly update of about 250 new arXiv AV papers
-costs on the order of $5-20.
+Measured on 60 (paper, board) pairs with the earlier readers (Haiku and Sonnet): $0.075 per pair, about 27,000 input
+and 5,500 output tokens. Sonnet reading is 85% of it. Papers whose triage keeps nothing cost about $0.001. A monthly
+update of about 250 new arXiv AV papers costs on the order of $5-20.
+
+With Sonnet and Opus reading every kept table, a table costs about $0.05 ($0.017 Sonnet, $0.033 Opus; Haiku was
+$0.001), so a pair with the usual 3 to 4 kept tables (3.8 on average) costs roughly $0.19 instead of $0.075. These are API prices; the
+calls run under a subscription, where the limit that matters is the usage window.
 
 ## Code links
 
