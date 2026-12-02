@@ -111,6 +111,30 @@ def facet_tags(tags):
     return out
 
 
+def caption_tags(bench, table):
+    """Facet values a table's own caption or notes state, for the facets a board defines with `caption_words`
+    ({"subset": {"values": {...}, "caption_words": {"subset_a": ["subset_A", "SubsetA"]}}} in benchmarks.json): the value whose words the
+    text names, when it names exactly one of them. A caption that names two (a table of both subsets) or none gives no tag: such a
+    row shows as Not stated, a value is never guessed."""
+    text = " ".join(x for x in (table.get("caption"), table.get("notes")) if x)
+    out = {}
+    for item in bench.get("facets", []):
+        if not isinstance(item, dict) or not item.get("caption_words"):
+            continue
+        hits = [v for v, words in item["caption_words"].items()
+                if any(re.search(r"(?<![A-Za-z0-9])" + re.escape(w) + r"(?![A-Za-z0-9])", text, re.I) for w in words)]
+        if len(hits) == 1:
+            out[item["id"]] = hits[0]
+    return out
+
+
+def tags_by_table(bench, arxiv_id):
+    """{table id: tags stated by its caption} for a paper, empty for a board without caption-based facets."""
+    if not any(isinstance(f, dict) and f.get("caption_words") for f in bench.get("facets", [])):
+        return {}
+    return {t["id"]: caption_tags(bench, t) for t in gp.paper_tables(arxiv_id)["tables"]}
+
+
 NAME_PROMPT = """Paper: {title}
 Abstract: {abstract}
 
@@ -167,8 +191,9 @@ def method_name(label, title, own=""):
     return name
 
 
-def to_entries(paper_title, arxiv_id, results, own=""):
+def to_entries(paper_title, arxiv_id, results, own="", table_tags=None):
     out = []
+    table_tags = table_tags or {}
     # rows of one paper that would carry the same name on the same split get their setup text as a suffix
     counts = {}
     for r in results:
@@ -184,7 +209,7 @@ def to_entries(paper_title, arxiv_id, results, own=""):
             "name": r["_name"], "paper_title": paper_title, "arxiv_id": arxiv_id,
             "date": f"20{arxiv_id[:2]}-{arxiv_id[2:4]}-01", "split": r["split"], "values": r["values"],
             "table": r["table"], "row": r["row"], "paper_url": f"https://arxiv.org/abs/{arxiv_id}",
-            "tags": facet_tags(raw_tags), "external_data": raw_tags.get("extra_data"),
+            "tags": {**facet_tags(raw_tags), **table_tags.get(r["table"], {})}, "external_data": raw_tags.get("extra_data"),
             "anchored": bool(r.get("anchored")), "own": True,          # the reader keeps only the paper's own rows
         })
     return out
@@ -305,7 +330,7 @@ def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLIC
         # the paper's own name for its method is asked for only when a row is called "Ours" or the like
         need = any(lacks_name(r["method"]) for r in results)
         own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
-        return aid, to_entries(analysis["title"], aid, results, own), "ok"
+        return aid, to_entries(analysis["title"], aid, results, own, tags_by_table(bench, aid)), "ok"
 
     def run(batch):
         with ThreadPoolExecutor(workers) as pool:
@@ -335,7 +360,7 @@ def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLIC
         results = decide_results(analysis, bench, policy, refs + other_papers_refs(bench, by_paper, aid))
         need = any(lacks_name(r["method"]) for r in results)
         own = own_method_name(aid, analysis["title"], gp.paper_tables(aid).get("abstract")) if need else ""
-        by_paper[aid] = to_entries(analysis["title"], aid, results, own)
+        by_paper[aid] = to_entries(analysis["title"], aid, results, own, tags_by_table(bench, aid))
     n = write_raw(bench, by_paper, policy_name, list(models))
     stopped = any(s == "budget" for _, s in pending)
     log(f"{board}: {len(by_paper)} papers read, {sum(len(v) for v in by_paper.values())} results, {n} rows in the file, "

@@ -246,7 +246,6 @@ BOARDS = [
      "columns": {"score": ("ch1_overall_score", "fraction")}},
     {"board": "occ3d-nuscenes", "challenge": 2045, "split_id": 4838, "split": "test",
      "columns": {"miou": ("mIoU", "percent")}},
-    {"board": "openlane-v2-subset-a-topology", "challenge": 1925, "split_id": 4549, "split": "test", "columns": _OPENLANE},
     {"board": "openlane-v2-online-mapping", "challenge": 1925, "split_id": 4549, "split": "test", "columns": _OPENLANE},
     {"board": "argoverse2-occupancy-forecasting", "challenge": 1977, "split_id": 4662, "split": "test",
      "columns": {"l1": ("L1", None), "absrel": ("AbsRel", None), "nfcd": ("NFCD", None), "cd": ("CD", None)}},

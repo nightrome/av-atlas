@@ -47,6 +47,13 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    validation scenes", "the validation set has 6,019 samples") does not count (v3).
    Everything else abstains: nothing is written, or the result is written with split unknown.
 
+   **Which cell is the method name** (`decide.method_label`): the leading columns of a table can hold a group heading, a
+   class, a dataset, a protocol or a split before the method. The column whose header (the lowest header row) names a
+   method, model, planner, approach and the like, and which has the fewest blank cells, holds the names. Without such a
+   header the first leading text cell counts that is not a number, a symbol or a quantity or setting ("1.5 m", "26.3M",
+   "IoU = 0.25", "Car@IoU 0.7") and is not the text of a cell that spans several rows (a heading over a group of rows).
+   A heading that is the only text of its row still names it (a method whose rows differ in size), unless the row states a
+   setting beside it. A row that names no method is left out, never given another cell's text.
 6. **Names** (`read_papers.py`, `build.clean_name`): the row label is the method name. A row called "Ours" gets the
    name the paper gives its own method (one cached Haiku call per paper, `method_names.json`); a row that is only a
    setup in brackets ("Ours (6C)") gets that name in front, or the first words of the title when the paper names
@@ -69,7 +76,19 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
 8. **Repeated rows** (`build.collapse_repeats`): one result printed in several tables of a paper (the main table, an
    ablation, the appendix) is kept once: the same values on every metric, or equal at the coarser rounding, with a
    compatible split; the clearest name and the table nearest the front win. A row read twice from one table position is
-   one row.
+   one row. The same method with identical values on every metric in two papers (a journal version repeats the table of
+   its conference paper) is one row of the earlier paper (`build.collapse_across_papers`).
+9. **Paper titles** (`build.paper_title`): the title of a row's paper is the one read from the paper's page when it is a
+   title; a section heading ("1 Introduction"), a publisher's legal line or colour numbers of a figure are not, and the
+   title of the paper's metadata is used instead (AV Atlas's own record, else the arXiv title in `paper_titles.json`).
+10. **Facets read from a caption** (`read_papers.caption_tags`): a board can define a facet whose value is stated in the
+    table's caption or notes (`caption_words` in the facet of `benchmarks.json`; OpenLane-V2 uses it for subset_A and
+    subset_B). A table that names exactly one value gives it to its rows; a table that names two or none gives nothing,
+    and the rows show as Not stated.
+11. **Joining boards** (`merge_boards.py`): two boards that turn out to be one benchmark become one, as the BDD100K ones
+    did. The kept board gets the other's metrics (a metric both call differently is renamed with `--rename`), match words
+    and papers; the stored readings of its papers move over with their metric ids renamed and are decided again with no
+    model call (a paper both boards read keeps each table once, the reading with more real answers winning).
 
 **Checked.** Every entry carries a level in `checked` (`build.checked_level`), shown as a filter on boards that have
 both levels. An entry is *corroborated* when two sources report the same value for it, or when its table is
@@ -192,9 +211,9 @@ numbers sit only in tables. Such boards are found and defined from the papers th
    the papers that compare methods on it as its explicit paper list.
 3. `read_papers.py <board>`: the usual table reader, on those papers.
 4. `build.py`: the board page says "results read from papers"; its card on the overview carries a "From papers" tag.
-   A board that ends up with no ranked row is built but not listed on the overview. The usual cause is a metric the reader
-   cannot take from a cell, such as one column that prints two AP values as `50/70`: `read_tables.cell_number` returns
-   nothing for a pair, so only the other columns (for example message size) reach the board.
+   A board can end up with no ranked row. The usual cause is a metric the reader cannot take from a cell, such as one column
+   that prints two AP values as `50/70`: `read_tables.cell_number` returns nothing for a pair, so only the other columns (for
+   example message size) reach the board.
 
 On the first 656 downloaded papers this gave 80 pairs reported in three or more papers, 39 without a board, and 18
 valid drafts (14 kept after removing near-duplicates). Papers that mention a benchmark or leaderboard are fetched
