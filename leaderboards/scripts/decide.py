@@ -110,14 +110,83 @@ def reference_match(vals, bench, refs, min_metrics=2, printed=None):
 
 
 def row_label(row):
-    """The method name of a row: the first of its leading cells that is text, not a rank number."""
+    """The first of a row's leading cells that is text, not a rank number. Only a guess at the method name: a table
+    can put a class, a threshold or a group heading first. decide_table uses method_label, which knows the table."""
     for c in row[:4]:
         if c["t"] and not rt.looks_numeric(c["t"]):
             return c["t"]
     return row[0]["t"]
 
 
-SPLIT_WORD = re.compile(r"(?:^|[^a-z])(val|valid|validation|test|testing)(?:$|[^a-z])", re.I)
+# A column header that says the column holds the methods. Several leading columns can hold text (a group heading, a class, a
+# dataset, a protocol, then the method), and the header of the right one is what tells them apart.
+METHOD_HEADER = re.compile(r"\b(?:methods?|models?|approach(?:es)?|planners?|algorithms?|networks?|architectures?|frameworks?|"
+                           r"detectors?|trackers?|baselines?|systems?|techniques?|schemes?|solutions?|submissions?|teams?|entries|names?)\b", re.I)
+# Text that states a quantity or a setting as a whole, not a name. A QUANTITY is a number with a short suffix ("1.5 m", "26.3M",
+# "8B", "20 fps"); an ASSIGNMENT is a setting written out ("IoUthres = 0.25", "Car@IoU 0.7", "60 x 30 m"). A name with a setting
+# inside ("CLLD (a=1)", "Ours, l=0.3") is still a name.
+QUANTITY = re.compile(r"^[-+]?\d[\d.,]*\s*[A-Za-z%\u00b0]{0,3}\.?$")
+ASSIGNMENT = re.compile(r"^\d[\d.,]*\s*[\u00d7x]\s*\d[\d.,]*\s*[A-Za-z]{0,2}$"
+                        r"|^[A-Za-z][A-Za-z0-9 ]{0,24}?\s*[=@:]\s*[A-Za-z ]{0,8}[-+]?\d[\d.,]*\s*[A-Za-z%\u00b0]{0,3}$")
+ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\ufeff]")
+
+
+def is_setting(text):
+    t = ZERO_WIDTH.sub("", text or "").strip()
+    return bool(QUANTITY.search(t) or ASSIGNMENT.search(t))
+
+
+def names_a_method(text):
+    """Could the cell text be a method's name: it has letters or digits, is no number, and states no quantity or setting."""
+    t = ZERO_WIDTH.sub("", text or "").strip()
+    return bool(t) and bool(re.search(r"\w", t)) and not rt.looks_numeric(t) and not is_setting(t)
+
+
+def label_column(rec, grid):
+    """The index of the column that holds the method names: among the four leading columns, those whose header (its lowest
+    row: a heading above a group of columns is not what the column holds) names a method and whose cells are mostly text, the one
+    with the fewest blank cells (the others are continuation columns of a group, such as a model family), the leftmost
+    on a tie. None when no header says so."""
+    body = grid[len(rec.get("hrows") or []):]
+    found = []
+    for c, h in enumerate((rec.get("headers") or [])[:4]):
+        if h and METHOD_HEADER.search(rt.normalise_header(h.split(" | ")[-1])):
+            cells = [r[c]["t"] for r in body if c < len(r)]
+            texts = [x for x in cells if x]
+            if texts and sum(1 for x in texts if not rt.looks_numeric(x)) * 2 >= len(texts):
+                found.append((len(cells) - len(texts), c))
+    return min(found)[1] if found else None
+
+
+def method_label(grid, i, col=None):
+    """The method name of row i, or None when the row names none (a row must then be left out, never given another cell's text).
+    With the method column known (label_column), its cell. Without it, the first leading text cell that is not
+      - the text of a cell that spans several rows: that is a heading of a group of rows (a class, a planner family, a split),
+        whether this is a row it is carried down into or the one where it starts (the next row leaves the cell blank);
+      - a number, a symbol, or a quantity or setting (names_a_method).
+    A heading that is the only text of its row still names the row (a method whose rows differ in size or backbone), unless the
+    row states a setting next to it (a class with a threshold per row): then the heading is a class and the row names no method."""
+    row = grid[i]
+    if col is not None:
+        t = row[col]["t"] if col < len(row) else ""
+        return t if names_a_method(t) else None
+    nxt = grid[i + 1] if i + 1 < len(grid) else None
+    heading, setting = None, False
+    for k, c in enumerate(row[:4]):
+        t = c["t"]
+        if not names_a_method(t):
+            setting = setting or bool(ASSIGNMENT.search(ZERO_WIDTH.sub("", t).strip()))
+            continue
+        spans = c["x"] or (nxt is not None and k < len(nxt) and ((nxt[k]["x"] and nxt[k]["t"] == t) or
+                                                                  (not nxt[k]["t"] and any(c2["t"] and not rt.looks_numeric(c2["t"]) for c2 in nxt[k + 1:4]))))
+        if spans:
+            heading = heading or t                # the next row carries the same text down, or leaves the cell blank under it and has its own name
+            continue
+        return t
+    return heading if heading and not setting else None
+
+
+SPLIT_WORD =re.compile(r"(?:^|[^a-z])(val|valid|validation|test|testing)(?:$|[^a-z])", re.I)
 
 
 def squash_text(text):
@@ -183,9 +252,9 @@ def vote(rec, model, value):
     return value
 
 
-def row_descr(row):
+def row_descr(row, label=None):
     """Short setup text of a row: its text cells other than the method name (backbone, modality, input...)."""
-    label = row_label(row)
+    label = row_label(row) if label is None else label
     parts = []
     for c in row:
         t = c["t"]
@@ -358,8 +427,13 @@ def decide_table(rec, table, bench, policy, refs=None):
                 splits[c] = None            # the references say the other split: drop rather than guess
                 reasons.append("anchor_split_conflict")
         anchors, by_ref = anchor_counts(rec, table, bench, cols, splits, policy, set(rows or []), refs or [])
+    lcol = label_column(rec, grid)
     for i in sorted(rows or []):
         row = grid[i]
+        label = method_label(grid, i, lcol)
+        if label is None:                       # a row that names no method (a class, a threshold, a group heading) is no result
+            reasons.append(f"row {i}:no_method_name")
+            continue
         by_split, texts = row_values(row, cols, splits, row_split_vote(rec, policy, i))
         tags = {}
         for tm in tag_models[:1]:
@@ -376,8 +450,8 @@ def decide_table(rec, table, bench, policy, refs=None):
             if policy.get("require_reference") and not reference_match(vals, bench, refs or [], printed=texts[sp]):
                 reasons.append(f"row {i}:no_reference")
                 continue
-            out.append({"table": table["id"], "row": i, "method": row_label(row), "split": sp, "values": vals,
-                        "printed": texts[sp], "tags": tags, "anchored": anchored, "descr": row_descr(row)})
+            out.append({"table": table["id"], "row": i, "method": label, "split": sp, "values": vals,
+                        "printed": texts[sp], "tags": tags, "anchored": anchored, "descr": row_descr(row, label)})
     # the other rows of an accepted table: the methods the paper compares with (read the same way, never listed as results)
     rec["_compared"] = []
     if out:
@@ -385,7 +459,10 @@ def decide_table(rec, table, bench, policy, refs=None):
         for i in range(len(rec["hrows"]), len(grid)):
             if i in own or not rt.is_data_row(grid[i]):
                 continue
+            label = method_label(grid, i, lcol)
+            if label is None:
+                continue
             by_split, _ = row_values(grid[i], cols, splits, row_split_vote(rec, policy, i))
             for sp, vals in by_split.items():
-                rec["_compared"].append({"table": table["id"], "row": i, "method": row_label(grid[i]), "split": sp, "values": vals})
+                rec["_compared"].append({"table": table["id"], "row": i, "method": label, "split": sp, "values": vals})
     return out, reasons
