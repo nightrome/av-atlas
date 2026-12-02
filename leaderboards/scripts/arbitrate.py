@@ -45,7 +45,11 @@ def table_setup(d, bench):
 
 
 def answered(rec, model):
-    """The table's record holds a usable answer of the model, or the model was left out of it on purpose (see add_models)."""
+    """The table's record holds a usable answer of the model, or the model was left out of it on purpose (see add_models), or
+    there was nothing to ask: a table without header rows is kept in the analysis but never sent to a model, so no answer
+    can ever come for it and the paper's other tables must not wait for one."""
+    if "hrows" in rec and not rec["hrows"]:
+        return True
     entry = rec["models"].get(model) or {}
     return bool(entry.get("answer")) or bool(entry.get("skipped"))
 

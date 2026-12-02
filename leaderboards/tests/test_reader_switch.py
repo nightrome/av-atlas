@@ -253,6 +253,19 @@ class AddModelsTests(unittest.TestCase):
         self.assertTrue(rpap.complete(paper, ("sonnet", "opus")))
         self.assertEqual(rpap.policy_for(paper), "final4")
 
+    def test_a_table_without_header_rows_is_never_asked_and_does_not_hold_the_paper_back(self):
+        headerless = {"table": "T1", "hrows": [], "models": {}}                            # kept, but no model can read it
+        readable = {"table": "T2", "hrows": [0], "models": {"sonnet": {"answer": {"role": "x"}}, "opus": {"answer": {"role": "x"}}}}
+        self.assertTrue(ab.answered(headerless, "opus"))
+        self.assertFalse(ab.answered({"table": "T3", "hrows": [0], "models": {}}, "opus"))  # a table with headers still needs its answer
+        paper = {"arxiv_id": "2501.00001", "analyses": [headerless, readable]}
+        self.assertTrue(rpap.complete(paper, ("sonnet", "opus")))
+        calls = []
+        with mock.patch.object(ab.rt, "analyse_table", side_effect=lambda *a, **k: calls.append(k) or {"models": {}}), \
+                mock.patch.object(ab, "table_setup", return_value=({"title": "t"}, {"T1": {}, "T2": {}}, [])):
+            self.assertEqual(ab.add_models(paper, {"id": "b"}, ("sonnet", "opus"), "sonnet"), 0)
+        self.assertEqual(calls, [])                                                         # no call for either table
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -35,7 +35,9 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    policy used). `read_papers.py` asks the readers a stored paper lacks, so only the missing Opus calls are made;
    answers already in the call cache are free. A paper records which readers read all its tables (`read_by` in
    its stored analysis) and is decided with the new policy only after that; until then it keeps the earlier one
-   (`policy_for`), so nothing on a board or paper page changes until a paper has been read again.
+   (`policy_for`), so nothing on a board or paper page changes until a paper has been read again. A table
+   without header rows is kept in the analysis but never sent to a model; it counts as answered, so it does not
+   keep the paper's other tables from being used (before this, such a paper stayed "not done" and lost them).
 5. **Decide** (`decide.py`, policy `final4` in `eval_policies.py`): a result is written when Sonnet and Opus
    agree on the row, the columns and the split, and the checks pass (plausible range, the nuScenes
    detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). The earlier policy `final2`/`final3` (Haiku and
