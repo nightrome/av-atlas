@@ -41,6 +41,7 @@ CORE_FILTERS = ("split", "code", "modality", "external_data", "map_data", "year"
 RAW = LB / "data" / "raw"
 OUT = LB / "data" / "built"
 PAPERS = BASE / "data" / "papers_full.json"
+TITLE_CACHE = LB / "data" / "paper_titles.json"        # titles of papers by arXiv id, from the arXiv API (paper_titles.py)
 TOP_N = 200
 # arXiv v1 dates, written by fetch_dates.py ({arxiv_id: "YYYY-MM-DD"}); the exact day a paper first appeared.
 ARXIV_DATES_FILE = RAW / "arxiv_dates.json"
@@ -634,7 +635,7 @@ def entries_paper(bench, spec, raw):
             continue
         out.append({
             "source": "paper", "name": clean_name(e.get("name")) or "(unnamed)", "date": day(e.get("date")),
-            "paper_url": e.get("paper_url"), "paper_title": e.get("paper_title"), "arxiv_id": e.get("arxiv_id"),
+            "paper_url": e.get("paper_url"), "paper_title": paper_title(e.get("arxiv_id"), e.get("paper_title")), "arxiv_id": e.get("arxiv_id"),
             "code_url": e.get("code_url"), "affiliation": None, "split": e.get("split") or "unknown",
             "modality": e.get("modality") or [], "external_data": e.get("external_data"), "map_data": None,
             "values": values, "notes": notes, "source_url": e.get("paper_url"),
@@ -646,7 +647,34 @@ def entries_paper(bench, spec, raw):
             "own_row": e.get("own", True) is not False,
             "anchored": bool(e.get("anchored")),        # the table's baseline rows match what other papers or sources print
         })
-    return collapse_repeats(out)
+    return collapse_across_papers(collapse_repeats(out))
+
+
+def collapse_across_papers(entries):
+    """One method with the same values on every metric in several papers (a journal version repeats the table of its
+    conference paper) is one result: the row of the earliest paper stays. The same name and the same numbers in the same
+    split (or an unknown one) are what makes two rows one; the same name with other numbers stay apart."""
+    groups = {}
+    for e in entries:
+        if e.get("values"):
+            key = (plain(split_setup(AUTO_PLACE.sub("", e.get("name") or ""))[0]), tuple(sorted((k, round(v, 6)) for k, v in e["values"].items())))
+            groups.setdefault(key, []).append(e)
+    dropped = set()
+    for group in groups.values():
+        if len({e.get("arxiv_id") or e.get("paper_url") for e in group}) < 2:
+            continue
+        group.sort(key=lambda e: (e.get("date") or "9999", e.get("arxiv_id") or "", table_order(e.get("table")), e.get("row") or 0))
+        kept = []
+        for e in group:
+            same = next((k for k in kept if (k.get("arxiv_id") or k.get("paper_url")) != (e.get("arxiv_id") or e.get("paper_url"))
+                         and (k["split"] == e["split"] or "unknown" in (k["split"], e["split"]))), None)
+            if same is None:
+                kept.append(e)
+                continue
+            if same["split"] == "unknown":
+                same["split"] = e["split"]
+            dropped.add(id(e))
+    return [e for e in entries if id(e) not in dropped]
 
 
 def entries_sceneflow_av2(bench, spec, raw):
@@ -1031,6 +1059,42 @@ def compact_paper_rows(entries, kept, primary):
     return rows
 
 
+SECTION_HEADING = re.compile(r"^\W*(?:\d+(?:\.\d+)*\.?|[IVX]+\.)?\s*(?:abstract|introduction|related work|background|preliminaries|overview|"
+                             r"methods?|methodology|experiments?|results|discussion|conclusions?|references|acknowledg\w*|appendix)\W*$", re.I)
+BOILERPLATE = re.compile(r"copyright|©|all rights reserved|personal use|authorized licensed|downloaded from|permission to (?:make|reprint|republish)", re.I)
+
+
+def looks_like_title(text):
+    """False for what the page parse of a paper sometimes returns in place of its title: a section heading ("1 Introduction"),
+    a publisher's legal line, colour numbers of a figure, or nothing readable."""
+    t = (text or "").strip()
+    if len(t) < 4 or len(t) > 250 or SECTION_HEADING.match(t) or BOILERPLATE.search(t):
+        return False
+    if len(re.findall(r"\d\.\d{3,}", t)) >= 2:
+        return False
+    return sum(c.isalpha() for c in t) * 2 >= len(t.replace(" ", ""))
+
+
+_metadata_titles = {}
+
+
+def metadata_title(arxiv_id):
+    """The title the metadata gives for an arXiv id: AV Atlas's own record of the paper, else the arXiv title cached by
+    paper_titles.py. None when neither has it. Nothing is fetched."""
+    if not _metadata_titles:
+        _metadata_titles["atlas"] = load_atlas()["by_arxiv"]
+        cache = TITLE_CACHE
+        _metadata_titles["cache"] = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    return (_metadata_titles["atlas"].get(arxiv_id) or {}).get("title") or (_metadata_titles["cache"].get(f"arxiv:{arxiv_id}") or {}).get("title")
+
+
+def paper_title(arxiv_id, title):
+    """The title read from a paper's page when it is one, else the title of the paper's metadata, else what was read."""
+    if looks_like_title(title):
+        return title
+    return metadata_title(arxiv_id) or title
+
+
 def load_atlas():
     by_arxiv, by_title = {}, {}
     if not PAPERS.exists():
@@ -1159,13 +1223,6 @@ def default_split(bench, kept):
     return max(counts, key=counts.get)
 
 
-def listable(out):
-    """A board with no ranked row has nothing to show on the overview. Its file stays (the board's own page and the paper
-    pages can still read it), it is only left out of the list. This happens when a paper's table prints the metric in a form
-    the reader cannot take, such as a column that holds a pair of AP values (50/70) in one cell."""
-    return bool(out.get("entries"))
-
-
 def index_entry(out):
     dv = out.get("default_variant")
     rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
@@ -1239,16 +1296,12 @@ def main():
             (paper_results.PAPER_ROWS / f"{bench['id']}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
-    # The overview lists every benchmark that has a built file and at least one ranked row, in the order of the config.
+    # The overview lists every benchmark that has a built file, in the order of the config.
     index = []
     for bench in cfg["benchmarks"]:
         f = OUT / f"{bench['id']}.json"
         if f.exists():
-            built = json.loads(f.read_text(encoding="utf-8"))
-            if listable(built):
-                index.append(index_entry(built))
-            else:
-                print(bench["id"], "has no ranked row, not listed on the overview", flush=True)
+            index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                                                     "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

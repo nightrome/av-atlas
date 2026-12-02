@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -316,15 +317,6 @@ class UnionBoardTests(unittest.TestCase):
         self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
-class OverviewListingTests(unittest.TestCase):
-    def test_a_board_without_a_ranked_row_is_not_listed_on_the_overview(self):
-        self.assertFalse(bl.listable({"id": "b", "entries": []}))
-        self.assertFalse(bl.listable({"id": "b"}))
-
-    def test_a_board_with_a_ranked_row_is_listed(self):
-        self.assertTrue(bl.listable({"id": "b", "entries": [{"method": "A", "split": "test", "rank": 1, "values": {"m": {"v": 1}}}]}))
-
-
 class PwcSplitDatasetsTests(unittest.TestCase):
     BENCH = {"metrics": [{"id": "mmota", "unit": "percent", "pwc": ["mMOTA"]}]}
 
@@ -533,6 +525,40 @@ class CollapseRepeatsTests(unittest.TestCase):
         self.assertEqual([e["table"] for e in bl.collapse_repeats(rows)], ["S3.T1"])
         rows = [paper_row("BLUE", {"ds": 90.58}, "S3.T1", 20), paper_row("BLUE", {"ds": 90.9}, "S5.T10", 10)]
         self.assertEqual(len(bl.collapse_repeats(rows)), 2)
+
+
+class CollapseAcrossPapersTests(unittest.TestCase):
+    def test_a_method_with_identical_numbers_in_two_papers_is_one_row_of_the_earlier_paper(self):
+        rows = [dict(paper_row("FFNet", {"a": 55.37, "b": 31.66}, arxiv="2311.01682"), date="2023-11-01"),
+                dict(paper_row("FFNet", {"a": 55.37, "b": 31.66}, arxiv="2303.10552"), date="2023-03-01")]
+        out = bl.collapse_across_papers(rows)
+        self.assertEqual([e["arxiv_id"] for e in out], ["2303.10552"])
+
+    def test_other_numbers_other_names_and_other_splits_stay(self):
+        rows = [paper_row("FFNet", {"a": 55.37}, arxiv="2303.10552"), paper_row("FFNet", {"a": 55.4}, arxiv="2311.01682"),
+                paper_row("FFNet-C1", {"a": 55.37}, arxiv="2311.01682"), paper_row("FFNet", {"a": 55.37}, split="val", arxiv="2401.00001")]
+        self.assertEqual(len(bl.collapse_across_papers(rows)), 4)
+
+    def test_a_stated_split_beats_unknown_in_the_row_that_stays(self):
+        rows = [paper_row("Foo", {"a": 1.0}, split="unknown", arxiv="2301.00001"), paper_row("Foo", {"a": 1.0}, split="test", arxiv="2302.00001")]
+        out = bl.collapse_across_papers(rows)
+        self.assertEqual([(e["arxiv_id"], e["split"]) for e in out], [("2301.00001", "test")])
+
+
+class PaperTitleTests(unittest.TestCase):
+    def test_what_is_not_a_title_is_recognised(self):
+        for text in ("1 Introduction", "Abstract", "II. RELATED WORK", "Copyright © 2026 IEEE. Personal use of this material is permitted.",
+                     "0.80784 0.15686 0.72549S0.65882 0.18431 0.69412p", "", None, "12"):
+            self.assertFalse(bl.looks_like_title(text), text)
+        for text in ("DINOv3", "SpaRC: Sparse Radar-Camera Fusion for 3D Object Detection", "Is 3D Detection Really Solved?"):
+            self.assertTrue(bl.looks_like_title(text), text)
+
+    def test_the_metadata_title_replaces_one_that_is_not_a_title(self):
+        with mock.patch.object(bl, "metadata_title", return_value="Unified Modeling of Lane Topology"):
+            self.assertEqual(bl.paper_title("2605.08911", "Copyright © 2026 IEEE."), "Unified Modeling of Lane Topology")
+            self.assertEqual(bl.paper_title("2605.08911", "A Real Title Of A Paper"), "A Real Title Of A Paper")
+        with mock.patch.object(bl, "metadata_title", return_value=None):
+            self.assertEqual(bl.paper_title("2605.08911", "1 Introduction"), "1 Introduction")       # nothing better is known
 
 
 def built_row(method, values, table="S4.T1", row=1, split="test", arxiv="2501.00001"):
