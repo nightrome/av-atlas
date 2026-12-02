@@ -315,16 +315,6 @@ run('a table and row added to a method name is shown apart from the name', () =>
   assert.strictEqual(D.shortName(null), '');
 });
 
-run('the Paper column is shown where at least half of the results are read from papers only', () => {
-  const paper = { sources: [{ id: 'paper' }] }, official = { sources: [{ id: 'nuscenes_org' }, { id: 'paper' }] };
-  assert.strictEqual(D.paperColumnInformative([paper, paper, official]), true);
-  assert.strictEqual(D.paperColumnInformative([paper, official]), true);                 // exactly half
-  assert.strictEqual(D.paperColumnInformative([paper, official, official]), false);
-  assert.strictEqual(D.paperColumnInformative([{ sources: [] }, { sources: [{ id: 'paper' }] }, official]), false);
-  assert.strictEqual(D.paperColumnInformative([]), false);
-  assert.strictEqual(D.paperColumnInformative(null), false);
-});
-
 run('the inputs column is shown only when the methods differ in their inputs', () => {
   assert.strictEqual(D.inputsInformative([{ modality: ['camera'] }, { modality: ['camera', 'lidar'] }, {}]), true);
   assert.strictEqual(D.inputsInformative([{ modality: ['camera'] }, { modality: ['camera'] }, {}, {}]), false);

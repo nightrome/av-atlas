@@ -13,7 +13,7 @@
   const expanded = new Set();
   const state = { q: '', vopen: new Set(), sel: {}, def: {}, preset: '', variant: '', vmode: 'best', vchosen: new Set(), vseen: new Set() };
   let ranks = new Map();                                            // entry -> rank among the rows the variants setting keeps
-  let allEntries = [], inputsShown = true, setupShown = false, caveatShown = false, paperShown = false;
+  let allEntries = [], inputsShown = true, setupShown = false, caveatShown = false;
   const NARROW = window.matchMedia('(max-width: 640px)');
 
   const back = window.renderBackLink && renderBackLink();
@@ -112,6 +112,16 @@
     const e = el('span', { class: 'mark', text: m.text, title: tip });
     e.style.background = m.color;
     return e;
+  }
+  // The badge of a result read from a paper (Pa) is the link to that paper; its title is in the tooltip. There is no column for the paper.
+  function paperMark(e) {
+    const m = mark('paper'), href = safe(e.paper_url);
+    if (!href) return m;
+    const tip = 'Open the paper' + (e.paper_title ? ': ' + e.paper_title : '');
+    m.title += '\n' + tip;
+    const a = el('a', { class: 'paperlink', href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tip });
+    a.appendChild(m);
+    return a;
   }
 
   // ---- filters: every filter is a set of atoms; an entry passes when all its atoms are ticked
@@ -354,7 +364,6 @@
     allEntries = d.entries;
     officialIds = new Set(Object.keys(d.sources || {}).filter(s => d.sources[s].kind === 'official'));
     hasOfficialTest = allEntries.some(e => e.split === 'test' && (e.sources || []).some(s => officialIds.has(s.id)));      // the Official list filter and its caveat
-    paperShown = D.paperColumnInformative(allEntries);                // a Paper column where most results are read from papers
     setupShown = D.setupInformative(allEntries);                      // a Variant column only where some method has a setup
     inputsShown = D.inputsInformative(allEntries);                  // the column and its filter only where the methods differ in inputs
     if (d.variants && d.variants.length > 1) {                        // a board of several subsets (NAVSIM v2 navtest, navhard)
@@ -469,12 +478,10 @@
         mt.appendChild(pill);
       }
       if (setupShown && e.setup) mt.appendChild(el('span', { class: 'setup-inline', text: e.setup }));
-      if (paperShown && paperLabel(e)) mt.appendChild(el('span', { class: 'paper-inline', text: paperLabel(e) }));      // a phone has no column for it
       if (caveatShown && caveats(e).length) mt.appendChild(el('span', { class: 'caveat-inline', text: caveats(e).map(c => c.text).join(' · ') }));     // a phone has no column for it
 
       tr.appendChild(mt);
       if (setupShown) tr.appendChild(el('td', { class: 'c-setup', text: e.setup || '', title: e.setup || '' }));
-      if (paperShown) tr.appendChild(paperCell(e));
       if (caveatShown) { const ct = el('td', { class: 'c-caveat' }); caveats(e).forEach(c => ct.appendChild(el('span', { class: 'caveat', text: c.text, title: c.tip }))); tr.appendChild(ct); }
       tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
@@ -489,11 +496,11 @@
       tr.appendChild(codeCell(e));
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
-      const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(mark(s.id))); tr.appendChild(sm);
+      const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(s.id === 'paper' ? paperMark(e) : mark(s.id))); tr.appendChild(sm);
       const key = [e.method, e.setup || '', e.table || '', e.row || '', e.split, e.date || ''].join('|');
       tr.onclick = ev => { if (ev.target.closest('a, details')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
-      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + (paperShown ? 1 : 0) + (caveatShown ? 1 : 0) + cols.length));
+      if (expanded.has(key)) body.appendChild(detail(e, (inputsShown ? 7 : 6) + (setupShown ? 1 : 0) + (caveatShown ? 1 : 0) + cols.length));
     });
     document.getElementById('empty').style.display = rows.length ? 'none' : '';
     const moreBtn = document.getElementById('more');
@@ -661,33 +668,12 @@
       (e.dates.length > 1 ? ' | also: ' + e.dates.slice(1).map(d => d.date + ' ' + d.label).join(', ') : '');
   }
 
-  // The paper a row was read from: the short name of its title (the part before the colon), linked to the paper; the full title in the tooltip.
-  // When that short name is the method's own name (the Method column already says it), the rest of the title is shown instead.
-  function paperLabel(e) {
-    if (!e.paper_title) return safe(e.paper_url) ? 'Paper' : '';
-    const short = D.shortName(e.paper_title), plain = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (plain(short) !== plain(e.method)) return short;
-    const rest = e.paper_title.indexOf(':') >= 0 ? e.paper_title.slice(e.paper_title.indexOf(':') + 1).trim() : '';
-    return rest || e.paper_title;
-  }
-  function paperCell(e) {
-    const td = el('td', { class: 'c-paper' });
-    const label = paperLabel(e), href = safe(e.paper_url);
-    if (label) {
-      const a = href ? el('a', { text: label, href, target: '_blank', rel: 'noopener noreferrer' }) : el('span', { text: label });
-      a.title = [e.paper_title, href ? 'Open the paper' : ''].filter(Boolean).join('\n');
-      td.appendChild(a);
-    }
-    return td;
-  }
-
   function head(cols) {
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
     const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }]
-      // the same order as the cells of a row in render(): Variant, Paper, Caveat, Date, Inputs
+      // the same order as the cells of a row in render(): Variant, Caveat, Date, Inputs, then the metrics
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
-      .concat(paperShown ? [{ k: 'paper', t: 'Paper', cls: 'c-paper', tip: 'The paper this result was read from. Click to open it.' }] : [])
       .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])

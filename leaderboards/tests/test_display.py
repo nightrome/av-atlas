@@ -67,18 +67,13 @@ class PageWiringTests(unittest.TestCase):
 
     def test_the_table_header_and_the_cells_of_a_row_are_in_the_same_order(self):
         js = read("benchmark.js")
-        shared = {"c-setup", "c-paper", "c-caveat", "c-date", "c-inputs"}
+        shared = {"c-setup", "c-caveat", "c-date", "c-inputs"}
         head = js[js.index("function head(cols)"):js.index("defs.forEach")]
         header = [c for c in re.findall(r"cls: '(c-[a-z]+)'", head) if c in shared]
         body = js[js.index("tr.appendChild(mt);"):js.index("cols.forEach(m => {", js.index("tr.appendChild(mt);"))]
-        cells = ["c-paper" if m.group(2) else m.group(1) for m in re.finditer(r"class: '(c-[a-z]+)'|(paperCell)\(", body)]
-        cells = [c for c in cells if c in shared]
-        self.assertEqual(len(header), 5)
+        cells = [c for c in re.findall(r"class: '(c-[a-z]+)'", body) if c in shared]
+        self.assertEqual(len(header), 4)
         self.assertEqual(header, cells)                      # a swapped pair puts every value under the wrong heading
-
-    def test_the_paper_cell_does_not_repeat_the_method_name(self):
-        js = read("benchmark.js")
-        self.assertIn("plain(short) !== plain(e.method)", js)
 
     def test_a_board_below_the_paper_threshold_is_kept_but_not_shown_on_the_overview(self):
         self.assertNotIn("MIN_ENTRIES", read("overview.js"))              # the number lives in build.py (MIN_PAPERS) only
@@ -119,7 +114,7 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("t: 'Variant'", js)
         self.assertIn("'c-setup'", js)
         self.assertIn("setup-inline", js)
-        self.assertIn("table.lb .c-setup, table.lb .c-caveat, table.lb .c-paper { display: none; }", css)                 # hidden in the phone layout
+        self.assertIn("table.lb .c-setup, table.lb .c-caveat { display: none; }", css)                 # hidden in the phone layout
         self.assertIn("e.setup", js)                                   # in the search, the CSV and the opened row
 
     def test_the_variants_control_is_a_labelled_menu_with_best_all_and_manual_selection(self):
@@ -178,13 +173,13 @@ class PageWiringTests(unittest.TestCase):
             self.assertIn(name, note)
         self.assertIn("forbid", note)                                        # the reason is given, in one place
 
-    def test_a_paper_column_says_which_paper_a_result_was_read_from(self):
+    def test_the_paper_of_a_result_is_linked_by_its_pa_badge_in_the_source_column(self):
         css, js = read("leaderboards.css"), read("benchmark.js")
-        self.assertIn("paperColumnInformative", js)
-        self.assertIn("t: 'Paper'", js)
-        self.assertIn("'c-paper'", js)
-        self.assertIn("paper-inline", js)                                  # a phone gets it under the name
-        self.assertIn(".c-paper", css)
+        self.assertIn("function paperMark(e)", js)
+        self.assertIn("s.id === 'paper' ? paperMark(e) : mark(s.id)", js)        # the badge of a paper source is the link
+        self.assertIn("paperlink", css)
+        for gone in ("c-paper", "paper-inline", "paperColumnInformative", "paperCell(", "paperLinkCell(", "icon: 'paper'"):
+            self.assertNotIn(gone, js + css)                                     # no column of its own for the paper
         self.assertIn("results read from ' + (papers ?", js)               # the line under the title counts the papers
 
     def test_there_is_no_bold_footnote(self):

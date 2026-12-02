@@ -100,15 +100,6 @@
     return known.size >= 2;
   }
 
-  // The Paper column says which paper a result was read from. It is there when at least half of the entries have no source
-  // but a paper (a board of results read from papers); next to an official leaderboard it would repeat the Source badges.
-  function paperColumnInformative(entries) {
-    const list = entries || [];
-    if (!list.length) return false;
-    const fromPaper = list.filter(e => e && (e.sources || []).length && e.sources.every(s => s.id === 'paper')).length;
-    return fromPaper * 2 >= list.length;
-  }
-
   // The Variant column is there when at least one method has a setup text (a backbone, a size, an ablation, a run).
   function setupInformative(entries) {
     return (entries || []).some(e => e && e.setup);
@@ -341,7 +332,7 @@
   }
 
   const api = {
-    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, paperColumnInformative, variantKey, methodKey, variantGroups, hasVariants, bestOf, pickVariants, rankEntries, OTHER_COLOR,
+    shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, variantKey, methodKey, variantGroups, hasVariants, bestOf, pickVariants, rankEntries, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
     AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };
