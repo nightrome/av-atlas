@@ -662,7 +662,14 @@
   }
 
   // The paper a row was read from: the short name of its title (the part before the colon), linked to the paper; the full title in the tooltip.
-  function paperLabel(e) { return e.paper_title ? D.shortName(e.paper_title) : (safe(e.paper_url) ? 'Paper' : ''); }
+  // When that short name is the method's own name (the Method column already says it), the rest of the title is shown instead.
+  function paperLabel(e) {
+    if (!e.paper_title) return safe(e.paper_url) ? 'Paper' : '';
+    const short = D.shortName(e.paper_title), plain = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (plain(short) !== plain(e.method)) return short;
+    const rest = e.paper_title.indexOf(':') >= 0 ? e.paper_title.slice(e.paper_title.indexOf(':') + 1).trim() : '';
+    return rest || e.paper_title;
+  }
   function paperCell(e) {
     const td = el('td', { class: 'c-paper' });
     const label = paperLabel(e), href = safe(e.paper_url);
@@ -678,11 +685,12 @@
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
     const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }]
-      .concat(paperShown ? [{ k: 'paper', t: 'Paper', cls: 'c-paper', tip: 'The paper this result was read from. Click to open it.' }] : [])
+      // the same order as the cells of a row in render(): Variant, Paper, Caveat, Date, Inputs
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
+      .concat(paperShown ? [{ k: 'paper', t: 'Paper', cls: 'c-paper', tip: 'The paper this result was read from. Click to open it.' }] : [])
+      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
-      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {

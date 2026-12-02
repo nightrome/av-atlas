@@ -65,6 +65,21 @@ class PageWiringTests(unittest.TestCase):
         self.assertIn("q.set('variant'", js)                       # the choice is kept in the address
         self.assertIn("filter(b => b.revealed)", read("overview.js"))      # build.py's reveal() leaves out a board that is part of another
 
+    def test_the_table_header_and_the_cells_of_a_row_are_in_the_same_order(self):
+        js = read("benchmark.js")
+        shared = {"c-setup", "c-paper", "c-caveat", "c-date", "c-inputs"}
+        head = js[js.index("function head(cols)"):js.index("defs.forEach")]
+        header = [c for c in re.findall(r"cls: '(c-[a-z]+)'", head) if c in shared]
+        body = js[js.index("tr.appendChild(mt);"):js.index("cols.forEach(m => {", js.index("tr.appendChild(mt);"))]
+        cells = ["c-paper" if m.group(2) else m.group(1) for m in re.finditer(r"class: '(c-[a-z]+)'|(paperCell)\(", body)]
+        cells = [c for c in cells if c in shared]
+        self.assertEqual(len(header), 5)
+        self.assertEqual(header, cells)                      # a swapped pair puts every value under the wrong heading
+
+    def test_the_paper_cell_does_not_repeat_the_method_name(self):
+        js = read("benchmark.js")
+        self.assertIn("plain(short) !== plain(e.method)", js)
+
     def test_a_board_below_the_paper_threshold_is_kept_but_not_shown_on_the_overview(self):
         self.assertNotIn("MIN_ENTRIES", read("overview.js"))              # the number lives in build.py (MIN_PAPERS) only
         js = read("benchmark.js")
