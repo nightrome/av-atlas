@@ -192,6 +192,9 @@ numbers sit only in tables. Such boards are found and defined from the papers th
    the papers that compare methods on it as its explicit paper list.
 3. `read_papers.py <board>`: the usual table reader, on those papers.
 4. `build.py`: the board page says "results read from papers"; its card on the overview carries a "From papers" tag.
+   A board that ends up with no ranked row is built but not listed on the overview. The usual cause is a metric the reader
+   cannot take from a cell, such as one column that prints two AP values as `50/70`: `read_tables.cell_number` returns
+   nothing for a pair, so only the other columns (for example message size) reach the board.
 
 On the first 656 downloaded papers this gave 80 pairs reported in three or more papers, 39 without a board, and 18
 valid drafts (14 kept after removing near-duplicates). Papers that mention a benchmark or leaderboard are fetched

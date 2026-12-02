@@ -316,6 +316,15 @@ class UnionBoardTests(unittest.TestCase):
         self.assertIsNone(bl.build_union(dict(self.bench, union_of=[{"board": "missing", "variant": "x"}])))
 
 
+class OverviewListingTests(unittest.TestCase):
+    def test_a_board_without_a_ranked_row_is_not_listed_on_the_overview(self):
+        self.assertFalse(bl.listable({"id": "b", "entries": []}))
+        self.assertFalse(bl.listable({"id": "b"}))
+
+    def test_a_board_with_a_ranked_row_is_listed(self):
+        self.assertTrue(bl.listable({"id": "b", "entries": [{"method": "A", "split": "test", "rank": 1, "values": {"m": {"v": 1}}}]}))
+
+
 class PwcSplitDatasetsTests(unittest.TestCase):
     BENCH = {"metrics": [{"id": "mmota", "unit": "percent", "pwc": ["mMOTA"]}]}
 

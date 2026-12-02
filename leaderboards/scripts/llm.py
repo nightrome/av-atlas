@@ -16,6 +16,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -60,7 +61,11 @@ def ask(prompt, model="haiku", effort=None, tag="", timeout=600):
                 # a usage or rate limit, or an overloaded service: wait it out instead of giving up, so a night run
                 # never records "no result" for a paper just because the plan was busy
                 waits += 1
-                time.sleep(min(60 * 2 ** min(waits, 5), 1800))
+                pause = min(60 * 2 ** min(waits, 5), 1800)
+                # say so: a run that sleeps in silence looks like a hang (a usage limit once held a top-up for 40 minutes)
+                print("llm: %s call %s paused for %d s (wait %d of %d), the service says: %s"
+                      % (model, tag or "-", pause, waits, MAX_WAITS, last_err[:100]), file=sys.stderr, flush=True)
+                time.sleep(pause)
                 continue
             attempt += 1
             time.sleep(3 * attempt)

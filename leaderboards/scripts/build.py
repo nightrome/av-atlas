@@ -1159,6 +1159,13 @@ def default_split(bench, kept):
     return max(counts, key=counts.get)
 
 
+def listable(out):
+    """A board with no ranked row has nothing to show on the overview. Its file stays (the board's own page and the paper
+    pages can still read it), it is only left out of the list. This happens when a paper's table prints the metric in a form
+    the reader cannot take, such as a column that holds a pair of AP values (50/70) in one cell."""
+    return bool(out.get("entries"))
+
+
 def index_entry(out):
     dv = out.get("default_variant")
     rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
@@ -1232,12 +1239,16 @@ def main():
             (paper_results.PAPER_ROWS / f"{bench['id']}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
-    # The overview lists every benchmark that has a built file, in the order of the config.
+    # The overview lists every benchmark that has a built file and at least one ranked row, in the order of the config.
     index = []
     for bench in cfg["benchmarks"]:
         f = OUT / f"{bench['id']}.json"
         if f.exists():
-            index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
+            built = json.loads(f.read_text(encoding="utf-8"))
+            if listable(built):
+                index.append(index_entry(built))
+            else:
+                print(bench["id"], "has no ranked row, not listed on the overview", flush=True)
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                                                     "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
