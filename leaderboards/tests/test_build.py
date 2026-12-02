@@ -91,6 +91,51 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(bl.split_from_text("", "val"), "val")
         self.assertEqual(bl.split_from_text("", None), "unknown")
 
+    def test_a_task_is_shown_in_title_case(self):
+        shown = {
+            "novel view synthesis": "Novel View Synthesis",
+            "closed-loop driving": "Closed-Loop Driving",
+            "Closed-loop driving": "Closed-Loop Driving",
+            "end-to-end planning": "End-to-End Planning",
+            "online mapping and lane topology reasoning": "Online Mapping and Lane Topology Reasoning",
+            "LiDAR scene flow (five datasets)": "LiDAR Scene Flow (Five Datasets)",
+            "Scenario mining, temporal track": "Scenario Mining, Temporal Track",
+            "3D multi-object tracking": "3D Multi-Object Tracking",
+            "BEV future instance prediction": "BEV Future Instance Prediction",
+            "online vectorized HD map construction": "Online Vectorized HD Map Construction",
+            "monocular 3d object detection": "Monocular 3D Object Detection",
+            "LiDAR semantic segmentation (val)": "LiDAR Semantic Segmentation (Val)",
+        }
+        for raw, want in shown.items():
+            self.assertEqual(bl.display_task(raw), want, raw)
+
+    def test_every_task_of_the_config_is_shown_in_one_spelling(self):
+        import json
+        cfg = json.loads(bl.CONFIG.read_text(encoding="utf-8"))
+        shown = {}
+        for b in cfg["benchmarks"]:
+            shown.setdefault(bl.display_task(b["task"]).lower(), set()).add(bl.display_task(b["task"]))
+            words = [w for w in bl.display_task(b["task"]).replace("-", " ").split() if w.strip("(),").lower() not in bl.SMALL_WORDS]
+            self.assertTrue(all(w.strip("(),")[0].isupper() or w.strip("(),")[0].isdigit() for w in words), b["task"])
+        self.assertTrue(all(len(v) == 1 for v in shown.values()), shown)      # "Closed-loop driving" and "closed-loop driving" are one task
+
+    def test_a_board_needs_enough_papers_to_be_revealed(self):
+        def board(entries, hidden=False):
+            return {"entries": entries, "hidden": hidden}
+        paper = lambda i, m="A": {"arxiv_id": f"2501.{i:05d}", "method": m}
+        four = [paper(i) for i in range(bl.MIN_PAPERS - 1)]
+        self.assertFalse(bl.reveal(board(four))["revealed"])
+        self.assertEqual(bl.reveal(board(four))["paper_count"], bl.MIN_PAPERS - 1)
+        self.assertTrue(bl.reveal(board(four + [paper(99)]))["revealed"])
+        self.assertTrue(bl.reveal(board(four + [paper(99)]))["paper_count"] == bl.MIN_PAPERS)
+        # many rows of one paper are still one paper
+        self.assertEqual(bl.paper_count([paper(1, "A"), paper(1, "B"), paper(1, "C")]), 1)
+        # a row without a paper (official leaderboard) counts once per method name, and the same team twice counts once
+        official = [{"method": "Team A"}, {"method": "team a"}, {"method": "Team B"}]
+        self.assertEqual(bl.paper_count(official), 2)
+        # a board that is part of another is never revealed on its own
+        self.assertFalse(bl.reveal(board(four + [paper(99)], hidden=True))["revealed"])
+
 
 class MergeTests(unittest.TestCase):
     def test_same_paper_is_merged_across_sources(self):

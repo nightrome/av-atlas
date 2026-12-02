@@ -6,7 +6,6 @@
   'use strict';
   const D = LBDisplay;
   const SVG = 'http://www.w3.org/2000/svg';
-  const MIN_ENTRIES = 5;                          // smaller boards are not listed
   const state = { q: '', area: 'all', by: 'task', sort: 'results' };
   let index = null;
 
@@ -22,7 +21,7 @@
     return e;
   }
   const areaOrder = () => (index.areas && index.areas.length ? index.areas : D.AREA_ORDER);
-  const listed = () => index.benchmarks.filter(b => b.entries >= MIN_ENTRIES && !b.hidden);          // a hidden board is a part of another
+  const listed = () => index.benchmarks.filter(b => b.revealed);          // build.py: enough papers, and not a part of another board
   const matchesText = b => !state.q || [b.dataset, b.task, b.top && b.top.method, b.metric && b.metric.label].join(' ').toLowerCase().includes(state.q);
 
   // ---- the address ------------------------------------------------------------------------

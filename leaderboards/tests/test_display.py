@@ -63,7 +63,14 @@ class PageWiringTests(unittest.TestCase):
         js = read("benchmark.js")
         self.assertIn("function setVariant(", js)
         self.assertIn("q.set('variant'", js)                       # the choice is kept in the address
-        self.assertIn("!b.hidden", read("overview.js"))
+        self.assertIn("filter(b => b.revealed)", read("overview.js"))      # build.py's reveal() leaves out a board that is part of another
+
+    def test_a_board_below_the_paper_threshold_is_kept_but_not_shown_on_the_overview(self):
+        self.assertNotIn("MIN_ENTRIES", read("overview.js"))              # the number lives in build.py (MIN_PAPERS) only
+        js = read("benchmark.js")
+        self.assertIn("d.revealed === false", js)                          # its own page says why it is not listed
+        self.assertIn("noindex", js)
+        self.assertIn('id="unrevealed"', read("benchmark.html"))
 
     def test_the_pages_never_mention_the_organisers(self):
         import json

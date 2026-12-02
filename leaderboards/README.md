@@ -109,7 +109,23 @@ to the paper's own method, never to a baseline row.
 rows of that split (also below the top 200 of the board page), whether the result is on the board's official leaderboard, and the
 methods its results table compares with (`compared_rows.py` keeps the other rows of the tables the reader accepted, so no model
 is called). The data is `data/built/papers/shard-NN.json`, 64 shards by title hash like `abstracts/`. A benchmark that no board
-follows is not listed; the panel stays hidden for a paper without results.
+follows is not listed; the panel stays hidden for a paper without results. A board that is not revealed yet (below) is left out of
+the panel too.
+
+## Which boards are shown
+
+Every board in `benchmarks.json` is built and kept, but the overview (and the paper pages' panel) show it only once results of
+`MIN_PAPERS` different papers (5, in `scripts/build.py`) are on it. A row with no paper behind it, as on an official
+leaderboard, counts once for each different method name. A smaller board stays reachable by its address: its page carries a note
+with its paper count and is marked `noindex`. It appears by itself when a later update adds papers; nothing else has to be done.
+`data/built/index.json` carries `paper_count` and `revealed` per board for the overview. The reason for five: the boards with
+bad row labels or repeated numbers in the December 2026 review were mostly the ones with fewer papers, since there a single
+paper's table is most of the board. Boards that are part of another (`hidden`) are never shown on their own.
+
+The task of a board is free text in `benchmarks.json` (the reader's prompts quote it, and their cache is keyed by the prompt,
+so changing its letters would make every stored answer miss). `build.py` shows it in Title Case ("Novel View Synthesis",
+"Closed-Loop Driving"), the same for every board, which also makes "Closed-loop driving" and "closed-loop driving" one group on the
+overview.
 
 ## What the page shows
 

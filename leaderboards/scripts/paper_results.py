@@ -98,6 +98,8 @@ def build_paper_results(out_dir, normalise, placeholder, clean):
         board = json.loads(f.read_text(encoding="utf-8"))
         if not isinstance(board, dict) or "entries" not in board or board.get("variants"):     # a union repeats the entries of its parts
             continue
+        if board.get("revealed") is False:                  # a board with too few papers is not shown yet, here either
+            continue
         rf, cf = PAPER_ROWS / f"{board['id']}.json", RAW / f"{board['id']}.compared.json"
         if not rf.exists():
             continue

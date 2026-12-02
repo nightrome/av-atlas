@@ -43,6 +43,11 @@ OUT = LB / "data" / "built"
 PAPERS = BASE / "data" / "papers_full.json"
 TITLE_CACHE = LB / "data" / "paper_titles.json"        # titles of papers by arXiv id, from the arXiv API (paper_titles.py)
 TOP_N = 200
+# A board is revealed (listed on the overview, shown on paper pages) once results of this many different papers are on it.
+# A result with no paper behind it (a row of an official leaderboard) counts once for each different method name.
+# A smaller board is still built and kept, and shows up by itself when a later update adds papers; its own page says
+# how many it has. Changing the number here is all it takes.
+MIN_PAPERS = 5
 # arXiv v1 dates, written by fetch_dates.py ({arxiv_id: "YYYY-MM-DD"}); the exact day a paper first appeared.
 ARXIV_DATES_FILE = RAW / "arxiv_dates.json"
 # Two sources "agree" when they differ by no more than the rounding the weaker
@@ -58,6 +63,47 @@ VAL_RE = re.compile(r"\bval\b|validation", re.I)
 
 
 # --- small helpers ------------------------------------------------------------
+SMALL_WORDS = {"a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "via", "with"}
+
+
+def display_task(task):
+    """A task as it is shown, in Title Case ("novel view synthesis" -> "Novel View Synthesis", "closed-loop driving" ->
+    "Closed-Loop Driving", "end-to-end planning" -> "End-to-End Planning"). A word that already has a capital after its
+    first letter (LiDAR, BEV, HD, 3D) is kept, a lower-case word with a digit is put in capitals (3d -> 3D), and small words
+    (and, of, to) stay lower case except at the start. benchmarks.json keeps the task as free text because the reader's
+    prompts quote it and their cache is keyed by the prompt; the capitals are added here, the same way for every board."""
+    def fix(m):
+        w = m.group(0)
+        if any(c.isdigit() for c in w):
+            return w.upper() if w == w.lower() else w
+        if any(c.isupper() for c in w[1:]):
+            return w
+        if w.lower() in SMALL_WORDS and m.start() > 0 and task[m.start() - 1] != "(":
+            return w.lower()
+        return w[0].upper() + w[1:]
+    return re.sub(r"[A-Za-z0-9][A-Za-z0-9']*", fix, task)
+
+
+def paper_count(entries):
+    """How many different papers the results on a board come from. A result with no paper behind it (a row of an
+    official leaderboard) counts once for each different method name, since those are different teams."""
+    papers, unnamed = set(), set()
+    for e in entries:
+        key = e.get("arxiv_id") or e.get("paper_url")
+        if key:
+            papers.add(key)
+        else:
+            unnamed.add((e.get("method") or "").strip().lower())
+    return len(papers) + len(unnamed)
+
+
+def reveal(board):
+    """What the overview needs to know: the number of papers and whether the board has enough of them. A board that is
+    part of another (hidden) is never revealed on its own."""
+    n = paper_count(board["entries"])
+    return {"paper_count": n, "min_papers": MIN_PAPERS, "revealed": n >= MIN_PAPERS and not board.get("hidden")}
+
+
 
 def getpath(obj, path):
     """Dotted path into nested dicts and lists ("a.b.0.c"); None when anything is missing."""
@@ -1179,7 +1225,7 @@ def build_benchmark(bench, cfg, atlas):
     multi = sum(1 for e in kept if len(e["sources"]) > 1)
     flagged = sum(1 for e in kept if any(f["code"] == "value_mismatch" for f in e["flags"]))
     out = {
-        "id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
+        "id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": display_task(bench["task"]), "area": bench.get("area"),
         "hidden": bool(bench.get("hidden")), "informal": bool(bench.get("informal")),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
@@ -1236,6 +1282,7 @@ def index_entry(out):
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
             "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
             "entries": len(tops), "sources": sorted(out["sources"]),
+            "paper_count": reveal(out)["paper_count"], "revealed": reveal(out)["revealed"],
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
                     "decimals": next(m.get("decimals", 3) for m in out["metrics"] if m["id"] == out["primary_metric"])} if top else None,
@@ -1268,7 +1315,7 @@ def build_union(bench):
             coverage["by_split"][split] = coverage["by_split"].get(split, 0) + n
     if not first:
         return None
-    return {"id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": bench["task"], "area": bench.get("area"),
+    return {"id": bench["id"], "dataset": bench["dataset"], "family": bench.get("family"), "task": display_task(bench["task"]), "area": bench.get("area"),
             "hidden": False, "description": bench.get("description"), "primary_metric": first["primary_metric"],
             "default_sort": first["default_sort"], "default_split": first["default_split"], "default_variant": members[0]["id"],
             "variants": members, "metrics": first["metrics"], "default_metrics": first.get("default_metrics"), "filters": first["filters"],
@@ -1290,20 +1337,22 @@ def main():
         if out is None:
             print(bench["id"], "no raw data, skipped")
             continue
+        out.update(reveal(out))
         rows = out.pop("paper_rows", None)
         if rows is not None:
             paper_results.PAPER_ROWS.mkdir(parents=True, exist_ok=True)
             (paper_results.PAPER_ROWS / f"{bench['id']}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         (OUT / f"{bench['id']}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(bench["id"], "entries", len(out["entries"]), "sources", sorted(out["sources"]), out["coverage"], flush=True)
-    # The overview lists every benchmark that has a built file, in the order of the config.
+        print(bench["id"], "entries", len(out["entries"]), "papers", out["paper_count"], "" if out["revealed"] or out["hidden"] else f"(not revealed: needs {MIN_PAPERS})",
+              "sources", sorted(out["sources"]), out["coverage"], flush=True)
+    # The index has every benchmark that has a built file, in the order of the config; the overview shows those marked revealed.
     index = []
     for bench in cfg["benchmarks"]:
         f = OUT / f"{bench['id']}.json"
         if f.exists():
             index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
     if index:
-        (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "min_papers": MIN_PAPERS,
                                                     "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if not args.ids:                                     # the paper pages' "Benchmarks" panel (paper_results.py)
         n = paper_results.build_paper_results(OUT, lambda m, v: normalise_value(m, v, set()), is_placeholder_name, clean_name)
