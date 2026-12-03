@@ -17,6 +17,12 @@ def reply(payload):
 
 
 class LimitWaitTests(unittest.TestCase):
+    def setUp(self):
+        # the subprocess is replaced, but ask() still looks for the command first, and a CI machine has none
+        patch = mock.patch.object(llm, "_exe", return_value="claude")
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def test_a_wait_for_a_limit_is_printed_and_the_call_then_succeeds(self):
         limited = reply({"is_error": True, "result": "5-hour limit reached, resets 5:50pm"})
         fine = reply({"result": "ok", "usage": {"input_tokens": 3, "output_tokens": 1}, "total_cost_usd": 0.0})
