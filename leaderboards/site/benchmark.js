@@ -157,9 +157,9 @@
       tips: { agree: 'Every source that reports the method gives the same numbers, or only one source does',
         differ: 'Sources report different numbers for at least one metric (marked ⚠ in the table)' },
       atoms: e => [differs(e) ? 'differ' : 'agree'] },
-    listing: { label: 'Official list', order: ['listed', 'paper'], names: { listed: 'On the official list', paper: 'Paper only' },
+    listing: { label: 'Leaderboard', order: ['listed', 'paper'], names: { listed: 'On the leaderboard', paper: 'Paper only' },
       tips: { listed: 'A row of the official leaderboard (or a result from a split it does not cover)',
-        paper: 'A test result printed in a paper; the official leaderboard has no row with this name' },
+        paper: 'A test result printed in a paper; the official leaderboard has no submission with this name' },
       atoms: e => [notOnList(e) ? 'paper' : 'listed'] },
   };
   // A board has an official list when one of its sources is an official leaderboard that carries test results.
@@ -574,7 +574,7 @@
   // What makes a result not directly comparable: [{text, tip}] from the board's facets (oracle inputs, test-time augmentation,
   // future frames) and, on a board with an official list, a test result that only a paper prints.
   const caveats = e => LBFacets.caveatsOf(FILTERS, e).map(text => ({ text, tip: 'Not directly comparable with results without this' }))
-    .concat(notOnList(e) ? [{ text: 'Not on the official list', tip: 'The official leaderboard has no row with this name (it may be listed there under a team or submission name). The number comes from the paper.' }] : []);
+    .concat(notOnList(e) ? [{ text: 'Not on the leaderboard', tip: 'This test result comes from a paper. The official leaderboard has no submission with this name, so it could not be checked there (it may be listed under a team name).' }] : []);
   function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
   // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
   function shownRows() { return sorted(D.pickVariants(data.entries.filter(passes), state.vmode, state.vchosen, pmDef())); }
@@ -672,7 +672,7 @@
     const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }]
       // the same order as the cells of a row in render(): Variant, Caveat, Date, Inputs, then the metrics
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
-      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the official list.' }] : [])
+      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the leaderboard.' }] : [])
       .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '.' })))

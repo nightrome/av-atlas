@@ -9,6 +9,8 @@
   // else the text cut at a word boundary (names up to 40 characters are left alone); the caller keeps
   // the full text in a tooltip.
   const NAME_MAX = 40, NAME_CUT = 37;
+  // A head that only says what kind of row it is: the method is named after the colon, so the whole text is kept.
+  const GENERIC_HEAD = /^(baselines?|ours?|ablations?|reproduced|reimplemented|official)$/i;
 
   function clip(s) {
     if (s.length <= NAME_MAX) return s;
@@ -30,7 +32,8 @@
     // footnote symbols (a dagger, a star) after a name mean something only with the caption beside them: not shown
     const t = splitVariant(String(text == null ? '' : text).replace(/\s+/g, ' ').trim()).name.replace(/\s*[\u2020\u2021*\u2217\u22c6\u00a7\u00b6\u2666\u2660]+(?=\)?\s*$)/, '');
     const m = /:\s/.exec(t);
-    if (m && m.index >= 2) return clip(t.slice(0, m.index).trim());
+    // "Baseline: NavFormer" names the method after the colon, so cutting there would leave many rows called "Baseline"
+    if (m && m.index >= 2 && !GENERIC_HEAD.test(t.slice(0, m.index).trim())) return clip(t.slice(0, m.index).trim());
     return clip(t);
   }
 

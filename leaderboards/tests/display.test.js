@@ -24,6 +24,12 @@ run('short names and names without a subtitle are left alone', () => {
   assert.strictEqual(D.shortName('Metric3Dv2 ViT-g CSTM_label (fine-tuned)'), 'Metric3Dv2 ViT-g CSTM_label (fine-tuned)'); // 40 characters
 });
 
+run('a row that is called "Baseline: X" keeps its method name', () => {
+  assert.strictEqual(D.shortName('Baseline: NavFormer'), 'Baseline: NavFormer');
+  assert.strictEqual(D.shortName('Baseline: Ego Status MLP'), 'Baseline: Ego Status MLP');
+  assert.strictEqual(D.shortName('Flow4D: Baseline for scene flow estimation'), 'Flow4D');
+});
+
 run('a colon inside a token is not a subtitle', () => {
   assert.strictEqual(D.shortName('ratio 1:2 model'), 'ratio 1:2 model');
   assert.strictEqual(D.shortName('A: something'), 'A: something'); // a one-letter head tells nothing

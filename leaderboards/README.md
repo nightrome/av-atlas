@@ -84,11 +84,12 @@ future frames", "Ensemble"). Everything stays in the table by default. Only a va
 comparable at all can be left out until it is ticked (`hidden_by_default`; today only ground-truth inputs).
 
 Filters about where a result comes from and how well it is backed share one **Evidence** menu, a section each: Paper or
-code (has a paper or code / has neither), Paper, Code, Checked, Sources and Official list. **Paper or code** leaves out the
+code (has a paper or code / has neither), Paper, Code, Checked, Sources and Leaderboard. **Paper or code** leaves out the
 submissions that link neither a paper nor code, since there is nothing to check them against; tick it to see them. **Sources**
-(sources agree / sources differ) separates the methods whose sources report different numbers, marked ⚠. **Official list**
-(on the official list / paper only) appears on a board whose official leaderboard carries test results; a test result that
-only a paper prints gets the caveat "Not on the official list" (the official page may list it under a team name). Apart from
+(sources agree / sources differ) separates the methods whose sources report different numbers, marked ⚠. **Leaderboard**
+(on the leaderboard / paper only) appears on a board whose official leaderboard carries test results; a test result that
+only a paper prints gets the caveat "Not on the leaderboard" (the official page may list it under a team name). A row whose
+name starts with "Baseline: " keeps the whole name, so the baselines of a challenge are not all shown as "Baseline". Apart from
 the submissions with neither paper nor code, everything starts ticked; untick an option to leave those rows out.
 
 In Best mode a method that has other variants shows a "+n"; it opens those rows directly under the method. A trailing "-e" on a

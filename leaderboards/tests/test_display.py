@@ -139,11 +139,11 @@ class PageWiringTests(unittest.TestCase):
         self.assertNotIn("state.diff", js)
         self.assertIn("agreement: { label: 'Sources'", js)
         self.assertIn("differ: 'Sources differ'", js)
-        self.assertIn("listing: { label: 'Official list'", js)
+        self.assertIn("listing: { label: 'Leaderboard'", js)
         self.assertIn("paper: 'Paper only'", js)
         self.assertIn("extraFilters", js)                                   # switched on by the page itself, only where it says something
         self.assertIn("hasOfficialTest", js)                                # the official list matters on a board whose official source has test results
-        self.assertIn("'Not on the official list'", js)                     # a pill in the Caveat column, the row stays listed
+        self.assertIn("'Not on the leaderboard'", js)                    # a pill in the Caveat column, the row stays listed
         self.assertNotIn("hiddenByDefault", js[js.index("agreement: {"):js.index("// A board has an official list")])
 
     def test_paper_code_and_checks_share_one_menu_and_bare_submissions_start_out_of_the_list(self):
