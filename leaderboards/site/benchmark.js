@@ -145,7 +145,7 @@
       atoms: e => [e.external_data === true ? 'yes' : e.external_data === false ? 'no' : 'unknown'] },
     map_data: { label: 'Map', order: ['no', 'yes', 'unknown'], names: { no: 'None used', yes: 'Used', unknown: 'Not stated' },
       atoms: e => [e.map_data === true ? 'yes' : e.map_data === false ? 'no' : 'unknown'] },
-    year: { label: 'Year', order: null, names: {}, atoms: e => [yearOf(e) || 'unknown'] },
+    year: { label: 'Year', order: null, names: { unknown: 'Not stated' }, atoms: e => [yearOf(e) || 'unknown'] },
     paper: { label: 'Paper', order: ['linked', 'none'], names: { linked: 'Paper linked', none: 'No paper' },
       atoms: e => [(e.paper_url || e.atlas_title) ? 'linked' : 'none'] },
     // These start with everything ticked (only submissions that name neither a paper nor code are left out): untick an option to leave those rows out.

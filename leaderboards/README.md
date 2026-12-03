@@ -125,7 +125,9 @@ paper's table is most of the board. Boards that are part of another (`hidden`) a
 The task of a board is free text in `benchmarks.json` (the reader's prompts quote it, and their cache is keyed by the prompt,
 so changing its letters would make every stored answer miss). `build.py` shows it in Title Case ("Novel View Synthesis",
 "Closed-Loop Driving"), the same for every board, which also makes "Closed-loop driving" and "closed-loop driving" one group on the
-overview.
+overview. The same goes for every other text that is shown as a note or label and comes from papers or from the config (a
+row's setup and its "Table S4.T1, row 9", the methodology, metric names, variant labels): `capfirst` in `build.py` puts a
+capital at its start, except where the first word has a capital of its own (nuScenes, mIoU, arXiv).
 
 ## What the page shows
 

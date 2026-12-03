@@ -91,6 +91,16 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(bl.split_from_text("", "val"), "val")
         self.assertEqual(bl.split_from_text("", None), "unknown")
 
+    def test_notes_and_labels_start_with_a_capital_unless_the_first_word_is_a_spelling_of_its_own(self):
+        self.assertEqual(bl.capfirst("table S4.T1, row 9"), "Table S4.T1, row 9")
+        self.assertEqual(bl.capfirst("mean average precision"), "Mean average precision")
+        self.assertEqual(bl.capfirst("ensemble"), "Ensemble")
+        self.assertEqual(bl.capfirst("w/ TTA"), "W/ TTA")
+        for kept in ("nuScenes official test split", "mIoU on the fog images.", "arXiv v1", "3D average precision", "Already"):
+            self.assertEqual(bl.capfirst(kept), kept)
+        self.assertIsNone(bl.capfirst(None))
+        self.assertEqual(bl.capfirst_parts("ensemble · table S4.T3, row 14"), "Ensemble · Table S4.T3, row 14")
+
     def test_a_task_is_shown_in_title_case(self):
         shown = {
             "novel view synthesis": "Novel View Synthesis",
@@ -620,12 +630,12 @@ class ApplySetupsTests(unittest.TestCase):
     def test_rows_that_would_still_read_the_same_say_which_row_they_are(self):
         rows = [built_row("TFv6 (360°)", {"a": 1}, "S4.T5", 8), built_row("TFv6 (360°)", {"a": 2}, "S4.T5", 6), built_row("TFv6 (140°)", {"a": 3}, "S4.T5", 7)]
         bl.apply_setups(rows)
-        self.assertEqual([r["setup"] for r in rows], ["360° · table S4.T5, row 8", "360° · table S4.T5, row 6", "140°"])
+        self.assertEqual([r["setup"] for r in rows], ["360° · Table S4.T5, row 8", "360° · Table S4.T5, row 6", "140°"])
 
     def test_a_footnote_symbol_alone_does_not_tell_two_rows_apart(self):
         rows = [built_row("MindDrive", {"a": 1}, "S4.T1", 27), built_row("MindDrive†", {"a": 2}, "S4.T1", 25)]
         bl.apply_setups(rows)
-        self.assertEqual([r["setup"] for r in rows], ["table S4.T1, row 27", "table S4.T1, row 25"])
+        self.assertEqual([r["setup"] for r in rows], ["Table S4.T1, row 27", "Table S4.T1, row 25"])
 
     def test_the_papers_own_name_goes_in_front_of_a_label_that_names_no_method(self):
         rows = [built_row("C+T", {"a": 1}, "S4.T1", 3)]

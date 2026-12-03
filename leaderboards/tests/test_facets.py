@@ -152,7 +152,7 @@ class BuildBenchmarkTests(unittest.TestCase):
         tags = {e["method"]: e.get("tags", {}).get("supervision") for e in out["entries"]}
         self.assertEqual(tags["Demo-Flow"], "unsupervised")                # the name said so; the track then moved out of the name
         demo = next(e for e in out["entries"] if e["method"] == "Demo-Flow")
-        self.assertEqual(demo["setup"], "unsupervised")
+        self.assertEqual(demo["setup"], "Unsupervised")
         self.assertEqual(tags["Alpha-Flow"], "supervised")                 # official row linking a paper with a decision
         self.assertIsNone(tags["Beta-Flow"])                               # no rule, no paper: Not stated
         self.assertEqual(tags["Gamma-Flow"], "unsupervised")               # the paper's own row

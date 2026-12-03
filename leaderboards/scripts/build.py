@@ -84,6 +84,21 @@ def display_task(task):
     return re.sub(r"[A-Za-z0-9][A-Za-z0-9']*", fix, task)
 
 
+def capfirst(text):
+    """The text with a capital at its start when it starts with an ordinary lower-case word ("table S4.T1, row 9" ->
+    "Table S4.T1, row 9", "mean average precision" -> "Mean average precision"). A word that has a capital inside it
+    (nuScenes, mIoU, arXiv) is a spelling of its own and stays as it is."""
+    if not text or not text[0].islower():
+        return text
+    word = re.match(r"\S+", text).group(0)
+    return text if any(c.isupper() for c in word) else text[0].upper() + text[1:]
+
+
+def capfirst_parts(text, sep=" · "):
+    """capfirst for each part of a text made of parts joined by a middle dot (a setup and the table it comes from)."""
+    return sep.join(capfirst(p) for p in text.split(sep)) if text else text
+
+
 def paper_count(entries):
     """How many different papers the results on a board come from. A result with no paper behind it (a row of an
     official leaderboard) counts once for each different method name, since those are different teams."""
@@ -487,7 +502,7 @@ def apply_setups(entries, own_names=None):
         if len(group) < 2:
             continue
         for e in group:
-            place = "table %s" % e["table"] + (", row %s" % e["row"] if e.get("row") else "")
+            place = "Table %s" % e["table"] + (", row %s" % e["row"] if e.get("row") else "")
             e["setup"] = (e["setup"] + " \u00b7 " + place) if e.get("setup") else place
     # the same method and variant from different papers (two papers call their own methods alike): say which paper
     papers = {}
@@ -499,6 +514,9 @@ def apply_setups(entries, own_names=None):
         for e in group:
             if e.get("arxiv_id"):
                 e["setup"] = (e["setup"] + " \u00b7 " if e.get("setup") else "") + "arXiv " + e["arxiv_id"]
+    for e in entries:                                              # the setup is shown as a note: it starts with a capital
+        if e.get("setup"):
+            e["setup"] = capfirst_parts(e["setup"])
 
 
 def own_names():
@@ -1012,7 +1030,7 @@ def build_entry(bench, m, source_defs, atlas):
         "sources": [{"id": s, "value_url": by_source[s].get("source_url")} for s in ordered],
         "values": values,
         "flags": flags,
-        "methodology": first("methodology"),
+        "methodology": capfirst(first("methodology")),
         "table": first("table"),
         "row": first("row"),
         "detail": first("detail"),
@@ -1100,6 +1118,7 @@ def compact_paper_rows(entries, kept, primary):
             method, setup = e["method"], e.get("setup")
         else:
             method, setup = split_setup(e["method"], names.get(e.get("arxiv_id") or "", ""))
+            setup = capfirst_parts(setup)
         rows.append({"t": e["atlas_title"], "a": e.get("arxiv_id"), "m": method, "s": setup, "sp": e["split"], "v": v["v"],
                      "r": e.get("rank"), "src": [x["id"] for x in e["sources"]]})
     return rows
@@ -1229,12 +1248,12 @@ def build_benchmark(bench, cfg, atlas):
         "hidden": bool(bench.get("hidden")), "informal": bool(bench.get("informal")),
         "description": bench.get("description"), "primary_metric": bench["primary_metric"],
         "default_sort": bench.get("default_sort", bench["primary_metric"]), "default_split": default_split(bench, kept),
-        "metrics": bench["metrics"],
+        "metrics": [dict(m, name=capfirst(m["name"])) if m.get("name") else m for m in bench["metrics"]],
         "default_metrics": bench.get("default_metrics"),
         "filters": filters,
         "facets": facets,
         "presets": bench.get("presets", []),
-        "breakdowns": bench.get("breakdowns", []),
+        "breakdowns": [dict(b, series_label=capfirst(b["series_label"])) if b.get("series_label") else b for b in bench.get("breakdowns", [])],
         "sources": {s: {**{k: v for k, v in source_defs[s].items()}, "entries": counts.get(s, 0)} for s in per_source},
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "top_n": TOP_N,
@@ -1302,7 +1321,7 @@ def build_union(bench):
             continue
         sub = json.loads(f.read_text(encoding="utf-8"))
         first = first or sub
-        members.append({"id": m["variant"], "label": m.get("label") or m["variant"], "board": m["board"], "entries": len(sub["entries"])})
+        members.append({"id": m["variant"], "label": capfirst(m.get("label") or m["variant"]), "board": m["board"], "entries": len(sub["entries"])})
         entries += [dict(e, variant=m["variant"]) for e in sub["entries"]]
         for sid, sd in sub["sources"].items():
             cur = sources.setdefault(sid, dict(sd, entries=0))

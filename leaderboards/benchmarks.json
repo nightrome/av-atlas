@@ -12596,13 +12596,13 @@
       ]
     },
     {
-      "id": "unspecified-trajectory-prediction",
-      "dataset": "unknown",
-      "family": "unknown",
+      "id": "commonroad-trajectory-prediction",
+      "dataset": "CommonRoad",
+      "family": "commonroad",
       "task": "trajectory prediction",
       "area": "Prediction",
       "informal": true,
-      "description": "Predict the future positions of road agents or the ego vehicle from past observations, scored by displacement error between predicted and true trajectories (lower is better). The dataset is not identified and setups may differ between papers, so rows from different sources may not be comparable.",
+      "description": "Predict the future positions of road agents in CommonRoad scenarios from their past, scored by the displacement between predicted and true trajectories (lower is better). Setups may differ between papers, so check the setup of each row.",
       "split": "test",
       "primary_metric": "ade",
       "default_sort": "ade",
@@ -12626,44 +12626,61 @@
           "decimals": 3,
           "description": "",
           "pwc": []
-        },
+        }
+      ],
+      "sources": {},
+      "filters": [
+        "paper",
+        "year"
+      ],
+      "dataset_match": "commonroad",
+      "not_this": "Trajectory prediction results on other datasets, and ego trajectory planning, are not this benchmark.",
+      "extra_papers": [
         {
-          "id": "min_ade_5",
-          "label": "minADE5",
-          "name": "minimum average displacement error over 5 predictions",
+          "arxiv_id": "2403.02297",
+          "title": "Uncertainty-Aware Prediction and Application in Planning for Autonomous Driving: Definitions, Methods, and Comparison"
+        }
+      ]
+    },
+    {
+      "id": "hev-i-future-object-localization",
+      "dataset": "HEV-I",
+      "family": "hev-i",
+      "task": "future object localization",
+      "area": "Prediction",
+      "informal": true,
+      "description": "Predict where road agents will be in future frames of egocentric (dash camera) video, as bounding boxes, scored by the displacement of the predicted box centres in pixels (ADE, FDE; lower is better) and the overlap of the final box (FIOU; higher is better). Setups may differ between papers, so check the setup of each row.",
+      "split": "test",
+      "primary_metric": "ade",
+      "default_sort": "ade",
+      "metrics": [
+        {
+          "id": "ade",
+          "label": "ADE",
+          "name": "average displacement error",
           "direction": "lower",
-          "unit": "m",
+          "unit": "px",
           "decimals": 2,
           "description": "",
           "pwc": []
         },
         {
-          "id": "min_fde_5",
-          "label": "minFDE5",
-          "name": "minimum final displacement error over 5 predictions",
+          "id": "fde",
+          "label": "FDE",
+          "name": "final displacement error",
           "direction": "lower",
-          "unit": "m",
+          "unit": "px",
           "decimals": 2,
           "description": "",
           "pwc": []
         },
         {
-          "id": "min_ade_1",
-          "label": "minADE1",
-          "name": "minimum average displacement error over 1 prediction",
-          "direction": "lower",
-          "unit": "m",
-          "decimals": 2,
-          "description": "",
-          "pwc": []
-        },
-        {
-          "id": "min_fde_1",
-          "label": "minFDE1",
-          "name": "minimum final displacement error over 1 prediction",
-          "direction": "lower",
-          "unit": "m",
-          "decimals": 2,
+          "id": "fiou",
+          "label": "FIOU",
+          "name": "final intersection over union",
+          "direction": "higher",
+          "unit": "fraction",
+          "decimals": 3,
           "description": "",
           "pwc": []
         }
@@ -12673,36 +12690,12 @@
         "paper",
         "year"
       ],
-      "dataset_match": "unknown",
-      "not_this": "Trajectory prediction results on a named dataset or fixed protocol, velocity prediction scored by RMSE or RWSE, and ego trajectory planning are not this benchmark.",
+      "dataset_match": "hev-i hevi",
+      "not_this": "Trajectory prediction in a top-down view and ego trajectory planning are not this benchmark.",
       "extra_papers": [
         {
           "arxiv_id": "1909.08150",
           "title": "NEMO: Future Object Localization Using Noisy Ego Priors"
-        },
-        {
-          "arxiv_id": "2209.00062",
-          "title": "Class-Aware Attention for Multimodal Trajectory Prediction"
-        },
-        {
-          "arxiv_id": "2312.12123",
-          "title": "Probabilistic Prediction of Longitudinal TrajectoryConsidering Driving Heterogeneity with Interpretability"
-        },
-        {
-          "arxiv_id": "2403.02297",
-          "title": "Uncertainty-Aware Prediction and Application in Planning for Autonomous Driving: Definitions, Methods, and Comparison"
-        },
-        {
-          "arxiv_id": "2405.04909",
-          "title": "Traj-LLM: A New Exploration for Empowering Trajectory Prediction with Pre-trained Large Language Models"
-        },
-        {
-          "arxiv_id": "2412.13419",
-          "title": "Exploring Transformer-Augmented LSTM for Temporal and Spatial Feature Learning in Trajectory Prediction"
-        },
-        {
-          "arxiv_id": "2606.25626",
-          "title": "Reasonable Motion"
         }
       ]
     },
