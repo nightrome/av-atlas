@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2011.10033",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 4, "method": "Ours", "split": "val",
+     "values": {"miou": 76.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Cylinder3D. Table 2 caption: nuScenes validation set (no evaluation server for LiDAR segmentation at the time). Row counted from the table header as row 0 (RangeNet++ 1, PolarNet 2, Salsanext 3, Ours 4). Cylindrical partition 480x360x32."}}
+  ],
+  "unsure": [
+    "The work file does not list the nuScenes segmentation table (Table 2, id S4.T2 in the HTML); it was read from the paper's HTML, so the row number is my own count (header = 0)."
+  ],
+  "notes": "Tables S4.T5 (SemanticKITTI panoptic) and S4.T6 (nuScenes 3D detection) are another benchmark and another task. The nuScenes segmentation results are only in Table 2 (mIoU, per-class IoUs; no fwIoU printed)."
+}

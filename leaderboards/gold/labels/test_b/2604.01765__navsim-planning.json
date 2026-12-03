@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2604.01765",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 18, "method": "DriveDreamer-Policy (Ours)", "split": "test",
+     "values": {"pdms": 89.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "navtest split of NAVSIM v1 (caption); 3 cameras; built on a pretrained large language model"}}
+  ],
+  "unsure": [],
+  "notes": "Table 2 is NAVSIM v2 (EPDMS), a different benchmark. Table 4 is an ablation whose full-model row repeats Table 1."
+}

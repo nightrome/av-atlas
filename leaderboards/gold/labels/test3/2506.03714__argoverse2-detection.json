@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2506.03714",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 7, "method": "FSHNetbase (Ours)†", "split": "val",
+     "values": {"map": 40.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Table 4 caption: Argoverse2 validation set; dagger = fully sparse detector; 12 epochs, 200 m range, voxel size (0.1, 0.1, 0.2) m (Sec. 4); CDS not reported; per-class APs printed but not part of this board"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 4 reports Argoverse 2 results (validation set, mean AP plus per-class AP). The FSHNet-light variant is not reported on Argoverse2. All other tables are Waymo Open or nuScenes."
+}

@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2610.16985",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 13, "method": "AUGUstus (Ours, 1-step denoising)", "split": "unknown",
+     "values": {"l2_1s": 0.14, "l2_2s": 0.24, "l2_3s": 0.42, "col_1s": 0.01, "col_2s": 0.02, "col_3s": 0.13},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "Qwen3.5-2B", "resolution": null, "frames": "4-frame, 2-second clip, 3 front cameras",
+              "note": "1-step denoising; text: nuScenes results follow the ST-P3 protocol (L2 error and collision rate). The split is not stated in table, caption or text."}}
+  ],
+  "unsure": [],
+  "notes": "Table 3 is the only nuScenes planning table. Table 1 is NAVSIMv1, Table 2 NAVSIMv2, Table 4 an in-house evaluation, Tables 6, 7 and 9 ablations. Avg. columns of Table 3 are not benchmark metrics and are not used."
+}

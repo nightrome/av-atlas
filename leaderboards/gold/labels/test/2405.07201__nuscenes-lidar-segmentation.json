@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2405.07201",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 10, "method": "Ours", "split": "unknown",
+     "values": {},
+     "tags": {"tta": null, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "MinkUNet", "resolution": null, "frames": null, "note": "100% annotation fine-tuning column prints '75.7 (+0.1)' (value plus gain over Seal, left out); self-supervised pre-training (CSC) with a vision foundation model and unlabeled nuScenes images/points; paper never says val or test"}}
+  ],
+  "unsure": ["Table 2 columns LP (46.0), 1% (47.0), 5% (57.0), 10% (63.3), 25% (68.6) and Table 1 (1%, 5%) are linear-probing / label-efficient protocols, not labelled", "Split of the 100% fine-tuning result is not stated anywhere in the paper (nuScenes val is the usual choice in this line of work, but not printed)"],
+  "notes": "Pre-training paper; whole evaluation is annotation-efficient fine-tuning. Only the full-data (100%) fine-tuning column is a full-protocol result and was labelled; its cell holds the value together with a gain in brackets, so no value is recorded. No fwIoU is printed."
+}

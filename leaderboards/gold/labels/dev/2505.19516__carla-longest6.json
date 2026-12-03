@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2505.19516",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 13, "method": "DiffE2E (Ours)", "split": "unknown",
+     "values": {"ds": 83, "rc": 96, "ip": 0.86},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "RegNetY-3.2GF", "resolution": null, "frames": null, "note": "camera and LiDAR input; the table column is called IS (Infraction Score), used for ip; local Longest6 routes, no val/test split stated"}}
+  ],
+  "unsure": [],
+  "notes": "Table 1 prints IS (Infraction Score); mapped to the ip metric. RC is 96 in the paper (raw HTML: an underlined 9 followed by 6, second-best marker, which the work file shows as '9 6'; the text also says 'a RC of 96'), so the validator warning for rc is a markup artifact. Tables 2 (NAVSIM), 3 (ablation) and 6 (Town05 Long) are other benchmarks or ablations."
+}

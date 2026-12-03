@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2001.03093",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "Table S5.T4.1 and S5.T5 report vehicle-only FDE (ML output) at 1-4 s on nuScenes; the paper uses its own protocol (4 s horizon, 15% of train held out for tuning, tested on the provided validation set), so FDE@4s is not the benchmark's minFDE1 and was not labelled"
+  ],
+  "notes": "Trajectron++ evaluates on nuScenes with a 4 s horizon and reports FDE ML at 1/2/3/4 s, KDE NLL and bounding-box violation. None of the benchmark's metrics (minADE5/10, minFDE1, MR5/10, off-road) is printed, so there are no results on the nuScenes prediction benchmark."
+}

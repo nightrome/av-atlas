@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2007.16100",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "SPVNAS paper. The words nuScenes and panoptic do not appear anywhere in the paper (HTML searched). It reports semantic segmentation (mIoU) on SemanticKITTI and detection on KITTI only."
+}

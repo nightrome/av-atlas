@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2406.02996",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 16, "method": "Ours", "split": "other",
+     "values": {"miou": 74.75},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "SegNet", "resolution": null, "frames": null, "note": "multi-task setting (segmentation + depth) following MTAN/Recon protocol, SegNet trained from scratch; not the standard 19-class Cityscapes benchmark protocol"}}
+  ],
+  "unsure": ["Table 3 is the multi-task-learning Cityscapes protocol (SegNet from scratch, setting of refs [26, 13], typically 7 classes at reduced resolution). Split marked 'other' as a different protocol; could also be judged as not reporting the benchmark at all."],
+  "notes": "All other tables are NYUD-v2 or PASCAL-Context. Split of the Cityscapes evaluation (val) is not stated in the paper; marked other because of the non-standard protocol."
+}

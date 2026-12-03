@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2111.08575",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 1, "method": "GRIAD (ours)", "split": "test",
+     "values": {"ds": 36.79, "rc": 61.85, "ip": 0.60},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Results from the public CARLA Leaderboard website (caption), so test. Camera-only agent with 3 cameras, no LiDAR. The table's IS (infraction score) is taken as the benchmark's IP."}}
+  ],
+  "unsure": [],
+  "notes": "Table II is an ablation on the NoCrash benchmark (another benchmark). Other rows of Table I (Rails, IAs, LBC, LAV, Transfuser+) are other methods."
+}

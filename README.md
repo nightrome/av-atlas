@@ -156,6 +156,11 @@ deleted, so a failed upload leaves the previous backup in place.
 Backing up and restoring both need `GITHUB_TOKEN`, either in `.env` (see Setup)
 or as an environment variable.
 
+## Leaderboards
+
+Benchmark leaderboards (per dataset and task, merged from several sources, disagreements flagged) live in
+their own folder, `leaderboards/`, with their own README. The rest of the site only links to them.
+
 ## The pipeline
 
 Five stages, run roughly in this order. The About page has a diagram.

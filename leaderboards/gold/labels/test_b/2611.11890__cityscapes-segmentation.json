@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2611.11890",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "A4.T8", "row": 2, "method": "w/ ℒ in & ℒ out", "split": "unknown",
+     "values": {"miou": 55.30},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ViT-B/16-Reg", "resolution": null, "frames": null,
+              "note": "linear probing on a frozen self-supervised DINOv2-style backbone (protocol of Simeoni et al.); split not stated"}},
+    {"table": "A4.T8", "row": 4, "method": "w/ ℒ in & ℒ out", "split": "unknown",
+     "values": {"miou": 64.82},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ViT-L/16-Reg", "resolution": null, "frames": null,
+              "note": "linear probing on a frozen self-supervised DINOv2-style backbone; split not stated"}}
+  ],
+  "unsure": [
+    "Table A8 is an appendix linear-probing evaluation, not a standard full segmentation setup; split (presumably val) is not stated in caption or text"
+  ],
+  "notes": "The only Cityscapes numbers in the paper are in Table A8 (appendix D.7)."
+}

@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2407.01702",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 7, "method": "SeFlow (Ours)†", "split": "test",
+     "values": {},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Argoverse 2 test set from the online leaderboard (caption). The table prints only EPE 3-way, FD, FS, BS (0.0628 / 0.1525 / 0.0321 / 0.0038) and run time; none of the board's metrics (Dyn, Dyn 35-70, Static, Car, Other veh., Pedestrian, Wheeled VRU) is printed, so values is empty. Self-supervised method, real-time capable."}}
+  ],
+  "unsure": ["The paper evaluates on the Argoverse 2 scene flow challenge but prints EPE 3-way/FD/FS/BS, not the board's Dyn/Static/class-wise metrics; the row is labelled with empty values. If rows without any board metric should not count, treat this pair as reports_benchmark false."],
+  "notes": "Table 1 (test, online leaderboard) is the only main-result table for Argoverse 2; Tables 3, 5, 6, 7 and 8 are ablations on the validation set (loss terms, backbones) and are skipped. Table 2 is Waymo."
+}

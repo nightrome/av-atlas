@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2505.21581",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 10, "method": "CogAD", "split": "val",
+     "values": {"l2_1s": 0.24, "l2_2s": 0.45, "l2_3s": 0.74, "col_1s": 0.00, "col_2s": 0.02, "col_3s": 0.15},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Protocol follows VAD [24]; Avg columns (L2 0.48, collision 0.06) not mapped"}}
+  ],
+  "unsure": [
+    "Split of Table 1 is not stated in the caption; the text only describes nuScenes as a 22k/6k training/validation split, so val is inferred from that.",
+    "Table 2 (long-tail scenarios: 3-point turn, resume from stop, overtake) is a validation subset curated by the authors; not labelled as it is not the standard benchmark set (would be split other)."
+  ],
+  "notes": "Tables 4 and 5 are ablations (full-model row repeats Table 1). Table 3 is Bench2Drive."
+}

@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2312.08371",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 24, "method": "PTT (Ours)", "split": "val",
+     "values": {"maph": 75.48},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "32",
+              "note": "maph taken from the 'ALL (3D mAPH)' L2 column; L1 value is 81.11; overall mAP is not printed; per-class cells hold two numbers (AP/APH) and are left out; uses past frames and their trajectories, CenterPoint proposals; not among the candidate tables of the work file, read from the paper HTML"}},
+    {"table": "S3.T2", "row": 25, "method": "PTT (Ours)", "split": "val",
+     "values": {"maph": 75.71},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "64",
+              "note": "maph taken from the 'ALL (3D mAPH)' L2 column; L1 value is 81.32; overall mAP is not printed; per-class cells hold two numbers (AP/APH) and are left out; uses past frames and their trajectories, CenterPoint proposals; not among the candidate tables of the work file, read from the paper HTML"}}
+  ],
+  "unsure": [
+    "Table prints mAPH for difficulty L1 and L2 as separate columns; I used L2 (the Waymo headline level) as the benchmark's maph and noted L1 in the tag note"
+  ],
+  "notes": "Only Table 2 (S3.T2, validation set, caption) is a main-result table. Row numbering: two header rows (0, 1), then SECOND is row 2. S3.T1 (space complexity) and S4.T3-S4.T8 are complexity tables or ablations."
+}

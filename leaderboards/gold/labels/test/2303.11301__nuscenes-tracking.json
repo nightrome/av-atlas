@@ -1,0 +1,26 @@
+{
+  "arxiv_id": "2303.11301",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T13", "row": 8, "method": "VoxelNeXt", "split": "test",
+     "values": {"amota": 69.5, "amotp": 56.8, "mota": 58.6, "ids": 785},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: nuScenes tracking test split, LiDAR-only. Detections from VoxelNeXt without double-flip."}},
+    {"table": "S4.T13", "row": 9, "method": "VoxelNeXt †", "split": "test",
+     "values": {"amota": 71.0, "amotp": 51.1, "mota": 60.0, "ids": 654},
+     "tags": {"tta": true, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "† = based on the double-flip 3D object detection results in Table 12 (caption)."}},
+    {"table": "S4.T14", "row": 7, "method": "VoxelNeXt", "split": "val",
+     "values": {"amota": 70.2, "amotp": 64.0, "mota": 61.5, "ids": 729},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: nuScenes 3D tracking validation set, LiDAR-only methods."}}
+  ],
+  "unsure": [
+    "Table S4.T11 (caption only: voxel association on the tracking validation set) is an ablation of the association step and was not labelled"
+  ],
+  "notes": "Table S4.T14 sits in the ablation section but is a comparison with other named trackers on the validation set, so it is labelled. Tables S4.T12 and others are detection (mAP/NDS), not tracking metrics."
+}

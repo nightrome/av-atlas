@@ -1,0 +1,24 @@
+{
+  "arxiv_id": "2205.15997",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 2, "method": "Latent TransFuser (Ours)", "split": "unknown",
+     "values": {"ds": 37.31, "rc": 95.18, "ip": 0.38},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Image-only variant proposed by the paper. Mean +- std over 3 evaluation runs; text: metrics are for an ensemble of 3 training runs. IS column mapped to ip."}},
+    {"table": "S4.T1", "row": 6, "method": "TransFuser (Ours)", "split": "unknown",
+     "values": {"ds": 47.30, "rc": 93.38, "ip": 0.50},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Mean +- std over 3 evaluation runs; text: ensemble of 3 training runs (Table V confirms ensemble). IS column mapped to ip."}}
+  ],
+  "unsure": [
+    "Split: the paper calls Longest6 its 'evaluation setting' / benchmark (36 routes chosen from the 76 CARLA leaderboard routes) and never says val or test, so 'unknown'. Model selection used the separate 'validation routes of [39]'.",
+    "Table V (S4.T5, impact of global safety heuristic) gives single-model Longest6 results: Latent TransFuser Global 50.00/90.38/0.56 (row 2), Creep Only 42.19/94.84/0.44 (row 3); TransFuser Global 49.49/90.67/0.55 (row 5), Creep Only 42.51/91.01/0.46 (row 6). These look like ablation/analysis rows (Latent TransFuser there is a preliminary version with LiDAR safety heuristic), so not labelled. Row 4 and 7 (ensembles) differ from or repeat Table I.",
+    "Tables VII-X ablation 'Default Config' rows (49.49 worst seed, 56.68 best seed) are single-model ablation results; not labelled.",
+    "Table III (CARLA leaderboard, 61.18 / 45.20 DS) belongs to the official CARLA leaderboard, not Longest6; not labelled."
+  ],
+  "notes": "Table I values printed as 'mean +- std'; the mean is copied."
+}

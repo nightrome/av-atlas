@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2305.10424",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "ZeroFlow evaluates on Argoverse 2 (Sensor val) and Waymo Open only; no table or text reports nuScenes scene flow results."
+}

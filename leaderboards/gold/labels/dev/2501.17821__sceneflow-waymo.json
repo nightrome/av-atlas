@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2501.17821",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper evaluates only on the Argoverse 2 sensor dataset (text: 'We perform our experiments on the Argoverse2 (AV2) Sensor dataset'). The Waymo Open Dataset is not mentioned anywhere in the paper; all candidate tables are Argoverse 2."
+}

@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2310.20234",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 20, "method": "HEDNet (ours)", "split": "val",
+     "values": {"map": 75.3, "maph": 73.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "1 (single-frame setting)",
+              "note": "Block 'Results on the validation data set'. The overall cell is printed as 'mAP/mAPH' = 75.3/73.4 (L2 column; text calls these L2 mAP and L2 mAPH). Trained 24 epochs on the full training set."}},
+    {"table": "S3.T1", "row": 28, "method": "HEDNet (ours)", "split": "test",
+     "values": {"map": 76.9, "maph": 75.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "1 (single-frame setting)",
+              "note": "Block 'Results on the test data set'. The overall cell is printed as 'mAP/mAPH' = 76.9/75.0 (L2 column; the introduction quotes 75.0% L2 mAPH on the test set)."}}
+  ],
+  "unsure": [
+    "Appendix table A2.T5 (step-wise ablation) last row (full data, L1 mAPH 79.5, L2 mAPH 73.4) is the full model but sits in an ablation table and its L2 mAPH repeats Table 1, so not labelled."
+  ],
+  "notes": "The mAP and mAPH numbers are read from the single cell printed as 'mAP/mAPH' (e.g. 75.3/73.4); the column header names the two metrics in that order, so I split them into map and maph. Per-category cells (Vehicle AP/APH etc.) are not benchmark headline metrics and are left out. Table 2 (nuScenes), Table 3 ablations on a 20% subset and the SemanticKITTI table are other benchmarks or ablations."
+}

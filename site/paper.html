@@ -64,6 +64,18 @@
   }
   .chart .bar-wrap:hover .tooltip { display: block; }
   .empty-note { color: var(--muted); font-size: 0.9em; }
+  .bench-chip { display: inline-block; font-size: 0.8em; line-height: 1.6; border-radius: 999px; padding: 0 8px; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); white-space: nowrap; }
+  .bench-chip.ok { background: #dcfce7; border-color: #bbf7d0; color: #166534; }
+  .bench-chip.warn { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+  #bench-body td.bench-name { font-weight: 600; }
+  #bench-body tr.bench-cmp:hover { background: transparent; }
+  #bench-body tr.bench-cmp td { padding-top: 0; }
+  .bench-cmp details { color: var(--muted); font-size: 0.92em; }
+  .bench-cmp summary { cursor: pointer; }
+  .bench-cmp .cmp-list { margin: 6px 0 4px; line-height: 1.7; color: var(--text); }
+  .bench-cmp .cmp-list b { color: var(--muted); font-weight: 600; margin-right: 6px; }
+  .bench-cmp .cmp-item { white-space: nowrap; margin-right: 12px; }
+  .bench-cmp .cmp-item small { color: var(--muted); }
   /* One line per row in both author tables; long cells are clipped and carry the full text on hover. */
   #author-body td, #citing-authors-body td { white-space: nowrap; vertical-align: middle; }
 </style>
@@ -99,6 +111,12 @@
 <div class="panel" id="abstract-panel">
   <div class="panel-title-row"><h2>Abstract</h2><span class="info-tip" tabindex="0" role="img" aria-label="The paper&#x27;s own abstract, as published." data-tip="The paper&#x27;s own abstract, as published.">i</span></div>
   <p class="abstract" id="abstract-text"></p>
+</div>
+
+<div class="panel" id="benchmarks-panel" style="display:none;">
+  <div class="panel-title-row"><h2>Benchmarks</h2><span class="info-tip" tabindex="0" role="img" aria-label="The benchmarks this paper reports results on that AV Atlas follows as leaderboards: its best result per split, the rank among everything listed there, whether it is on the benchmark&#x27;s official leaderboard, and the methods its results table compares with. Read from the paper&#x27;s own tables, so a benchmark that AV Atlas does not follow is not listed." data-tip="The benchmarks this paper reports results on that AV Atlas follows as leaderboards: its best result per split, the rank among everything listed there, whether it is on the benchmark&#x27;s official leaderboard, and the methods its results table compares with. Read from the paper&#x27;s own tables, so a benchmark that AV Atlas does not follow is not listed.">i</span></div>
+  <table id="bench-table"><thead><tr><th>Benchmark</th><th>Split</th><th class="num">Result</th><th class="num">Rank</th><th>Leaderboard</th></tr></thead>
+  <tbody id="bench-body"></tbody></table>
 </div>
 
 <div class="panel" id="similar-panel" style="display:none;">
@@ -213,9 +231,95 @@ setDetailPageMeta(title, title
   ? `"${title}" in AV Atlas: citations within autonomous vehicle research, authors, and similar papers.`
   : null);
 
+// The benchmarks the paper reports results on (leaderboards/data/papers/, written by leaderboards/scripts/paper_results.py): one
+// small shard fetched by the title, the same hash as abstracts/. The panel stays hidden when the paper has no results on a board.
+const BENCH_SPLITS = { test: 'Test', val: 'Val', unknown: 'Split not stated', other: 'Other protocol' };
+function benchStatus(b, o) {
+  if (o.listed) return ['On the official leaderboard', 'ok'];
+  if (b.official && o.split === 'test') return ['Not on the official leaderboard', 'warn'];
+  if (b.official) return ['The official leaderboard lists test results', ''];
+  if (b.informal) return ['Benchmark found in papers', ''];
+  return ['Standard benchmark, results from papers', ''];
+}
+function renderBenchmarks(boards) {
+  const body = document.getElementById('bench-body');
+  body.textContent = '';
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; };
+  boards.forEach(b => {
+    const fmtv = v => v.toFixed(b.metric.decimals == null ? 3 : b.metric.decimals);
+    b.own.forEach((o, i) => {
+      const tr = document.createElement('tr');
+      const nameTd = cell(tr, '', 'bench-name');
+      if (i === 0) {
+        const a = document.createElement('a');
+        a.href = 'leaderboards/benchmark.html?id=' + encodeURIComponent(b.id);
+        a.textContent = b.dataset + ' \u00b7 ' + b.task;
+        nameTd.appendChild(a);
+      }
+      cell(tr, BENCH_SPLITS[o.split] || o.split);
+      const res = cell(tr, b.metric.label + ' ' + fmtv(o.v), 'num');
+      res.title = o.method + (o.setup ? ' (' + o.setup + ')' : '') + (o.variants > 1 ? ', best of ' + o.variants + ' variants' : '');
+      cell(tr, o.rank ? '#' + o.rank + (o.of ? ' of ' + o.of : '') : '\u2013', 'num');
+      const [text, kind] = benchStatus(b, o);
+      const chipTd = document.createElement('td');
+      const chip = document.createElement('span');
+      chip.className = 'bench-chip' + (kind ? ' ' + kind : '');
+      chip.textContent = text;
+      chipTd.appendChild(chip);
+      tr.appendChild(chipTd);
+      body.appendChild(tr);
+    });
+    const splits = Object.keys(b.compared || {});
+    if (splits.length) {
+      const first = b.own.map(o => o.split).find(sp => b.compared[sp]);
+      splits.sort((x, y) => (x === first ? -1 : y === first ? 1 : 0));
+      const total = splits.reduce((n, sp) => n + b.compared[sp].length, 0);
+      const tr = document.createElement('tr');
+      tr.className = 'bench-cmp';
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      const det = document.createElement('details');
+      const sum = document.createElement('summary');
+      sum.textContent = 'Compared with ' + total + ' method' + (total === 1 ? '' : 's') + ' in its results table';
+      det.appendChild(sum);
+      const list = document.createElement('div');
+      list.className = 'cmp-list';
+      splits.forEach(sp => {
+        const line = document.createElement('div');
+        const lab = document.createElement('b');
+        lab.textContent = BENCH_SPLITS[sp] || sp;
+        line.appendChild(lab);
+        b.compared[sp].forEach(c => {
+          const it = document.createElement('span');
+          it.className = 'cmp-item';
+          it.appendChild(document.createTextNode(c.method + ' '));
+          const sm = document.createElement('small');
+          sm.textContent = fmtv(c.v);
+          it.appendChild(sm);
+          line.appendChild(it);
+        });
+        list.appendChild(line);
+      });
+      det.appendChild(list);
+      td.appendChild(det);
+      tr.appendChild(td);
+      body.appendChild(tr);
+    }
+  });
+}
+function loadBenchmarks(paperTitle) {
+  const panel = document.getElementById('benchmarks-panel');
+  panel.style.display = 'none';
+  window.fetchShardEntry('leaderboards/data/papers', paperTitle).then(rec => {
+    if (!rec || !(rec.boards || []).length) return;
+    renderBenchmarks(rec.boards);
+    panel.style.display = '';
+  });
+}
+
 function notFound() {
   document.getElementById('venue-meta').textContent = 'No paper found on this site with that exact title.';
-  ['abstract-panel', 'citing-panel', 'citing-authors-panel', 'similar-panel'].forEach(id => {
+  ['abstract-panel', 'benchmarks-panel', 'citing-panel', 'citing-authors-panel', 'similar-panel'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = 'none';
   });
@@ -430,6 +534,7 @@ function renderPaperBody(stats, paper, isAdjacent) {
   }
 
   loadAbstract(paper.title);
+  loadBenchmarks(paper.title);
 
   const authorDetail = stats.author_detail || {};
   const authorBody = document.getElementById('author-body');

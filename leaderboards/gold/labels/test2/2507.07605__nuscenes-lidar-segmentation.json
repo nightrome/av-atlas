@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2507.07605",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T6", "row": 9, "method": "LOSC (ours)", "split": "val",
+     "values": {"miou": 49.3},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: nuScenes and SemanticKITTI validation sets. Zero-shot open-vocabulary method trained on labels from image VLMs, no human annotations; same value (49.3, 3rd iteration) in Tables 3 and 8."}}
+  ],
+  "unsure": ["Table 5 (panoptic results) prints mIoU_pan 49.8 for LOSC on nuScenes val; that belongs to the panoptic task and is not labelled here."],
+  "notes": "Only Table 6 compares LOSC with other methods on nuScenes semantic segmentation. Tables 2, 3, 4, 8, 10, 11 are ablations or label-quality analyses (Table 2 last row 48.0 is the first iteration of the final model). Table 1 benchmarks 2D VLMs; Table 5 is panoptic. Appendix Table 7 (not a candidate) repeats 49.3."
+}

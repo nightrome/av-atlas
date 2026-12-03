@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2508.10567",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 6, "method": "SpaRC-AD (Ours)", "split": "val",
+     "values": {"map": 46.6, "nds": 57.0, "mate": 0.512, "mase": 0.271, "maoe": 0.494, "mave": 0.173, "maae": 0.177},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "R50", "resolution": null, "frames": null,
+              "note": "Camera+radar (C+R) end-to-end model; caption: perception and motion results on the nuScenes validation dataset (3D Object Detection column group). Backbone R50 from Table 1."}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 2 reports 3D detection. Tables 1, 3, 4 are planning, Table 5 is Bench2Drive."
+}

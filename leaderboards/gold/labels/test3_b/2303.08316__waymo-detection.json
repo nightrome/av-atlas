@@ -1,0 +1,27 @@
+{
+  "arxiv_id": "2303.08316",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T3", "row": 23, "method": "MSF (ours)", "split": "val",
+     "values": {"maph": 74.62},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "4",
+              "note": "ALL 3D mAPH LEVEL2 = 74.62; LEVEL1 = 80.20"}},
+    {"table": "S3.T3", "row": 24, "method": "MSF (ours)", "split": "val",
+     "values": {"maph": 75.46},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "8",
+              "note": "ALL 3D mAPH LEVEL2 = 75.46; LEVEL1 = 80.65"}},
+    {"table": "S4.T4", "row": 12, "method": "MSF (ours)", "split": "test",
+     "values": {"maph": 76.96},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "ALL 3D mAPH LEVEL2 = 76.96; LEVEL1 = 81.74; text says MSF uses 8 frames"}}
+  ],
+  "unsure": [
+    "maph taken as the LEVEL2 ALL mAPH column (leaderboard convention); the LEVEL1 values are given in the notes of each result",
+    "The abstract states 83.12% / 78.30% mAP on the LEVEL1/LEVEL2 test set, but no overall mAP is printed in any table, so map is not labelled"
+  ],
+  "notes": "Per-class cells are AP/APH pairs (two numbers per cell) and are left out."
+}

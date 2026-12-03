@@ -1,0 +1,15 @@
+{
+  "arxiv_id": "2501.17821",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 11, "method": "SSF (Ours)", "split": "test",
+     "values": {"dyn": 0.1808, "static": 0.0154},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "AV2 test set via the evaluation server (caption and text), evaluation range 35 m; supervised; voxel size 0.1 m best configuration per text"}}
+  ],
+  "unsure": ["Table II (S6.T2) prints bucket-normalised dynamic/static mean for SSF at voxel size 0.2 (0.2330/0.0149) and 0.1 (0.1962/0.0137) on the AV2 validation set, but with a 51.2 m evaluation range (board metric is 0-35 m) in a voxel-size scalability study; left out as analysis/non-standard range.",
+             "Table III (S6.T3) uses the paper's own range-wise EPE, not the board's metric; not labelled."],
+  "notes": "Three-way EPE columns in Table I are not board metrics."
+}

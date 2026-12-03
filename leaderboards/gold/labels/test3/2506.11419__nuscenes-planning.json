@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2506.11419",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1.2", "row": 7, "method": "FocalAD (Ours)", "split": "val",
+     "values": {"l2_1s": 0.27, "l2_2s": 0.57, "l2_3s": 0.96, "col_1s": 0.00, "col_2s": 0.04, "col_3s": 0.24},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "ResNet-50", "resolution": "256x704", "frames": null,
+              "note": "Table 1 caption: nuScenes validation set; L2 in m, collision rate in percent; metrics computed with the SparseDrive protocol (Sec. 4.1); average columns not used"}}
+  ],
+  "unsure": [
+    "S4.T6 row 8 (ELAI + FLA Loss, top-k 5): same numbers as the main table row, in an ablation table, so not labelled",
+    "S4.T5.2 (collision rates 0.05% / 0.57% / 2.28% and S4.T5.1 motion prediction) are on Adv-nuSc, a different (adversarial) dataset built on nuScenes, not labelled; S4.T3.1/T3.2 are Bench2Drive"
+  ],
+  "notes": "Only Table 1 (b) reports the paper's own open-loop planning result on nuScenes. Table 1 (a) is motion prediction (not a planning metric)."
+}

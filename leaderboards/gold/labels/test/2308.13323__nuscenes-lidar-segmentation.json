@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2308.13323",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 6, "method": "SVQNet(ours)", "split": "test",
+     "values": {"miou": 81.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: results on the nuScenes test set; text: ranks 2nd on the nuScenes semantic segmentation leaderboard. Uses historical frames (4D), no future frames."}}
+  ],
+  "unsure": [],
+  "notes": "S3.T1, S4.T6 and S4.T7 are SemanticKITTI tables (another dataset). mIoU is printed in percent."
+}

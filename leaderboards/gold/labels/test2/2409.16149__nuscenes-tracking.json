@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2409.16149",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T2", "row": 17, "method": "Ours", "split": "test",
+     "values": {"amota": 76.3, "ids": 242},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "MCTrack with LargeKernel3D detector (Detector column). Caption: 'nuScenes test set'. AMOTA% is the Overall column (76.3); the table also prints TP, FP, FN, which are not board metrics."}}
+  ],
+  "unsure": [],
+  "notes": "Table 2 is the only nuScenes main-result table. Table 5 (cost calculation ablation with CenterPoint) is an ablation; Table 8 (not a candidate) replaces another method's cost; Tables 1 and 3 are KITTI and Waymo."
+}

@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2412.12725",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 7, "method": "RaCFormer (Ours)", "split": "val",
+     "values": {"map": 54.1, "nds": 61.3, "mate": 0.478, "mase": 0.261, "maoe": 0.449, "mave": 0.208, "maae": 0.180},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet50", "resolution": "256×704", "frames": "8 (default 8-frame sequence, 0.5 s intervals)",
+              "note": "Radar+camera (C+R), 36 epochs. Extra data: text says ResNet parameters are pre-trained on nuImages."}},
+    {"table": "S4.T1", "row": 12, "method": "RaCFormer (Ours)", "split": "val",
+     "values": {"map": 57.3, "nds": 63.0, "mate": 0.476, "mase": 0.261, "maoe": 0.428, "mave": 0.213, "maae": 0.183},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet101", "resolution": "512×1408", "frames": "8 (default 8-frame sequence, 0.5 s intervals)",
+              "note": "Radar+camera (C+R), 24 epochs. Extra data: text says ResNet parameters are pre-trained on nuImages."}},
+    {"table": "S4.T2", "row": 9, "method": "RaCFormer (Ours)", "split": "test",
+     "values": {"map": 59.2, "nds": 65.9, "mate": 0.407, "mase": 0.244, "maoe": 0.345, "mave": 0.238, "maae": 0.132},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": "640×1600", "frames": "8 (7 historical frames plus current, text)",
+              "note": "Radar+camera (C+R), 24 epochs. Caption: V2-99 is pre-trained from DD3D with extra data."}},
+    {"table": "S4.T2", "row": 11, "method": "RaCFormer (+6)", "split": "test",
+     "values": {"map": 64.9, "nds": 70.2, "mate": 0.358, "mase": 0.240, "maoe": 0.329, "mave": 0.179, "maae": 0.119},
+     "tags": {"tta": null, "ensemble": null, "future_frames": true, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": "640×1600", "frames": "6 past + 6 future",
+              "note": "Radar+camera (C+R), 24 epochs. '(+t)' means future and historical frames, each by t frames (caption), i.e. 6 past and 6 future frames (text). V2-99 pre-trained from DD3D with extra data (caption)."}}
+  ],
+  "unsure": [
+    "Section 4.5 text mentions a lightweight real-time version (4 historical frames, 51.0 mAP / 58.8 NDS) but it is not in any table, so not labelled.",
+    "Tables 8 and 9 (weather/lighting mAP, robustness Car AP) show RaCFormer on nuScenes subsets or perturbations; treated as analysis tables, not main results."
+  ],
+  "notes": "Table 3 is the VoD dataset (a different benchmark). Tables 4-7 are ablations. Printed values are percentages for mAP and NDS (copied as printed, not converted to fractions)."
+}

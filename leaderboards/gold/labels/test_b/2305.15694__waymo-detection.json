@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2305.15694",
+  "board": "waymo-detection",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 2 (S3.T2, not among the candidate tables) reports OccupancyM3D on the Waymo Open val set for the Vehicle class only (monocular, LEVEL 1 and LEVEL 2, IoU 0.7 and 0.5). Every cell is a combined 'mAP/mAPH' pair (e.g. LEVEL 2 IoU 0.7 overall 10.02/9.94), so no single value can be taken, and vehicle-only AP is not the board's all-class mAP/mAPH."],
+  "notes": "Only candidate table is KITTI test. The Waymo numbers exist (val, Vehicle only) but are printed as two-number cells (mAP/mAPH), which the guidelines say to leave out."
+}

@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2508.17054",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 16, "method": "ΔFlow (Ours)", "split": "test",
+     "values": {"dyn": 0.145, "car": 0.084, "other": 0.144, "ped": 0.225, "vru": 0.125},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "2",
+              "note": "Argoverse 2 test set from the public leaderboard (caption). #F = 2. Three-way EPE columns (Mean 2.30, FD 4.81, FS 1.44, BS 0.66) have no matching benchmark metric id."}},
+    {"table": "S5.T1", "row": 17, "method": "ΔFlow (Ours)", "split": "test",
+     "values": {"dyn": 0.113, "car": 0.077, "other": 0.129, "ped": 0.149, "vru": 0.096},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": "5",
+              "note": "Argoverse 2 test set from the public leaderboard (caption). #F = 5. Three-way EPE columns (Mean 2.11, FD 4.33, FS 1.37, BS 0.64) have no matching benchmark metric id."}}
+  ],
+  "unsure": [
+    "Table 4 (S5.F5, scalability comparison on the Argoverse 2 validation set) gives Dynamic Bucket-Normalized results of ΔFlow with 2/5/10/15 frames (rows 6-9, e.g. #F 5: Mean 0.1901, CAR 0.1479, OTHER 0.1723, PED 0.2160, VRU 0.2243). It compares with Flow4D on val, but is framed as an efficiency/scalability table (speed, memory), so not labelled.",
+    "Table 9 (A2.T9) Waymo -> Argoverse 2 cross-domain row of ΔFlow (Mean 0.194, CAR 0.155, OTHER 0.184, PED 0.203, VRU 0.234) is trained on Waymo, a non-standard protocol (would be split 'other'); not labelled.",
+    "Dynamic Bucket-Normalized 'Mean' mapped to 'dyn'; 'VRU' column mapped to 'vru' (Wheeled VRU)."
+  ],
+  "notes": "Tables 7 and 8 are ablations on the Argoverse 2 validation set; not labelled. Tables 2 and 3 are Waymo and nuScenes."
+}

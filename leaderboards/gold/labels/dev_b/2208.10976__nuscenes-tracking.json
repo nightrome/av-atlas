@@ -1,0 +1,28 @@
+{
+  "arxiv_id": "2208.10976",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 8, "method": "QTrack (Ours)", "split": "val",
+     "values": {"amota": 0.511, "amotp": 1.090, "recall": 58.5, "mota": 0.465, "ids": 1144},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoVNet-99", "resolution": "640 × 1600", "frames": null, "note": "Validation Split group; VoVNet-99 initialized from DD3D (caption); recall printed as 58.5%"}},
+    {"table": "S3.T1", "row": 18, "method": "QTrack (Ours)", "split": "test",
+     "values": {"amota": 0.480, "amotp": 1.107, "recall": 56.9, "mota": 0.431, "ids": 1484},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoVNet-99", "resolution": "640 × 1600", "frames": null, "note": "Test Split group; VoVNet-99 initialized from DD3D (caption); recall printed as 56.9%"}},
+    {"table": "S3.T2", "row": 4, "method": "BEVDepth + Ours", "split": "val",
+     "values": {"amota": 0.347, "amotp": 1.347, "recall": 42.6, "mota": 0.309, "motp": 0.722, "ids": 944, "frag": 1106},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-50", "resolution": "256 × 704", "frames": null, "note": "QTrack association on BEVDepth detections, compared with other trackers on nuScenes val"}},
+    {"table": "S3.T2", "row": 8, "method": "BEVDepth + Ours", "split": "val",
+     "values": {"amota": 0.339, "amotp": 1.349, "recall": 42.8, "mota": 0.309, "motp": 0.691, "ids": 1100, "frag": 1187},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "ResNet-101", "resolution": "256 × 704", "frames": null, "note": "QTrack association on BEVDepth detections, compared with other trackers on nuScenes val"}}
+  ],
+  "unsure": [
+    "Table 2 could be read as a tracker comparison/ablation rather than a main-result table; labelled because it compares against named trackers on nuScenes val.",
+    "extra_data=true for the VoVNet-99 rows because the backbone is initialized from DD3D (depth pretraining on external data)."
+  ],
+  "notes": "Tables 3-5 are ablations (AMOTA printed in percent there)."
+}

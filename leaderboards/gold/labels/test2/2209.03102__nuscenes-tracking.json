@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2209.03102",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 5, "method": "MSMDFusion (Ours)", "split": "test",
+     "values": {"amota": 74.0, "amotp": 0.549, "recall": 76.3},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Single model with the greedy tracker of CenterPoint, no TTA or ensemble (caption of Table 2 and footnote in the introduction). The table caption gives no split; the abstract says the tracking result is on the nuScenes test benchmark. Modality LC."}}
+  ],
+  "unsure": [],
+  "notes": "TP, FP and FN columns are not metrics of this benchmark. Table 1 and Table 3 are detection on the test set, Tables 4-6 are detection ablations."
+}

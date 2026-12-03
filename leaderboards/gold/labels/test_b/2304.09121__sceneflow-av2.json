@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2304.09121",
+  "board": "sceneflow-av2",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "No candidate tables. The paper's tables use the Argoverse (v1) scene flow set of 212 examples and the Waymo Open scene flow set with EPE/accuracy metrics; none reports the Argoverse 2 scene flow benchmark's Dyn/Static/per-class metrics."
+}

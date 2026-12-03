@@ -82,6 +82,8 @@ the fresh merge.
 - `site/og-image.png` -- static 1200x630 social share card (same mark/palette as
   logo.svg), referenced by every page's Open Graph/Twitter Card meta tags.
   Hand-generated, not rebuilt by any script -- regenerate only if the brand mark changes.
+- `leaderboards/` -- everything for the benchmark leaderboards (config, scripts, pages, tests, notes);
+  see its README. Published as `/leaderboards/`.
 - `scripts/` -- the whole data pipeline (see README.md) plus `build_public_site.py` and
   `deploy.py`.
 - `data/` -- the crawled/derived corpus. The large derived files (`papers_full.json`,

@@ -1,0 +1,22 @@
+{
+  "arxiv_id": "2405.01538",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 19, "method": "M3Net (Ours)", "split": "val",
+     "values": {"miou": 72.0},
+     "tags": {"tta": true, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "PTv2+", "resolution": null, "frames": null,
+              "note": "Table 4 caption: val and test sets of SemanticKITTI; mIoU reported with test-time augmentation (appendix C.5); one model trained jointly on SemanticKITTI, nuScenes and Waymo Open (multi-dataset training); backbone not named in Table 4 but the PTv2+ row of Table 1 gives 72.00 on SemanticKITTI"}},
+    {"table": "S4.T4", "row": 19, "method": "M3Net (Ours)", "split": "test",
+     "values": {"miou": 75.1},
+     "tags": {"tta": true, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "PTv2+", "resolution": null, "frames": null,
+              "note": "SemKITTI Test column of Table 4; 75.1 is also quoted in the abstract as the official benchmark score; mIoU with TTA (appendix C.5); multi-dataset training"}}
+  ],
+  "unsure": [
+    "Table 1 (S4.T1, ablation of the three alignments) lists the full M3Net with the MinkUNet backbone at 69.85 mIoU on SemanticKITTI (mAcc 74.40); this MinkUNet variant is not printed in any main table (the PTv2+ value 72.00 is the one in Table 4). Split is not stated in Table 1 (presumably val). Not labelled because the table is an ablation.",
+    "Table 2 (panoptic segmentation, Panoptic-SemanticKITTI) also prints an mIoU column, but it is the panoptic task / dataset variant, not the semantic segmentation benchmark; not labelled."
+  ],
+  "notes": "Only Table 4 is a main results table for SemanticKITTI semantic segmentation. Table 3 (SemKITTI-C robustness, other datasets) and the appendix tables (panoptic, robustness) are other benchmarks or tasks."
+}

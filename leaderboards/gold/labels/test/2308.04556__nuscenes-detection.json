@@ -1,0 +1,42 @@
+{
+  "arxiv_id": "2308.04556",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 8, "method": "FocalFormer3D", "split": "test",
+     "values": {"map": 68.7, "nds": 72.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VoxelNet (LiDAR only)", "resolution": null, "frames": null,
+              "note": "Table 1 is the nuScenes 3D detection test set table (not in the candidate list; row numbers count the header as row 0 and the section rows 'LiDAR-based 3D Detection' as row 1 and 'Multi-Modal 3D Detection' as row 13). LiDAR modality, no dagger marker."}},
+    {"table": "S3.T1", "row": 12, "method": "FocalFormer3D †", "split": "test",
+     "values": {"map": 70.5, "nds": 73.9},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VoxelNet (LiDAR only)", "resolution": null, "frames": null,
+              "note": "† = flipping test-time augmentation (caption); LiDAR modality."}},
+    {"table": "S3.T1", "row": 22, "method": "FocalFormer3D", "split": "test",
+     "values": {"map": 71.6, "nds": 73.9},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoxelNet + ResNet-50", "resolution": null, "frames": null,
+              "note": "Multi-modal (L+C) version without dagger marker, called FocalFormer3D-F elsewhere; image model pretrained on COCO and nuImages (text)."}},
+    {"table": "S3.T1", "row": 26, "method": "FocalFormer3D-F †", "split": "test",
+     "values": {"map": 72.9, "nds": 75.0},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoxelNet + ResNet-50", "resolution": null, "frames": null,
+              "note": "† = flipping test-time augmentation (caption); multi-modal L+C; image model pretrained on COCO and nuImages (text)."}},
+    {"table": "A1.T9", "row": 3, "method": "FocalFormer3D-F (Ours)", "split": "test",
+     "values": {"map": 71.6, "nds": 73.9},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoxelNet + ResNet-50", "resolution": null, "frames": null,
+              "note": "Efficiency comparison table with latency; caption says results are on the nuScenes test set. Same numbers as S3.T1 row 22."}},
+    {"table": "A1.T10", "row": 5, "method": "FocalFormer3D (Ours)", "split": "val",
+     "values": {"map": 66.5, "nds": 71.1},
+     "tags": {"tta": null, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VoxelNet (LiDAR only)", "resolution": null, "frames": null,
+              "note": "Caption: Performance comparison on the nuScenes val set."}}
+  ],
+  "unsure": [
+    "S4.T4 row (e) and S4.T5 row 'Pooling-based' repeat the final val result (66.5 / 71.1) inside ablations; not labelled because A1.T10 prints it in a comparison table.",
+    "Table S3.T1 is missing from the candidate list; row numbers were counted from the HTML (header row 0, section row 1)."
+  ],
+  "notes": "S4.T2 is nuScenes tracking and S4.T3 is Waymo val (other benchmarks). Other tables are ablations. Table 1 reports mAP and NDS plus per-class AP, which are not benchmark metrics."
+}

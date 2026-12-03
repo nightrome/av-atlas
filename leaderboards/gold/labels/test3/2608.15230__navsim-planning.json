@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2608.15230",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 11, "method": "PersonaDrive", "split": "other",
+     "values": {"pdms": 57.7},
+     "tags": {"tta": false, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": null,
+              "backbone": "ResNet-34", "resolution": "1024×256", "frames": null,
+              "note": "Avg. PDMS averaged across all nine persona categories on the navtest split, with persona-conditioned trajectories and baselines re-run with a shared frozen text encoder (non-standard protocol: the same DiffusionDrive scores 55.3 here). The paper says PDMS is reported only for comparability. Trained from scratch on navtrain, no test-time augmentation (text). Persona text is an input of the model."}}
+  ],
+  "unsure": [
+    "The split of S4.T2 is labelled 'other' because the PDMS is a persona-averaged score under a custom persona-conditioned protocol (not the usual NAVSIM navtest score), although the caption says navtest split.",
+    "Table 5 rows (DeBERTa 57.1, RoBERTa 62.0) and Table 6 row 'PersonaDrive (One-Hot)' 56.6 are variants with another text encoder or encoding, presented as ablations; not labelled. Table S.13 hyperparameter sweep also ablation.",
+    "Table S.3 gives per-persona PDMS for PersonaDrive (nine cells and mean 57.7); the mean repeats Table 2, so not labelled."
+  ],
+  "notes": "Only Avg. PDMS is a metric of this benchmark; ADE and FDE are not listed for it. Tables 3, 4, S.2 and S.4-S.11 report ADE/FDE only or are ablations."
+}

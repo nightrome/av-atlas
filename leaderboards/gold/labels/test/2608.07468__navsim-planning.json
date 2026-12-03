@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2608.07468",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 21, "method": "SimWAM ( ours )", "split": "test",
+     "values": {"pdms": 91.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Sensors 1 x C. Post-RL model (full model with reinforcement learning). Future video is used only as training supervision, not at inference. Caption: NAVSIM navtest benchmark."}}
+  ],
+  "unsure": [
+    "Table 10 (A2.T10) is NAVSIM v2 navtest (EPDMS), another benchmark; Table 11 is NAVSIM v2 navhard."
+  ],
+  "notes": "Ablation tables (6, 8, 12, 14) repeat 91.9 or lower variants and are skipped. The zero-shot nuScenes table (Table 5) is another benchmark."
+}

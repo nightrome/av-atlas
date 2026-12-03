@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2511.18254",
+  "board": "sceneflow-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T5", "row": 11, "method": "SSF (UniFlow, Ours)", "split": "val",
+     "values": {"dyn": 0.144, "car": 0.081, "other": 0.131, "ped": 0.267, "vru": 0.097},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "SSF", "resolution": null, "frames": null, "note": "SSF architecture trained with UniFlow (unified multi-dataset training on AV2, Waymo, nuScenes, TruckScenes); table caption: nuScenes Validation Set; metrics are Dynamic Bucket-Normalized EPE"}},
+    {"table": "S4.T5", "row": 12, "method": "Flow4D-XL (UniFlow, Ours)", "split": "val",
+     "values": {"dyn": 0.196, "car": 0.137, "other": 0.219, "ped": 0.272, "vru": 0.157},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Flow4D-XL", "resolution": null, "frames": null, "note": "Flow4D-XL architecture trained with UniFlow (unified multi-dataset training); caption: nuScenes Validation Set"}},
+    {"table": "S4.T5", "row": 13, "method": "Δ Flow (UniFlow, Ours)", "split": "val",
+     "values": {"dyn": 0.140, "car": 0.098, "other": 0.137, "ped": 0.232, "vru": 0.091},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Δ Flow", "resolution": null, "frames": null, "note": "Delta Flow architecture trained with UniFlow (unified multi-dataset training); caption: nuScenes Validation Set"}}
+  ],
+  "unsure": [],
+  "notes": "Only S4.T5 is a main nuScenes result table (val). The 'static' and 'dyn_far' metrics are not printed. S4.T11 (10 Hz rows repeat S4.T5), S4.T9, S4.T15 (Fast-UniFlow, velocity augmentation), Pt0.A1.T13 and Pt0.A6.T17 are ablations and were skipped; S1.T1 uses Flow4D, another paper's method. Other datasets (AV2, Waymo, TruckScenes, AEVAScenes) belong to other boards."
+}

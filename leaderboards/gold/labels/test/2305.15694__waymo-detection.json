@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2305.15694",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [],
+  "unsure": [
+    "Table S3.T2 (not in the candidate list) reports OccupancyM3D on the Waymo Open val set, Vehicle category only, LEVEL 1 and LEVEL 2, IoU 0.7 and 0.5, overall and by distance range. Every cell holds 'mAP/mAPH' in one cell (e.g. 10.02/9.94 for LEVEL 2 overall IoU 0.7), so no value can be copied for maph or map; no result entries written."
+  ],
+  "notes": "The only candidate table is the KITTI test table (another dataset). The Waymo val results exist but all cells hold two numbers (mAP/mAPH), which are left out by the guidelines, so the result list is empty although the paper does report the benchmark. Results cover the Vehicle class only (not a class-averaged mAP/mAPH)."
+}

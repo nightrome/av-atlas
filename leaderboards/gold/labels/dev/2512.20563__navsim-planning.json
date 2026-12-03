@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2512.20563",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T6", "row": 3, "method": "LTFv6", "split": "test",
+     "values": {"pdms": 85.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "navtest split of NAVSIM v1 (caption); trained on navtrain only; mean over three seeds"}},
+    {"table": "S4.T6", "row": 4, "method": "+ LEAD", "split": "test",
+     "values": {"pdms": 86.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "LTFv6 with LEAD training strategy: joint pre-training with 100k synthetic CARLA frames (perception labels only) then navtrain only; mean over three seeds; navtest"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 6 is on NAVSIM v1; the 'Expert' row (94.5) is human driving performance, not the paper's method, and was not labelled. Tables 4 and 5 are CARLA benchmarks (Town13, Bench2Drive, Longest6 v2). The NAVSIM v2 and WOD-E2E columns of Table 6 are other benchmarks."
+}

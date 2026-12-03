@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2205.13542",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "BEVFusion reports nuScenes 3D detection (mAP, NDS, val and test), Waymo detection and BEV map segmentation (mIoU). No tracking results (AMOTA etc.) appear anywhere in the paper; the only mention of tracking is a reference title."
+}

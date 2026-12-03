@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2207.14024",
+  "board": "carla-leaderboard",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 1, "method": "InterFuser (ours)", "split": "test",
+     "values": {"ds": 76.18, "rc": 88.23, "ip": 0.84},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Public CARLA leaderboard (organisers' server), accessed Jun 2022 (caption); the paper's headline result"}}
+  ],
+  "unsure": [
+    "A6.T4 (Town05 Short/Long) and A6.T5 (CARLA 42 routes) report InterFuser on other CARLA benchmarks with DS/RC(/IS) mean +- std; treated as different benchmarks, not the CARLA Leaderboard 1.0",
+    "S4.T2/S4.T3 report InterFuser (Ours) DS 51.6 / RC 88.9 / IS 58.6 on the paper's own evaluation routes in ablation tables; skipped as ablation"
+  ],
+  "notes": "Only the public-leaderboard table S4.T1 is a main result on CARLA Leaderboard 1.0. Other rows in S4.T1 are other teams' methods."
+}

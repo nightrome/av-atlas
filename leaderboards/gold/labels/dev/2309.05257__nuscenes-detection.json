@@ -1,0 +1,31 @@
+{
+  "arxiv_id": "2309.05257",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 12, "method": "FusionFormer", "split": "test",
+     "values": {"nds": 75.1, "map": 72.6, "mate": 26.7, "mase": 23.6, "maoe": 28.6, "mave": 22.5, "maae": 10.5},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "VoVNet-99", "resolution": "1600x640", "frames": "8",
+              "note": "Single model without TTA or ensembling (caption); fuses 8 frames of historical BEV features (text); image backbone pretrained on FCOS3D; LiDAR+camera+temporal (CLT)"}},
+    {"table": "S4.T2", "row": 9, "method": "FusionFormer-S", "split": "val",
+     "values": {"nds": 73.2, "map": 70.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "VoV-99", "resolution": null, "frames": "1",
+              "note": "-S = single-frame BEV features without temporal fusion (caption); not among the candidate tables of the work file, read from the paper HTML"}},
+    {"table": "S4.T2", "row": 10, "method": "FusionFormer", "split": "val",
+     "values": {"nds": 74.1, "map": 71.4},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "VoV-99", "resolution": null, "frames": null,
+              "note": "Temporal fusion (CLT); single model without TTA or ensembling (caption); not among the candidate tables of the work file, read from the paper HTML"}},
+    {"table": "S4.SS2.fig1", "row": 2, "method": "FusionFormer-Depth", "split": "val",
+     "values": {"nds": 53.3, "map": 43.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Camera-only variant fused with depth prediction, compared with BEVFormer; caption names no split, the text (section 4.3) says nuScenes val; table 3 of the paper, HTML id S4.SS2.fig1"}}
+  ],
+  "unsure": [
+    "Table 3 (camera-only FusionFormer-Depth vs BEVFormer, no split in caption) is a side experiment; included as a comparison table with a named method on val"
+  ],
+  "notes": "Values copied as printed (percent style, e.g. mATE 26.7). Skipped: A1.T7 (efficiency table, same val numbers as S4.T2 plus FPS), Table 4 robustness (single-modality FusionFormer rows, CL row repeats S4.T2), ablation tables."
+}

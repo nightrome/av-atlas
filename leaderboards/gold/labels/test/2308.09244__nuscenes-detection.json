@@ -1,0 +1,41 @@
+{
+  "arxiv_id": "2308.09244",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 7, "method": "SparseBEV", "split": "val",
+     "values": {"nds": 54.5, "map": 43.2, "mate": 0.606, "mase": 0.274, "maoe": 0.387, "mave": 0.251, "maae": 0.186},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet50", "resolution": "704 x 256", "frames": null,
+              "note": "36 epochs; image backbone pretrained on ImageNet-1k unless marked (text)."}},
+    {"table": "S3.T1", "row": 8, "method": "SparseBEV †", "split": "val",
+     "values": {"nds": 55.8, "map": 44.8, "mate": 0.581, "mase": 0.271, "maoe": 0.373, "mave": 0.247, "maae": 0.190},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet50", "resolution": "704 x 256", "frames": null,
+              "note": "† benefits from perspective pretraining (caption); 36 epochs."}},
+    {"table": "S3.T1", "row": 14, "method": "SparseBEV †", "split": "val",
+     "values": {"nds": 59.2, "map": 50.1, "mate": 0.562, "mase": 0.265, "maoe": 0.321, "mave": 0.243, "maae": 0.195},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet101", "resolution": "1408 x 512", "frames": null,
+              "note": "† benefits from perspective pretraining (caption); 24 epochs."}},
+    {"table": "S3.T2", "row": 12, "method": "SparseBEV", "split": "test",
+     "values": {"nds": 62.7, "map": 54.3, "mate": 0.502, "mase": 0.244, "maoe": 0.324, "mave": 0.251, "maae": 0.126},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": null, "frames": null,
+              "note": "nuScenes test leaderboard; V2-99 backbone pretrained by DD3D, no bells and whistles (text); 24 epochs."}},
+    {"table": "S3.T2", "row": 13, "method": "SparseBEV (dual-branch)", "split": "test",
+     "values": {"nds": 63.6, "map": 55.6, "mate": 0.485, "mase": 0.244, "maoe": 0.332, "mave": 0.246, "maae": 0.117},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": null, "frames": null,
+              "note": "Dual-branch version, without future frames or test-time augmentation (text); DD3D-pretrained V2-99; 24 epochs."}},
+    {"table": "S3.T2", "row": 16, "method": "SparseBEV †", "split": "test",
+     "values": {"nds": 67.5, "map": 60.3, "mate": 0.425, "mase": 0.239, "maoe": 0.311, "mave": 0.172, "maae": 0.116},
+     "tags": {"tta": null, "ensemble": false, "future_frames": true, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": null, "frames": null,
+              "note": "† uses future frames (caption), offline setting; DD3D-pretrained V2-99; 24 epochs."}}
+  ],
+  "unsure": [
+    "Whether the ImageNet-1k-only ResNet50 row (S3.T1 row 7) should have extra_data false (standard pretraining) is a judgement call."
+  ],
+  "notes": "S4.T4 to S4.T6 and A1.T7 are ablations on the val split (ResNet50 pretrained on nuImages) and are not labelled."
+}

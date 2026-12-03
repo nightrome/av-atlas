@@ -477,6 +477,19 @@
   <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
   style="color: var(--accent);">GitHub's privacy statement</a>.
 </p>
+<h3>Leaderboards</h3>
+<p>
+  The <a href="leaderboards/" style="color: var(--accent);">Leaderboards</a> pages list results for
+  benchmark tasks, one page per dataset and task. They are built from three kinds of source: the
+  benchmark organisers' own public leaderboard, the public read-only API of Papers with Code, and
+  the result tables of papers in this corpus, which a language model reads and which are kept only
+  when every number appears in the paper's table as printed. The same method is matched across sources
+  by its arXiv paper or its name, and never across different splits. Each row keeps the value every
+  source reported, and a row is flagged when two sources disagree beyond rounding, so a reader can
+  see the disagreement instead of trusting one site. A single number is also not always comparable
+  between rows, so the inputs, external data and map use are shown next to it. Where a source has its
+  own licence, the page says so; for example nuScenes data is CC BY-NC-SA 4.0 and is not endorsed by its owner.
+</p>
 <h3>Source code and design notes</h3>
 <p>
   Everything here is built by

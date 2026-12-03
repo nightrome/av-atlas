@@ -1,0 +1,367 @@
+{
+ "arxiv_id": "2206.00630",
+ "board": "nuscenes-detection",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T7",
+   "row": 3,
+   "method": "UVTR-L",
+   "split": "val",
+   "values": {
+    "nds": 66.4,
+    "map": 59.3,
+    "mate": 0.345,
+    "mase": 0.259,
+    "maoe": 0.313,
+    "mave": 0.218,
+    "maae": 0.185
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "V0.1",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: nuScenes val set, single model, without test-time augmentation. LiDAR input, voxel size 0.1."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 4,
+   "method": "UVTR-L",
+   "split": "val",
+   "values": {
+    "nds": 67.7,
+    "map": 60.9,
+    "mate": 0.334,
+    "mase": 0.257,
+    "maoe": 0.3,
+    "mave": 0.204,
+    "maae": 0.182
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "V0.075",
+    "resolution": null,
+    "frames": null,
+    "note": "LiDAR input, voxel size 0.075."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 7,
+   "method": "UVTR-C",
+   "split": "val",
+   "values": {
+    "nds": 41.9,
+    "map": 33.3,
+    "mate": 0.793,
+    "mase": 0.276,
+    "maoe": 0.454,
+    "mave": 0.76,
+    "maae": 0.196
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R50",
+    "resolution": null,
+    "frames": null,
+    "note": "Camera-based, single frame. Text says the image backbone is initialised from pre-trained FCOS3D."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 8,
+   "method": "UVTR-C",
+   "split": "val",
+   "values": {
+    "nds": 44.1,
+    "map": 36.2,
+    "mate": 0.758,
+    "mase": 0.272,
+    "maoe": 0.41,
+    "mave": 0.758,
+    "maae": 0.203
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": null,
+    "frames": null,
+    "note": "Camera-based, single frame."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 9,
+   "method": "UVTR-CS",
+   "split": "val",
+   "values": {
+    "nds": 47.2,
+    "map": 36.2,
+    "mate": 0.756,
+    "mase": 0.276,
+    "maoe": 0.399,
+    "mave": 0.467,
+    "maae": 0.189
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R50",
+    "resolution": null,
+    "frames": null,
+    "note": "CS = camera sweeps (multi-frame camera input); number of sweeps not printed in this row."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 10,
+   "method": "UVTR-CS",
+   "split": "val",
+   "values": {
+    "nds": 48.3,
+    "map": 37.9,
+    "mate": 0.731,
+    "mase": 0.267,
+    "maoe": 0.35,
+    "mave": 0.51,
+    "maae": 0.2
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": null,
+    "frames": null,
+    "note": "CS = camera sweeps (multi-frame camera input)."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 11,
+   "method": "UVTR-L2C",
+   "split": "val",
+   "values": {
+    "nds": 45.0,
+    "map": 37.2,
+    "mate": 0.735,
+    "mase": 0.269,
+    "maoe": 0.397,
+    "mave": 0.761,
+    "maae": 0.193
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": null,
+    "frames": null,
+    "note": "L2 = knowledge transfer from LiDAR (training time only); camera-only at test."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 12,
+   "method": "UVTR-L2CS",
+   "split": "val",
+   "values": {
+    "nds": 48.8,
+    "map": 39.2,
+    "mate": 0.72,
+    "mase": 0.268,
+    "maoe": 0.354,
+    "mave": 0.534,
+    "maae": 0.206
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "R101",
+    "resolution": null,
+    "frames": null,
+    "note": "Camera sweeps with knowledge transfer from LiDAR."
+   }
+  },
+  {
+   "table": "S4.T7",
+   "row": 15,
+   "method": "UVTR-M",
+   "split": "val",
+   "values": {
+    "nds": 70.2,
+    "map": 65.4,
+    "mate": 0.332,
+    "mase": 0.258,
+    "maoe": 0.268,
+    "mave": 0.212,
+    "maae": 0.177
+   },
+   "tags": {
+    "tta": false,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "V0.075-R101",
+    "resolution": null,
+    "frames": null,
+    "note": "Multi-modality (LiDAR + camera)."
+   }
+  },
+  {
+   "table": "S4.T9",
+   "row": 6,
+   "method": "UVTR-L",
+   "split": "test",
+   "values": {
+    "nds": 69.7,
+    "map": 63.9,
+    "mate": 0.302,
+    "mase": 0.246,
+    "maoe": 0.35,
+    "mave": 0.207,
+    "maae": 0.123
+   },
+   "tags": {
+    "tta": true,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "V0.075",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: nuScenes test set, single model; flipping augmentation is adopted for LiDAR (read as test-time flip)."
+   }
+  },
+  {
+   "table": "S4.T9",
+   "row": 13,
+   "method": "UVTR-L2C",
+   "split": "test",
+   "values": {
+    "nds": 52.2,
+    "map": 45.2,
+    "mate": 0.612,
+    "mase": 0.256,
+    "maoe": 0.385,
+    "mave": 0.664,
+    "maae": 0.125
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "V2-99",
+    "resolution": null,
+    "frames": null,
+    "note": "Camera-based with knowledge transfer from LiDAR. V2-99 backbone; pre-training not stated for this backbone."
+   }
+  },
+  {
+   "table": "S4.T9",
+   "row": 14,
+   "method": "UVTR-L2CS3",
+   "split": "test",
+   "values": {
+    "nds": 55.1,
+    "map": 47.2,
+    "mate": 0.577,
+    "mase": 0.253,
+    "maoe": 0.391,
+    "mave": 0.508,
+    "maae": 0.123
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "V2-99",
+    "resolution": null,
+    "frames": "3",
+    "note": "Camera sweeps (3) with knowledge transfer from LiDAR; caption says it could improve with more sweeps."
+   }
+  },
+  {
+   "table": "S4.T9",
+   "row": 19,
+   "method": "UVTR-M",
+   "split": "test",
+   "values": {
+    "nds": 71.1,
+    "map": 67.1,
+    "mate": 0.306,
+    "mase": 0.245,
+    "maoe": 0.351,
+    "mave": 0.225,
+    "maae": 0.124
+   },
+   "tags": {
+    "tta": true,
+    "ensemble": false,
+    "future_frames": false,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "V0.075-R101",
+    "resolution": null,
+    "frames": null,
+    "note": "Multi-modality; flipping augmentation adopted for LiDAR (caption), read as test-time flip."
+   }
+  },
+  {
+   "table": "A1.T11",
+   "row": 4,
+   "method": "UVTR-M-CBGS",
+   "split": "val",
+   "values": {
+    "nds": 70.6,
+    "map": 65.9,
+    "mate": 0.32,
+    "mase": 0.256,
+    "maoe": 0.262,
+    "mave": 0.219,
+    "maae": 0.176
+   },
+   "tags": {}
+  }
+ ],
+ "unsure": [
+  "Table A1.T11 (appendix, not among the candidates) lists UVTR-M and UVTR-M-CBGS (70.6 NDS / 65.9 mAP) on the val set against FUTR3D; looks like a main-style comparison but the table was not offered, so not labelled",
+  "Table S4.T10 reports nuScenes tracking (AMOTA), another benchmark, not labelled",
+  "Whether 'flipping augmentation is adopted for LiDAR' in the test table means test-time flipping is not spelled out; tta set to true for UVTR-L and UVTR-M"
+ ],
+ "notes": "Tables S4.T2.x, S4.T4.x, S4.T6.x, S4.T8 and A1.T13/T14 are component ablations, distance/weather subsets or runtime tables and are not labelled. Percent values are copied as printed (NDS and mAP in %). Adjudicated after the test run: rows read correctly by the system added (see ADJUDICATION.md)."
+}

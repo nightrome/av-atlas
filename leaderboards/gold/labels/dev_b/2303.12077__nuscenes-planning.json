@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2303.12077",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 8, "method": "VAD-Tiny", "split": "val",
+     "values": {"l2_1s": 0.46, "l2_2s": 0.76, "l2_3s": 1.12, "col_1s": 0.21, "col_2s": 0.35, "col_3s": 0.58},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "no ego status input"}},
+    {"table": "S3.T1", "row": 9, "method": "VAD-Base", "split": "val",
+     "values": {"l2_1s": 0.41, "l2_2s": 0.70, "l2_3s": 1.05, "col_1s": 0.07, "col_2s": 0.17, "col_3s": 0.41},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "no ego status input"}},
+    {"table": "S3.T1", "row": 10, "method": "VAD-Tiny ‡", "split": "val",
+     "values": {"l2_1s": 0.20, "l2_2s": 0.38, "l2_3s": 0.65, "col_1s": 0.10, "col_2s": 0.12, "col_3s": 0.27},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "‡: takes ego status information as input"}},
+    {"table": "S3.T1", "row": 11, "method": "VAD-Base ‡", "split": "val",
+     "values": {"l2_1s": 0.17, "l2_2s": 0.34, "l2_3s": 0.60, "col_1s": 0.07, "col_2s": 0.10, "col_3s": 0.24},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "‡: takes ego status information as input"}}
+  ],
+  "unsure": [],
+  "notes": "Avg. columns are not benchmark metrics. Tables 2-3 are ablations; Table 4 is CARLA closed-loop."
+}

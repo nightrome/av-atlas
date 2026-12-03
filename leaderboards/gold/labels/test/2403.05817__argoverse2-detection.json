@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2403.05817",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4", "row": 6, "method": "SAFDNet (Ours) †", "split": "val",
+     "values": {"map": 39.7},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: Argoverse2 validation set, 200 m perception range. Dagger marker after the method name; its meaning is not given in this table's caption. The same mAP is repeated in S4.T5 (runtime comparison)."}}
+  ],
+  "unsure": [],
+  "notes": "CDS is not printed. No test-set result on Argoverse 2. S3.T3 is nuScenes, S4.T5 to S4.T6.3 and Sx2.T7 are runtime comparison or ablations (Waymo/Argoverse2 12-epoch/6-epoch protocol)."
+}

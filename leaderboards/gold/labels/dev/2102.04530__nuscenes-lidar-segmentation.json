@@ -1,0 +1,30 @@
+{
+ "arxiv_id": "2102.04530",
+ "board": "nuscenes-lidar-segmentation",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T2",
+   "row": 3,
+   "method": "( 𝐀𝐅 ) 𝟐 -S3Net [Ours]",
+   "split": "val",
+   "values": {
+    "miou": 62.2,
+    "fwiou": 83.0
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": null,
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: nuScenes-lidarseg validation dataset; columns 'FW mIoU' (frequency-weighted IoU, caption) and 'Mean IoU'. Compared only with SalsaNext and MinkNet42."
+   }
+  }
+ ],
+ "unsure": [],
+ "notes": "Table S4.T1 is SemanticKITTI test (another benchmark); S4.T3 is ModelNet40; S4.T4 is a SemanticKITTI ablation. The extraction of S4.T2 has spurious rows 1-6 (wrapped category names); row 9 is the paper's own method."
+}

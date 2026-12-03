@@ -476,6 +476,24 @@ def build_public_site(version):
             shutil.copy2(shard_path, dst / shard_path.name)
         return dst
 
+    # The leaderboards live in their own folder; see leaderboards/README.md. Pages and
+    # their built data are published under /leaderboards/. Optional: a fresh checkout
+    # has no built data until leaderboards/scripts/build.py has run.
+    lb_dir = BASE / "leaderboards"
+    if (lb_dir / "data" / "built" / "index.json").exists():
+        lb_dst = page_dir / "leaderboards"
+        (lb_dst / "data").mkdir(parents=True, exist_ok=True)
+        for f in (lb_dir / "site").iterdir():
+            if f.is_file():
+                shutil.copy2(f, lb_dst / f.name)
+        for f in (lb_dir / "data" / "built").glob("*.json"):
+            shutil.copy2(f, lb_dst / "data" / f.name)
+        # what each paper reports on the boards (the paper pages' Benchmarks panel), sharded by title
+        papers_src = lb_dir / "data" / "built" / "papers"
+        if papers_src.exists():
+            (lb_dst / "data" / "papers").mkdir(parents=True, exist_ok=True)
+            for f in papers_src.glob("*.json"):
+                shutil.copy2(f, lb_dst / "data" / "papers" / f.name)
     abstracts_dst = copy_shard_dir("abstracts")
     # Lazily fetched by index.html and friends only when the AV-relevance
     # filter is switched away from the default.

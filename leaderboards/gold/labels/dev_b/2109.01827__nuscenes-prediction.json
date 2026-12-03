@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2109.01827",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2.2", "row": 11, "method": "GOHOME (r=2.6m)", "split": "test",
+     "values": {"minade5": 1.42, "mr5": 57, "minade10": 1.15, "mr10": 47, "minfde1": 6.99},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "sampling radius 2.6 m; MR printed in percent"}},
+    {"table": "S3.T2.2", "row": 12, "method": "GOHOME (r=1.8m)", "split": "test",
+     "values": {"minade5": 1.59, "mr5": 46, "minade10": 1.15, "mr10": 34, "minfde1": 7.01},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "sampling radius 1.8 m; MR printed in percent"}}
+  ],
+  "unsure": [],
+  "notes": "The work file shows the caption 'Argoverse Leaderboard' for S3.T2.2, but the HTML caption is 'TABLE II: NuScenes Leaderboard', citing the nuScenes prediction competition on eval.ai, so split = test."
+}

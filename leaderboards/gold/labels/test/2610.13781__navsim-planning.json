@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2610.13781",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "A6.T15", "row": 4, "method": "SimVTA", "split": "test",
+     "values": {"pdms": 91.3},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Appendix table comparing recent WAM results as reported by their papers; same number as the main Table 1. Column is NAVSIM v1 PDMS; the NavTest split is from Table 1. Post-trained from an Epona initialization with GRPO and simulator-rendered video supervision."}}
+  ],
+  "unsure": [
+    "Main Table 1 (S3.T1, Planning results on NAVSIM v1 NavTest) is not among the candidate tables and the validator does not know it (it is typeset as nested boxes). Its SimVTA row is row 20 (header row 0, group-title rows count): NC 98.0, DAC 97.2, TTC 97.0, Comfort 100.0, EP 86.7, PDMS 91.3, split test (NavTest). Left out of results only so that the file validates.",
+    "The ablation tables (Table 5, 13, 14: Exp0 to Exp9) contain variants of the method, with Exp2 = 91.3 = the final model; not labelled because they are ablations and the final result is in Table 1."
+  ],
+  "notes": "Table 2 is NAVSIM v2 (EPDMS) and Table 3 is HUGSIM, other benchmarks."
+}

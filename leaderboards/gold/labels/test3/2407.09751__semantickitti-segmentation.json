@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2407.09751",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 14, "method": "TASeg (Ours)", "split": "test",
+     "values": {"miou": 76.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "MinkowskiNet", "resolution": null, "frames": 16,
+              "note": "Caption: SemanticKITTI test set (single-scan track), results on the online leaderboard. Implementation details: temporal window of 16 point clouds (historical frames) plus temporal camera images; the GT-prior teacher is only used for distillation in training."}}
+  ],
+  "unsure": [
+    "Table S4.T2 row 7 TASeg (Ours), test set of the multi-scan track, mIoU 65.7 (25 classes with static/moving split): the same dataset but a different track with a different class set and leaderboard, so it was not labelled. Would be split 'test' if the multi-scan track counts for this board.",
+    "Table S4.T11 (efficiency: params, latency, mIoU on SemanticKITTI val) prints val mIoU 71.8 (TASeg wo/ TIAF), 72.7 (TASeg L+C+T) and 72.5 (TASeg with 75% parameters); this is a complexity table, not a main results table, so it was not labelled.",
+    "Tables S4.T4 to S4.T10 are ablations (val set, or multi-scan test for S4.T9) and were not labelled. Table S4.T3 is nuScenes, another benchmark."
+  ],
+  "notes": "Only the single-scan test table is a main result table for this benchmark. The paper reports no val results in a main table."
+}

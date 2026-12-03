@@ -1,0 +1,12 @@
+{
+ "arxiv_id": "2403.07532",
+ "board": "cityscapes-segmentation",
+ "reports_benchmark": false,
+ "results": [],
+ "unsure": [
+  "Row 'CW' (closed-world version of the same network, 71.1 mIoU on Cityscapes) in the same table: variant of own model or ablation-like, not labeled.",
+  "The OW value comes from a small table that is only listed by caption in the work file (S3.T1.tab1, parent S3.T1.1); the split of that table is not stated anywhere.",
+  "Adjudicated: single mIoU in a caption-only table with an assumed row; not counted as a result."
+ ],
+ "notes": "The paper is about open-world / anomaly segmentation (SegmentMeIfYouCan, BDDAnomaly). The only closed-world Cityscapes mIoU is the OW/CW comparison on the known classes. The candidate tables S3.T1.2 and S3.T1.tab2 are anomaly-segmentation leaderboard results (AUPR, FPR95, sIoU, PPV, F1), not mIoU, so nothing is labeled there."
+}

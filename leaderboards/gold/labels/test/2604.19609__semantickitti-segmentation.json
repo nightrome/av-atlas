@@ -1,0 +1,31 @@
+{
+  "arxiv_id": "2604.19609",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T2", "row": 9, "method": "Volt-S", "split": "val",
+     "values": {"miou": 70.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Volt-S (23.7M params)", "resolution": null, "frames": null,
+              "note": "Single-dataset training; Sem.KITTI Val column. Test column is a dash."}},
+    {"table": "S5.T2", "row": 12, "method": "Volt-S", "split": "val",
+     "values": {"miou": 72.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-S (23.7M params)", "resolution": null, "frames": null,
+              "note": "Jointly trained on multiple datasets (section header row in the table). Test column is a dash."}},
+    {"table": "S5.T2", "row": 13, "method": "Volt-B", "split": "val",
+     "values": {"miou": 72.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-B (87.7M params)", "resolution": null, "frames": null,
+              "note": "Jointly trained on multiple datasets. Val column."}},
+    {"table": "S5.T2", "row": 13, "method": "Volt-B", "split": "test",
+     "values": {"miou": 75.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Volt-B (87.7M params)", "resolution": null, "frames": null,
+              "note": "Jointly trained on multiple datasets. Test column of the Sem.KITTI group."}}
+  ],
+  "unsure": [
+    "Table 4 right (S5.T4.2) row 1 and Table 5 (S5.T5.1/S5.T5.2) report Volt-S (70.5) and variants (patch size 3: 71.0) on SemanticKITTI, but these are ablations (positional encoding, decoder, patch size) and the default model is already in Table 2."
+  ],
+  "notes": "Only Table 2 (outdoor semantic segmentation) is a main-result table for SemanticKITTI. Tables 1, 3 and 4 left are indoor datasets or SceneFun3D."
+}

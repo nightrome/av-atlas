@@ -1,0 +1,19 @@
+{
+  "arxiv_id": "2212.05758",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "Sx3.T2", "row": 9, "method": "BEV-MAE (Ours)", "split": "test",
+     "values": {"nds": 71.7, "map": 67.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "BEV-MAE pre-training applied to TransFusion-L (text)"}},
+    {"table": "Sx3.T2", "row": 10, "method": "BEV-MAE † (Ours)", "split": "test",
+     "values": {"nds": 73.6, "map": 69.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "†: modified model structure (more channels and layers in the 3D encoder)"}}
+  ],
+  "unsure": [
+    "Table 4 (Sx4.T4, transfer learning) reports nuScenes mAP/NDS (e.g. 50.1 / 59.1) for CenterPoint with coordinates-only input and different pre-training datasets; split not stated and non-standard setup, treated as a study, not labelled."
+  ],
+  "notes": "Self-supervised pre-training on nuScenes itself is assumed (not extra data) for Table 2."
+}

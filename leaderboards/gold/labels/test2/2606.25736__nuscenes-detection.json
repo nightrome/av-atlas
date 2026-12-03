@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2606.25736",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T4.2", "row": 7, "method": "UniTeD", "split": "val",
+     "values": {"map": 0.424, "nds": 0.537},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Table 4 caption: nuScenes validation set; detection mAP and NDS, other columns are map, tracking and motion."}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 4 (printed as Table 4, ID S4.T4.2) has nuScenes detection results. Other tables are NAVSIM, Bench2Drive, ablations or efficiency."
+}

@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2306.10013",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 8, "method": "PanoOcc-Base", "split": "val",
+     "values": {"miou": 70.7},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "R101-DCN", "resolution": null, "frames": null,
+              "note": "Camera input; caption: nuScenes validation set; no T so no temporal information. R101-DCN initialised from an FCOS3D checkpoint (text)."}},
+    {"table": "S4.T1", "row": 9, "method": "PanoOcc-Small-T", "split": "val",
+     "values": {"miou": 68.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "R50", "resolution": null, "frames": null,
+              "note": "Camera input; T denotes the usage of temporal information (caption). R50 pretrained on ImageNet (text)."}},
+    {"table": "S4.T1", "row": 10, "method": "PanoOcc-Base-T", "split": "val",
+     "values": {"miou": 71.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "R101-DCN", "resolution": null, "frames": null,
+              "note": "Camera input; T denotes the usage of temporal information (caption)."}},
+    {"table": "S4.T1", "row": 11, "method": "PanoOcc-Large-T", "split": "val",
+     "values": {"miou": 74.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "InternImage-XL", "resolution": null, "frames": null,
+              "note": "Camera input; T denotes the usage of temporal information (caption)."}}
+  ],
+  "unsure": [],
+  "notes": "Only S4.T1 reports semantic segmentation on nuScenes validation. S4.T2 is Occ3D-nuScenes occupancy, S4.T3 is panoptic segmentation (PQ), other tables are ablations. mIoU is printed in percent (70.7), copied as printed."
+}

@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2410.22313",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 11, "method": "Senna*", "split": "val",
+     "values": {"l2_1s": 0.11, "l2_2s": 0.21, "l2_3s": 0.35, "col_1s": 0.04, "col_2s": 0.08, "col_3s": 0.13},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "* = uses ego status features as input (caption); combined with VAD"}},
+    {"table": "S3.T2", "row": 13, "method": "Senna", "split": "val",
+     "values": {"l2_1s": 0.37, "l2_2s": 0.54, "l2_3s": 0.86, "col_1s": 0.09, "col_2s": 0.12, "col_3s": 0.33},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "no ego status; Senna incorporated with VAD (caption)"}},
+    {"table": "S3.T2", "row": 14, "method": "Senna †", "split": "val",
+     "values": {"l2_1s": 0.26, "l2_2s": 0.42, "l2_3s": 0.61, "col_1s": 0.05, "col_2s": 0.11, "col_3s": 0.21},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "† = initialised with weights pre-trained on the DriveX dataset (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Only S3.T2 reports nuScenes planning (validation set). S3.T3 is on DriveX, other tables are DriveX ablations."
+}

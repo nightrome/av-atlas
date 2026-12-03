@@ -1,0 +1,10 @@
+{
+  "arxiv_id": "2506.11131",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [
+    "S10.T5 rows 8-10 (STT H/L/B: 0.410/0.412/0.393) report a Cityscapes mIoU, but for single-point-prompted single-segment segmentation, a different task from Cityscapes semantic segmentation; if counted it would be split other"
+  ],
+  "notes": "The paper evaluates point-prompted (SAM-style) segmentation on Cityscapes among other datasets, not the Cityscapes semantic segmentation benchmark."
+}

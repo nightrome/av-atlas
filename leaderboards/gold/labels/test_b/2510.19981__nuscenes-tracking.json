@@ -1,0 +1,37 @@
+{
+  "arxiv_id": "2510.19981",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 17, "method": "FutrTrack (Ours)", "split": "test",
+     "values": {"amota": 74.7, "amotp": 44.9, "recall": 78.0, "ids": 447, "frag": 523},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "camera+LiDAR; nuScenes test set (caption); detector not named in the table"}},
+    {"table": "S4.T6", "row": 5, "method": "FutrTrack (Ours)", "split": "val",
+     "values": {"amota": 0.698, "amotp": 0.547, "ids": 572, "frag": 512},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SparseFusion detector, without smoother"}},
+    {"table": "S4.T6", "row": 6, "method": "FutrTrack (Ours)", "split": "val",
+     "values": {"amota": 0.732, "amotp": 0.525, "ids": 547, "frag": 490},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SparseFusion detector, with smoother (smoother may be offline)"}},
+    {"table": "S4.T6", "row": 11, "method": "FutrTrack (Ours)", "split": "val",
+     "values": {"amota": 0.738, "amotp": 0.506, "ids": 394, "frag": 476},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "FocalFormer3D-F detector, without smoother"}},
+    {"table": "S4.T6", "row": 12, "method": "FutrTrack (Ours)", "split": "val",
+     "values": {"amota": 0.759, "amotp": 0.460, "ids": 340, "frag": 429},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "FocalFormer3D-F detector, with smoother (smoother may be offline)"}}
+  ],
+  "unsure": [
+    "Table 6 rows 5 and 11 (without smoother) could be read as ablation rows; labelled because Table 6 is the paper's main nuScenes val comparison",
+    "Table 3 (window sizes, offline/online) and Table 4 (missing sensors) are ablations on val, not labelled"
+  ],
+  "notes": "Test table prints AMOTA/AMOTP/Recall as percent/cm-scaled numbers, val table as fractions; copied as printed. Table 7 is detection metrics, not tracking."
+}

@@ -1,0 +1,15 @@
+{
+  "arxiv_id": "2501.17821",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 11, "method": "SSF (Ours)", "split": "test",
+     "values": {"dyn": 0.1808, "static": 0.0154},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "sparse convolution", "resolution": null, "frames": null,
+              "note": "AV2 test set via the evaluation server, evaluation range 35 m; supervised; Dynamic Mean and Static Mean are the bucket-normalized EPE columns; three-way EPE columns are not metrics of this board"}}
+  ],
+  "unsure": ["Table II (S6.T2, rows 7 and 8, SSF with voxel size 0.2 and 0.1 on the AV2 validation set, bucket-normalized Dynamic Mean 0.2330 / 0.1962, Static Mean 0.0149 / 0.0137) uses a 51.2 m evaluation range and is a scalability study; not labeled.",
+             "Table III (S6.T3) reports range-wise EPE with a 204.8 m perception range, a different metric (not the board's bucket-normalized EPE); not labeled."],
+  "notes": ""
+}

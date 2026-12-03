@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2507.12499",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 18, "method": "Ours (VAD & MiniCPM-V)", "split": "unknown",
+     "values": {"l2_1s": 0.30, "l2_2s": 0.48, "l2_3s": 0.67, "col_1s": 0.07, "col_2s": 0.10, "col_3s": 0.28},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VAD baseline with MiniCPM-Llama3-2.5V", "resolution": null, "frames": null, "note": "no * (no ego status); default VAD metrics per text; split not stated (nuScenes dataset, 1000 scenes)"}},
+    {"table": "S4.T1", "row": 19, "method": "Ours (UniAD &. MiniCPM-V) †", "split": "unknown",
+     "values": {"l2_1s": 0.40, "l2_2s": 0.71, "l2_3s": 1.14, "col_1s": 0.02, "col_2s": 0.12, "col_3s": 0.37},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "UniAD baseline with MiniCPM-Llama3-2.5V", "resolution": null, "frames": null, "note": "† evaluated with UniAD metrics (caption)"}},
+    {"table": "S4.T1", "row": 20, "method": "Ours (VAD & Qwen-VL)", "split": "unknown",
+     "values": {"l2_1s": 0.35, "l2_2s": 0.53, "l2_3s": 0.71, "col_1s": 0.09, "col_2s": 0.12, "col_3s": 0.31},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VAD baseline with Qwen-VL", "resolution": null, "frames": null, "note": "no * (no ego status); default VAD metrics per text"}},
+    {"table": "S4.T1", "row": 21, "method": "Ours (UniAD & Qwen-VL) †", "split": "unknown",
+     "values": {"l2_1s": 0.39, "l2_2s": 0.75, "l2_3s": 1.09, "col_1s": 0.02, "col_2s": 0.14, "col_3s": 0.39},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "UniAD baseline with Qwen-VL", "resolution": null, "frames": null, "note": "† evaluated with UniAD metrics (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 1 is on nuScenes. Table 2 (Bench2Drive), Tables 3, 5, 7 and the others are Bench2Drive or ablations. Avg. columns are not benchmark metrics and are left out. The paper never names the nuScenes split used for Table 1 (val by convention)."
+}

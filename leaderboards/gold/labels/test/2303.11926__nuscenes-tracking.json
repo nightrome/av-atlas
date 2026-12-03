@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2303.11926",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T3", "row": 12, "method": "StreamPETR", "split": "test",
+     "values": {"amota": 0.653, "amotp": 0.876, "recall": 73.3, "ids": 1037},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: 3D object tracking on nuScenes test set. Recall printed as 73.3% (percent kept). Backbone not given in this table; the abstract pairs 65.3% AMOTA with the 67.6% NDS result, which is the ViT-L model of Table 2."}}
+  ],
+  "unsure": [],
+  "notes": "Tables 1 and 2 are detection (mAP/NDS), not tracking metrics. Tracking is a CenterPoint-style extension, no separate tracking ablation."
+}

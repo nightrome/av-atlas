@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2010.12598",
+  "board": "carla-leaderboard",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "The paper describes the LRM-B entry in the first CARLA Autonomous Driving Challenge (2019, four tracks). Tables 5 and 6 report that challenge's own scores (Route Points, Infraction Points, Total) per track, plus infraction counts. These are not the CARLA Leaderboard 1.0 metrics DS, RC and IP, the text never mentions the Leaderboard, driving score, route completion or infraction penalty, and the 2019 challenge is a different benchmark."
+}

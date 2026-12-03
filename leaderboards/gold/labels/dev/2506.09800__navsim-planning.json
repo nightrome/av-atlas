@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2506.09800",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 14, "method": "R2SE", "split": "test",
+     "values": {"pdms": 91.6},
+     "tags": {"tta": false, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "camera input; trained on navtrain, evaluated on navtest (text of IV-A1)"}},
+    {"table": "S4.T5", "row": 3, "method": "R2SE-TTT †", "split": "test",
+     "values": {"pdms": 91.3},
+     "tags": {"tta": true, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "† test-time training added to R2SE (Hydra-MDP base); navtest"}},
+    {"table": "S4.T5", "row": 7, "method": "R2SE-RS ‡", "split": "test",
+     "values": {"pdms": 96.5},
+     "tags": {"tta": true, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": true,
+              "backbone": null, "resolution": null, "frames": null, "note": "‡ PDMS rejection sampling x5: outputs are scored with a posterior PDMS scorer (text IV-B3 b), i.e. uses the PDMS metric itself at test time; navtest"}}
+  ],
+  "unsure": ["Table 5 (test-time adaptation variants TTT and RS) labelled as own-method variants; rejection sampling variant may be considered non-comparable"],
+  "notes": "Table 2 and 4 are CARLA Bench2Drive/hard scenarios, not NAVSIM. Table 3 (roadmap) and Tables 6-8 are ablations; the full model (91.6) is already in Table 1. Hydra-MDP † row in Table 1 is the pretrained base (other paper's method), not labelled."
+}

@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2403.18469",
+  "board": "semantickitti-segmentation",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 1 (S3.T1) reports SemanticKITTI mIoU for the paper's own PCAN (row 8, 37.0) and DGT-ST (row 12, 43.1), but under synthetic-to-real unsupervised domain adaptation (trained on SynLiDAR labels, no SemanticKITTI labels). That is a different task/protocol from the standard SemanticKITTI segmentation board; if counted it would be split 'other'."],
+  "notes": "Only SynLiDAR -> SemanticKITTI domain adaptation results; no model trained with the standard SemanticKITTI protocol."
+}

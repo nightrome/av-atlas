@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2505.18956",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T2", "row": 10, "method": "IAL (our LiDAR branch)", "split": "val",
+     "values": {"pq": 77.0, "sq": 90.2, "rq": 85.1, "miou": 75.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "LiDAR-only branch of IAL (M. = L), shown as its own row in the comparison table; caption: nuScenes validation set."}},
+    {"table": "S3.T2", "row": 13, "method": "IAL (ours)", "split": "val",
+     "values": {"pq": 82.3, "sq": 91.5, "rq": 89.7, "miou": 80.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Full LiDAR+camera model (M. = L+C); caption: nuScenes validation set. Texture-prior queries use pre-trained Grounding-DINO and SAM (text)."}},
+    {"table": "S3.T3", "row": 8, "method": "IAL (our LiDAR branch)", "split": "test",
+     "values": {"pq": 75.1, "sq": 90.1, "rq": 83.0, "miou": 73.3},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "LiDAR-only branch (M. = L); caption: nuScenes test set, evaluated without test-time augmentation or ensembling."}},
+    {"table": "S3.T3", "row": 11, "method": "IAL (ours)", "split": "test",
+     "values": {"pq": 82.0, "sq": 91.6, "rq": 89.3, "miou": 79.9},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Full LiDAR+camera model (M. = L+C); caption: nuScenes test set, evaluated without test-time augmentation or ensembling."}}
+  ],
+  "unsure": ["The 'IAL (our LiDAR branch)' rows are the LiDAR-only part of the model, listed among the LiDAR-only methods in the main tables; labelled as variants, but they could also be seen as an ablation."],
+  "notes": "Main-result tables are Table 2 (val) and Table 3 (test). Table 1 is a preliminary study with GT centers, Table 4 is SemanticKITTI, Tables 5-8 and 10 are ablations or subset analyses, Table 9 is efficiency."
+}

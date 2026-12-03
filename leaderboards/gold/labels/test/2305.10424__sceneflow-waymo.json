@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2305.10424",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 2, "method": "ZeroFlow 1X (Ours)", "split": "val",
+     "values": {"dyn": 0.216},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "FastFlow3D architecture", "resolution": null, "frames": null,
+              "note": "Waymo Open val split (appendix A, Figure 6b: 202 validation sequences), Chodosh et al. protocol; trained with NSFP pseudo-labels, no human labels. dyn is the Dynamic FG EPE column. Threeway EPE, Static FG EPE and Static BG EPE are not mapped to this benchmark's metrics."}}
+  ],
+  "unsure": [
+    "The benchmark metric 'static' could be Static FG EPE (0.015) or Static BG EPE (0.045); left out because the column that matches is unclear. 'dyn' was taken as Dynamic FG EPE."
+  ],
+  "notes": "Only Table 2 reports Waymo Open results. FastFlow3D, Chodosh, NSFP and the other rows are other papers' methods. Tables 3-9 are Argoverse 2 ablations or variance runs."
+}

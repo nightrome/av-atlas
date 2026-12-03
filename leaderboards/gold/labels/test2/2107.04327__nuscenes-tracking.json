@@ -1,0 +1,43 @@
+{
+  "arxiv_id": "2107.04327",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 2, "method": "CenterPoint | PointTracker | SR", "split": "val",
+     "values": {"amota": 67.51, "mota": 58.3, "ids": 494},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SR = score refinement (the paper's method) with CenterPoint detections and the point tracker. Only rows marked * in the caption are test; unmarked rows are taken as validation (same numbers as Table III row 1, whose camera tracker is stated to be evaluated on the nuScenes validation set)."}},
+    {"table": "S4.T1", "row": 4, "method": "CenterPoint | KalmanFilter | SR", "split": "val",
+     "values": {"amota": 67.22, "mota": 58.29, "ids": 610},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SR with CenterPoint detections and a Kalman filter. Split: unmarked row, taken as validation (see row 2)."}},
+    {"table": "S4.T1", "row": 6, "method": "CBGS | PointTracker | SR", "split": "val",
+     "values": {"amota": 61.66, "mota": 54.20, "ids": 764},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "SR with CBGS detections and the point tracker. Split: unmarked row, taken as validation (see row 2)."}},
+    {"table": "S4.T1", "row": 8, "method": "CenterPoint* | PointTracker | SR", "split": "test",
+     "values": {"amota": 64.93, "mota": 54.51, "ids": 557},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "* = evaluated on the test split (caption). SR with CenterPoint detections and the point tracker. FP/FN/IDS of this row equal the CenterPoint row of Table IV."}},
+    {"table": "S4.T3", "row": 8, "method": "Confidence based, score-decay on both modalities (only if tracklets are unmatched)", "split": "val",
+     "values": {"amota": 69.18, "mota": 56.30, "ids": 459},
+     "tags": {"tta": null, "ensemble": true, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Late-fusion ensemble of the LiDAR tracker and a camera tracker (CenterTrack) with the paper's confidence-based score refinement; final configuration of the ensemble table (text: 1.67 AMOTA over the LiDAR-only tracker, 69.18 - 67.51). Split from the text: the camera tracker's 17.75 AMOTA in this table is stated to be on the nuScenes validation set."}},
+    {"table": "S4.T4", "row": 4, "method": "CBMOT (ours)", "split": "test",
+     "values": {"amota": 67.6, "mota": 53.9, "ids": 709},
+     "tags": {"tta": null, "ensemble": true, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Comparative evaluation on the nuScenes test split (caption). LiDAR + camera late-fusion with score refinement."}}
+  ],
+  "unsure": [
+    "Table III rows 5-7 (confidence-based ensemble with score decay on LiDAR only, camera only, or both) look like build-up steps towards row 8; only row 8 labelled.",
+    "Split of Table I rows 2, 4, 6: not printed; taken as validation because only the * rows are marked test and Table III row 1 repeats row 2 with a validation statement in the text.",
+    "Table I row 8 (SR, test) has the same FP/FN/IDS as the published CenterPoint row of Table IV, so the SR flag may be swapped with row 7 in the paper; labelled as printed."
+  ],
+  "notes": "Table I rows 1, 3, 5, 7 (SR = '-') are the count-based baselines, not the paper's method. Table II is Waymo. Table III rows 1-4 are baselines or other ensemble strategies (affirmative, consensus/unanimous). Table IV: other rows are other trackers. FP and FN columns are not metrics of this benchmark."
+}

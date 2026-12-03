@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2307.11323",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T2", "row": 8, "method": "HVDetFusion", "split": "val",
+     "values": {"map": 0.451, "nds": 0.557, "mate": 0.527, "mase": 0.270, "maoe": 0.473, "mave": 0.212, "maae": 0.204},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "ResNet-50", "resolution": "256×704", "frames": null,
+              "note": "caption: nuScenes val set; modality C,R as printed (same numbers as the camera-only baseline with 8 future frames in the ablation Table 5 row 2)"}},
+    {"table": "S5.T3", "row": 17, "method": "HVDetFusion", "split": "test",
+     "values": {"map": 0.609, "nds": 0.674, "mate": 0.379, "mase": 0.243, "maoe": 0.382, "mave": 0.172, "maae": 0.132},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "InternImage-B", "resolution": "640×1600", "frames": null,
+              "note": "caption: nuScenes test set; text: trained on train and val sets, a single model with test time augmentation"}},
+    {"table": "S5.T5", "row": 8, "method": "Ours", "split": "val",
+     "values": {"nds": 0.652, "map": 0.571, "mate": 0.450, "mase": 0.243, "maoe": 0.316, "mave": 0.174, "maae": 0.150},
+     "tags": {"tta": false, "ensemble": false, "future_frames": true, "extra_data": true, "privileged": false,
+              "backbone": "InternImage-B", "resolution": "640×1600", "frames": "8 past + 8 future",
+              "note": "last row of the ablation table (Table 5, nuScenes validation set): full model with radar, COCO-pretrained, 640x1600; text says NDS reached 65.2% with radar; this val result is not printed in a main table"}}
+  ],
+  "unsure": ["Table 5 is an ablation table (caption); only its last row (full final model, camera+radar, 640x1600, COCO) is labelled because its val result is not in a main table. Rows 3-7 ('Ours' with other backbone / pretraining / resolution, camera only) look like ablation steps and are not labelled.",
+             "Table 2 lists HVDetFusion as C,R with ResNet-50, but its numbers equal the camera-only baseline with 8 future frames in Table 5 row 2."],
+  "notes": "Table 4 is per-class AP on the test set (not the benchmark's headline metrics) and is not labelled."
+}

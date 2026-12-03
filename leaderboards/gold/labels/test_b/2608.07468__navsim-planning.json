@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "2608.07468",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 21, "method": "SimWAM ( ours )", "split": "test",
+     "values": {"pdms": 91.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "NAVSIM navtest (caption); 1 front camera; pretrained video expert; trained with RL"}}
+  ],
+  "unsure": [
+    "Ablation tables (6, 8, 12, 14 and the video-model table) report other NAVSIM v1 PDMS values for alternative video backbones/resolutions (e.g. 768x1344 gives 90.6, Cosmos2.5 gives 92.4 in parentheses); treated as ablations"
+  ],
+  "notes": "Tables 10 and 11 are NAVSIM v2 (EPDMS), a different benchmark."
+}

@@ -1,0 +1,131 @@
+{
+ "arxiv_id": "2404.10633",
+ "board": "cityscapes-segmentation",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S4.T2",
+   "row": 4,
+   "method": "DeepLabV3 + Ours",
+   "split": "val",
+   "values": {
+    "miou": 79.35
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "D-ResNet-101 (DeepLabV3)",
+    "resolution": null,
+    "frames": null,
+    "note": "Cityscapes column prints '79.35 (+2.23)' (value plus gain over baseline, left out); text: unsuffixed Cityscapes is val, test is written Cityscapes-test; no extra training data, ImageNet-pretrained backbone"
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 9,
+   "method": "HRNet + Ours",
+   "split": "val",
+   "values": {
+    "miou": 82.2
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "HRNetV2-W48",
+    "resolution": null,
+    "frames": null,
+    "note": "Cityscapes column prints '82.20 (+3.72)' (value plus gain, left out); val"
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 12,
+   "method": "OCRNet + Ours",
+   "split": "val",
+   "values": {
+    "miou": 81.94
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "HRNetV2-W48 (OCRNet)",
+    "resolution": null,
+    "frames": null,
+    "note": "Cityscapes column prints '81.94 (+1.99)' (value plus gain, left out); val"
+   }
+  },
+  {
+   "table": "S4.T3",
+   "row": 5,
+   "method": "HRNet + Ours",
+   "split": "test",
+   "values": {
+    "miou": 80.39
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "HRNetV2-W48",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: Cityscapes-test; row label sits on the following delta row (row 6); value is class mIoU (categories mIoU is 91.59)"
+   }
+  },
+  {
+   "table": "S4.T2",
+   "row": 12,
+   "method": "OCRNet + Ours",
+   "split": "test",
+   "values": {
+    "miou": 81.94
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "HRNetV2-W48 (OCRNet)",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: Cityscapes-test; row label on delta row 9; class mIoU (categories mIoU 91.60)"
+   }
+  },
+  {
+   "table": "S4.T3",
+   "row": 11,
+   "method": "DeeplabV3 + Ours",
+   "split": "test",
+   "values": {
+    "miou": 78.23
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": false,
+    "future_frames": null,
+    "extra_data": false,
+    "privileged": false,
+    "backbone": "D-ResNet-101 (DeepLabV3)",
+    "resolution": null,
+    "frames": null,
+    "note": "Caption: Cityscapes-test; row label on delta row 12; class mIoU (categories mIoU 89.86)"
+   }
+  }
+ ],
+ "unsure": [
+  "Table 4 (B-mIoU at 5/7/10 px) is a boundary metric, not mIoU, so not labelled"
+ ],
+ "notes": "Method is a contrastive learning add-on applied to three segmentation networks; all three 'Ours' variants labelled. In Table 3 the values sit on the unlabeled row above the '+ Ours' delta row, so the row numbers are the value rows. In Table 2 every Cityscapes cell holds the mIoU plus a gain in brackets, so the val values are not recorded. Adjudicated after the test run: rows read correctly by the system added (see ADJUDICATION.md)."
+}

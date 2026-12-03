@@ -1,0 +1,27 @@
+{
+  "arxiv_id": "2607.01658",
+  "board": "nuscenes-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "Pt0.A2.T13", "row": 10, "method": "DriveTeach-VLA-3B", "split": "unknown",
+     "values": {"l2_1s": 0.13, "l2_2s": 0.27, "l2_3s": 0.51, "col_1s": 0.01, "col_2s": 0.09, "col_3s": 0.25},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Qwen2.5-VL-3B", "resolution": null, "frames": null,
+              "note": "ST-P3 metrics column group (L2 and collision at 1s, 2s, 3s, plus Avg). Split not stated."}},
+    {"table": "Pt0.A2.T13", "row": 10, "method": "DriveTeach-VLA-3B", "split": "unknown",
+     "values": {"l2_1s": 0.17, "l2_2s": 0.51, "l2_3s": 1.20, "col_1s": 0.02, "col_2s": 0.21, "col_3s": 0.70},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Qwen2.5-VL-3B", "resolution": null, "frames": null,
+              "note": "UniAD metrics column group (same row, second protocol). Split not stated."}},
+    {"table": "Pt0.A2.T14", "row": 24, "method": "DriveTeach-VLA-3B", "split": "unknown",
+     "values": {"l2_1s": 0.12, "l2_2s": 0.27, "l2_3s": 0.51},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "Qwen2.5-VL-3B", "resolution": null, "frames": null,
+              "note": "L2 only, protocol not named; 1s value (0.12) differs from Table 13 (0.13). Split not stated."}}
+  ],
+  "unsure": [
+    "Main Table 2 (S4.T2) row 9 prints only the average over 1s, 2s and 3s (L2 0.30 / collision 0.12 under ST-P3 metrics; 0.60 / 0.31 under UniAD metrics), no per-horizon values, so no benchmark metric is printed there and it is not labelled.",
+    "Table 13 row 10 has two value sets (ST-P3 and UniAD metric protocols); entered as two results with the same table, row and split, distinguished in the note."
+  ],
+  "notes": "Split is not stated in any caption or in the text (open-loop nuScenes, following UniAD and ST-P3). Tables 1, 3, 5, 6, 8, 9, 11 and 12 are NAVSIM or ablations, another benchmark."
+}

@@ -1,0 +1,22 @@
+{
+  "arxiv_id": "2508.17054",
+  "board": "sceneflow-av2",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T1", "row": 16, "method": "ΔFlow (Ours)", "split": "test",
+     "values": {"dyn": 0.145, "car": 0.084, "other": 0.144, "ped": 0.225, "vru": 0.125},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "MinkowskiNet", "resolution": null, "frames": "2",
+              "note": "2 input frames, supervised. Dynamic Bucket-Normalized columns Mean / CAR / OTHER / PED / VRU mapped to dyn / car / other / ped / vru. Three-way EPE columns (Mean, FD, FS, BS) left out because the benchmark only lists 35-70 m three-way ids."}},
+    {"table": "S5.T1", "row": 17, "method": "ΔFlow (Ours)", "split": "test",
+     "values": {"dyn": 0.113, "car": 0.077, "other": 0.129, "ped": 0.149, "vru": 0.096},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "MinkowskiNet", "resolution": null, "frames": "5",
+              "note": "5 input frames (past frames), supervised. Dynamic Bucket-Normalized columns Mean / CAR / OTHER / PED / VRU mapped to dyn / car / other / ped / vru. Three-way EPE columns left out (no matching metric ids)."}}
+  ],
+  "unsure": [
+    "Mapping of the table's 'Mean' dynamic bucket-normalized column to the metric id dyn, and of 'VRU' to vru, is by name; static-bucket and 35-70 m metrics are not printed.",
+    "Table 4 (S5.F5) gives Argoverse 2 validation bucket-normalized results for DeltaFlow with 2, 5, 10, 15 frames but it is a scalability/efficiency table; not labelled. Tables 7 and 8 (A2.T7, A2.T8) are ablations on the validation set."
+  ],
+  "notes": "Table 1 caption: Argoverse 2 test set from the public leaderboard. Tables 2, 3, 5 and 9 are on Waymo, nuScenes or cross-domain settings, not this benchmark."
+}

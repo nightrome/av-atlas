@@ -1,0 +1,11 @@
+{
+  "arxiv_id": "2403.14366",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [],
+  "unsure": [
+    "MAIN RESULTS NOT LABELLABLE IN THIS FORMAT: the main comparison table ('Table 3: Comparison on the Occ3D-nuScenes val set', HTML id S5.T3) is built from nested spans, is not a candidate table and is unknown to the validator. Its three own-method rows (row 0 = header) are: row 7 'Ours' ResNet50 256x704 mIoU 42.37 (Small, 9 frames); row 10 'Ours' ResNet101 640x1600 mIoU 46.0 (Medium, 6 frames); row 16 'Ours' ConvNext-B 640x1600 mIoU 53.01 (Large, 3 frames). Split val (caption); none uses TTA (TTA rows carry a * marker, Sec. 5.2).",
+    "S5.T5 row 5 (model E, mIoU 42.37, val) is the final Small model inside an ablation table; skipped because the same value is in the main table S5.T3."
+  ],
+  "notes": "The paper does report the benchmark (val mIoU 42.37 / 46.0 / 53.01 for the Small / Medium / Large versions) but only in a table that the candidate list does not contain, so results is left empty. Table 4 is scene reconstruction (depth metrics), a different task; Tables 5 and 7 are ablations; Table 1 lists settings (Small: ResNet50, 256x704, 9 frames; Medium: ResNet101, 640x1600, 6 frames; Large: ConvNext-B, 640x1600, 3 frames)."
+}

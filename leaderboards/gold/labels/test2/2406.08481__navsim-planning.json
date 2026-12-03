@@ -1,0 +1,14 @@
+{
+  "arxiv_id": "2406.08481",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T2", "row": 7, "method": "LAW", "split": "test",
+     "values": {"pdms": 84.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Caption: 'Performance on NAVSIM test set'; LAW is in the perception-free setting (caption)."}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 2 reports NAVSIM main results. Table 1 (nuScenes L2/collision) and Table 3 (CARLA Town05 Long) are other benchmarks; Table 5 (NAVSIM and CARLA ablation) is an ablation and is skipped."
+}

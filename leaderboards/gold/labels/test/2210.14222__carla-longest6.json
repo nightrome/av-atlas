@@ -1,0 +1,23 @@
+{
+  "arxiv_id": "2210.14222",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 3, "method": "PlanT w/ perception", "split": "test",
+     "values": {"ds": 57.66, "rc": 88.20, "ip": 0.65},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Sensor-based (Camera + LiDAR) PlanT with an off-the-shelf perception module. Mean over 3 evaluation runs (std dropped). IS in the table = infraction score. Split: Longest6 is the fixed evaluation route set; caption/text never say val or test."}},
+    {"table": "S4.T1", "row": 8, "method": "PlanT", "split": "test",
+     "values": {"ds": 81.36, "rc": 93.55, "ip": 0.87},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": true,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Privileged group (object-level input Obj. + Route, ground-truth objects). Mean over 3 runs; MEDIUM size model per text. Split: Longest6 evaluation routes, val/test not stated."}}
+  ],
+  "unsure": [
+    "Split for Longest6 results: the paper never says val or test, Longest6 is the benchmark's own evaluation route set, so labelled test",
+    "PlanCNN (Table S4.T1 row 7, 77.47 DS) is the authors' own CNN baseline from the same paper, not the proposed method, so not labelled",
+    "Tables S4.T2.2 / S4.T2.st1 contain PlanT rows with other input settings (ablation); the full model (81.36) is in the main table"
+  ],
+  "notes": "Expert, Rule-based, AIM-BEV, Roach, LAV and TransFuser rows are other methods or baselines. The validator reports every value of this file as not printed because every cell of Table S4.T1 is 'mean ± std'; values were copied from the mean as the guidelines prescribe."
+}

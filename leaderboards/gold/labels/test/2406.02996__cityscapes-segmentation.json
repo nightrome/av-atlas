@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2406.02996",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 16, "method": "Ours", "split": "unknown",
+     "values": {"miou": 74.75},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "SegNet", "resolution": null, "frames": null, "note": "Multi-task (segmentation + depth) optimizer on Cityscapes, SegNet trained from scratch; split and class setup not stated in table, caption or text"}}
+  ],
+  "unsure": ["Cityscapes appears only in a two-task (segmentation + depth) multi-task-learning setting with SegNet trained from scratch (follows other MTL papers); labelled as the paper's main Cityscapes comparison but the protocol is not the standard Cityscapes benchmark", "Split (val or test) is not stated anywhere for Table 3"],
+  "notes": "NYUD-v2 and PASCAL-Context tables report other datasets and are not labelled."
+}

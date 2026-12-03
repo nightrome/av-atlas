@@ -1,0 +1,22 @@
+{
+  "arxiv_id": "2103.14107",
+  "board": "nuscenes-prediction",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T6", "row": 1, "method": "SGDNet-ED", "split": "unknown",
+     "values": {},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Only the agent's past trajectory as input (no map, no interaction). Cells hold 'ADE / FDE (6s)' pairs, two numbers per cell (K=5: 2.1 / 4.65, K=10: 1.67 / 3.53), so no value is copied; the first number of each cell is ADE at K=5 and K=10."}},
+    {"table": "S4.T6", "row": 2, "method": "SGDNet-ED (MI)", "split": "unknown",
+     "values": {},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "With map and interaction (MI). Cells hold 'ADE / FDE (6s)' pairs, two numbers per cell (K=5: 1.85 / 3.87, K=10: 1.32 / 2.50), so no value is copied. Text says the result was submitted to the nuScenes prediction challenge (third place at the 6th AI Driving Olympics)."}}
+  ],
+  "unsure": [
+    "Table VI cells print two numbers each ('ADE / FDE (6s)'), so by the guideline no value is copied. The header does assign the first number to ADE, so minADE5 would be 2.1 / 1.85 and minADE10 1.67 / 1.32 for SGDNet-ED / SGDNet-ED (MI).",
+    "Split of Table VI is not stated: text says 'NuScenes prediction challenge split' and also that a result was submitted to the challenge, so val and test are both possible."
+  ],
+  "notes": "The work file does not list Table VI (S4.T6, only its caption); it was read from the paper's HTML. All other tables (JAAD, PIE, ETH, UCY) are other datasets. The model is called SGNet in the abstract and SGDNet-ED in the table."
+}

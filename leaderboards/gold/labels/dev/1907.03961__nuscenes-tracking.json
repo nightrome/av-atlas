@@ -1,0 +1,16 @@
+{
+  "arxiv_id": "1907.03961",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.T3", "row": 3, "method": "Ours", "split": "val",
+     "values": {"amota": 8.94, "amotp": 29.67, "mota": 31.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Evaluated with the paper's own tool (temporary comparison on the val set, Dist thres = 2 m), not the official nuScenes devkit; AMOTA/AMOTP are the paper's own definitions (AMOTP is marked higher-is-better, header 'AMOTP up'), so they differ from the official nuScenes AMOTA/AMOTP. Detections from Megvii [34] on nuScenes. Cell printed as 31.40."}}
+  ],
+  "unsure": [
+    "Table III uses the paper's own evaluation tool and metric definitions (sAMOTA, AMOTA, AMOTP with higher-is-better, MOTA), not the official nuScenes tracking metrics; the text itself says users should use the nuScenes code and the test set for comparison. Labelled because the table compares the method with FANTrack and mmMOT on nuScenes val with columns named AMOTA/AMOTP/MOTA, but the values may not be comparable to the official metrics."
+  ],
+  "notes": "Only S5.T3 is about nuScenes. KITTI tables (S5.T1, S5.T2, S6.T4) are another benchmark. sAMOTA is not a metric of this benchmark."
+}

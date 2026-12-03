@@ -1,0 +1,13 @@
+{
+  "arxiv_id": "2603.21111",
+  "board": "cityscapes-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T7", "row": 8, "method": "Free Sinewich", "split": "unknown",
+     "values": {"miou": 62.62},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Swin-Tiny (ImageNet-22K pretrained), HRNet decoder", "resolution": null, "frames": null, "note": "two-task setting (semantic segmentation + depth) with a parameter-efficient multi-task method, 5.92M trainable parameters; Cityscapes evaluation split not stated in caption or text"}}
+  ],
+  "unsure": ["Cityscapes split (val or test) is not stated anywhere in the appendix text; the multi-task setting (Swin-Tiny, 5.92M trainable parameters, compared mainly to its own single-task baseline at 63.98) is far from a standard Cityscapes segmentation leaderboard entry."],
+  "notes": "Only S4.T7 (appendix, Cityscapes) has a Cityscapes column; one own-method row. The other tables are PASCAL-Context (SemSeg there is a different dataset) or NYUDv2."
+}

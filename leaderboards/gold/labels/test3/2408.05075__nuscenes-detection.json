@@ -1,0 +1,33 @@
+{
+  "arxiv_id": "2408.05075",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 17, "method": "DeepInteraction++", "split": "val",
+     "values": {"nds": 73.3, "map": 70.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "Swin-Tiny + VoxelNet", "resolution": "image input downscaled to half", "frames": null,
+              "note": "Validation column group of Table I; text: TTA and ensembles are not explored; image backbone initialised from Cascade Mask R-CNN pretrained on COCO and nuImages"}},
+    {"table": "S3.T1", "row": 17, "method": "DeepInteraction++", "split": "test",
+     "values": {"nds": 74.4, "map": 72.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "Swin-Tiny + VoxelNet", "resolution": "image input downscaled to half", "frames": null,
+              "note": "Test column group of Table I (no dagger, so no TTA; text confirms TTA/ensemble not used); image backbone pretrained on COCO and nuImages"}},
+    {"table": "S5.T3", "row": 3, "method": "DeepInteraction++", "split": "val",
+     "values": {"nds": 72.9, "map": 70.1, "mate": 26.5, "mase": 25.1, "maoe": 26.6, "mave": 24.5, "maae": 18.9},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "R50 + VoxelNet", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes val split; DeepInteraction++ with ResNet-50 image backbone for comparison with DeepInteraction; error metrics printed as 26.5 etc."}},
+    {"table": "S5.T3", "row": 5, "method": "DeepInteraction++", "split": "val",
+     "values": {"nds": 73.3, "map": 70.6, "mate": 26.8, "mase": 25.3, "maoe": 26.2, "mave": 23.4, "maae": 18.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "Swin-Tiny + VoxelNet", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes val split; same numbers as the val result in Table I, here with all error metrics"}}
+  ],
+  "unsure": [
+    "Table XII (S5.T12) prints DeepInteraction++ with a PointPillars LiDAR backbone (mAP 65.6, NDS 68.7, split not stated in caption, presumably val); it is in an ablation section on LiDAR backbones, so not labelled; the VoxelNet entry (70.6/73.3) is a duplicate of Table I",
+    "Table XIV (S5.T14) prints mAP 0.557 / NDS 0.660 for the end-to-end extension of DeepInteraction++ on nuScenes val in the VAD-base setting (different protocol, other task); not labelled",
+    "Table XI (S5.T11) repeats the val mAP/NDS of DeepInteraction++ (70.6/73.3) with per-class AP; duplicate of the main table, not labelled"
+  ],
+  "notes": "DeepInteraction (NeurIPS'22) rows are an earlier paper's method and not labelled. Tables II, IV-IX are efficiency or ablation tables; Table XIII is planning."
+}

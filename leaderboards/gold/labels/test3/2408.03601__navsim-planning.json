@@ -1,0 +1,18 @@
+{
+  "arxiv_id": "2408.03601",
+  "board": "navsim-planning",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 7, "method": "DRAMA w/ MSC", "split": "test",
+     "values": {"pdms": 0.855},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "Transfuser-based (Mamba fusion, Mamba-Transformer decoder)", "resolution": null, "frames": "1 (current frame only)",
+              "note": "full DRAMA model, the paper's best result (0.8548 in Sec. 5); evaluated on the NAVSIM public test data, not the closed leaderboard (Sec. 5); only the current time step camera and LiDAR are used (Sec. 4.2)"}}
+  ],
+  "unsure": [
+    "S4.T1 row 6 'DRAMA w/o MSC' (PDMS 0.853): discussed in the text as the combination T+MF+FSD+MT and as a smaller/faster variant, but its name is a 'w/o' ablation row, so not labelled",
+    "S4.T1 rows 2 to 5 (T + MSC, T + MF, T + FSD, T + MT) add a single module to the Transfuser baseline: ablation steps, not labelled; row 1 is the Transfuser baseline of another paper",
+    "Split: the table does not say it; Sec. 5 says the models were assessed on 'the public test dataset' because the leaderboard was closed, so I used test, but it is the public test split and not the hidden server test"
+  ],
+  "notes": "The paper has no table comparing with other named planners; Table 1 is the module ablation plus the full model, Table 2 an ablation of dropout rates, Table 3 an efficiency table. The only own-method result that is not an ablation step is the full DRAMA model. Sub-scores NC, DAC, EP, TTC, C are not benchmark metrics here."
+}

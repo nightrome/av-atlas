@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://av-atlas.goatcounter.com/count; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+<title>AV Atlas: Leaderboards</title>
+<meta name="description" content="Benchmark leaderboards for autonomous driving tasks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AV Atlas">
+<meta property="og:title" content="AV Atlas: Leaderboards">
+<meta property="og:description" content="Benchmark leaderboards for autonomous driving tasks.">
+<meta property="og:url" content="https://nightrome.github.io/av-atlas/leaderboards/">
+<link rel="canonical" href="https://nightrome.github.io/av-atlas/leaderboards/">
+<meta property="og:image" content="https://nightrome.github.io/av-atlas/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../theme-light.css">
+<link rel="stylesheet" href="leaderboards.css">
+</head>
+<body>
+<nav id="topnav"></nav>
+
+<header class="ov-head">
+  <h2>Leaderboards</h2>
+  <p class="ov-lead">Benchmark results for autonomous driving, collected from public leaderboards and read from papers, every number linked to its source.</p>
+  <div class="ov-stats" id="stats"></div>
+</header>
+
+<div class="ov-bar">
+  <input type="search" id="q" placeholder="Search datasets, tasks, methods" aria-label="Search datasets, tasks and methods">
+  <div class="chips" id="areas" role="group" aria-label="Area"></div>
+  <div class="seg wide" id="by" role="group" aria-label="Group by"><button type="button" data-by="task">By task</button><button type="button" data-by="dataset">By dataset</button></div>
+  <div class="sel"><select id="sort" aria-label="Sort the cards"><option value="results">Most results</option><option value="newest">Newest</option><option value="name">A to Z</option></select></div>
+</div>
+<div id="groups" aria-live="polite"></div>
+
+<details class="ov-note" id="not-included">
+  <summary>Official leaderboards that are not included</summary>
+  <p>AV Atlas reads an official leaderboard only when its terms of use and robots.txt do not forbid automated reading, one request per page.
+  These are left out because they do: KITTI and KITTI-360, the Waymo Open Dataset challenges, Kaggle competitions (the Lyft ones), WildDash,
+  Mapillary and the MOTChallenge archive, which also hosts TAO. Results on these benchmarks appear here only where a paper prints them.</p>
+  <p>Others cannot be read for a technical reason: Codabench boards (SemanticKITTI among them) answer scripted visitors with a bot check, which is
+  not worked around; some sites draw their tables with JavaScript from endpoints that are not documented; a few sites are offline (BDD100K, DAIR-V2X).
+  Many datasets have no official leaderboard at all. Terms checked on 1 December 2026; where they were unclear the source is read, and any site
+  that objects can be removed on request.</p>
+</details>
+
+<script src="../nav.js"></script>
+<script src="display.js"></script>
+<script src="overview.js"></script>
+</body>
+</html>

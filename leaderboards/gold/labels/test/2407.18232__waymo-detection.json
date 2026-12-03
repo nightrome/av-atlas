@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2407.18232",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 22, "method": "LION-RetNet (Ours)", "split": "val",
+     "values": {},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "LION (RetNet operator)", "resolution": null, "frames": 1, "note": "caption: Waymo Open Dataset validation set, 100% training data, single-frame input, no TTA, no ensembling; mAP/mAPH L2 cell is '74.6/72.7' (two numbers in one cell, left out)"}},
+    {"table": "S4.T1", "row": 23, "method": "LION-RWKV (Ours)", "split": "val",
+     "values": {},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "LION (RWKV operator)", "resolution": null, "frames": 1, "note": "mAP/mAPH L2 cell is '74.7/72.8' (two numbers in one cell, left out)"}},
+    {"table": "S4.T1", "row": 24, "method": "LION-Mamba (Ours)", "split": "val",
+     "values": {},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "LION (Mamba operator)", "resolution": null, "frames": 1, "note": "mAP/mAPH L2 cell is '75.1/73.2' (two numbers in one cell, left out)"}},
+    {"table": "S4.T1", "row": 25, "method": "LION-Mamba-L (Ours)", "split": "val",
+     "values": {},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": "LION (Mamba operator), doubled channel dimension", "resolution": null, "frames": 1, "note": "-L doubles the channel dimension; mAP/mAPH L2 cell is '75.9/74.0' (two numbers in one cell, left out)"}}
+  ],
+  "unsure": ["S4.T1 is the main Waymo table but it is not among the candidate tables of the work file; row numbers are counted from the HTML table with header rows 0 and 1 included", "Table A1.T12 (cost comparison on WOD validation) repeats the same mAP/mAPH L2 pairs; not labelled (efficiency table, same two-number cells)"],
+  "notes": "Every Waymo number of the LION rows is a pair cell (AP/APH or mAP/mAPH), so no value is recorded; split val comes from the caption of Table 1."
+}

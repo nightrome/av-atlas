@@ -1,0 +1,31 @@
+{
+  "arxiv_id": "2311.07152",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T3", "row": 13, "method": "DAL", "split": "test",
+     "values": {"nds": 74.8, "map": 72.0, "mate": 25.3, "mase": 23.9, "maoe": 33.4, "mave": 17.4, "maae": 12.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "R50 (image) + VoxelNet (LiDAR)", "resolution": "384 × 1056", "frames": null,
+              "note": "DAL-Large per Sec. 4.2 text (test set, no ensemble, no TTA). Error metrics are printed times 100 in this table (mATE 25.3). Image backbone pre-trained on ImageNet only (Table 1 caption)."}},
+    {"table": "S3.T4", "row": 2, "method": "DAL-Tiny", "split": "val",
+     "values": {"nds": 71.3, "map": 67.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "R18", "resolution": "192 × 544", "frames": null,
+              "note": "LiDAR: 0.100 VoxelNet"}},
+    {"table": "S3.T4", "row": 11, "method": "DAL-Base", "split": "val",
+     "values": {"nds": 73.4, "map": 70.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "R18", "resolution": "256 × 704", "frames": null,
+              "note": "LiDAR: 0.075 VoxelNet+ ('+' = modification of Tab. 2)"}},
+    {"table": "S3.T4", "row": 12, "method": "DAL-Large", "split": "val",
+     "values": {"nds": 74.0, "map": 71.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "R50", "resolution": "384 × 1056", "frames": null,
+              "note": "LiDAR: 0.050 VoxelNet+"}}
+  ],
+  "unsure": [
+    "extra_data is set to false for the ImageNet-initialised image backbone only; the paper says it uses no other pre-training stage."
+  ],
+  "notes": "S4.T5 (config A-H) and S4.T6 are ablations with reduced/other settings and are skipped. Test table prints error metrics multiplied by 100 (mATE 25.3 etc.), copied as printed."
+}

@@ -1,0 +1,30 @@
+{
+  "arxiv_id": "2502.20316",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 15, "method": "NOMAE (ours)", "split": "val",
+     "values": {"miou": 81.8},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "PTv3", "resolution": null, "frames": null,
+              "note": "nuScenes 'val mIoU' column; SSL pretraining (NOMAE) then fine-tuning; val mAcc column (87.7) is not a metric of this board"}},
+    {"table": "S4.T1", "row": 15, "method": "NOMAE (ours)", "split": "test",
+     "values": {"miou": 82.6, "fwiou": 91.5},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "PTv3", "resolution": null, "frames": null,
+              "note": "nuScenes 'test mIoU' and 'test fwIoU' columns"}},
+    {"table": "S6.T9", "row": 2, "method": "NOMAE (Ours)", "split": "val",
+     "values": {"miou": 81.8},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "PTv3", "resolution": null, "frames": null,
+              "note": "Detailed per-class results, row Val; fwIoU is '-'"}},
+    {"table": "S6.T9", "row": 4, "method": "NOMAE (Ours)", "split": "test",
+     "values": {"miou": 82.6, "fwiou": 91.5},
+     "tags": {"tta": null, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "PTv3", "resolution": null, "frames": null,
+              "note": "Detailed per-class results, row Test"}}
+  ],
+  "unsure": ["Table 14 (S8.T14) lists '+ NOMAE' with other architectures on the nuScenes val set (MinkUNet 80.1, OACNNs 80.9, Octformer 81.6, PTv3 81.8); generalization study compared to training from scratch, treated as ablation and not labeled.",
+             "GEO-MAE + PTv3* and Occupancy-MAE + PTv3* (authors' own implementations of other papers' methods) are not labeled."],
+  "notes": "Waymo columns of Table 1 belong to another dataset. Table 4 (S4.T4, last row 81.8 with fine-tuning) and Table 6 (100% fine-tune 81.8) are ablations whose result is printed in the main table."
+}

@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2312.01696",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 8, "method": "BEVNeXt", "split": "val",
+     "values": {"nds": 0.548, "map": 0.437, "mate": 0.550, "mase": 0.265, "maoe": 0.427, "mave": 0.260, "maae": 0.208},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet50", "resolution": "256 × 704", "frames": null, "note": ""}},
+    {"table": "S4.T1", "row": 11, "method": "BEVNeXt*", "split": "val",
+     "values": {"nds": 0.560, "map": 0.456, "mate": 0.530, "mase": 0.264, "maoe": 0.424, "mave": 0.252, "maae": 0.206},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet50", "resolution": "256 × 704", "frames": null, "note": "* backbone benefits from perspective pretraining (caption)"}},
+    {"table": "S4.T1", "row": 18, "method": "BEVNeXt*", "split": "val",
+     "values": {"nds": 0.597, "map": 0.500, "mate": 0.487, "mase": 0.260, "maoe": 0.343, "mave": 0.245, "maae": 0.197},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ResNet101", "resolution": "512 × 1408", "frames": null, "note": "* backbone benefits from perspective pretraining (caption)"}},
+    {"table": "S4.T1", "row": 20, "method": "BEVNeXt", "split": "val",
+     "values": {"nds": 0.622, "map": 0.535, "mate": 0.467, "mase": 0.260, "maoe": 0.309, "mave": 0.227, "maae": 0.195},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "ViT-Adapter-L", "resolution": "320 × 800", "frames": null, "note": "ViT-Adapter-L pretrained on DINOv2 (caption)"}},
+    {"table": "S4.T2", "row": 10, "method": "BEVNeXt", "split": "test",
+     "values": {"nds": 0.642, "map": 0.557, "mate": 0.409, "mase": 0.241, "maoe": 0.352, "mave": 0.233, "maae": 0.129},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "V2-99", "resolution": "640 × 1600", "frames": null, "note": "V2-99 initialized from DD3D backbone; no future frames (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Tables 4-7 are ablations (Table 5 last row repeats the Table 1 R50 result). TTA/ensemble not mentioned; set false."
+}

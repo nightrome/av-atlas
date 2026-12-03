@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2205.13790",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 2, "method": "BEVFusion", "split": "val",
+     "values": {"map": 67.9, "nds": 71.0},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Dual-Swin-Tiny", "resolution": null, "frames": null,
+              "note": "Caption: validation (top) and test (bottom); this row is in the top block. LiDAR stream TransFusion-L (text). Camera stream initialised from nuImages pre-trained Mask R-CNN Dual-Swin-Tiny (appendix)."}},
+    {"table": "S4.T2", "row": 3, "method": "BEVFusion*", "split": "val",
+     "values": {"map": 69.6, "nds": 72.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Dual-Swin-Tiny", "resolution": null, "frames": null,
+              "note": "* = BEV-space data augmentation during training (footnote). Validation block."}},
+    {"table": "S4.T2", "row": 14, "method": "BEVFusion (Ours)", "split": "test",
+     "values": {"map": 69.2, "nds": 71.8},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Dual-Swin-Tiny", "resolution": null, "frames": null,
+              "note": "Test block; text says test results without test time augmentation or model ensemble. Not marked with the double-flip dagger."}},
+    {"table": "S4.T2", "row": 15, "method": "BEVFusion (Ours)*", "split": "test",
+     "values": {"map": 71.3, "nds": 73.3},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Dual-Swin-Tiny", "resolution": null, "frames": null,
+              "note": "* = BEV-space data augmentation during training (footnote). Test block; no double-flip dagger."}}
+  ],
+  "unsure": [
+    "Table S4.T1 (val) lists BEVFusion fused with PointPillars (53.5/60.4), CenterPoint (64.2/68.0) and TransFusion-L (67.9/71.0) as a generalization study; looks like an ablation/generalization table, so not labelled (the TransFusion-L row equals Table S4.T2 row 2)",
+    "Tables S4.T3, S4.T4, S4.T5, A2.T9, A2.T10 report results under simulated LiDAR/camera malfunctions or lighting subsets, not the standard benchmark, so not labelled"
+  ],
+  "notes": "Table S4.T2 rows 1 and 4-13 belong to other methods. Per-class AP columns are not benchmark metrics; mATE etc. are not printed."
+}

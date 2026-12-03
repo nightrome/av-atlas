@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2111.01253",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "Neural Scene Flow Prior evaluates on FlyingThings3D, KITTI, nuScenes scene flow and Argoverse scene flow (EPE, Acc, outlier metrics). The Waymo Open Dataset is not mentioned and the benchmark metrics (Dyn, Static, per-class bucketed error) are not reported. No candidate tables."
+}

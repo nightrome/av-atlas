@@ -1,0 +1,9 @@
+{
+  "arxiv_id": "2502.20316",
+  "board": "nuscenes-detection",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 2 (S4.T2) reports nuScenes NDS 60.9 / mAP 54.4 for +NOMAE (row 6), but fine-tuned on only 20% of labelled frames without CBGS/copy-paste (reduced-data protocol, excluded by the guidelines); split not stated in the caption.",
+             "Table 17 (S11.T17, not a candidate) gives nuScenes detection val results scratch vs NOMAE as 'NDS/mAP' double cells (e.g. 71.2/67.0), which are left out by rule."],
+  "notes": "Only reduced-data (20% labels) detection results in the main text; the paper's main focus is LiDAR semantic segmentation."
+}

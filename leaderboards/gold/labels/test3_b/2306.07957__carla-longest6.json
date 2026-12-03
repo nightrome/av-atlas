@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2306.07957",
+  "board": "carla-longest6",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T6", "row": 8, "method": "TF++ (ours)", "split": "unknown",
+     "values": {"ds": 69, "rc": 94, "ip": 0.72},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "Longest6 = 36 routes in training towns 01-06; mean of 3 trained models, std over 3 evaluations; IS column mapped to ip"}},
+    {"table": "A3.T13", "row": 7, "method": "TF++ WP (ours)", "split": "unknown",
+     "values": {"ds": 70, "rc": 94},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "variant with waypoint output, trained on the released dataset; std over 3 trainings and 3 evaluations"}},
+    {"table": "A3.T13", "row": 8, "method": "+ ensemble", "split": "unknown",
+     "values": {"ds": 73, "rc": 97},
+     "tags": {"tta": false, "ensemble": true, "future_frames": false, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "ensemble of the 3 training seeds of TF++ WP; text calls it the SotA result of 73 DS on Longest6"}}
+  ],
+  "unsure": [
+    "Split: the paper calls Longest6 a benchmark of 36 routes in the training towns and never says val or test, so split is 'unknown'.",
+    "A3.T13 rows 7 and 8 (TF++ WP, + ensemble) sit in an appendix 'Longest6 Ablations' table, but the text presents them as final variants (ensemble gives 'a SotA result of 73 DS on longest6'), so labelled. Row 6 (+ 3x data, 69 / 97) is the build-up to TF++ itself, not labelled since TF++ is in the main table S4.T6.",
+    "A3.T17 reports TF++ on the CARLA leaderboard (a different benchmark), not labelled."
+  ],
+  "notes": "Tables S3.T1-T4 and A3.T14 are ablations on the LAV validation towns; S4.T7 and A2.T12 are the LAV benchmark, not Longest6."
+}

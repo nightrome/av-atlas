@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2602.19349",
+  "board": "nuscenes-panoptic",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 6, "method": "UP-Fuse (Ours)", "split": "val",
+     "values": {"pq": 74.9, "sq": 87.8, "rq": 85.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "LiDAR-only (Modality L); Panoptic nuScenes validation set (caption)"}},
+    {"table": "S4.T1", "row": 14, "method": "UP-Fuse (Ours)", "split": "val",
+     "values": {"pq": 80.7, "sq": 90.3, "rq": 89.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "LiDAR-camera fusion (Modality LC); Panoptic nuScenes validation set (caption)"}},
+    {"table": "S4.T2", "row": 8, "method": "UP-Fuse (Ours)", "split": "test",
+     "values": {"pq": 81.1, "sq": 91.3, "rq": 88.5},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null, "note": "LiDAR-camera fusion (Modality LC); Panoptic nuScenes test set (caption)"}}
+  ],
+  "unsure": ["S4.T5 and S4.T6 (robustness analyses on nuScenes val: missing camera, night split) contain UP-Fuse rows, left out as non-standard protocol; their rows 3 and 8 in S4.T5 repeat the S4.T1 values."],
+  "notes": "mIoU is not printed in any nuScenes table. S4.T3 (SemanticKITTI) and S4.T4 (Waymo) are other benchmarks; S4.T7 is an ablation."
+}

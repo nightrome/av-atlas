@@ -1,0 +1,118 @@
+{
+ "arxiv_id": "2106.07545",
+ "board": "nuscenes-panoptic",
+ "reports_benchmark": true,
+ "results": [
+  {
+   "table": "S5.T1",
+   "row": 6,
+   "method": "Ours-PolarStream",
+   "split": "other",
+   "values": {
+    "pq": 68.8,
+    "miou": 73.5
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "PointPillars",
+    "resolution": null,
+    "frames": null,
+    "note": "Column 2 of the sector counts (n = 2 sectors per sweep); streaming setting with bidirectional context padding. Columns for n = 1 are '-'."
+   }
+  },
+  {
+   "table": "S5.T1",
+   "row": 6,
+   "method": "Ours-PolarStream",
+   "split": "other",
+   "values": {
+    "pq": 69.6,
+    "miou": 74.2
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "PointPillars",
+    "resolution": null,
+    "frames": null,
+    "note": "n = 4 sectors per sweep."
+   }
+  },
+  {
+   "table": "S5.T1",
+   "row": 6,
+   "method": "Ours-PolarStream",
+   "split": "other",
+   "values": {
+    "pq": 68.8,
+    "miou": 73.4
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "PointPillars",
+    "resolution": null,
+    "frames": null,
+    "note": "n = 8 sectors per sweep."
+   }
+  },
+  {
+   "table": "S5.T1",
+   "row": 6,
+   "method": "Ours-PolarStream",
+   "split": "other",
+   "values": {
+    "pq": 69.2,
+    "miou": 73.8
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "PointPillars",
+    "resolution": null,
+    "frames": null,
+    "note": "n = 16 sectors per sweep."
+   }
+  },
+  {
+   "table": "S5.T1",
+   "row": 6,
+   "method": "Ours-PolarStream",
+   "split": "other",
+   "values": {
+    "pq": 68.3,
+    "miou": 73.1
+   },
+   "tags": {
+    "tta": null,
+    "ensemble": null,
+    "future_frames": false,
+    "extra_data": null,
+    "privileged": false,
+    "backbone": "PointPillars",
+    "resolution": null,
+    "frames": null,
+    "note": "n = 32 sectors per sweep."
+   }
+  }
+ ],
+ "unsure": [
+  "PQ is computed on instance labels the authors generated themselves following Panoptic-PolarNet (nuScenes had no panoptic labels at the time), on the val split and in a streaming setting with n sectors per sweep, so it may not be comparable to the official nuScenes panoptic benchmark. SQ and RQ are not printed.",
+  "Table 1 rows 'Polar Pillars' (full sweep n=1: PQ 68.7, mIoU 73.4) are the paper's own baseline without context padding / undistortion; treated as a baseline, not labelled.",
+  "Table 2 (comparison with full-sweep models, row 'Ours-PLS1-heavy') reports semantic segmentation (column labelled mAP, 77.7) and detection only, no panoptic metrics; not labelled for this board."
+ ],
+ "notes": "One row of Table 1 (Ours-PolarStream) holds five results, one per number of sectors (columns 2, 4, 8, 16, 32 under both 'Panoptic Quality (PQ)' and 'Segmentation mIoU'), so there are five entries for the same row. Table 3 (CP x1 / CP x2) and Table 4 are ablations; the CP x2 row repeats the main-table result. Adjudicated: split other (own panoptic labels, not the official benchmark)."
+}

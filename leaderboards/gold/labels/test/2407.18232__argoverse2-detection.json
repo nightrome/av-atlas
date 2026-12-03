@@ -1,0 +1,21 @@
+{
+  "arxiv_id": "2407.18232",
+  "board": "argoverse2-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 7, "method": "LION-RetNet", "split": "val",
+     "values": {"map": 40.7},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "LION (RetNet operator)", "resolution": null, "frames": null, "note": "caption: Argoverse V2 validation set; text: all LION results without test-time augmentation and ensembling"}},
+    {"table": "S4.T3", "row": 8, "method": "LION-RWKV", "split": "val",
+     "values": {"map": 41.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "LION (RWKV operator)", "resolution": null, "frames": null, "note": "caption: Argoverse V2 validation set"}},
+    {"table": "S4.T3", "row": 9, "method": "LION-Mamba", "split": "val",
+     "values": {"map": 41.5},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": "LION (Mamba operator)", "resolution": null, "frames": null, "note": "caption: Argoverse V2 validation set"}}
+  ],
+  "unsure": [],
+  "notes": "Only Table 3 reports Argoverse V2 (validation set, mAP; no CDS printed). Other main tables are Waymo, nuScenes, ONCE and KITTI."
+}

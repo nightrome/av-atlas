@@ -1,0 +1,25 @@
+{
+  "arxiv_id": "2605.22997",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T1", "row": 19, "method": "MPA3D (Ours) 4f", "split": "val",
+     "values": {"map": 81.6, "maph": 80.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet (camera, Lift-Splat-Shoot) + SWFormer, LiDAR and mapping priors", "resolution": null, "frames": "4", "note": "values are Overall L2 AP and APH (L1: AP 86.4, APH 84.9); WOD validation set (caption); uses mapping priors (surfels, 3DGS) built from aggregated sensor data"}},
+    {"table": "S4.T2", "row": 7, "method": "MPA3D (Ours)", "split": "val",
+     "values": {"map": 81.6, "maph": 80.1},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet (camera, Lift-Splat-Shoot) + SWFormer, LiDAR and mapping priors", "resolution": null, "frames": "4", "note": "AP L2 and APH L2; the row sits in the Validation block (same numbers as Table 1); L1: AP 86.4, APH 84.9"}},
+    {"table": "S4.T2", "row": 12, "method": "MPA3D (Ours)", "split": "test",
+     "values": {"map": 83.0, "maph": 81.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet (camera, Lift-Splat-Shoot) + SWFormer, LiDAR and mapping priors", "resolution": null, "frames": "4", "note": "AP L2 and APH L2 in the Testing block (L1: AP 87.2, APH 85.9); text: no ensembles or test-time augmentation"}},
+    {"table": "S4.T3", "row": 16, "method": "MPA3D (Ours)", "split": "test",
+     "values": {"map": 83.0, "maph": 81.6},
+     "tags": {"tta": false, "ensemble": false, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "ResNet (camera, Lift-Splat-Shoot) + SWFormer, LiDAR and mapping priors", "resolution": null, "frames": "4", "note": "WOD test set leaderboard (caption), AP L2 and APH L2 (L1: AP 87.2, APH 85.9); 4 frames incl. 3 history frames"}}
+  ],
+  "unsure": ["The board's metrics (mAP, mAPH) do not name a difficulty level; I used the Overall L2 columns (Waymo's primary level) and gave L1 in the note"],
+  "notes": "Tables 4, 5 and the appendix input-modality table are ablations on a subset of the validation split and were skipped. Table 1 rows of other methods (and 'Centerpoint 2f', 'HEDNet 4f', 'SAFDNet 4f') belong to other papers."
+}

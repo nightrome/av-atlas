@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2508.17054",
+  "board": "sceneflow-waymo",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S5.F4", "row": 8, "method": "ΔFlow (Ours)", "split": "val",
+     "values": {},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": false, "privileged": false,
+              "backbone": null, "resolution": null, "frames": null,
+              "note": "Waymo validation set (caption). Prints full-range Three-way EPE (cm): Mean 1.64, FD 4.04, FS 0.29, BS 0.58; the board has three-way EPE ids only for the 35-70 m range, so no value maps to a board metric"}}
+  ],
+  "unsure": [
+    "Table 2 (S5.F4) row 8 reports only full-range three-way EPE (Mean 1.64, FD 4.04, FS 0.29, BS 0.58); none of these matches a board metric id (dyn/static are not the same as FD/FS since the board lists fg_dyn_far separately from dyn_far), so values are left empty.",
+    "Tables 5 and 9 (A2.T9) evaluate on Waymo a model trained on Argoverse 2 (cross-domain, non-standard protocol); not labelled. Table 9 prints dynamic bucket-normalized Mean 0.198, CAR 0.091, PED 0.395, VRU 0.109 for that setting."
+  ],
+  "notes": "Tables 1, 4, 6-8 are Argoverse 2; Table 3 is nuScenes."
+}

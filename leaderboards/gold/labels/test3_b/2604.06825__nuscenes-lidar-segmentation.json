@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2604.06825",
+  "board": "nuscenes-lidar-segmentation",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 15, "method": "RePL (Ours)", "split": "other",
+     "values": {"miou": 60.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Cylinder3D", "resolution": null, "frames": null,
+              "note": "Semi-supervised, 1% labeled data, evaluated on the nuScenes-lidarseg validation set (text)"}},
+    {"table": "S4.T1", "row": 15, "method": "RePL (Ours)", "split": "other",
+     "values": {"miou": 74.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Cylinder3D", "resolution": null, "frames": null,
+              "note": "Semi-supervised, 10% labeled data, evaluated on the nuScenes-lidarseg validation set (text)"}},
+    {"table": "S4.T1", "row": 15, "method": "RePL (Ours)", "split": "other",
+     "values": {"miou": 75.0},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Cylinder3D", "resolution": null, "frames": null,
+              "note": "Semi-supervised, 20% labeled data, evaluated on the nuScenes-lidarseg validation set (text)"}},
+    {"table": "S4.T1", "row": 15, "method": "RePL (Ours)", "split": "other",
+     "values": {"miou": 75.8},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "Cylinder3D", "resolution": null, "frames": null,
+              "note": "Semi-supervised, 50% labeled data, evaluated on the nuScenes-lidarseg validation set (text)"}}
+  ],
+  "unsure": [
+    "All results use a reduced-label semi-supervised protocol (1/10/20/50% labels) on the validation set; labelled as split other per the non-standard-protocol rule, but they could also be considered out of scope entirely",
+    "The Avg. column (71.3) is an average over label ratios and is not labelled"
+  ],
+  "notes": "S4.T3.1 is ScribbleKITTI; S4.T3.2 and S4.T7.2 are ablation/efficiency tables (their 60.0 repeats the 1% result)."
+}

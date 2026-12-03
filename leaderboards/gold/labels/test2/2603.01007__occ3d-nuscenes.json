@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2603.01007",
+  "board": "occ3d-nuscenes",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 10, "method": "BEVDet4D(+Dr.Occ)∗", "split": "val",
+     "values": {"miou": 43.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "R50", "resolution": "704×256", "frames": null, "note": "Dr.Occ plugged into BEVDet4D; ∗ = trained with camera mask supervision (caption)"}},
+    {"table": "S4.T1", "row": 12, "method": "COTR(+Dr.Occ)∗", "split": "val",
+     "values": {"miou": 44.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "R50", "resolution": "704×256", "frames": null, "note": "Dr.Occ plugged into COTR; ∗ = trained with camera mask supervision (caption)"}}
+  ],
+  "unsure": [],
+  "notes": "Split is not printed in the table or caption. Paper text says Occ3D-nuScenes excludes the 150 nuScenes test scenes (850 annotated scenes remain), so val is inferred. Table 2 is an ablation and is not labelled."
+}

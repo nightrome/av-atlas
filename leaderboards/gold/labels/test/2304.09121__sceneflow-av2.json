@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2304.09121",
+  "board": "sceneflow-av2",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": [],
+  "notes": "Fast Neural Scene Flow evaluates on Waymo Open and the Argoverse (v1) Scene Flow dataset (212 test examples) with EPE, Acc5, Acc10 and angle error. None of the Argoverse 2 benchmark metrics (Dyn, Dyn 35-70, Static, Car, Other veh., Pedestrian, Wheeled VRU) is reported, and no table is a candidate."
+}

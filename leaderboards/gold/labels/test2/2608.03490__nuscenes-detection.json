@@ -1,0 +1,32 @@
+{
+  "arxiv_id": "2608.03490",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T3", "row": 7, "method": "Teacher Model (Ours)", "split": "val",
+     "values": {"map": 68.2},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "multi-branch Mamba teacher", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes validation set, full training set; LiDAR-based; mAP only (in %)."}},
+    {"table": "S4.T3", "row": 8, "method": "Student-d (Ours)", "split": "val",
+     "values": {"map": 67.9},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "student-d (distilled, depth 0.50 of teacher)", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes validation set, full training set; distilled lightweight student."}},
+    {"table": "S4.T3", "row": 9, "method": "Student-g (Ours)", "split": "val",
+     "values": {"map": 67.1},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "student-g (distilled, depth 0.25 of teacher)", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes validation set, full training set; distilled lightweight student."}},
+    {"table": "S4.T3", "row": 10, "method": "Student-h (Ours)", "split": "val",
+     "values": {"map": 65.6},
+     "tags": {"tta": null, "ensemble": null, "future_frames": null, "extra_data": null, "privileged": null,
+              "backbone": "student-h (distilled, 0.75/0.50 width, depth 0.25)", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes validation set, full training set; smallest distilled student."}}
+  ],
+  "unsure": [
+    "Table VI (S4.T6) prints mAP 68.22 and NDS 72.13 for the full teacher (Shallow + Deep Mamba) trained on the full training set and evaluated on val; it is an ablation table of the teacher branches and the mAP matches Table III, so not labelled, but the NDS 72.13 is printed only there.",
+    "Tables I, II, V and the teacher/student rows in them use 20% of the nuScenes training data (reduced data, KD comparison and ablation), so they are not labelled."
+  ],
+  "notes": "Table III (full training set, nuScenes val, mAP only) is the only main-result table. Table IV is the Livox-Legged dataset."
+}

@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2408.00415",
+  "board": "nuscenes-detection",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table 1 (S4.T1) row 4 'DriveArena' prints mAP 16.06 / NDS 30.03, but these are UniAD's detection scores on DriveArena-generated images (a generation-fidelity test), not a detector of the paper"],
+  "notes": "DriveArena is a closed-loop generative simulation platform, not a detection method. The nuScenes mAP/NDS in Table 1 measure how realistic the generated images are by running the existing UniAD detector; Tables 2 and 3 report planning metrics. No own detection results."
+}

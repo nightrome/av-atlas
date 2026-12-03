@@ -1,0 +1,8 @@
+{
+  "arxiv_id": "2401.16122",
+  "board": "sceneflow-av2",
+  "reports_benchmark": false,
+  "results": [],
+  "unsure": ["Table I (S4.T1) row 12, DeFlow (Ours), Argoverse 2 sensor test set, online leaderboard: EPE 3-Way 0.0534, EPE FD 0.1340, EPE BS 0.0029, EPE FS 0.0232, Dynamic IoU 0.6289. These are the 2023 Threeway-EPE leaderboard metrics, not the board's bucketed metrics (Dyn, Dyn 35-70, Static, per-class); I did not map EPE FD to Dyn or EPE FS/BS to Static."],
+  "notes": "The paper reports AV2 scene flow test (leaderboard) and val results, but only with Threeway EPE metrics; none of the board's metric ids is printed."
+}

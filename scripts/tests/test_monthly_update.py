@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -23,9 +24,45 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import deploy
 import monthly_update as mu
 
+# On the maintainer's Windows machine git now and then cannot start its helper (upload-pack, receive-pack) for a local
+# remote and exits 128 with "Could not read from remote repository" (the same machine shows "fork: Resource temporarily
+# unavailable" in Git Bash), which failed about one run in four. The command is fine; running it again works. Only that
+# message is retried, so a git call that really fails still fails, after three tries.
+TRANSIENT_GIT_ERROR = "Could not read from remote repository"
+_real_run = subprocess.run
+
+
+def run_git_again_if_it_could_not_start(cmd, *args, **kwargs):
+    if not (isinstance(cmd, (list, tuple)) and cmd and cmd[0] == "git"):
+        return _real_run(cmd, *args, **kwargs)
+    check = kwargs.pop("check", False)
+    for attempt in range(3):
+        r = _real_run(cmd, *args, **kwargs)
+        err = r.stderr if isinstance(r.stderr, str) else (r.stderr or b"").decode("utf-8", "replace")
+        if r.returncode == 0 or TRANSIENT_GIT_ERROR not in err or attempt == 2:
+            break
+        time.sleep(1)
+    if check and r.returncode:
+        raise subprocess.CalledProcessError(r.returncode, cmd, r.stdout, r.stderr)
+    return r
+
+
+def setUpModule():
+    global _patch
+    _patch = mock.patch.object(subprocess, "run", run_git_again_if_it_could_not_start)
+    _patch.start()
+
+
+def tearDownModule():
+    _patch.stop()
+
 
 def git(*args, cwd):
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if r.returncode:
+        # CalledProcessError alone hides what git said, which made a rare failure impossible to read
+        raise RuntimeError("git %s failed (exit %d): %s" % (" ".join(args), r.returncode, (r.stderr or r.stdout).strip()))
+    return r.stdout.strip()
 
 
 def commit_all(repo, msg):
@@ -302,8 +339,7 @@ class BotBranchTests(unittest.TestCase):
         self.remote = root / "remote.git"
         subprocess.run(["git", "init", "--bare", "--quiet", "-b", "main", str(self.remote)], check=True)
         self.seed = root / "seed"
-        subprocess.run(["git", "clone", "--quiet", str(self.remote), str(self.seed)], check=True,
-                       capture_output=True)
+        git("clone", "--quiet", str(self.remote), str(self.seed), cwd=None)
         git("symbolic-ref", "HEAD", "refs/heads/main", cwd=self.seed)
         (self.seed / "data" / "venues").mkdir(parents=True)
         (self.seed / "data" / "venues" / "a.json").write_text("[1]", encoding="utf-8")
@@ -327,8 +363,7 @@ class BotBranchTests(unittest.TestCase):
 
     def clone(self):
         repo = Path(self.tmp.name) / "runner"
-        subprocess.run(["git", "clone", "--quiet", "-b", "main", str(self.remote), str(repo)], check=True,
-                       capture_output=True)
+        git("clone", "--quiet", "-b", "main", str(self.remote), str(repo), cwd=None)
         return repo
 
     def orch(self, repo):

@@ -1,0 +1,29 @@
+{
+  "arxiv_id": "2308.04556",
+  "board": "nuscenes-tracking",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T2", "row": 9, "method": "FocalFormer3D", "split": "test",
+     "values": {"amota": 71.5, "amotp": 54.9, "mota": 60.1, "ids": 888},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VoxelNet (LiDAR only)", "resolution": null, "frames": null,
+              "note": "LiDAR-based 3D tracking block; caption: nuScenes 3D tracking test set."}},
+    {"table": "S4.T2", "row": 10, "method": "FocalFormer3D †", "split": "test",
+     "values": {"amota": 72.1, "amotp": 47.0, "mota": 60.0, "ids": 701},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": null, "privileged": false,
+              "backbone": "VoxelNet (LiDAR only)", "resolution": null, "frames": null,
+              "note": "† is based on the double-flip testing results in Table 1 (caption); LiDAR-based."}},
+    {"table": "S4.T2", "row": 15, "method": "FocalFormer3D-F", "split": "test",
+     "values": {"amota": 73.9, "amotp": 51.4, "mota": 61.8, "ids": 824},
+     "tags": {"tta": false, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoxelNet + ResNet-50", "resolution": null, "frames": null,
+              "note": "Multi-modal 3D tracking block; image model pretrained on COCO and nuImages (text)."}},
+    {"table": "S4.T2", "row": 16, "method": "FocalFormer3D-F †", "split": "test",
+     "values": {"amota": 74.6, "amotp": 47.3, "mota": 63.0, "ids": 849},
+     "tags": {"tta": true, "ensemble": false, "future_frames": null, "extra_data": true, "privileged": false,
+              "backbone": "VoxelNet + ResNet-50", "resolution": null, "frames": null,
+              "note": "† is based on the double-flip testing results in Table 1 (caption); multi-modal."}}
+  ],
+  "unsure": [],
+  "notes": "Only S4.T2 reports tracking. S4.T3 and later tables are detection (Waymo/nuScenes) or ablations."
+}

@@ -1,0 +1,27 @@
+{
+  "arxiv_id": "2303.08316",
+  "board": "waymo-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S3.T3", "row": 23, "method": "MSF (ours)", "split": "val",
+     "values": {"maph": 74.62},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "CenterPoint RPN", "resolution": null, "frames": 4,
+              "note": "ALL (3D mAPH) L2 = 74.62 (L1 = 80.20). Per-class AP/APH cells hold two numbers and are left out."}},
+    {"table": "S3.T3", "row": 24, "method": "MSF (ours)", "split": "val",
+     "values": {"maph": 75.46},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "CenterPoint RPN", "resolution": null, "frames": 8,
+              "note": "ALL (3D mAPH) L2 = 75.46 (L1 = 80.65). Per-class AP/APH cells hold two numbers and are left out."}},
+    {"table": "S4.T4", "row": 12, "method": "MSF (ours)", "split": "test",
+     "values": {"maph": 76.96},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": false, "privileged": false,
+              "backbone": "CenterPoint RPN", "resolution": null, "frames": 8,
+              "note": "ALL (3D mAPH) L2 = 76.96 (L1 = 81.74). Text: 8-frame model submitted to the online server. Per-class AP/APH cells hold two numbers and are left out."}}
+  ],
+  "unsure": [
+    "Abstract quotes 83.12% / 78.30% mAP on LEVEL1 / LEVEL2 of the test set, but no overall mAP is printed in Table 4 (only per-class AP/APH pairs), so mAP is not labelled.",
+    "The text says the 8-frame model reaches 75.13% mAPH on validation while Table 3 prints 75.46 for the same row; the table value was copied."
+  ],
+  "notes": "The metric 'maph' takes the ALL (3D mAPH) L2 column (the primary Waymo level); the L1 value is given in each note. The per-class cells with two numbers (AP/APH) are left out as required, so mAP is empty everywhere. Tables S4.T5 to S4.T8 are ablations (S4.T5 row 1 is the 4-frame full model, already printed in S3.T3), S2.T1 is a recall analysis."
+}

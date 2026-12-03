@@ -1,0 +1,27 @@
+{
+  "arxiv_id": "2207.10316",
+  "board": "nuscenes-detection",
+  "reports_benchmark": true,
+  "results": [
+    {"table": "S4.T1", "row": 2, "method": "Object DGCNN [ 32 ] (AutoAlignV2 checked)", "split": "val",
+     "values": {"map": 64.42, "nds": 69.52},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "Object DGCNN", "resolution": null, "frames": null,
+              "note": "AutoAlignV2 on top of Object DGCNN; caption says nuScenes validation subset. Image branch is pretrained on nuImages (text, implementation details)."}},
+    {"table": "S4.T1", "row": 4, "method": "CenterPoint [ 36 ] (AutoAlignV2 checked)", "split": "val",
+     "values": {"map": 67.05, "nds": 71.23},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "CenterPoint", "resolution": null, "frames": null,
+              "note": "AutoAlignV2 on top of CenterPoint; caption says nuScenes validation subset. Image branch is pretrained on nuImages."}},
+    {"table": "S4.T2", "row": 10, "method": "AutoAlignV2 (Ours)", "split": "test",
+     "values": {"nds": 72.4, "map": 68.4},
+     "tags": {"tta": null, "ensemble": null, "future_frames": false, "extra_data": true, "privileged": false,
+              "backbone": "CenterPoint", "resolution": null, "frames": null,
+              "note": "Caption: nuScenes test leaderboard; final model based on CenterPoint with voxel size (0.075, 0.075, 0.2) m (text). Image branch pretrained on nuImages. TTA / ensemble not stated."}}
+  ],
+  "unsure": [
+    "Table 1 rows 1 and 3 (Object DGCNN and CenterPoint without AutoAlignV2) are the base detectors of other papers and not labelled. Table 1 says 'validation subset'; the text does not say that a reduced set is used, so I treated it as the full val set.",
+    "Tables 3-8 (ablations, 1/8 of the nuScenes training set per the text; row with the full model gives 58.45 / 63.16) are ablations and not labelled."
+  ],
+  "notes": "Per-class APs in Table 2 are not benchmark metrics and are left out."
+}
