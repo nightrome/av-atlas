@@ -202,6 +202,10 @@ run('the code filter has one value per kind, and links that were never checked c
 // ---- the overview of all leaderboards ---------------------------------------------------
 run('a task loses a closing remark in brackets', () => {
   assert.strictEqual(D.taskBase('LiDAR scene flow (five datasets)'), 'LiDAR scene flow');
+  assert.strictEqual(D.taskRemark('LiDAR scene flow (five datasets)'), 'Five datasets');   // a card shows the remark, not the task again
+  assert.strictEqual(D.taskRemark('LiDAR semantic segmentation (val)'), 'Val');
+  assert.strictEqual(D.taskRemark('3D object detection'), '');
+  assert.strictEqual(D.taskRemark(null), '');
   assert.strictEqual(D.taskBase('3D object detection'), '3D object detection');
   assert.strictEqual(D.taskBase(null), '');
 });

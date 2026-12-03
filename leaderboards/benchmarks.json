@@ -1996,7 +1996,10 @@
         }
       ],
       "not_this": "nuScenes panoptic segmentation (PQ), camera image segmentation, or segmentation on other datasets (SemanticKITTI, Waymo).",
-      "family": "nuScenes"
+      "family": "nuScenes",
+      "also_raw": [
+        "nuscenes-lidarseg-val"
+      ]
     },
     {
       "id": "waymo-detection",
@@ -3289,43 +3292,6 @@
         }
       },
       "family": "Waymo Open Dataset"
-    },
-    {
-      "id": "nuscenes-lidarseg-val",
-      "dataset": "nuScenes",
-      "task": "LiDAR semantic segmentation (val)",
-      "area": "Segmentation and occupancy",
-      "split": "val",
-      "description": "Per-point labels on the nuScenes validation set.",
-      "primary_metric": "miou",
-      "default_sort": "miou",
-      "metrics": [
-        {
-          "id": "miou",
-          "label": "mIoU",
-          "name": "mean intersection over union",
-          "direction": "higher",
-          "unit": "fraction",
-          "decimals": 3,
-          "description": "",
-          "pwc": [
-            "mIoU"
-          ]
-        }
-      ],
-      "filters": [
-        "paper",
-        "year"
-      ],
-      "sources": {
-        "pwc": {
-          "dataset_id": "3278",
-          "task_id": "326",
-          "default_split": "val",
-          "page": "https://paperswithcode.co/"
-        }
-      },
-      "family": "nuScenes"
     },
     {
       "id": "carla-town05-long",
@@ -10918,7 +10884,7 @@
       "metrics": [
         {
           "id": "veh_mod",
-          "label": "Veh. Mod.",
+          "label": "Veh. AP",
           "name": "vehicle 3D average precision at IoU 0.5, moderate difficulty",
           "direction": "higher",
           "unit": "fraction",
@@ -10928,7 +10894,7 @@
         },
         {
           "id": "ped_mod",
-          "label": "Ped. Mod.",
+          "label": "Ped. AP",
           "name": "pedestrian 3D average precision at IoU 0.25, moderate difficulty",
           "direction": "higher",
           "unit": "fraction",
@@ -10938,7 +10904,7 @@
         },
         {
           "id": "cyc_mod",
-          "label": "Cyc. Mod.",
+          "label": "Cyc. AP",
           "name": "cyclist 3D average precision at IoU 0.25, moderate difficulty",
           "direction": "higher",
           "unit": "fraction",
@@ -10948,7 +10914,7 @@
         },
         {
           "id": "veh_easy",
-          "label": "Veh. Easy",
+          "label": "Veh. AP (easy)",
           "name": "vehicle 3D average precision at IoU 0.5, easy difficulty",
           "direction": "higher",
           "unit": "fraction",
@@ -10958,7 +10924,7 @@
         },
         {
           "id": "veh_hard",
-          "label": "Veh. Hard",
+          "label": "Veh. AP (hard)",
           "name": "vehicle 3D average precision at IoU 0.5, hard difficulty",
           "direction": "higher",
           "unit": "fraction",

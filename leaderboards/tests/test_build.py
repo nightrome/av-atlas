@@ -91,6 +91,28 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(bl.split_from_text("", "val"), "val")
         self.assertEqual(bl.split_from_text("", None), "unknown")
 
+    def test_rows_of_one_paper_that_share_the_start_of_their_name_become_variants_of_one_method(self):
+        def rows(paper, *names):
+            return [{"method": n, "arxiv_id": paper, "split": "val", "values": {}} for n in names]
+        entries = (rows("2307.09472", "GroupLane-Res18", "GroupLane-Res50", "GroupLane-CN-B")
+                   + rows("2406.16072", "DV-3DLane-Large", "DV-3DLane-Base")
+                   + rows("2404.01064", "Pro3D w/ BEVSpread", "Pro3D w/ BEVHeight")
+                   + rows("2412.16889", "Anchor3DLane++ (R50)†", "Anchor3DLane++ (R18+SE)", "Anchor3DLane++")
+                   + rows("2301.02371", "Anchor3DLane", "Anchor3DLane-T†")
+                   # not variants: other words after the start, a generic start, two papers, one name
+                   + rows("2501.00001", "MinkUnet", "OACNNs", "Octformer")
+                   + rows("2501.00002", "ViT-L", "ViT-B")
+                   + rows("2501.00003", "Alpha-A") + rows("2501.00004", "Alpha-B")
+                   + rows("2501.00005", "Same", "Same"))
+        bl.group_siblings(entries)
+        got = [(e["method"], e.get("setup")) for e in entries]
+        self.assertEqual(got[:3], [("GroupLane", "Res18"), ("GroupLane", "Res50"), ("GroupLane", "CN-B")])
+        self.assertEqual(got[3:5], [("DV-3DLane", "Large"), ("DV-3DLane", "Base")])
+        self.assertEqual(got[5:7], [("Pro3D", "w/ BEVSpread"), ("Pro3D", "w/ BEVHeight")])
+        self.assertEqual(got[7:10], [("Anchor3DLane++", "R50"), ("Anchor3DLane++", "R18+SE"), ("Anchor3DLane++", None)])
+        self.assertEqual(got[10:12], [("Anchor3DLane", None), ("Anchor3DLane", "T")])   # another paper: a method of its own
+        self.assertEqual([m for m, _ in got[12:]], ["MinkUnet", "OACNNs", "Octformer", "ViT-L", "ViT-B", "Alpha-A", "Alpha-B", "Same", "Same"])
+
     def test_notes_and_labels_start_with_a_capital_unless_the_first_word_is_a_spelling_of_its_own(self):
         self.assertEqual(bl.capfirst("table S4.T1, row 9"), "Table S4.T1, row 9")
         self.assertEqual(bl.capfirst("mean average precision"), "Mean average precision")
@@ -184,6 +206,20 @@ class HelperTests(unittest.TestCase):
         self.assertEqual((r["paper_count"], r["listed_methods"], r["revealed"]), (bl.MIN_PAPERS + 1, 2, False))
         r = bl.reveal({"entries": papers, "default_split": "test"})
         self.assertEqual((r["listed_methods"], r["revealed"]), (bl.MIN_PAPERS, True))
+
+    def test_the_rows_of_a_folded_board_are_added_without_repeating_a_row_the_board_has(self):
+        import json
+        import tempfile
+        row = lambda name, table, r, split="val": {"name": name, "split": split, "paper_url": "https://arxiv.org/abs/2501.00001", "table": table, "row": r, "values": {"score": 0.5}}
+        folded = [row("A", "S4.T1", 1), row("B", "S4.T1", 2), row("C", "S8.T2", 4)]
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "old-board.paper.json").write_text(json.dumps(folded), encoding="utf-8")
+            per_source, counts = {"paper": [row("A", "S4.T1", 1, "test")]}, {"paper": 1}
+            with mock.patch.object(bl, "RAW", Path(tmp)), mock.patch.dict(bl.READERS, {"paper": lambda bench, spec, raw: raw}):
+                bl.add_folded_board({"sources": {}}, "old-board", per_source, counts)
+        # the first row is the same table row as one the board has; the other two are new
+        self.assertEqual([r["name"] for r in per_source["paper"]], ["A", "B", "C"])
+        self.assertEqual(counts["paper"], 3)
 
 
 class MergeTests(unittest.TestCase):

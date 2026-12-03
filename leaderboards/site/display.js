@@ -284,6 +284,12 @@
 
   // "LiDAR scene flow (five datasets)" -> "LiDAR scene flow": the task without a closing remark in brackets.
   function taskBase(task) { return String(task == null ? '' : task).replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+  // The remark in the brackets at the end of a task ("LiDAR scene flow (five datasets)" -> "Five datasets"), else ''. A card shows
+  // this under its name: the task itself is already the heading of its group.
+  function taskRemark(task) {
+    const m = /\(([^)]*)\)\s*$/.exec(String(task == null ? '' : task));
+    return m && m[1].trim() ? m[1].trim().charAt(0).toUpperCase() + m[1].trim().slice(1) : '';
+  }
 
   // "2026-10-21" -> "Oct 2026"; '' for anything else.
   function monthLabel(date) {
@@ -337,7 +343,7 @@
   const api = {
     shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, variantKey, methodKey, variantGroups, hasVariants, bestOf, pickVariants, rankEntries, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
-    AREA_ORDER, taskBase, monthLabel, datasetMark, smooth, plotModel, groupBoards,
+    AREA_ORDER, taskBase, taskRemark, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };
   root.LBDisplay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

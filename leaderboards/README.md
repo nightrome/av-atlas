@@ -9,6 +9,7 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | Path | What |
 |---|---|
 | `benchmarks.json` | The one place that knows about tasks: metrics (direction, unit, decimals), filters, track presets, per-method breakdown charts, and where every source keeps every value. A new benchmark is a new entry. |
+| `links.json` | For every board the official homepage of its dataset or benchmark and its paper (shown under the description). |
 | `facets.json` | Reusable board-specific dropdowns ("facets": supervision, test-time tricks, future frames, privileged input, extra data). |
 | `scripts/fetch.py` | Raw downloads of the sources, one request at a time. |
 | `scripts/build.py` | Merge, flags, ranking, top 200 per split. |
@@ -79,8 +80,8 @@ value and a sentence copied from that text. What the paper says is the model's c
 allowed one and that the sentence is really in the text. An unclear paper stays untagged. Decisions are cached per
 arXiv id in `data/tags_<facet>.json`, so reruns cost nothing, and `--recheck` re-applies the quote check to the cache.
 
-A facet can mark its results (`caveats`: a short note shown in the Caveat column, for example "Oracle inputs", "Uses
-future frames", "Ensemble"). Everything stays in the table by default. Only a value that makes a result not
+A facet can mark its results (`caveats`: a short note shown in the Comment column, for example "Oracle inputs", "Uses
+future frames", "Ensemble"; the column shows the first note and a "+n" for more, so it keeps one width). Everything stays in the table by default. Only a value that makes a result not
 comparable at all can be left out until it is ticked (`hidden_by_default`; today only ground-truth inputs).
 
 Filters about where a result comes from and how well it is backed share one **Evidence** menu, a section each: Paper or
@@ -94,7 +95,21 @@ the submissions with neither paper nor code, everything starts ticked; untick an
 
 In Best mode a method that has other variants shows a "+n"; it opens those rows directly under the method. A trailing "-e" on a
 nuScenes submission is an ensemble and counts as a variant of the method; the track words of the AV2 scene flow page
-("unsupervised") move out of the name into the Variant column.
+("unsupervised") move out of the name into the Variant column. Rows of one paper whose names start the same way are variants of
+one method too (`group_siblings` in `build.py`): "GroupLane-Res18" and "GroupLane-Res50" become the method GroupLane with the
+variants Res18 and Res50, "Pro3D w/ BEVSpread" and "Pro3D w/ BEVHeight" become Pro3D. The start is cut at a space, hyphen or
+underscore, a generic start (a backbone such as ViT, or a word such as Baseline) never counts, and rows of different papers are
+never put together.
+
+A board with a split of its own is not a board of its own: the validation results of a dataset are the Val option of the Split
+filter. A board that used to exist apart keeps its stored readings through `also_raw` (an entry of `benchmarks.json` naming the
+old board id), and a row both have is shown once.
+
+Every board has a description with a link to the official homepage of its dataset or benchmark and to the paper that introduces
+it (`links.json`, one entry per board; a test fails for a board without any link).
+
+A board shows the rows that fit on the screen below its header when it opens (at least 10, at most 50); "Show more" adds 25. The
+badge of a source in the Source column is a link to the page that row comes from.
 
 ## Entries without a paper, inputs from the paper
 

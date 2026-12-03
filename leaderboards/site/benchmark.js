@@ -6,7 +6,9 @@
   'use strict';
   const params = new URLSearchParams(location.search);
   const id = (params.get('id') || '').replace(/[^a-z0-9\-]/gi, '');
-  const PAGE = 50;
+  // How many rows the table starts with: the rows that fit on the screen below the table's header (fitPage), between these two.
+  const PAGE_MIN = 10, PAGE_MAX = 50, MORE = 25;
+  let PAGE = PAGE_MAX;
   const PALETTE = ['#4f46e5', '#0ea5e9', '#16a34a', '#f59e0b', '#ef4444', '#a855f7'];
 
   let data = null, shownMetrics = {}, sortKey = null, sortDir = -1, shown = PAGE;
@@ -113,11 +115,18 @@
     e.style.background = m.color;
     return e;
   }
-  // The badge of a result read from a paper (Pa) is the link to that paper; its title is in the tooltip. There is no column for the paper.
-  function paperMark(e) {
-    const m = mark('paper'), href = safe(e.paper_url);
+  // The badge of a source in a row is the link to the page that row comes from: the paper for a result read from a paper (Pa),
+  // the leaderboard or aggregator page otherwise. The paper's title is in the tooltip; there is no column for the paper.
+  function sourceUrl(sid, e) {
+    const s = (e.sources || []).find(x => x.id === sid);
+    let u = sid === 'paper' && e.paper_url ? e.paper_url : (s && s.value_url) || '';
+    if (u.charAt(0) === '/') u = String(src(sid).site || '').replace(/\/+$/, '') + u;       // a path on the source's own site (Papers with Code)
+    return safe(u);
+  }
+  function sourceMark(sid, e) {
+    const m = mark(sid), href = sourceUrl(sid, e);
     if (!href) return m;
-    const tip = 'Open the paper' + (e.paper_title ? ': ' + e.paper_title : '');
+    const tip = sid === 'paper' ? 'Open the paper' + (e.paper_title ? ': ' + e.paper_title : '') : 'Open this result on ' + (src(sid).label || sid);
     m.title += '\n' + tip;
     const a = el('a', { class: 'paperlink', href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tip });
     a.appendChild(m);
@@ -374,7 +383,21 @@
     }
     const mk = D.datasetMark(d.family || d.dataset), mkEl = document.getElementById('mark');
     mkEl.textContent = mk.text; mkEl.style.setProperty('--h', mk.hue);
-    document.getElementById('desc').textContent = d.description || '';
+    const desc = document.getElementById('desc');
+    desc.textContent = d.description || '';
+    // under the description: the official homepage of the dataset or benchmark and the paper that introduces it
+    const links = (d.links || []).filter(l => safe(l.url));
+    if (links.length) {
+      const box = el('span', { class: 'lb-links' });
+      links.forEach((l, i) => {
+        if (i) box.appendChild(document.createTextNode(' · '));
+        const a = ext(l.label, l.url);
+        a.title = l.label === 'Paper' && l.title ? l.title : 'Official homepage';
+        box.appendChild(a);
+      });
+      desc.appendChild(document.createTextNode(' '));
+      desc.appendChild(box);
+    }
     if (d.revealed === false && !d.hidden) {                          // too few papers to be listed: reachable by its address only, and not for search engines
       const robots = document.createElement('meta');
       robots.name = 'robots'; robots.content = 'noindex'; document.head.appendChild(robots);
@@ -387,6 +410,20 @@
     const marks = document.getElementById('marks');
     Object.keys(d.sources).forEach(sid => marks.appendChild(mark(sid)));
     buildPresets(); readUrlState(); buildFilterMenus(); buildMetricMenu(); buildVariantMenu(); computeRanks(); wire(); render();
+    fitPage();
+  }
+
+  // On a screen of a usual size a board starts with the rows that fit below the table's header, so it is seen at once without
+  // scrolling; "Show more" adds the rest. A small screen still starts with PAGE_MIN rows.
+  function fitPage() {
+    const head = document.querySelector('#lb thead'), row = document.querySelector('#lb tbody tr.row');
+    if (!head || !row || !head.getBoundingClientRect || !window.innerHeight) return;
+    const rowHeight = row.getBoundingClientRect().height, top = head.getBoundingClientRect().bottom + (window.scrollY || 0);
+    const fit = Math.floor((window.innerHeight - top - 70) / rowHeight);            // 70: the button under the table
+    if (!isFinite(fit)) return;
+    PAGE = Math.max(PAGE_MIN, Math.min(PAGE_MAX, fit));
+    shown = PAGE;
+    render();
   }
 
   function buildMetricMenu() {
@@ -420,7 +457,7 @@
     const vp = document.getElementById('variants-pop'), vb = document.getElementById('variants-btn');
     vb.onclick = ev => { ev.stopPropagation(); togglePop(vb, vp); };
     vp.addEventListener('click', ev => ev.stopPropagation());          // a click that rebuilds the panel must not close it
-    document.getElementById('more').onclick = () => { shown += PAGE; render(); };
+    document.getElementById('more').onclick = () => { shown += MORE; render(); };
     document.getElementById('reset').onclick = resetAll;
     if (NARROW.addEventListener) NARROW.addEventListener('change', render);        // a phone turned around: draw again
     const ft = document.getElementById('filters-toggle'), bar = document.getElementById('bar');
@@ -480,9 +517,9 @@
 
       tr.appendChild(mt);
       if (setupShown) tr.appendChild(el('td', { class: 'c-setup', text: e.setup || '', title: e.setup || '' }));
-      if (caveatShown) { const ct = el('td', { class: 'c-caveat' }); caveats(e).forEach(c => ct.appendChild(el('span', { class: 'caveat', text: c.text, title: c.tip }))); tr.appendChild(ct); }
-      tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
+      if (caveatShown) tr.appendChild(commentCell(e));
       if (inputsShown) tr.appendChild(el('td', { class: 'c-inputs', text: (e.modality || []).map(x => FILTERS.modality.names[x] || x).join(' + ') || '–' }));
+      tr.appendChild(el('td', { class: 'c-date', text: e.date || '', title: dateTip(e) }));
       cols.forEach(m => {
         const v = e.values[m.id];
         const isBest = !!v && D.isBest(v.v, best[m.id], m.decimals);
@@ -494,7 +531,7 @@
       tr.appendChild(codeCell(e));
       const st = el('td'); if (differs(e)) st.appendChild(el('span', { class: 'warn', text: '⚠', title: e.flags.filter(f => f.code === 'value_mismatch').map(f => f.text).join('\n') }));
       tr.appendChild(st);
-      const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(s.id === 'paper' ? paperMark(e) : mark(s.id))); tr.appendChild(sm);
+      const sm = el('td', { class: 'c-source' }); e.sources.forEach(s => sm.appendChild(sourceMark(s.id, e))); tr.appendChild(sm);
       const key = [e.method, e.setup || '', e.table || '', e.row || '', e.split, e.date || ''].join('|');
       tr.onclick = ev => { if (ev.target.closest('a, details')) return; expanded.has(key) ? expanded.delete(key) : expanded.add(key); render(); };
       body.appendChild(tr);
@@ -575,6 +612,14 @@
   // future frames) and, on a board with an official list, a test result that only a paper prints.
   const caveats = e => LBFacets.caveatsOf(FILTERS, e).map(text => ({ text, tip: 'Not directly comparable with results without this' }))
     .concat(notOnList(e) ? [{ text: 'Not on the leaderboard', tip: 'This test result comes from a paper. The official leaderboard has no submission with this name, so it could not be checked there (it may be listed under a team name).' }] : []);
+  // The Comment cell: the first remark as a pill and, when there are more, a "+n" with the others in its tooltip, so the column keeps one width.
+  function commentCell(e) {
+    const td = el('td', { class: 'c-caveat' }), cs = caveats(e);
+    if (!cs.length) return td;
+    td.appendChild(el('span', { class: 'caveat', text: cs[0].text, title: cs[0].text + ': ' + cs[0].tip }));
+    if (cs.length > 1) td.appendChild(el('span', { class: 'caveat more', text: '+' + (cs.length - 1), title: cs.slice(1).map(c => c.text + ': ' + c.tip).join('\n') }));
+    return td;
+  }
   function rankOf(e) { return ranks.has(e) ? ranks.get(e) : e.rank; }
   // The rows the table shows: the entries that pass the filters, then the variants setting applied to those.
   function shownRows() { return sorted(D.pickVariants(data.entries.filter(passes), state.vmode, state.vchosen, pmDef())); }
@@ -670,11 +715,11 @@
     const h = document.querySelector('#lb thead'); h.textContent = '';
     const tr = el('tr');
     const defs = [{ k: 'rank', t: '#', n: 1, tip: 'Rank by ' + mdef(data.primary_metric).label + ' on this split' }, { k: 'method', t: 'Method' }]
-      // the same order as the cells of a row in render(): Variant, Caveat, Date, Inputs, then the metrics
+      // the same order as the cells of a row in render(): Variant, Comment, Inputs, Date, then the metrics
       .concat(setupShown ? [{ k: 'setup', t: 'Variant', cls: 'c-setup', tip: 'What distinguishes this row from the same method\'s other rows: a backbone, a size, an ablation, a run. Free text from the paper.' }] : [])
-      .concat(caveatShown ? [{ k: null, t: 'Caveat', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the leaderboard.' }] : [])
-      .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
+      .concat(caveatShown ? [{ k: null, t: 'Comment', cls: 'c-caveat', tip: 'What makes this result not directly comparable with the others: ground-truth (oracle) inputs, test-time augmentation, an ensemble, future frames, or a test result that is not on the leaderboard. A "+n" means more comments; hover it.' }] : [])
       .concat(inputsShown ? [{ k: null, t: 'Inputs', cls: 'c-inputs' }] : [])
+      .concat([{ k: 'date', t: 'Date', cls: 'c-date', tip: 'First release: the paper on arXiv when known, else the earliest source. Hover a date for where it comes from.' }])
       .concat(cols.map(m => ({ k: m.id, t: m.label, n: 1, tip: m.name + (D.unitText(m) ? ' (' + D.unitText(m) + ')' : '') + (m.direction === 'higher' ? ', higher is better' : ', lower is better') + '.' })))
       .concat([{ k: null, t: 'Code', icon: 'code', tip: 'Link to the code, when there is one' }, { k: null, t: '' }, { k: null, t: 'Source', cls: 'c-source' }]);
     defs.forEach(c => {

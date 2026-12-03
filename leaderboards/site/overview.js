@@ -96,7 +96,7 @@
     m.style.setProperty('--h', mark.hue);
     const names = el('div', { class: 'names' }, [el('div', { class: 'title', text: title })]);
     // under the title: the full task when it has a remark, or in the dataset view the dataset variant
-    const sub = b.variants && b.variants.length > 1 ? b.variants.map(v => v.label).join(' · ') : state.by === 'task' ? (D.taskBase(b.task) !== b.task ? b.task : '') : (b.family && b.dataset !== b.family ? b.dataset : '');
+    const sub = b.variants && b.variants.length > 1 ? b.variants.map(v => v.label).join(' · ') : state.by === 'task' ? D.taskRemark(b.task) : (b.family && b.dataset !== b.family ? b.dataset : '');
     if (sub) names.appendChild(el('div', { class: 'sub', text: sub }));
     const top = el('div', { class: 'row1' }, [m, names]);
     a.appendChild(top);
