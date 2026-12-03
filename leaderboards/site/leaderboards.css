@@ -7,8 +7,6 @@ body { max-width: 1240px; margin: 0 auto; padding: 24px; }
 .lb-title .dsmark { width: 44px; height: 44px; border-radius: 12px; font-size: .95em; }
 .lb-desc { margin: 10px 0 0; color: var(--muted); max-width: 72ch; line-height: 1.45; }
 .lb-desc:empty { display: none; }
-.lb-note { margin: 10px 0 0; padding: 8px 12px; max-width: 72ch; line-height: 1.45; font-size: .92em; color: var(--muted); background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; }
-.lb-note[hidden] { display: none; }
 .lb-head .seg { margin-top: 12px; }
 
 .bar { display: flex; flex-wrap: wrap; gap: 10px 10px; align-items: center; margin: 16px 0 10px; }

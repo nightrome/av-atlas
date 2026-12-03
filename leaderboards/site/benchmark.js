@@ -375,10 +375,8 @@
     const mk = D.datasetMark(d.family || d.dataset), mkEl = document.getElementById('mark');
     mkEl.textContent = mk.text; mkEl.style.setProperty('--h', mk.hue);
     document.getElementById('desc').textContent = d.description || '';
-    if (d.revealed === false && !d.hidden) {                          // too few papers to be listed: reachable by its address only
-      const n = d.paper_count || 0, note = document.getElementById('unrevealed'), robots = document.createElement('meta');
-      note.textContent = 'Not listed yet: results from ' + n + (n === 1 ? ' paper' : ' papers') + ' so far, and a board is listed from ' + d.min_papers + '. It appears on the overview by itself once more papers report results on it.';
-      note.hidden = false;
+    if (d.revealed === false && !d.hidden) {                          // too few papers to be listed: reachable by its address only, and not for search engines
+      const robots = document.createElement('meta');
       robots.name = 'robots'; robots.content = 'noindex'; document.head.appendChild(robots);
     }
     const first = d.default_metrics && d.default_metrics.length ? d.default_metrics : d.metrics.slice(0, 2).map(m => m.id);
