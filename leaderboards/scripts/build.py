@@ -1288,6 +1288,19 @@ def default_split(bench, kept):
     return max(counts, key=counts.get)
 
 
+def listed_by_default(entry, facets):
+    """Whether the board page lists a row before the visitor touches a filter: the page leaves out a submission that
+    names neither a paper nor code ("Paper or code") and the rows whose tag is one a facet hides by default
+    (`hidden_by_default`). The card of a board counts the rows the page lists, so the two numbers agree.
+    Keep this in step with FILTERS.traceable and LBFacets.facetFilter in site/."""
+    if not (entry.get("paper_url") or entry.get("atlas_title") or entry.get("arxiv_id") or entry.get("code_url")):
+        return False
+    for fid, facet in (facets or {}).items():
+        if ((entry.get("tags") or {}).get(fid) or "unknown") in (facet.get("hidden_by_default") or []):
+            return False
+    return True
+
+
 def index_entry(out):
     dv = out.get("default_variant")
     rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
@@ -1300,7 +1313,7 @@ def index_entry(out):
             "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
             "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
-            "entries": len(tops), "sources": sorted(out["sources"]),
+            "entries": sum(1 for e in tops if listed_by_default(e, out.get("facets"))), "sources": sorted(out["sources"]),
             "paper_count": reveal(out)["paper_count"], "revealed": reveal(out)["revealed"],
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],

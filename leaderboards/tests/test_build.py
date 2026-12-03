@@ -101,6 +101,16 @@ class HelperTests(unittest.TestCase):
         self.assertIsNone(bl.capfirst(None))
         self.assertEqual(bl.capfirst_parts("ensemble · table S4.T3, row 14"), "Ensemble · Table S4.T3, row 14")
 
+    def test_the_card_of_a_board_counts_the_rows_its_page_lists_before_a_filter_is_touched(self):
+        named = {"paper_url": "https://arxiv.org/abs/2401.00001"}
+        self.assertTrue(bl.listed_by_default(named, {}))
+        self.assertTrue(bl.listed_by_default({"code_url": "https://github.com/a/b"}, {}))
+        self.assertFalse(bl.listed_by_default({"method": "team_x"}, {}))                    # no paper and no code
+        facets = {"privileged": {"hidden_by_default": ["yes"]}}
+        self.assertFalse(bl.listed_by_default(dict(named, tags={"privileged": "yes"}), facets))
+        self.assertTrue(bl.listed_by_default(dict(named, tags={"privileged": "no"}), facets))
+        self.assertTrue(bl.listed_by_default(named, facets))
+
     def test_a_task_is_shown_in_title_case(self):
         shown = {
             "novel view synthesis": "Novel View Synthesis",
@@ -335,7 +345,7 @@ class UnionBoardTests(unittest.TestCase):
         bl.OUT = Path(self.tmp.name)
 
         def member(board, names):
-            entries = [{"method": n, "split": "test", "rank": i + 1, "values": {"epdms": {"v": 90 - i}}} for i, n in enumerate(names)]
+            entries = [{"method": n, "split": "test", "rank": i + 1, "values": {"epdms": {"v": 90 - i}}, "arxiv_id": "2401.0000" + str(i)} for i, n in enumerate(names)]
             (bl.OUT / (board + ".json")).write_text(json.dumps({
                 "id": board, "primary_metric": "epdms", "default_sort": "epdms", "default_split": "test", "metrics": [{"id": "epdms", "label": "EPDMS", "direction": "higher", "unit": "score"}],
                 "filters": ["paper"], "facets": {}, "generated": "2026-12-01", "sources": {"pwc": {"label": "PwC", "entries": len(names)}},
