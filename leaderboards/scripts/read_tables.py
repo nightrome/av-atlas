@@ -16,6 +16,8 @@ analyse_table() runs layers 1 and 2 and returns everything the decision step nee
 cached on disk, so decision policies can be compared without new calls.
 """
 import hashlib
+import threading
+import os
 import json
 import re
 import sys
@@ -259,12 +261,32 @@ def context_sentences(html_text, dataset_words, limit=5):
     return [s for _, _, s in scored[:limit]]
 
 
+_export_lock = threading.Lock()
+
+
+def llm_export(folder, key, model, prompt, tag):
+    """Append one prompt to <folder>/pending.jsonl unless it is there already."""
+    path = Path(folder) / "pending.jsonl"
+    with _export_lock:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        seen = {json.loads(l)["key"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip()} if path.exists() else set()
+        if key not in seen:
+            with path.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"key": key, "model": model, "tag": tag, "prompt": prompt}, ensure_ascii=False) + chr(10))
+
+
 def model_call(prompt, model, tag):
     key = hashlib.sha1((model + "|" + prompt).encode("utf-8")).hexdigest()[:20]
     f = CACHE / f"{key}.json"
     if f.exists():
         rec = json.loads(f.read_text(encoding="utf-8"))
         return rec["answer"], rec.get("usage", {}), True
+    export = os.environ.get("LLM_EXPORT")
+    if export:
+        # collect the prompts that need a model instead of calling one (llm_bridge.py): nothing is answered, so the caller
+        # sees the same "no answer" as for a failed call and tries again next time
+        llm_export(export, key, model, prompt, tag)
+        return None, {}, False
     answer, usage = llm.ask_json(prompt, model=model, tag=tag)
     if answer is not None:
         CACHE.mkdir(parents=True, exist_ok=True)

@@ -51,13 +51,13 @@ class PolicyTests(unittest.TestCase):
 
     def test_the_defaults_are_the_new_readers_and_the_new_policy(self):
         self.assertEqual(rpap.DEFAULT_MODELS, ("sonnet", "opus"))
-        self.assertEqual(rpap.DEFAULT_POLICY, "final4")
+        self.assertEqual(rpap.DEFAULT_POLICY, "final5")
         self.assertEqual(rpap.policy_readers(ep.POLICIES[rpap.DEFAULT_POLICY]), set(rpap.DEFAULT_MODELS))
 
     def test_a_paper_is_decided_with_the_new_policy_only_once_both_readers_have_read_every_table(self):
         both = ("sonnet", "opus")
-        self.assertEqual(rpap.policy_for(answered(*both, read_by=both)), "final4")
-        self.assertEqual(rpap.policy_for(answered("haiku", *both, read_by=both)), "final4")         # a topped-up paper
+        self.assertEqual(rpap.policy_for(answered(*both, read_by=both)), "final5")
+        self.assertEqual(rpap.policy_for(answered("haiku", *both, read_by=both)), "final5")         # a topped-up paper
         self.assertEqual(rpap.policy_for(answered("haiku", "sonnet", read_by=("haiku", "sonnet"))), rpap.LEGACY_POLICY)
         mixed = answered("haiku", "sonnet", read_by=both)
         mixed["analyses"][0]["models"]["opus"] = {"answer": {"role": "main_results"}}               # opus on one table only
@@ -65,7 +65,7 @@ class PolicyTests(unittest.TestCase):
         failed = answered(*both, read_by=both)
         failed["analyses"][1]["models"]["opus"] = {"answer": None}                                  # a call that failed since
         self.assertEqual(rpap.policy_for(failed), rpap.LEGACY_POLICY)
-        self.assertEqual(rpap.policy_for(answered(*both, tables=0, read_by=both)), "final4")        # nothing to read, nothing to lose
+        self.assertEqual(rpap.policy_for(answered(*both, tables=0, read_by=both)), "final5")        # nothing to read, nothing to lose
 
     def test_a_paper_stored_before_the_switch_keeps_its_policy_even_if_opus_happens_to_hold_every_answer(self):
         # opus read every table of this one because the readers disputed them all; nobody has read it with the new readers
@@ -107,7 +107,7 @@ class AnalyseTests(unittest.TestCase):
         self.assertEqual(add.call_args.args[3], "sonnet")                       # opus only asked where sonnet claims a result
         self.assertTrue(all("opus" in rec["models"] for rec in self.stored()["analyses"]))
         self.assertEqual(self.stored()["read_by"], ["opus", "sonnet"])
-        self.assertEqual(rpap.policy_for(self.stored()), "final4")
+        self.assertEqual(rpap.policy_for(self.stored()), "final5")
 
     def test_a_stored_paper_whose_new_calls_fail_stays_as_it_was_and_counts_as_incomplete(self):
         before = answered("haiku", "sonnet")
@@ -149,7 +149,7 @@ class AnalyseTests(unittest.TestCase):
         self.assertEqual(add.call_args.args[2:], (("sonnet", "opus"), "sonnet"))
         arbiter.assert_not_called()
         self.assertEqual(self.stored()["read_by"], ["opus", "sonnet"])
-        self.assertEqual(rpap.policy_for(self.stored()), "final4")             # a table opus was left out of on purpose counts as read
+        self.assertEqual(rpap.policy_for(self.stored()), "final5")             # a table opus was left out of on purpose counts as read
 
     def test_without_the_gate_both_readers_read_every_table_of_a_new_paper(self):
         fresh = answered("sonnet", "opus")
@@ -251,7 +251,7 @@ class AddModelsTests(unittest.TestCase):
         self.assertFalse(ab.answered({"models": {}}, "opus"))
         paper = {"arxiv_id": "2501.00001", "read_by": ["opus", "sonnet"], "analyses": [rec]}
         self.assertTrue(rpap.complete(paper, ("sonnet", "opus")))
-        self.assertEqual(rpap.policy_for(paper), "final4")
+        self.assertEqual(rpap.policy_for(paper), "final5")
 
     def test_a_table_without_header_rows_is_never_asked_and_does_not_hold_the_paper_back(self):
         headerless = {"table": "T1", "hrows": [], "models": {}}                            # kept, but no model can read it

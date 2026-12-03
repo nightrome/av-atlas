@@ -13,6 +13,7 @@ ask(prompt, model="haiku") -> (text, usage)
 ask_json(prompt, model="haiku") -> (object or None, usage)
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -39,6 +40,9 @@ def _exe():
 
 
 def ask(prompt, model="haiku", effort=None, tag="", timeout=600):
+    if os.environ.get("LLM_OFFLINE"):
+        # for a run that must not spend anything (re-deciding stored readings): a call that is not in the cache is an error
+        raise RuntimeError("model calls are switched off (LLM_OFFLINE is set)")
     NEUTRAL_CWD.mkdir(parents=True, exist_ok=True)
     cmd = [_exe(), "-p", "--model", model, "--system-prompt", SYSTEM, "--tools", "", "--disable-slash-commands",
            "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json"]

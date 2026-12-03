@@ -245,6 +245,28 @@ def evidence_ok(quote, table, rec, split=None, split_words=None):
     return any(f" {q} " in f" {squash_text(s)} " and says_which_split_is_evaluated(s) for s in rec.get("context", []))
 
 
+def scan_split(rec, bench, policy):
+    """The split a scan of the whole paper (find_splits.py) gives a table whose own text did not say it, or None. Every model
+    of the policy must have found val or test for the table, the same one, and each claim is checked again here: the quoted
+    words occur in the sentence it names, name a split, and the sentence is about evaluating, not about how the dataset is
+    divided. policy["scan_split"] switches it on."""
+    scan = rec.get("scan")
+    if not policy.get("scan_split") or not scan:
+        return None
+    found = set()
+    for m in [s for s in policy.get("split", []) if s != "rules"]:
+        c = scan.get(m)
+        if not c or c.get("split") not in ("val", "test") or not c.get("sentence") or not c.get("evidence"):
+            return None
+        q = squash_text(c["evidence"])
+        if not q or f" {q} " not in f" {squash_text(c['sentence'])} " or not says_split(c["evidence"], c["split"], bench.get("split_words")):
+            return None
+        if not says_which_split_is_evaluated(c["sentence"]):
+            return None
+        found.add(c["split"])
+    return found.pop() if len(found) == 1 else None
+
+
 def vote(rec, model, value):
     """A model's val or test claim only counts when its evidence checks out (when the policy asks for it)."""
     if value in ("val", "test") and rec.get("_ev") is not None and not rec["_ev"].get(model, {}).get(value, True):
@@ -387,6 +409,7 @@ def decide_table(rec, table, bench, policy, refs=None):
                       for s in policy.get("split", ["rules", "haiku"]) if s != "rules")
     # --- split per column
     splits = {}
+    scanned = scan_split(rec, bench, policy)          # a split the whole paper states for this table
     for c in cols:
         votes = []
         if "rules" in policy.get("split", ["rules", "haiku"]):
@@ -401,7 +424,7 @@ def decide_table(rec, table, bench, policy, refs=None):
         elif len(known) > 1:
             splits[c] = None        # conflict: no value for this column
         else:
-            splits[c] = "unknown"
+            splits[c] = scanned or "unknown"
         if nonstandard and splits[c] in ("val", "test", "unknown"):
             splits[c] = "other"       # not the benchmark's protocol: never shown as a val or test result
     # --- rows

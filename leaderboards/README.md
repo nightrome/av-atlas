@@ -16,6 +16,9 @@ links to it (a nav entry and a copy step in `scripts/build_public_site.py`).
 | `scripts/paper_titles.py` | Finds the paper behind an entry that has no title: from the arXiv id, the paper page's meta tags, or the README of its code repository. Cached in `data/paper_titles.json`. |
 | `scripts/merge_boards.py` | Joins boards that are one benchmark into the first of them: config, stored paper readings (no model call), files. See PAPER_READING.md, step 11. |
 | `scripts/paper_results.py`, `scripts/compared_rows.py` | The other direction: for each paper, the benchmarks it reports on, its rank, whether it is on the official leaderboard and the methods its table compares with. Written to `data/built/papers/` and shown in the paper pages' Benchmarks panel. |
+| `scripts/find_splits.py` | Finds the split of a table in the whole text of its paper when the table reader left it unknown (policy `final5`); see PAPER_READING.md. |
+| `scripts/measure_reader.py` | Scores the current reader on the frozen gold sets. |
+| `scripts/llm_bridge.py` | Answers model calls by hand when `claude -p` is blocked (`LLM_EXPORT`, `pack`, `unpack`; `LLM_OFFLINE` for a run that must not spend). |
 | `scripts/extract_paper_results.py` | Optional: reads result tables from paper PDFs with a small model. |
 | `scripts/check_pwc_coverage.py` | Which recent papers about a dataset are missing from Papers with Code. |
 | `scripts/nuscenes_curves.py` | Reads the precision-recall curves of the top nuScenes detection methods out of their summary PDFs. |

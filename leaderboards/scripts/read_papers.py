@@ -38,6 +38,7 @@ import arbitrate as ab  # noqa: E402
 import build as bl  # noqa: E402
 import decide as dc  # noqa: E402
 import eval_policies as ep  # noqa: E402
+import find_splits as fs  # noqa: E402
 import gold_prepare as gp  # noqa: E402
 import llm  # noqa: E402
 import read_tables as rt  # noqa: E402
@@ -49,7 +50,8 @@ PROD = LB / "data" / "analysis" / "prod"
 ARXIV_RE = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
 DEFAULT_MODELS = ("sonnet", "opus")
 GATE = "sonnet"                    # reads every kept table; the others only those it claims (ab.add_models)
-DEFAULT_POLICY = "final4"          # sonnet and opus must agree, see eval_policies.py
+DEFAULT_POLICY = "final5"          # sonnet and opus must agree, and a split the whole paper states is used, see eval_policies.py
+SCAN = "prod"                      # the folder (data/analysis/<SCAN>_scan) that holds the scans of whole papers, see find_splits.py
 LEGACY_POLICY = "final3"           # haiku and sonnet agree, then sonnet and opus on the disputed tables: papers read before the switch
 SOURCE_DEFAULTS = {"role": ("haiku",), "cols": ("rules", "haiku"), "rows": ("rules", "haiku"), "split": ("rules", "haiku")}   # as in decide.decide_table
 
@@ -250,7 +252,9 @@ def analyse(aid, bench, models, board_dir, gate=GATE):
 
 def decide_results(analysis, bench, policy, refs, compared=None):
     """The paper's own results on the board. When `compared` is a list, the other rows of the accepted tables (the methods the
-    paper compares with) are added to it: [{"table", "row", "method", "split", "values"}]."""
+    paper compares with) are added to it: [{"table", "row", "method", "split", "values"}]. The stored scan of the whole paper
+    for a table's split (find_splits.py) is put on the tables first; only a policy with scan_split uses it."""
+    fs.attach(analysis, SCAN)
     tables = {t["id"]: t for t in gp.paper_tables(analysis["arxiv_id"])["tables"]}
     results = []
     for rec in analysis["analyses"]:
@@ -267,6 +271,16 @@ def decide_results(analysis, bench, policy, refs, compared=None):
             own = {k[0] for k in seen}
             compared.extend(r for k, r in other.items() if k[0] not in own)
     return results
+
+
+def scan_for(analysis, bench, policy):
+    """Scans the whole paper for the split of its tables that have none, once (find_splits.py), when the policy uses it. A
+    failed scan leaves the tables as they are."""
+    if any(p.get("scan_split") for p in (policy if isinstance(policy, list) else [policy])):
+        try:
+            fs.scan_pair(analysis, bench, SCAN)
+        except Exception as exc:
+            print(f"  scan {bench['id']}/{analysis['arxiv_id']}: {str(exc)[:80]}", flush=True)
 
 
 def other_papers_refs(bench, by_paper, exclude):
@@ -299,7 +313,7 @@ def write_raw(bench, by_paper, policy_name, models):
 
 
 def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLICY, limit=0, workers=5,
-               max_cost=0.0, log=print, gate=GATE):
+               max_cost=0.0, log=print, gate=GATE, scan_new=True):
     cfg = gp.config()
     bench = cfg[board]
     policy = ep.POLICIES[policy_name]
@@ -326,6 +340,8 @@ def read_board(board, ids=None, models=DEFAULT_MODELS, policy_name=DEFAULT_POLIC
             return aid, None, f"error {str(exc)[:80]}"
         if not ok_:
             return aid, None, "incomplete"
+        if scan_new:
+            scan_for(analysis, bench, policy)
         results = decide_results(analysis, bench, policy, refs)
         # the paper's own name for its method is asked for only when a row is called "Ours" or the like
         need = any(lacks_name(r["method"]) for r in results)
@@ -379,12 +395,13 @@ def main():
     ap.add_argument("--max-cost", type=float, default=0.0)
     ap.add_argument("--ids-file", default=None, help="a file with one arXiv id per line instead of the papers behind the board")
     ap.add_argument("--no-gate", action="store_true", help="ask every model about every kept table, not only about the tables sonnet claims")
+    ap.add_argument("--no-scan", action="store_true", help="do not scan papers for the split of their tables; use the scans already stored (no model call)")
     args = ap.parse_args()
     ids = None
     if args.ids_file:
         ids = [l.strip() for l in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if l.strip()]
     res = read_board(args.board, ids, tuple(args.models), args.policy, args.limit, args.workers, args.max_cost,
-                     log=lambda m: print(m, flush=True), gate=None if args.no_gate else GATE)
+                     log=lambda m: print(m, flush=True), gate=None if args.no_gate else GATE, scan_new=not args.no_scan)
     print(json.dumps(res))
 
 

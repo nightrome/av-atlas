@@ -50,6 +50,9 @@ POLICIES["final3"] = POLICIES["final2"]
 # the two agree, with the same checks and the same quoted-evidence rule as v2/v3. Only meaningful on analyses where both
 # models answered every table (read_papers.py with models ("sonnet", "opus"), or data/analysis/dev_cmp).
 POLICIES["final4"] = dict(SONNET_OPUS, **EV)
+# final5: final4, and a table whose own text does not say the split gets the one that the scan of the whole paper finds
+# (find_splits.py), when Sonnet and Opus find the same one with a quoted sentence that is about the evaluation.
+POLICIES["final5"] = dict(POLICIES["final4"], scan_split=True)
 POLICIES["tier: agree, then opus"] = [dict(AGREE, checks=True), OPUS]
 POLICIES["tier: agree, sonnet+opus, haiku+opus"] = [dict(AGREE, checks=True), SONNET_OPUS, {"role": ["haiku", "opus"], "cols": ["haiku", "opus"], "rows": ["haiku", "opus"], "split": ["haiku", "opus"], "checks": True}]
 ANCHOR_SPLIT = {"anchor_split": True, "checks": True}
@@ -77,11 +80,15 @@ def refs_for(bench):
     return _REFS[bench["id"]]
 
 
-def predict(analyses, cfg, policy):
+def predict(analyses, cfg, policy, scan=None):
     """policy: one policy dict, or a list of tiers. With tiers, a (row, split) accepted by any tier is
-    kept, the earlier tier winning."""
+    kept, the earlier tier winning. scan: the name of the analyses folder whose stored scans (find_splits.py) are put on
+    the tables, for a policy with scan_split."""
     preds = {}
     for key, a in analyses.items():
+        if scan:
+            import find_splits as fs
+            fs.attach(a, scan)
         tables = {t["id"]: t for t in gp.paper_tables(a["arxiv_id"])["tables"]}
         bench = cfg[a["board"]]
         results = []

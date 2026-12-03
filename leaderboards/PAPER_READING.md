@@ -38,7 +38,7 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    (`policy_for`), so nothing on a board or paper page changes until a paper has been read again. A table
    without header rows is kept in the analysis but never sent to a model; it counts as answered, so it does not
    keep the paper's other tables from being used (before this, such a paper stayed "not done" and lost them).
-5. **Decide** (`decide.py`, policy `final4` in `eval_policies.py`): a result is written when Sonnet and Opus
+5. **Decide** (`decide.py`, policy `final5` in `eval_policies.py`, which is `final4` plus the split found in the whole paper): a result is written when Sonnet and Opus
    agree on the row, the columns and the split, and the checks pass (plausible range, the nuScenes
    detection identity NDS = (5 mAP + sum(1 - TP error)) / 10). The earlier policy `final2`/`final3` (Haiku and
    Sonnet agree, or Sonnet and Opus agree on a disputed table) is kept for papers not yet read again. A val or test split counts only when the quoted
@@ -46,6 +46,17 @@ captions and bold marks. Nothing in the code is specific to a board; a board is 
    paper that is about the evaluation; a sentence that only describes the dataset ("700 training scenes and 150
    validation scenes", "the validation set has 6,019 samples") does not count (v3).
    Everything else abstains: nothing is written, or the result is written with split unknown.
+
+   **Split from the whole paper** (`find_splits.py`, policy `final5`): a paper often states its split once, in the setup
+   section, so neither the table nor the few sentences the table reader sees say it (397 of 440 rows with an unstated split
+   had two readers who found no evidence; the scan fixed 33 of 505 rows on the stored papers, since most papers do not state a split at all). For each paper and board with a table whose split is unknown, one call gives
+   Sonnet the paper's own sentences about a split or the evaluation (up to 40, numbered, cut from the text by code; a sentence
+   that only describes how the dataset is divided is left out) and the list of those tables, and asks for each table the split
+   and the sentence that states it. Opus is asked only when Sonnet found a split. All rows of a table share the answer, so
+   a table is never split between rows. `decide.scan_split` accepts it when both models give the same val or test, the quoted
+   words occur in the numbered sentence and name a split, and the sentence is about evaluating. A table the readers marked as
+   non-standard stays "other". Answers are stored in `data/analysis/<folder>_scan/`. Checked against tables whose split is
+   stated (45 papers, the split hidden from the scan): the scan agreed on 35 tables, abstained on 21 and was wrong on none.
 
    **Which cell is the method name** (`decide.method_label`): the leading columns of a table can hold a group heading, a
    class, a dataset, a protocol or a split before the method. The column whose header (the lowest header row) names a
@@ -109,6 +120,11 @@ Calls go through `llm.py`, which starts `claude -p` with a short system prompt, 
 files: about 1,000 prompt tokens per call instead of about 83,000 with the default context. Rate limits are waited
 out.
 
+When `claude -p` cannot be used (a weekly limit of its login), `llm_bridge.py` answers the calls by hand: a step run with
+`LLM_EXPORT=<folder>` collects its prompts instead of sending them, `pack` cuts them into batch files, another Claude
+session answers each batch (a sub-agent with the same model), `unpack` puts the answers in the call cache, and the step run
+again finds them there. `LLM_OFFLINE=1` makes any call that is not cached an error, to re-decide stored readings at no cost.
+
 ## How well it works
 
 Scoring is leaderboard-grade: only val and test results count. A predicted val or test value that is not in the
@@ -134,8 +150,28 @@ The switch to Sonnet and Opus was decided on the dev set alone, with the same ta
 (`data/analysis/dev_cmp`, 177 tables, both models on all of them). Scored as above: Sonnet alone 100% precision, 74.8%
 recall; Opus alone 97.2% (3 wrong of 106) and 86.6%; Sonnet and Opus agreeing (`final4`) 100% and 84.9%. So the pair
 keeps the precision of Sonnet and gains about ten points of recall over it, and about the recall of the earlier policy
-on that set. It has not been measured on the frozen test sets: they hold Opus answers only for the few tables the
-arbiter read, and nothing was tuned on them. Re-reading them with Opus (about 630 tables) would give that number.
+on that set.
+
+**Frozen sets with the current reader** (`measure_reader.py`, 2026-12-03; nothing was tuned on them). Their stored analyses
+hold Haiku and Sonnet answers, so Opus was asked about the tables Sonnet claims (the gate, 46 tables in the last round) and
+the whole-paper split search was run on the tables without a split:
+
+| Set | Pairs | final4 precision | final4 recall | final5 precision | final5 recall |
+|---|---|---|---|---|---|
+| test | 60 | 97.6% | 87.0% | 97.6% | 87.0% |
+| test2 | 40 | 100% | 74.5% | 100% | 80.1% |
+| test3 | 40 | 95.8% | 85.9% | 94.6% | 85.9% |
+| dev | 40 | 100% | 84.9% | 100% | 85.7% |
+
+Pooled over the three frozen sets, final5 finds 15 more values than final4 (all on test2) at the price of two more wrong
+ones (test3, a table of a non-standard protocol that both readers took for the standard one: with its split now stated it
+is no longer filed as "unknown"). The wrong values of final4 on test and test3 are wrong values and non-standard protocols
+read as standard, as before. The Opus answers and the scans of these sets were written by Sonnet and Opus sub-agents of a
+desktop session through `llm_bridge.py`, not by `claude -p`, because both `claude` logins were at their weekly limit; the
+prompts are the same and the code checks every claim the same way, but a run with `claude -p` can differ by a few points.
+`anchor_split` (a table whose baseline rows match published results of one split is a table of that split) was tried on these
+sets as well: it lowered recall (it drops rows) and, when it only fills unknown splits, added three wrong values on test and
+no recall, so it stays off. On the stored readings it agreed with an evidence-based split on 458 of 490 tables.
 
 Recall counts a number found but with an unstated split as a miss; without that, about 96% of the gold values
 are found. The gold labels were written by model annotators (Sonnet, with Opus labelling a quarter of the pairs
