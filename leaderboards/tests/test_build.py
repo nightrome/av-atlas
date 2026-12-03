@@ -159,10 +159,10 @@ class HelperTests(unittest.TestCase):
             self.assertTrue(all(w.strip("(),")[0].isupper() or w.strip("(),")[0].isdigit() for w in words), b["task"])
         self.assertTrue(all(len(v) == 1 for v in shown.values()), shown)      # "Closed-loop driving" and "closed-loop driving" are one task
 
-    def test_a_board_needs_enough_papers_to_be_revealed(self):
+    def test_a_board_needs_enough_papers_and_methods_to_be_revealed(self):
         def board(entries, hidden=False):
-            return {"entries": entries, "hidden": hidden}
-        paper = lambda i, m="A": {"arxiv_id": f"2501.{i:05d}", "method": m}
+            return {"entries": entries, "hidden": hidden, "default_split": "test"}
+        paper = lambda i, m="A": {"arxiv_id": f"2501.{i:05d}", "method": m, "split": "test"}
         four = [paper(i) for i in range(bl.MIN_PAPERS - 1)]
         self.assertFalse(bl.reveal(board(four))["revealed"])
         self.assertEqual(bl.reveal(board(four))["paper_count"], bl.MIN_PAPERS - 1)
@@ -175,6 +175,15 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(bl.paper_count(official), 2)
         # a board that is part of another is never revealed on its own
         self.assertFalse(bl.reveal(board(four + [paper(99)], hidden=True))["revealed"])
+
+    def test_a_board_whose_page_lists_few_methods_is_thin_and_not_revealed(self):
+        papers = [{"arxiv_id": f"2501.{i:05d}", "method": "A", "split": "test"} for i in range(bl.MIN_PAPERS)]
+        # five papers, but the page lists their rows for other splits than the one it opens on, and a bare team entry
+        thin = papers[:2] + [dict(p, split="val") for p in papers[2:]] + [{"method": "Team", "split": "test"}]
+        r = bl.reveal({"entries": thin, "default_split": "test"})
+        self.assertEqual((r["paper_count"], r["listed_methods"], r["revealed"]), (bl.MIN_PAPERS + 1, 2, False))
+        r = bl.reveal({"entries": papers, "default_split": "test"})
+        self.assertEqual((r["listed_methods"], r["revealed"]), (bl.MIN_PAPERS, True))
 
 
 class MergeTests(unittest.TestCase):

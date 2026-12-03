@@ -45,9 +45,12 @@ TITLE_CACHE = LB / "data" / "paper_titles.json"        # titles of papers by arX
 TOP_N = 200
 # A board is revealed (listed on the overview, shown on paper pages) once results of this many different papers are on it.
 # A result with no paper behind it (a row of an official leaderboard) counts once for each different method name.
-# A smaller board is still built and kept, and shows up by itself when a later update adds papers; its own page says
-# how many it has. Changing the number here is all it takes.
+# It must also list at least MIN_METHODS methods on its page before a filter is touched (the number on its card): a board
+# whose papers mostly report on other things or are left out by default is thin, however many papers touch it.
+# A smaller board is still built and kept, and shows up by itself when a later update adds papers or methods. Changing the
+# numbers here is all it takes.
 MIN_PAPERS = 5
+MIN_METHODS = 5
 # arXiv v1 dates, written by fetch_dates.py ({arxiv_id: "YYYY-MM-DD"}); the exact day a paper first appeared.
 ARXIV_DATES_FILE = RAW / "arxiv_dates.json"
 # Two sources "agree" when they differ by no more than the rounding the weaker
@@ -113,10 +116,13 @@ def paper_count(entries):
 
 
 def reveal(board):
-    """What the overview needs to know: the number of papers and whether the board has enough of them. A board that is
-    part of another (hidden) is never revealed on its own."""
+    """What the overview needs to know: the number of papers, the number of methods the page lists, and whether the board has
+    enough of both. A board that is part of another (hidden) is never revealed on its own."""
     n = paper_count(board["entries"])
-    return {"paper_count": n, "min_papers": MIN_PAPERS, "revealed": n >= MIN_PAPERS and not board.get("hidden")}
+    rows, tops = default_rows(board)
+    methods = listed_count(tops, rows, board.get("facets"))
+    return {"paper_count": n, "min_papers": MIN_PAPERS, "listed_methods": methods, "min_methods": MIN_METHODS,
+            "revealed": n >= MIN_PAPERS and methods >= MIN_METHODS and not board.get("hidden")}
 
 
 
@@ -1325,10 +1331,16 @@ def listed_count(entries, rows, facets):
                 for e in entries if listed_by_default(e, off)})
 
 
-def index_entry(out):
+def default_rows(out):
+    """(rows, tops) of a board as its page starts: the rows of the variant it opens on, and of those the rows of the default split."""
     dv = out.get("default_variant")
     rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
-    tops = [e for e in rows if e["split"] == out["default_split"]] or rows
+    return rows, [e for e in rows if e.get("split") == out.get("default_split")] or rows
+
+
+def index_entry(out):
+    rows, tops = default_rows(out)
+    rv = reveal(out)
     top = min(tops, key=lambda e: e.get("rank", 1e9)) if tops else None
     dates = [e["date"] for e in rows if e.get("date")]
     pdef = next(m for m in out["metrics"] if m["id"] == out["primary_metric"])
@@ -1338,7 +1350,7 @@ def index_entry(out):
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
             "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
             "entries": listed_count(tops, rows, out.get("facets")), "sources": sorted(out["sources"]),
-            "paper_count": reveal(out)["paper_count"], "revealed": reveal(out)["revealed"],
+            "paper_count": rv["paper_count"], "revealed": rv["revealed"],
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
                     "decimals": next(m.get("decimals", 3) for m in out["metrics"] if m["id"] == out["primary_metric"])} if top else None,
@@ -1408,7 +1420,7 @@ def main():
         if f.exists():
             index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
     if index:
-        (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "min_papers": MIN_PAPERS,
+        (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "min_papers": MIN_PAPERS, "min_methods": MIN_METHODS,
                                                     "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if not args.ids:                                     # the paper pages' "Benchmarks" panel (paper_results.py)
         n = paper_results.build_paper_results(OUT, lambda m, v: normalise_value(m, v, set()), is_placeholder_name, clean_name)
