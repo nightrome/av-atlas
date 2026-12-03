@@ -71,8 +71,10 @@ class PageWiringTests(unittest.TestCase):
         head = js[js.index("function head(cols)"):js.index("defs.forEach")]
         header = [c for c in re.findall(r"cls: '(c-[a-z]+)'", head) if c in shared]
         body = js[js.index("tr.appendChild(mt);"):js.index("cols.forEach(m => {", js.index("tr.appendChild(mt);"))]
-        cells = [c for c in re.findall(r"class: '(c-[a-z]+)'", body) if c in shared]
+        # the Comment cell is made by commentCell(e), which gives it the class c-caveat
+        cells = [c or "c-caveat" for c, _ in re.findall(r"class: '(c-[a-z]+)'|(commentCell\(e\))", body) if (c or "c-caveat") in shared]
         self.assertEqual(len(header), 4)
+        self.assertEqual(header, ["c-setup", "c-caveat", "c-inputs", "c-date"])     # Variant, Comment, then Inputs before Date
         self.assertEqual(header, cells)                      # a swapped pair puts every value under the wrong heading
 
     def test_a_board_below_the_paper_threshold_is_kept_but_not_shown_on_the_overview(self):
@@ -174,10 +176,11 @@ class PageWiringTests(unittest.TestCase):
             self.assertIn(name, note)
         self.assertIn("forbid", note)                                        # the reason is given, in one place
 
-    def test_the_paper_of_a_result_is_linked_by_its_pa_badge_in_the_source_column(self):
+    def test_every_badge_in_the_source_column_links_to_the_page_the_result_comes_from(self):
         css, js = read("leaderboards.css"), read("benchmark.js")
-        self.assertIn("function paperMark(e)", js)
-        self.assertIn("s.id === 'paper' ? paperMark(e) : mark(s.id)", js)        # the badge of a paper source is the link
+        self.assertIn("function sourceMark(sid, e)", js)
+        self.assertIn("sm.appendChild(sourceMark(s.id, e))", js)                 # the Pa badge, the leaderboard badge, the aggregator badge
+        self.assertIn("s.value_url", js)                                         # the page of the row, from the build
         self.assertIn("paperlink", css)
         for gone in ("c-paper", "paper-inline", "paperColumnInformative", "paperCell(", "paperLinkCell(", "icon: 'paper'"):
             self.assertNotIn(gone, js + css)                                     # no column of its own for the paper

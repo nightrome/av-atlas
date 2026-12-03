@@ -1,0 +1,678 @@
+{
+ "sceneflow-challenge": {
+  "homepage": "https://www.argoverse.org/sceneflow.html",
+  "paper": "https://arxiv.org/abs/2511.18254",
+  "paper_title": "UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Vehicles"
+ },
+ "sceneflow-av2": {
+  "homepage": "https://www.argoverse.org/sceneflow.html",
+  "paper": "https://arxiv.org/abs/2403.04739",
+  "paper_title": "I Can't Believe It's Not Scene Flow!"
+ },
+ "nuscenes-detection": {
+  "homepage": "https://www.nuscenes.org/object-detection",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "nuscenes-tracking": {
+  "homepage": "https://www.nuscenes.org/tracking",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "nuscenes-lidar-segmentation": {
+  "homepage": "https://www.nuscenes.org/lidar-segmentation",
+  "paper": "https://arxiv.org/abs/2109.03805",
+  "paper_title": "Panoptic nuScenes: A Large-Scale Benchmark for LiDAR Panoptic Segmentation and Tracking"
+ },
+ "waymo-detection": {
+  "homepage": "https://waymo.com/open/challenges/2020/3d-detection/",
+  "paper": "https://arxiv.org/abs/1912.04838",
+  "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset"
+ },
+ "argoverse2-forecasting": {
+  "homepage": "https://www.argoverse.org/av2.html#forecasting-link",
+  "paper": "https://arxiv.org/abs/2301.00493",
+  "paper_title": "Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting"
+ },
+ "navsim-planning": {
+  "homepage": "https://huggingface.co/spaces/AGC2024-P/e2e-driving-navtest",
+  "paper": "https://arxiv.org/abs/2406.15349",
+  "paper_title": "NAVSIM: Data-Driven Non-Reactive Autonomous Vehicle Simulation and Benchmarking"
+ },
+ "nuscenes-planning": {
+  "homepage": "https://www.nuscenes.org/nuscenes",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "occ3d-nuscenes": {
+  "homepage": "https://tsinghua-mars-lab.github.io/Occ3D/",
+  "paper": "https://arxiv.org/abs/2304.14365",
+  "paper_title": "Occ3D: A Large-Scale 3D Occupancy Prediction Benchmark for Autonomous Driving"
+ },
+ "semantickitti-segmentation": {
+  "homepage": "https://www.semantic-kitti.org/tasks.html#single-scan",
+  "paper": "https://arxiv.org/abs/1904.01416",
+  "paper_title": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences"
+ },
+ "kitti-3d-detection": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "cityscapes-segmentation": {
+  "homepage": "https://www.cityscapes-dataset.com/benchmarks/#pixel-level-results",
+  "paper": "https://arxiv.org/abs/1604.01685",
+  "paper_title": "The Cityscapes Dataset for Semantic Urban Scene Understanding"
+ },
+ "carla-leaderboard": {
+  "homepage": "https://leaderboard.carla.org/evaluation_v1_0/"
+ },
+ "carla-longest6": {
+  "homepage": "https://github.com/autonomousvision/transfuser",
+  "paper": "https://arxiv.org/abs/2205.15997",
+  "paper_title": "TransFuser: Imitation with Transformer-Based Sensor Fusion for Autonomous Driving"
+ },
+ "argoverse2-detection": {
+  "homepage": "https://www.argoverse.org/av2.html#sensor-link",
+  "paper": "https://arxiv.org/abs/2301.00493",
+  "paper_title": "Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting"
+ },
+ "nuscenes-prediction": {
+  "homepage": "https://www.nuscenes.org/prediction",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "nuscenes-panoptic": {
+  "homepage": "https://www.nuscenes.org/panoptic",
+  "paper": "https://arxiv.org/abs/2109.03805",
+  "paper_title": "Panoptic nuScenes: A Large-Scale Benchmark for LiDAR Panoptic Segmentation and Tracking"
+ },
+ "kitti-stereo-2015": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=stereo",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2015/html/Menze_Object_Scene_Flow_2015_CVPR_paper.html",
+  "paper_title": "Object Scene Flow for Autonomous Vehicles"
+ },
+ "kitti-stereo-2012": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=stereo",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "kitti-flow-2015": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=flow",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2015/html/Menze_Object_Scene_Flow_2015_CVPR_paper.html",
+  "paper_title": "Object Scene Flow for Autonomous Vehicles"
+ },
+ "kitti-depth": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction",
+  "paper": "https://arxiv.org/abs/1708.06500",
+  "paper_title": "Sparsity Invariant CNNs"
+ },
+ "kitti-odometry": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "waymo-segmentation": {
+  "homepage": "https://waymo.com/open/challenges/2024/3d-semantic-segmentation/",
+  "paper": "https://arxiv.org/abs/1912.04838",
+  "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset"
+ },
+ "carla-town05-long": {
+  "paper": "https://arxiv.org/abs/2104.09224",
+  "paper_title": "Multi-Modal Fusion Transformer for End-to-End Autonomous Driving"
+ },
+ "carla-town05-short": {
+  "paper": "https://arxiv.org/abs/2104.09224",
+  "paper_title": "Multi-Modal Fusion Transformer for End-to-End Autonomous Driving"
+ },
+ "navsim-v2-navtest": {
+  "homepage": "https://github.com/autonomousvision/navsim",
+  "paper": "https://arxiv.org/abs/2506.04218",
+  "paper_title": "Pseudo-Simulation for Autonomous Driving"
+ },
+ "navsim-v2-navhard": {
+  "homepage": "https://huggingface.co/spaces/AGC2025/e2e-driving-navhard",
+  "paper": "https://arxiv.org/abs/2506.04218",
+  "paper_title": "Pseudo-Simulation for Autonomous Driving"
+ },
+ "navsim-v2-challenge": {
+  "homepage": "https://opendrivelab.com/challenge2025/#navsim-e2e-driving",
+  "paper": "https://arxiv.org/abs/2506.04218",
+  "paper_title": "Pseudo-Simulation for Autonomous Driving"
+ },
+ "navsim-v2": {
+  "homepage": "https://github.com/autonomousvision/navsim",
+  "paper": "https://arxiv.org/abs/2506.04218",
+  "paper_title": "Pseudo-Simulation for Autonomous Driving"
+ },
+ "bench2drive": {
+  "homepage": "https://thinklab-sjtu.github.io/Bench2Drive/",
+  "paper": "https://arxiv.org/abs/2406.03877",
+  "paper_title": "Bench2Drive: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving"
+ },
+ "kitti-stereo-2012-zeroshot": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=stereo",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "kitti-stereo-2015-zeroshot": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=stereo",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2015/html/Menze_Object_Scene_Flow_2015_CVPR_paper.html",
+  "paper_title": "Object Scene Flow for Autonomous Vehicles"
+ },
+ "kitti-flow-2012": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=flow",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "kitti-flow-2015-unsup": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=flow",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2015/html/Menze_Object_Scene_Flow_2015_CVPR_paper.html",
+  "paper_title": "Object Scene Flow for Autonomous Vehicles"
+ },
+ "kitti-flow-2012-unsup": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_stereo_flow.php?benchmark=flow",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "kitti-flow-2015-train": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_scene_flow.php?benchmark=flow",
+  "paper": "https://openaccess.thecvf.com/content_cvpr_2015/html/Menze_Object_Scene_Flow_2015_CVPR_paper.html",
+  "paper_title": "Object Scene Flow for Autonomous Vehicles"
+ },
+ "kitti-depth-relative": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction",
+  "paper": "https://www.cvlibs.net/publications/Geiger2013IJRR.pdf",
+  "paper_title": "Vision meets Robotics: The KITTI Dataset"
+ },
+ "kitti-depth-moge": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction",
+  "paper": "https://www.cvlibs.net/publications/Geiger2013IJRR.pdf",
+  "paper_title": "Vision meets Robotics: The KITTI Dataset"
+ },
+ "kitti-depth-aligned": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction",
+  "paper": "https://www.cvlibs.net/publications/Geiger2013IJRR.pdf",
+  "paper_title": "Vision meets Robotics: The KITTI Dataset"
+ },
+ "kitti-depth-log": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_prediction",
+  "paper": "https://www.cvlibs.net/publications/Geiger2013IJRR.pdf",
+  "paper_title": "Vision meets Robotics: The KITTI Dataset"
+ },
+ "kitti-registration": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "virtual-kitti2-depth": {
+  "homepage": "https://europe.naverlabs.com/research/computer-vision/proxy-virtual-worlds-vkitti-2/",
+  "paper": "https://arxiv.org/abs/2001.10773",
+  "paper_title": "Virtual KITTI 2"
+ },
+ "foggy-cityscapes-detection": {
+  "homepage": "https://people.ee.ethz.ch/~csakarid/SFSU_synthetic/",
+  "paper": "https://arxiv.org/abs/1708.07819",
+  "paper_title": "Semantic Foggy Scene Understanding with Synthetic Data"
+ },
+ "cityscapes-video-prediction": {
+  "homepage": "https://www.cityscapes-dataset.com/",
+  "paper": "https://arxiv.org/abs/1604.01685",
+  "paper_title": "The Cityscapes Dataset for Semantic Urban Scene Understanding"
+ },
+ "bdd100k-segmentation": {
+  "homepage": "https://github.com/bdd100k/bdd100k",
+  "paper": "https://arxiv.org/abs/1805.04687",
+  "paper_title": "BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning"
+ },
+ "bdd100k-detection": {
+  "homepage": "https://github.com/bdd100k/bdd100k",
+  "paper": "https://arxiv.org/abs/1805.04687",
+  "paper_title": "BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning"
+ },
+ "bdd100k-tracking": {
+  "homepage": "https://competitions.codalab.org/competitions/30620",
+  "paper": "https://arxiv.org/abs/1805.04687",
+  "paper_title": "BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning"
+ },
+ "argoverse2-motion": {
+  "homepage": "https://www.argoverse.org/av2.html#forecasting-link",
+  "paper": "https://arxiv.org/abs/2301.00493",
+  "paper_title": "Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting"
+ },
+ "carla-longest6-privileged": {
+  "homepage": "https://github.com/autonomousvision/transfuser",
+  "paper": "https://arxiv.org/abs/2205.15997",
+  "paper_title": "TransFuser: Imitation with Transformer-Based Sensor Fusion for Autonomous Driving"
+ },
+ "carla-leaderboard-map": {
+  "homepage": "https://leaderboard.carla.org/leaderboard/"
+ },
+ "carla-leaderboard-2": {
+  "homepage": "https://leaderboard.carla.org/leaderboard/"
+ },
+ "carla-leaderboard-2-map": {
+  "homepage": "https://leaderboard.carla.org/leaderboard/"
+ },
+ "once-detection": {
+  "homepage": "https://once-for-auto-driving.github.io/benchmark.html",
+  "paper": "https://arxiv.org/abs/2106.11037",
+  "paper_title": "One Million Scenes for Autonomous Driving: ONCE Dataset"
+ },
+ "mapillary-vistas": {
+  "homepage": "https://www.mapillary.com/dataset/vistas",
+  "paper": "https://openaccess.thecvf.com/content_iccv_2017/html/Neuhold_The_Mapillary_Vistas_ICCV_2017_paper.html",
+  "paper_title": "The Mapillary Vistas Dataset for Semantic Understanding of Street Scenes"
+ },
+ "ddad-depth": {
+  "homepage": "https://github.com/TRI-ML/DDAD",
+  "paper": "https://arxiv.org/abs/1905.02693",
+  "paper_title": "3D Packing for Self-Supervised Monocular Depth Estimation"
+ },
+ "drivingstereo-weather": {
+  "homepage": "https://drivingstereo-dataset.github.io/",
+  "paper": "https://openaccess.thecvf.com/content_CVPR_2019/html/Yang_DrivingStereo_A_Large-Scale_Dataset_for_Stereo_Matching_in_Autonomous_Driving_CVPR_2019_paper.html",
+  "paper_title": "DrivingStereo: A Large-Scale Dataset for Stereo Matching in Autonomous Driving Scenarios"
+ },
+ "synthia4d-segmentation": {
+  "homepage": "https://github.com/chrischoy/SpatioTemporalSegmentation",
+  "paper": "https://arxiv.org/abs/1904.08755",
+  "paper_title": "4D Spatio-Temporal ConvNets: Minkowski Convolutional Neural Networks"
+ },
+ "bench2drive-privileged": {
+  "homepage": "https://thinklab-sjtu.github.io/Bench2Drive/",
+  "paper": "https://arxiv.org/abs/2406.03877",
+  "paper_title": "Bench2Drive: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving"
+ },
+ "hugsim": {
+  "homepage": "https://xdimlab.github.io/HUGSIM/",
+  "paper": "https://arxiv.org/abs/2412.01718",
+  "paper_title": "HUGSIM: A Real-Time, Photo-Realistic and Closed-Loop Simulator for Autonomous Driving"
+ },
+ "drivergaze360": {
+  "homepage": "https://dfki-av.github.io/drivergaze360",
+  "paper": "https://arxiv.org/abs/2512.14266",
+  "paper_title": "DriverGaze360: OmniDirectional Driver Attention with Object-Level Guidance"
+ },
+ "ego3d-bench": {
+  "homepage": "https://vbdi.github.io/Ego3D-Bench-webpage/",
+  "paper": "https://arxiv.org/abs/2509.06266",
+  "paper_title": "Spatial Reasoning with Vision-Language Models in Ego-Centric Multi-View Scenes"
+ },
+ "sceneflow-waymo": {
+  "homepage": "https://sceneflow.argoverse.org/",
+  "paper": "https://arxiv.org/abs/1912.04838",
+  "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset"
+ },
+ "sceneflow-nuscenes": {
+  "homepage": "https://sceneflow.argoverse.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "sceneflow-truckscenes": {
+  "homepage": "https://sceneflow.argoverse.org/",
+  "paper": "https://arxiv.org/abs/2407.07462",
+  "paper_title": "MAN TruckScenes: A multimodal dataset for autonomous trucking in diverse conditions"
+ },
+ "sceneflow-aeva": {
+  "homepage": "https://sceneflow.argoverse.org/",
+  "paper": "https://arxiv.org/abs/2609.33230",
+  "paper_title": "AevaScenes: An FMCW LiDAR Dataset and Benchmark for Long-Range Perception"
+ },
+ "kitti-3d-mot": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_tracking.php",
+  "paper": "https://www.cvlibs.net/publications/Geiger2012CVPR.pdf",
+  "paper_title": "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite"
+ },
+ "nuscenes-online-mapping": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "bench2drive-planning": {
+  "homepage": "https://thinklab-sjtu.github.io/Bench2Drive/",
+  "paper": "https://arxiv.org/abs/2406.03877",
+  "paper_title": "Bench2Drive: Towards Multi-Ability Benchmarking of Closed-Loop End-To-End Autonomous Driving"
+ },
+ "semantickitti-panoptic": {
+  "homepage": "https://www.semantic-kitti.org/tasks.html",
+  "paper": "https://arxiv.org/abs/2003.02371",
+  "paper_title": "A Benchmark for LiDAR-based Panoptic Segmentation based on KITTI"
+ },
+ "nuscenes-future-instance-prediction": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "fail2drive-closed-loop": {
+  "homepage": "https://simonger.github.io/fail2drive/",
+  "paper": "https://arxiv.org/abs/2604.08535",
+  "paper_title": "Fail2Drive: Benchmarking Closed-Loop Driving Generalization"
+ },
+ "semantickitti-occupancy": {
+  "homepage": "https://www.semantic-kitti.org/tasks.html",
+  "paper": "https://arxiv.org/abs/1904.01416",
+  "paper_title": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences"
+ },
+ "semanticposs-lidar-semseg": {
+  "homepage": "https://www.poss.pku.edu.cn/semanticposs.html",
+  "paper": "https://arxiv.org/abs/2002.09147",
+  "paper_title": "SemanticPOSS: A Point Cloud Dataset with Large Quantity of Dynamic Instances"
+ },
+ "vod-3d-detection": {
+  "homepage": "https://tudelft-iv.github.io/view-of-delft-dataset/",
+  "paper": "https://repository.tudelft.nl/record/uuid:663863c1-35b8-48a5-9bc7-e775df8d7fac",
+  "paper_title": "Multi-class Road User Detection with 3+1D Radar in the View-of-Delft Dataset"
+ },
+ "waymo-3d-mot": {
+  "homepage": "https://waymo.com/open/challenges/3d-tracking/",
+  "paper": "https://arxiv.org/abs/1912.04838",
+  "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset"
+ },
+ "nuscenes-video-generation": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "a2d2-lidar-semseg": {
+  "homepage": "https://a2d2-dataset.github.io/",
+  "paper": "https://arxiv.org/abs/2004.06320",
+  "paper_title": "A2D2: Audi Autonomous Driving Dataset"
+ },
+ "dos-closed-loop-driving": {
+  "homepage": "https://github.com/opendilab/DOS",
+  "paper": "https://arxiv.org/abs/2305.10507",
+  "paper_title": "ReasonNet: End-to-End Driving with Temporal and Global Reasoning"
+ },
+ "nuscenes-bev-map-segmentation": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "nuplan-closed-loop": {
+  "homepage": "https://www.nuplan.org/",
+  "paper": "https://arxiv.org/abs/2106.11810",
+  "paper_title": "NuPlan: A closed-loop ML-based planning benchmark for autonomous vehicles"
+ },
+ "waymo-motion-forecasting": {
+  "homepage": "https://waymo.com/open/challenges/2024/motion-prediction/",
+  "paper": "https://arxiv.org/abs/2104.10133",
+  "paper_title": "Large Scale Interactive Motion Forecasting for Autonomous Driving : The Waymo Open Motion Dataset"
+ },
+ "argoverse-trajectory-prediction": {
+  "homepage": "https://www.argoverse.org/av1.html",
+  "paper": "https://arxiv.org/abs/1911.02620",
+  "paper_title": "Argoverse: 3D Tracking and Forecasting with Rich Maps"
+ },
+ "argoverse2-online-mapping": {
+  "homepage": "https://www.argoverse.org/av2.html",
+  "paper": "https://arxiv.org/abs/2301.00493",
+  "paper_title": "Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting"
+ },
+ "culane-lane-detection": {
+  "homepage": "https://xingangpan.github.io/projects/CULane.html",
+  "paper": "https://arxiv.org/abs/1712.06080",
+  "paper_title": "Spatial As Deep: Spatial CNN for Traffic Scene Understanding"
+ },
+ "openlane-3d-lane": {
+  "homepage": "https://github.com/OpenDriveLab/OpenLane",
+  "paper": "https://arxiv.org/abs/2203.11089",
+  "paper_title": "PersFormer: 3D Lane Detection via Perspective Transformer and the OpenLane Benchmark"
+ },
+ "tusimple-lane-detection": {
+  "homepage": "https://github.com/TuSimple/tusimple-benchmark"
+ },
+ "nuscenes-mono-depth": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "opv2v-3d-detection": {
+  "homepage": "https://mobility-lab.seas.ucla.edu/opv2v/",
+  "paper": "https://arxiv.org/abs/2109.07644",
+  "paper_title": "OPV2V: An Open Benchmark Dataset and Fusion Pipeline for Perception with Vehicle-to-Vehicle Communication"
+ },
+ "rope3d-3d-detection": {
+  "homepage": "https://thudair.baai.ac.cn/rope",
+  "paper": "https://arxiv.org/abs/2203.13608",
+  "paper_title": "Rope3D: The Roadside Perception Dataset for Autonomous Driving and Monocular 3D Object Detection Task"
+ },
+ "dair-v2x-i-3d-detection": {
+  "homepage": "https://air.tsinghua.edu.cn/DAIR-V2X/english/index.html",
+  "paper": "https://arxiv.org/abs/2204.05575",
+  "paper_title": "DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection"
+ },
+ "langauto-closed-loop": {
+  "homepage": "https://hao-shao.com/projects/lmdrive.html",
+  "paper": "https://arxiv.org/abs/2312.07488",
+  "paper_title": "LMDrive: Closed-Loop End-to-End Driving with Large Language Models"
+ },
+ "waymo-e2e-planning": {
+  "homepage": "https://waymo.com/open/challenges/2025/e2e-driving/",
+  "paper": "https://arxiv.org/abs/2510.26125",
+  "paper_title": "WOD-E2E: Waymo Open Dataset for End-to-End Driving in Challenging Long-tail Scenarios"
+ },
+ "cityscapes-monocular-depth": {
+  "homepage": "https://www.cityscapes-dataset.com/",
+  "paper": "https://arxiv.org/abs/1604.01685",
+  "paper_title": "The Cityscapes Dataset for Semantic Urban Scene Understanding"
+ },
+ "dair-v2x-3d-detection": {
+  "homepage": "https://air.tsinghua.edu.cn/DAIR-V2X/english/index.html",
+  "paper": "https://arxiv.org/abs/2204.05575",
+  "paper_title": "DAIR-V2X: A Large-Scale Dataset for Vehicle-Infrastructure Cooperative 3D Object Detection"
+ },
+ "once-3dlanes-3d-lane": {
+  "homepage": "https://once-3dlanes.github.io/",
+  "paper": "https://arxiv.org/abs/2205.00301",
+  "paper_title": "ONCE-3DLanes: Building Monocular 3D Lane Detection"
+ },
+ "openlane-v2-online-mapping": {
+  "homepage": "https://github.com/OpenDriveLab/OpenLane-V2",
+  "paper": "https://arxiv.org/abs/2304.10440",
+  "paper_title": "OpenLane-V2: A Topology Reasoning Benchmark for Unified 3D HD Mapping"
+ },
+ "waymo-closed-loop-driving": {
+  "homepage": "https://waymo-research.github.io/waymax/docs/",
+  "paper": "https://arxiv.org/abs/2310.08710",
+  "paper_title": "Waymax: An Accelerated, Data-Driven Simulator for Large-Scale Autonomous Driving Research"
+ },
+ "interplan-closed-loop": {
+  "homepage": "https://github.com/mh0797/interPlan",
+  "paper": "https://arxiv.org/abs/2404.07569",
+  "paper_title": "Can Vehicle Motion Planning Generalize to Realistic Long-tail Scenarios?"
+ },
+ "kitti-depth-completion": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/eval_depth.php?benchmark=depth_completion",
+  "paper": "https://arxiv.org/abs/1708.06500",
+  "paper_title": "Sparsity Invariant CNNs"
+ },
+ "llamas-lane-detection": {
+  "homepage": "https://unsupervised-llamas.com/llamas/",
+  "paper": "https://openaccess.thecvf.com/content_ICCVW_2019/html/CVRSUAD/Behrendt_Unsupervised_Labeled_Lane_Markers_Using_Maps_ICCVW_2019_paper.html",
+  "paper_title": "Unsupervised Labeled Lane Markers Using Maps"
+ },
+ "navsim-v2-planning": {
+  "homepage": "https://github.com/autonomousvision/navsim",
+  "paper": "https://arxiv.org/abs/2506.04218",
+  "paper_title": "Pseudo-Simulation for Autonomous Driving"
+ },
+ "ngsim-trajectory-prediction": {
+  "homepage": "https://ops.fhwa.dot.gov/trafficanalysistools/ngsim.htm"
+ },
+ "neuroncap-closed-loop": {
+  "homepage": "https://research.zenseact.com/publications/neuro-ncap/",
+  "paper": "https://arxiv.org/abs/2404.07762",
+  "paper_title": "NeuroNCAP: Photorealistic Closed-loop Safety Testing for Autonomous Driving"
+ },
+ "waymo-open-loop-planning": {
+  "homepage": "https://waymo.com/open/challenges/2025/e2e-driving/",
+  "paper": "https://arxiv.org/abs/2510.26125",
+  "paper_title": "WOD-E2E: Waymo Open Dataset for End-to-End Driving in Challenging Long-tail Scenarios"
+ },
+ "nuscenes-novel-view-synthesis": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "commonroad-trajectory-prediction": {
+  "homepage": "https://commonroad.in.tum.de",
+  "paper": "https://ieeexplore.ieee.org/document/7995802",
+  "paper_title": "CommonRoad: Composable benchmarks for motion planning on roads"
+ },
+ "hev-i-future-object-localization": {
+  "homepage": "https://usa.honda-ri.com/hevi",
+  "paper": "https://arxiv.org/abs/1809.07408",
+  "paper_title": "Egocentric Vision-based Future Vehicle Localization for Intelligent Driving Assistance Systems"
+ },
+ "acdc-semantic-segmentation": {
+  "homepage": "https://acdc.vision.ee.ethz.ch/",
+  "paper": "https://arxiv.org/abs/2104.13395",
+  "paper_title": "ACDC: The Adverse Conditions Dataset with Correspondences for Robust Semantic Driving Scene Perception"
+ },
+ "nuscenes-qa": {
+  "homepage": "https://github.com/qiantianwen/NuScenes-QA",
+  "paper": "https://arxiv.org/abs/2305.14836",
+  "paper_title": "NuScenes-QA: A Multi-modal Visual Question Answering Benchmark for Autonomous Driving Scenario"
+ },
+ "openoccupancy-occupancy": {
+  "homepage": "https://github.com/JeffWang987/OpenOccupancy",
+  "paper": "https://arxiv.org/abs/2303.03991",
+  "paper_title": "OpenOccupancy: A Large Scale Benchmark for Surrounding Semantic Occupancy Perception"
+ },
+ "nuplan-open-loop-planning": {
+  "homepage": "https://nuplan-devkit.readthedocs.io/en/latest/",
+  "paper": "https://arxiv.org/abs/2106.11810",
+  "paper_title": "NuPlan: A closed-loop ML-based planning benchmark for autonomous vehicles"
+ },
+ "curvelanes-lane-detection": {
+  "homepage": "https://github.com/SoulmateB/CurveLanes",
+  "paper": "https://arxiv.org/abs/2007.12147",
+  "paper_title": "CurveLane-NAS: Unifying Lane-Sensitive Architecture Search and Adaptive Point Blending"
+ },
+ "surroundocc-occupancy": {
+  "homepage": "https://weiyithu.github.io/SurroundOcc/",
+  "paper": "https://arxiv.org/abs/2303.09551",
+  "paper_title": "SurroundOcc: Multi-Camera 3D Occupancy Prediction for Autonomous Driving"
+ },
+ "v2xset-3d-detection": {
+  "homepage": "https://github.com/DerrickXuNu/v2x-vit",
+  "paper": "https://arxiv.org/abs/2203.10638",
+  "paper_title": "V2X-ViT: Vehicle-to-Everything Cooperative Perception with Vision Transformer"
+ },
+ "vbr-visual-odometry": {
+  "homepage": "https://rvp-group.net/datasets/slam.html",
+  "paper": "https://arxiv.org/abs/2404.11322",
+  "paper_title": "VBR: A Vision Benchmark in Rome"
+ },
+ "nuscenes-lidar-generation": {
+  "homepage": "https://www.nuscenes.org/",
+  "paper": "https://arxiv.org/abs/1903.11027",
+  "paper_title": "nuScenes: A multimodal dataset for autonomous driving"
+ },
+ "drivebench-driving-vqa": {
+  "homepage": "https://drive-bench.github.io/",
+  "paper": "https://arxiv.org/abs/2501.04003",
+  "paper_title": "Are VLMs Ready for Autonomous Driving? An Empirical Study from the Reliability, Data, and Metric Perspectives"
+ },
+ "drivelm-driving-qa": {
+  "homepage": "https://opendrivelab.com/challenge2024/#driving_with_language",
+  "paper": "https://arxiv.org/abs/2312.14150",
+  "paper_title": "DriveLM: Driving with Graph Visual Question Answering"
+ },
+ "k-radar-3d-detection": {
+  "homepage": "https://github.com/kaist-avelab/K-Radar",
+  "paper": "https://arxiv.org/abs/2206.08171",
+  "paper_title": "K-Radar: 4D Radar Object Detection for Autonomous Driving in Various Weather Conditions"
+ },
+ "kitti-novel-view-synthesis": {
+  "homepage": "https://www.cvlibs.net/datasets/kitti/",
+  "paper": "https://www.cvlibs.net/publications/Geiger2013IJRR.pdf",
+  "paper_title": "Vision meets Robotics: The KITTI Dataset"
+ },
+ "nocrash-driving": {
+  "homepage": "https://github.com/carla-simulator/driving-benchmarks",
+  "paper": "https://arxiv.org/abs/1904.08980",
+  "paper_title": "Exploring the Limitations of Behavior Cloning for Autonomous Driving"
+ },
+ "openlane-v2-subset-b-mapping": {
+  "homepage": "https://github.com/OpenDriveLab/OpenLane-V2",
+  "paper": "https://arxiv.org/abs/2304.10440",
+  "paper_title": "OpenLane-V2: A Topology Reasoning Benchmark for Unified 3D HD Mapping"
+ },
+ "semanticstf-lidar-semseg": {
+  "homepage": "https://github.com/xiaoaoran/SemanticSTF",
+  "paper": "https://arxiv.org/abs/2304.00690",
+  "paper_title": "3D Semantic Segmentation in the Wild: Learning Generalized Models for Adverse-Condition Point Clouds"
+ },
+ "v2v4real-3d-detection": {
+  "homepage": "https://mobility-lab.seas.ucla.edu/v2v4real/",
+  "paper": "https://arxiv.org/abs/2303.07601",
+  "paper_title": "V2V4Real: A Real-world Large-scale Dataset for Vehicle-to-Vehicle Cooperative Perception"
+ },
+ "waymo-scene-reconstruction": {
+  "homepage": "https://waymo.com/open/",
+  "paper": "https://arxiv.org/abs/1912.04838",
+  "paper_title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset"
+ },
+ "waymo-sim-agents": {
+  "homepage": "https://waymo.com/open/challenges/2025/sim-agents/",
+  "paper": "https://arxiv.org/abs/2305.12032",
+  "paper_title": "The Waymo Open Sim Agents Challenge"
+ },
+ "roadanomaly21-anomaly-segmentation": {
+  "homepage": "https://segmentmeifyoucan.com/",
+  "paper": "https://arxiv.org/abs/2104.14812",
+  "paper_title": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation"
+ },
+ "roadobstacle21-obstacle-segmentation": {
+  "homepage": "https://segmentmeifyoucan.com/",
+  "paper": "https://arxiv.org/abs/2104.14812",
+  "paper_title": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation"
+ },
+ "lostandfound-obstacle-segmentation": {
+  "homepage": "https://segmentmeifyoucan.com/leaderboard",
+  "paper": "https://arxiv.org/abs/2104.14812",
+  "paper_title": "SegmentMeIfYouCan: A Benchmark for Anomaly Segmentation"
+ },
+ "idd-semantic-segmentation": {
+  "homepage": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+  "paper": "https://arxiv.org/abs/1811.10200",
+  "paper_title": "IDD: A Dataset for Exploring Problems of Autonomous Navigation in Unconstrained Environments"
+ },
+ "idd-instance-segmentation": {
+  "homepage": "https://idd.insaan.iiit.ac.in/evaluation/leader-board/",
+  "paper": "https://arxiv.org/abs/1811.10200",
+  "paper_title": "IDD: A Dataset for Exploring Problems of Autonomous Navigation in Unconstrained Environments"
+ },
+ "argoverse2-occupancy-forecasting": {
+  "homepage": "https://argoverse.github.io/user-guide/tasks/4d_occupancy_forecasting.html",
+  "paper": "https://arxiv.org/abs/2302.13130",
+  "paper_title": "Point Cloud Forecasting as a Proxy for 4D Occupancy Forecasting"
+ },
+ "argoverse2-scenario-mining": {
+  "homepage": "https://www.argoverse.org/ScenarioMining.html",
+  "paper": "https://arxiv.org/abs/2505.20981",
+  "paper_title": "RefAV: Towards Planning-Centric Scenario Mining"
+ },
+ "argoverse2-scenario-mining-temporal": {
+  "homepage": "https://www.argoverse.org/ScenarioMining.html",
+  "paper": "https://arxiv.org/abs/2505.20981",
+  "paper_title": "RefAV: Towards Planning-Centric Scenario Mining"
+ },
+ "argoverse-3d-detection": {
+  "homepage": "https://www.argoverse.org/av1.html#tracking-link",
+  "paper": "https://arxiv.org/abs/1911.02620",
+  "paper_title": "Argoverse: 3D Tracking and Forecasting with Rich Maps"
+ },
+ "argoverse-3d-tracking": {
+  "homepage": "https://www.argoverse.org/av1.html#tracking-link",
+  "paper": "https://arxiv.org/abs/1911.02620",
+  "paper_title": "Argoverse: 3D Tracking and Forecasting with Rich Maps"
+ },
+ "argoverse-stereo": {
+  "homepage": "https://www.argoverse.org/av1.html#stereo-link",
+  "paper": "https://arxiv.org/abs/1911.02620",
+  "paper_title": "Argoverse: 3D Tracking and Forecasting with Rich Maps"
+ }
+}

@@ -472,6 +472,62 @@ def same_to_rounding(a, b):
     return True
 
 
+GENERIC_HEADS = {"baseline", "baselines", "base", "ours", "our", "method", "methods", "model", "models", "net", "network", "ablation",
+                 "variant", "default", "large", "small", "tiny", "medium", "full", "the", "unknown",
+                 # a backbone, an architecture family or a role is not the name of a method
+                 "vit", "conv", "convnext", "resnet", "swin", "transformer", "cnn", "mlp", "lstm", "gru", "rnn", "sota", "offline", "online",
+                 "ensemble", "student", "teacher", "pretrained", "finetuned", "oracle", "vanilla", "naive", "simple", "improved"}
+CONNECTORS = {"w", "wo", "with", "without", "and", "plus", ""}
+
+
+def sibling_tokens(text):
+    """[(token, end)] of a name cut at spaces, hyphens and underscores (footnote symbols left out), end = where the token ends."""
+    clean = re.sub("[" + SYMBOLS + "]+", "", text or "")
+    return clean, [(m.group(0), m.end()) for m in re.finditer(r"[^\s_\-]+", clean)]
+
+
+def group_siblings(entries):
+    """Rows of one paper whose names start the same way are variants of one method: "GroupLane-Res18" and "GroupLane-Res50", or
+    "Pro3D w/ BEVSpread" and "Pro3D w/ BEVHeight". The shared start (cut at a space, hyphen or underscore, and without a trailing
+    "w/") becomes the method and the rest its setup. Only rows that name the same paper are put together; a name that is just
+    the shared start stays as it is, and so does a paper whose rows share no start."""
+    papers = {}
+    for e in entries:
+        paper = e.get("arxiv_id") or e.get("paper_url")
+        if paper:
+            papers.setdefault((paper, e["split"]), []).append(e)
+    for rows in papers.values():
+        if len({plain(e["method"]) for e in rows}) < 2:
+            continue
+        clusters = {}
+        for e in rows:
+            clean, toks = sibling_tokens(e["method"])
+            head = plain(toks[0][0]) if toks else ""
+            if head and head not in GENERIC_HEADS:
+                clusters.setdefault(head, []).append((e, clean, toks))
+        for members in clusters.values():
+            if len({plain(e["method"]) for e, _, _ in members}) < 2:
+                continue
+            common = min(len(t) for _, _, t in members)
+            first = members[0][2]
+            for _, _, t in members[1:]:
+                common = min(common, next((i for i in range(common) if plain(t[i][0]) != plain(first[i][0])), common))
+            while common and plain(first[common - 1][0]) in CONNECTORS:
+                common -= 1
+            if not common or len(plain(" ".join(t for t, _ in first[:common]))) < 3:
+                continue
+            for e, clean, toks in members:
+                if len(toks) <= common:
+                    continue                                       # the name is the shared start itself
+                base = clean[:toks[common - 1][1]].strip()
+                tail = clean[toks[common - 1][1]:].strip(" -_")
+                tail = unbracket(tail)
+                if not tail:
+                    continue
+                e["method"] = base
+                e["setup"] = tail + (" · " + e["setup"] if e.get("setup") and plain(e["setup"]) != plain(tail) else "")
+
+
 def apply_setups(entries, own_names=None):
     """Split every entry's name into method and setup (own_names: {arxiv id: the paper's own method name}). Rows of one
     paper that would still read the same, with different values, get the table and row as the end of their setup."""
@@ -499,6 +555,7 @@ def apply_setups(entries, own_names=None):
             e["method"] = base
     for e in entries:
         e.pop("_label", None)
+    group_siblings(entries)
     groups = {}
     for e in entries:
         paper = e.get("arxiv_id") or e.get("paper_url")
@@ -1217,7 +1274,31 @@ def load_sources(bench, cfg):
     if paper_path.exists():
         per_source["paper"] = READERS["paper"](bench, {}, json.loads(paper_path.read_text(encoding="utf-8")))
         counts["paper"] = len(per_source["paper"])
+    for alias in bench.get("also_raw", []):
+        add_folded_board(bench, alias, per_source, counts)
     return per_source, counts, source_defs
+
+
+def raw_row_key(row):
+    """What makes two raw rows the same row: the same table row of a paper, or else the same name, split, date and numbers."""
+    if row.get("table") is not None:
+        return ("table", row.get("paper_url") or row.get("arxiv_id"), row.get("table"), row.get("row"))
+    return ("row", (row.get("name") or "").lower(), row.get("split"), row.get("date"), json.dumps(row.get("values"), sort_keys=True, default=str))
+
+
+def add_folded_board(bench, alias, per_source, counts):
+    """A board that was folded into this one (its split is a filter here, not a board of its own): its stored raw rows are read
+    too, and a row the board already has is not added twice."""
+    for sid in list(bench["sources"]) + ["paper"]:
+        path = RAW / f"{alias}.{sid}.json"
+        if not path.exists() or sid not in READERS:
+            continue
+        rows = READERS[sid](bench, bench["sources"].get(sid, {}), json.loads(path.read_text(encoding="utf-8")))
+        have = {raw_row_key(r) for r in per_source.get(sid, [])}
+        new = [r for r in rows if raw_row_key(r) not in have]
+        if new:
+            per_source[sid] = per_source.get(sid, []) + new
+            counts[sid] = len(per_source[sid])
 
 
 def build_benchmark(bench, cfg, atlas):
@@ -1391,6 +1472,24 @@ def build_union(bench):
             "generated": first["generated"], "top_n": TOP_N, "coverage": coverage, "entries": entries}
 
 
+LINKS_FILE = LB / "links.json"
+
+
+def board_links(board_id):
+    """[{label, url, title?}] for a board's description: the official homepage of the dataset or benchmark and the paper that
+    introduces it (links.json, one entry per board; every board has at least one)."""
+    try:
+        entry = json.loads(LINKS_FILE.read_text(encoding="utf-8")).get(board_id) or {}
+    except (OSError, ValueError):
+        entry = {}
+    links = []
+    if entry.get("homepage"):
+        links.append({"label": "Homepage", "url": entry["homepage"]})
+    if entry.get("paper"):
+        links.append({"label": "Paper", "url": entry["paper"], **({"title": entry["paper_title"]} if entry.get("paper_title") else {})})
+    return links
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
@@ -1406,6 +1505,7 @@ def main():
             print(bench["id"], "no raw data, skipped")
             continue
         out.update(reveal(out))
+        out["links"] = board_links(bench["id"])
         rows = out.pop("paper_rows", None)
         if rows is not None:
             paper_results.PAPER_ROWS.mkdir(parents=True, exist_ok=True)
