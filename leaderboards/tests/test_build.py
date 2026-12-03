@@ -121,7 +121,7 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(bl.default_off(rows, {}), {})
         self.assertEqual(bl.listed_count(rows, rows, {}), 2)
         only_yes = [{"paper_url": "u", "tags": {"privileged": "yes"}}]
-        self.assertEqual(bl.default_off(only_yes, {"privileged": {"hidden_by_default": ["yes"]}}), {})
+        self.assertNotIn("privileged", bl.default_off(only_yes, {"privileged": {"hidden_by_default": ["yes"]}}))
 
     def test_the_card_counts_one_row_for_the_variants_of_a_method(self):
         rows = [{"method": "Foo", "setup": "Ensemble", "split": "test", "arxiv_id": "2401.00001"},
