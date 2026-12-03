@@ -103,13 +103,25 @@ class HelperTests(unittest.TestCase):
 
     def test_the_card_of_a_board_counts_the_rows_its_page_lists_before_a_filter_is_touched(self):
         named = {"paper_url": "https://arxiv.org/abs/2401.00001"}
-        self.assertTrue(bl.listed_by_default(named, {}))
-        self.assertTrue(bl.listed_by_default({"code_url": "https://github.com/a/b"}, {}))
-        self.assertFalse(bl.listed_by_default({"method": "team_x"}, {}))                    # no paper and no code
+        bare = {"method": "team_x"}                                                           # no paper and no code
+        off = bl.default_off([named, bare], {})
+        self.assertTrue(bl.listed_by_default(named, off))
+        self.assertTrue(bl.listed_by_default({"code_url": "https://github.com/a/b"}, off))
+        self.assertFalse(bl.listed_by_default(bare, off))
         facets = {"privileged": {"hidden_by_default": ["yes"]}}
-        self.assertFalse(bl.listed_by_default(dict(named, tags={"privileged": "yes"}), facets))
-        self.assertTrue(bl.listed_by_default(dict(named, tags={"privileged": "no"}), facets))
-        self.assertTrue(bl.listed_by_default(named, facets))
+        rows = [dict(named, tags={"privileged": "yes"}), dict(named, tags={"privileged": "no"}), named]
+        off = bl.default_off(rows, facets)
+        self.assertFalse(bl.listed_by_default(rows[0], off))
+        self.assertTrue(bl.listed_by_default(rows[1], off))
+        self.assertTrue(bl.listed_by_default(rows[2], off))
+
+    def test_a_filter_whose_every_option_would_be_left_out_starts_with_all_of_them(self):
+        # as LBFacets.defaultAtoms: a board where nothing names a paper or code lists everything
+        rows = [{"method": "team_a"}, {"method": "team_b"}]
+        self.assertEqual(bl.default_off(rows, {}), {})
+        self.assertEqual(bl.listed_count(rows, rows, {}), 2)
+        only_yes = [{"paper_url": "u", "tags": {"privileged": "yes"}}]
+        self.assertEqual(bl.default_off(only_yes, {"privileged": {"hidden_by_default": ["yes"]}}), {})
 
     def test_the_card_counts_one_row_for_the_variants_of_a_method(self):
         rows = [{"method": "Foo", "setup": "Ensemble", "split": "test", "arxiv_id": "2401.00001"},
@@ -117,7 +129,7 @@ class HelperTests(unittest.TestCase):
                 {"method": "foo", "split": "val", "arxiv_id": "2401.00001"},                      # another split: another row
                 {"method": "Foo", "split": "test", "arxiv_id": "2401.00002"},                     # another paper: another row
                 {"method": "team_x", "split": "test"}]                                           # no paper, no code: not listed
-        self.assertEqual(bl.listed_count(rows, {}), 3)
+        self.assertEqual(bl.listed_count(rows, rows, {}), 3)
 
     def test_a_task_is_shown_in_title_case(self):
         shown = {

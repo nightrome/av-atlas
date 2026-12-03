@@ -1288,25 +1288,41 @@ def default_split(bench, kept):
     return max(counts, key=counts.get)
 
 
-def listed_by_default(entry, facets):
-    """Whether the board page lists a row before the visitor touches a filter: the page leaves out a submission that
-    names neither a paper nor code ("Paper or code") and the rows whose tag is one a facet hides by default
-    (`hidden_by_default`). The card of a board counts the rows the page lists, so the two numbers agree.
-    Keep this in step with FILTERS.traceable and LBFacets.facetFilter in site/."""
-    if not (entry.get("paper_url") or entry.get("atlas_title") or entry.get("arxiv_id") or entry.get("code_url")):
-        return False
+def traceable(entry):
+    return bool(entry.get("paper_url") or entry.get("atlas_title") or entry.get("arxiv_id") or entry.get("code_url"))
+
+
+def default_off(rows, facets):
+    """{filter id: the options its dropdown starts without}, for the rows of a board. The page leaves out a submission that
+    names neither a paper nor code ("Paper or code") and the rows whose tag a facet hides by default (`hidden_by_default`),
+    but a filter whose every option would be left out starts with all of them (LBFacets.defaultAtoms). Keep this in step
+    with FILTERS.traceable and LBFacets.facetFilter in site/."""
+    off = {}
+    if any(traceable(e) for e in rows):
+        off["traceable"] = {"bare"}
     for fid, facet in (facets or {}).items():
-        if ((entry.get("tags") or {}).get(fid) or "unknown") in (facet.get("hidden_by_default") or []):
-            return False
-    return True
+        hide = set(facet.get("hidden_by_default") or [])
+        present = {(e.get("tags") or {}).get(fid) or "unknown" for e in rows}
+        if hide and present - hide:
+            off[fid] = hide
+    return off
 
 
-def listed_count(entries, facets):
-    """How many methods the page lists for these rows before a filter is touched: the rows it lists, and of the several
-    variants of one method of one paper (same split) only the best, so one row each. The same key as methodKey in
-    site/display.js. This is the number on the card of a board."""
+def listed_by_default(entry, off):
+    """Whether the board page lists a row before the visitor touches a filter (off: default_off of the board)."""
+    if "bare" in off.get("traceable", ()) and not traceable(entry):
+        return False
+    return not any(((entry.get("tags") or {}).get(fid) or "unknown") in hide for fid, hide in off.items() if fid != "traceable")
+
+
+def listed_count(entries, rows, facets):
+    """How many methods the page lists for these entries before a filter is touched (rows: every row of the board, which
+    decides what the filters start without): the rows it lists, and of the several variants of one method of one paper
+    (same split) only the best, so one row each. The same key as methodKey in site/display.js. This is the number on the
+    card of a board."""
+    off = default_off(rows, facets)
     return len({(plain(e.get("arxiv_id") or e.get("paper_url") or ""), plain(e.get("method")), e.get("split"))
-                for e in entries if listed_by_default(e, facets)})
+                for e in entries if listed_by_default(e, off)})
 
 
 def index_entry(out):
@@ -1321,7 +1337,7 @@ def index_entry(out):
             "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
             "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
-            "entries": listed_count(tops, out.get("facets")), "sources": sorted(out["sources"]),
+            "entries": listed_count(tops, rows, out.get("facets")), "sources": sorted(out["sources"]),
             "paper_count": reveal(out)["paper_count"], "revealed": reveal(out)["revealed"],
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],
