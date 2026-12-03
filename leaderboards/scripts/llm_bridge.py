@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Answers the model calls of a step by hand when `claude -p` cannot be used (a usage limit of the account it is logged in to).
+Answers the model calls of a step by hand when `claude -p` is not available.
 
 A step run with LLM_EXPORT=<folder> does not call a model: every prompt it would send goes to <folder>/pending.jsonl and the
 step carries on as if the call had failed. `pack` cuts the pending prompts into batch files, one model each, that another

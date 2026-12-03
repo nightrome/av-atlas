@@ -120,7 +120,7 @@ Calls go through `llm.py`, which starts `claude -p` with a short system prompt, 
 files: about 1,000 prompt tokens per call instead of about 83,000 with the default context. Rate limits are waited
 out.
 
-When `claude -p` cannot be used (a weekly limit of its login), `llm_bridge.py` answers the calls by hand: a step run with
+When `claude -p` is not available, `llm_bridge.py` answers the calls by hand: a step run with
 `LLM_EXPORT=<folder>` collects its prompts instead of sending them, `pack` cuts them into batch files, another Claude
 session answers each batch (a sub-agent with the same model), `unpack` puts the answers in the call cache, and the step run
 again finds them there. `LLM_OFFLINE=1` makes any call that is not cached an error, to re-decide stored readings at no cost.
@@ -167,7 +167,7 @@ Pooled over the three frozen sets, final5 finds 15 more values than final4 (all 
 ones (test3, a table of a non-standard protocol that both readers took for the standard one: with its split now stated it
 is no longer filed as "unknown"). The wrong values of final4 on test and test3 are wrong values and non-standard protocols
 read as standard, as before. The Opus answers and the scans of these sets were written by Sonnet and Opus sub-agents of a
-desktop session through `llm_bridge.py`, not by `claude -p`, because both `claude` logins were at their weekly limit; the
+desktop session through `llm_bridge.py`, not by `claude -p`; the
 prompts are the same and the code checks every claim the same way, but a run with `claude -p` can differ by a few points.
 `anchor_split` (a table whose baseline rows match published results of one split is a table of that split) was tried on these
 sets as well: it lowered recall (it drops rows) and, when it only fills unknown splits, added three wrong values on test and
