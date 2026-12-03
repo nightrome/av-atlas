@@ -1301,6 +1301,14 @@ def listed_by_default(entry, facets):
     return True
 
 
+def listed_count(entries, facets):
+    """How many methods the page lists for these rows before a filter is touched: the rows it lists, and of the several
+    variants of one method of one paper (same split) only the best, so one row each. The same key as methodKey in
+    site/display.js. This is the number on the card of a board."""
+    return len({(plain(e.get("arxiv_id") or e.get("paper_url") or ""), plain(e.get("method")), e.get("split"))
+                for e in entries if listed_by_default(e, facets)})
+
+
 def index_entry(out):
     dv = out.get("default_variant")
     rows = [e for e in out["entries"] if dv is None or e.get("variant") == dv]     # a board with variants shows its first one
@@ -1313,7 +1321,7 @@ def index_entry(out):
             "metric": {"label": pdef["label"], "direction": pdef["direction"], "unit": pdef.get("unit")},
             "points": chart_points(rows, out["default_split"], out["primary_metric"]),
             "hidden": bool(out.get("hidden")), "informal": bool(out.get("informal")), "variants": [{"id": v["id"], "label": v["label"]} for v in out.get("variants", [])] or None,
-            "entries": sum(1 for e in tops if listed_by_default(e, out.get("facets"))), "sources": sorted(out["sources"]),
+            "entries": listed_count(tops, out.get("facets")), "sources": sorted(out["sources"]),
             "paper_count": reveal(out)["paper_count"], "revealed": reveal(out)["revealed"],
             "newest": max(dates) if dates else None,
             "top": {"method": top["method"], "value": top["values"][out["primary_metric"]]["v"],

@@ -111,6 +111,14 @@ class HelperTests(unittest.TestCase):
         self.assertTrue(bl.listed_by_default(dict(named, tags={"privileged": "no"}), facets))
         self.assertTrue(bl.listed_by_default(named, facets))
 
+    def test_the_card_counts_one_row_for_the_variants_of_a_method(self):
+        rows = [{"method": "Foo", "setup": "Ensemble", "split": "test", "arxiv_id": "2401.00001"},
+                {"method": "Foo", "setup": "w/ TTA", "split": "test", "arxiv_id": "2401.00001"},
+                {"method": "foo", "split": "val", "arxiv_id": "2401.00001"},                      # another split: another row
+                {"method": "Foo", "split": "test", "arxiv_id": "2401.00002"},                     # another paper: another row
+                {"method": "team_x", "split": "test"}]                                           # no paper, no code: not listed
+        self.assertEqual(bl.listed_count(rows, {}), 3)
+
     def test_a_task_is_shown_in_title_case(self):
         shown = {
             "novel view synthesis": "Novel View Synthesis",
