@@ -115,6 +115,17 @@ def paper_count(entries):
     return len(papers) + len(unnamed)
 
 
+def paper_keys(entries):
+    """The different papers behind a list of results, by arXiv id (without the version) or paper address. Rows of an
+    official leaderboard that name no paper are not papers and add nothing."""
+    keys = set()
+    for e in entries:
+        key = e.get("arxiv_id") or e.get("paper_url")
+        if key:
+            keys.add(re.sub(r"v\d+$", "", str(key).strip().lower()) if e.get("arxiv_id") else str(key).strip().lower())
+    return keys
+
+
 def reveal(board):
     """What the overview needs to know: the number of papers, the number of methods the page lists, and whether the board has
     enough of both. A board that is part of another (hidden) is never revealed on its own."""
@@ -1514,14 +1525,17 @@ def main():
         print(bench["id"], "entries", len(out["entries"]), "papers", out["paper_count"], "" if out["revealed"] or out["hidden"] else f"(not revealed: needs {MIN_PAPERS})",
               "sources", sorted(out["sources"]), out["coverage"], flush=True)
     # The index has every benchmark that has a built file, in the order of the config; the overview shows those marked revealed.
-    index = []
+    index, papers = [], set()
     for bench in cfg["benchmarks"]:
         f = OUT / f"{bench['id']}.json"
         if f.exists():
-            index.append(index_entry(json.loads(f.read_text(encoding="utf-8"))))
+            built = json.loads(f.read_text(encoding="utf-8"))
+            index.append(index_entry(built))
+            if built.get("revealed"):
+                papers |= paper_keys(built["entries"])      # the header counts each paper once, however many boards it is on
     if index:
         (OUT / "index.json").write_text(json.dumps({"benchmarks": index, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "min_papers": MIN_PAPERS, "min_methods": MIN_METHODS,
-                                                    "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                                                    "papers": len(papers), "areas": cfg.get("areas", []), "sources": cfg["sources"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if not args.ids:                                     # the paper pages' "Benchmarks" panel (paper_results.py)
         n = paper_results.build_paper_results(OUT, lambda m, v: normalise_value(m, v, set()), is_placeholder_name, clean_name)
         print("paper results:", n, "papers")

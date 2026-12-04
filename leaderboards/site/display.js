@@ -309,6 +309,36 @@
     return { text: text.toUpperCase(), hue: h % 360 };
   }
 
+  // The long tasks under a shorter name, so that the heading of a group fits above its cards (21 characters at most, a test
+  // checks every task of the config). Only the text that is shown changes: the groups keep the full task.
+  const SHORT_TASKS = {
+    'online vectorized hd map construction': 'HD Map Construction',
+    'scenario mining, temporal track': 'Temporal Scenarios',
+    '3d semantic occupancy prediction': '3D Semantic Occupancy',
+    '3d occupancy prediction': '3D Occupancy',
+    'point cloud registration': 'Registration',
+    'driving video generation': 'Video Generation',
+    'lidar scene generation': 'LiDAR Generation',
+    'monocular 3d object detection': 'Mono 3D Detection',
+    '3d multi-object tracking': '3D Object Tracking',
+    '4d occupancy forecasting': 'Occupancy Forecast',
+    'lidar semantic segmentation': 'LiDAR Semantic',
+    'lidar panoptic segmentation': 'LiDAR Panoptic',
+    'monocular depth estimation': 'Monocular Depth',
+    'spatial question answering': 'Spatial QA',
+    'driving question answering': 'Driving QA',
+    'driving visual question answering': 'Driving VQA',
+    'bev future instance prediction': 'BEV Future Instances',
+    'vehicle trajectory prediction': 'Vehicle Trajectory',
+    'driving scene reconstruction': 'Scene Reconstruction',
+    'future object localization': 'Future Localization',
+  };
+  const MAX_TITLE = 21;
+  function shortTask(task) {
+    const t = taskBase(task);
+    return SHORT_TASKS[t.toLowerCase()] || t;
+  }
+
   // Group the boards for the overview. mode "task" (the group is the task, the card shows the dataset) or
   // "dataset" (the opposite); sort "results", "newest" or "name" orders the cards inside a group. Groups are
   // ordered by area, then by how many results they hold.
@@ -321,7 +351,7 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(b);
     });
-    const label = b => byDataset ? taskBase(b.task) : b.dataset;
+    const label = b => byDataset ? shortTask(b.task) : b.dataset;
     const cmp = {
       results: (a, b) => b.entries - a.entries || label(a).localeCompare(label(b)),
       newest: (a, b) => String(b.newest || '').localeCompare(String(a.newest || '')) || label(a).localeCompare(label(b)),
@@ -334,7 +364,7 @@
       const count = {};
       items.forEach(b => { count[b.area || 'Other'] = (count[b.area || 'Other'] || 0) + 1; });
       const area = Object.keys(count).sort((a, b) => count[b] - count[a] || areaRank(a) - areaRank(b))[0];
-      out.push({ title, area, items, total: items.reduce((s, b) => s + b.entries, 0), label });
+      out.push({ title, short: byDataset ? title : shortTask(title), area, items, total: items.reduce((s, b) => s + b.entries, 0), label });
     });
     out.sort((a, b) => areaRank(a.area) - areaRank(b.area) || b.total - a.total || a.title.localeCompare(b.title));
     return out;
@@ -343,7 +373,7 @@
   const api = {
     shortName, splitVariant, repeatsMethod, splitOutliers, modalityKey, modalityGroups, modalityColor, inputsInformative, setupInformative, variantKey, methodKey, variantGroups, hasVariants, bestOf, pickVariants, rankEntries, OTHER_COLOR,
     MODALITY_COLORS, bestValue, isBest, niceTicks, unitText, axisLabel, codeKindInfo, codeAtom,
-    AREA_ORDER, taskBase, taskRemark, monthLabel, datasetMark, smooth, plotModel, groupBoards,
+    AREA_ORDER, taskBase, taskRemark, shortTask, MAX_TITLE, monthLabel, datasetMark, smooth, plotModel, groupBoards,
   };
   root.LBDisplay = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
