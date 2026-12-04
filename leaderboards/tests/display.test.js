@@ -396,3 +396,22 @@ run('ranks are per split, by the primary metric, equal values share a rank', () 
   const low = D.rankEntries([a, b], { id: 'ds', direction: 'lower' });
   assert.deepStrictEqual([low.get(a), low.get(b)], [1, 2]);
 });
+
+// ---- group titles -------------------------------------------------------------------------
+run('every task of the config has a title that fits above the cards of its group', () => {
+  const cfg = JSON.parse(require('fs').readFileSync(path.join(__dirname, '..', 'benchmarks.json'), 'utf8'));
+  cfg.benchmarks.forEach(b => {
+    const t = D.shortTask(b.task);
+    assert.ok(t.length > 0 && t.length <= D.MAX_TITLE, b.id + ': "' + t + '" has ' + t.length + ' characters');
+  });
+});
+
+run('a long task is shown shorter, a short one and its group are left alone', () => {
+  assert.strictEqual(D.shortTask('Online Vectorized HD Map Construction'), 'HD Map Construction');
+  assert.strictEqual(D.shortTask('Scenario Mining, Temporal Track'), 'Temporal Scenario Mining');
+  assert.strictEqual(D.shortTask('Stereo Matching'), 'Stereo Matching');
+  assert.strictEqual(D.shortTask('LiDAR Scene Flow (Five Datasets)'), 'LiDAR Scene Flow');
+  const g = D.groupBoards([{ task: 'LiDAR Semantic Segmentation', dataset: 'A', entries: 1 }, { task: 'LiDAR Panoptic Segmentation', dataset: 'B', entries: 1 }], 'task', 'results');
+  assert.deepStrictEqual(g.map(x => x.short).sort(), ['LiDAR Panoptic', 'LiDAR Semantic']);     // still two groups
+  assert.ok(g.every(x => x.title.length > x.short.length));                                    // the full task stays as the group's name
+});

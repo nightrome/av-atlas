@@ -749,5 +749,14 @@ class SamePaperNameAcrossPapersTests(unittest.TestCase):
         self.assertEqual(["setup" in r for r in rows], [False, False])
 
 
+class PaperKeysTests(unittest.TestCase):
+    def test_a_paper_counts_once_whatever_the_version_or_the_number_of_rows(self):
+        rows = [built_row("Foo", {"a": 1}, arxiv="2501.00001"), built_row("Bar", {"a": 2}, arxiv="2501.00001v2"), built_row("Baz", {"a": 3}, arxiv="2501.00002")]
+        self.assertEqual(bl.paper_keys(rows), {"2501.00001", "2501.00002"})
+
+    def test_a_row_without_a_paper_is_no_paper(self):
+        self.assertEqual(bl.paper_keys([built_row("Team A", {"a": 1}, arxiv=None), {"method": "Team B"}]), set())
+
+
 if __name__ == "__main__":
     unittest.main()

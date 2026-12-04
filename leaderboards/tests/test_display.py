@@ -37,6 +37,18 @@ class PageWiringTests(unittest.TestCase):
             self.assertIn("p.set('%s'" % param, js)
         self.assertIn("replaceState", js)
 
+    def test_the_overview_header_counts_leaderboards_results_and_papers(self):
+        js = read("overview.js")
+        for word in ("'leaderboards'", "'results'", "'papers'"):
+            self.assertIn(word, js)
+        self.assertIn("index.papers", js)             # one number for the whole index, each paper once (build.py)
+
+    def test_the_intro_does_not_split_public_leaderboards_and_the_search_box_may_grow(self):
+        self.assertIn("public&nbsp;leaderboards", read("index.html"))
+        css = read("leaderboards.css")
+        self.assertNotIn("max-width: 62ch", css)
+        self.assertRegex(css, r"\.ov-bar input\[type=search\] \{[^}]*flex: 1 1 250px[^}]*max-width: 460px")
+
     def test_the_board_page_has_a_header_with_a_description_and_a_reset_control(self):
         html, js = read("benchmark.html"), read("benchmark.js")
         for ident in ('id="mark"', 'id="desc"', 'id="sub"', 'id="reset"', 'id="filters-toggle"', 'id="bar-filters"'):
@@ -172,9 +184,11 @@ class PageWiringTests(unittest.TestCase):
         html = read("index.html")
         self.assertIn('id="not-included"', html)
         note = html[html.index('id="not-included"'):html.index("</details>")]
-        for name in ("KITTI", "Waymo", "Kaggle", "WildDash", "Mapillary", "MOTChallenge", "Codabench"):
+        for name in ("KITTI", "Waymo", "Kaggle", "WildDash", "Mapillary", "MOTChallenge"):
             self.assertIn(name, note)
         self.assertIn("forbid", note)                                        # the reason is given, in one place
+        self.assertIn("technical reason", note)                              # the others in one short sentence, without a list of sites
+        self.assertNotIn("Codabench", note)
 
     def test_every_badge_in_the_source_column_links_to_the_page_the_result_comes_from(self):
         css, js = read("leaderboards.css"), read("benchmark.js")

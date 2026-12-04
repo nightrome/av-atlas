@@ -47,8 +47,9 @@
     const boards = listed(), box = document.getElementById('stats');
     box.textContent = '';
     const results = boards.reduce((s, b) => s + b.entries, 0);
-    [[boards.length, 'leaderboards'], [results.toLocaleString('en-US'), 'results']]
-      .forEach(([n, t]) => box.appendChild(el('span', {}, [el('b', { text: String(n) }), document.createTextNode(' ' + t)])));
+    const stats = [[boards.length, 'leaderboards'], [results.toLocaleString('en-US'), 'results']];
+    if (index.papers > 0) stats.push([index.papers.toLocaleString('en-US'), 'papers']);        // each paper once (build.py)
+    stats.forEach(([n, t]) => box.appendChild(el('span', {}, [el('b', { text: String(n) }), document.createTextNode(' ' + t)])));
     if (index.generated) box.appendChild(el('span', { class: 'when', text: 'Updated ' + (D.monthLabel(index.generated) || index.generated) }));
   }
 
@@ -134,7 +135,7 @@
       return;
     }
     D.groupBoards(shown, state.by, state.sort, areaOrder()).forEach(g => {
-      const head = el('div', { class: 'grp' }, [el('h3', { text: g.title }), el('span', { class: 'count', text: g.items.length + (g.items.length === 1 ? ' leaderboard' : ' leaderboards') })]);
+      const head = el('div', { class: 'grp' }, [el('h3', { text: g.short, title: g.title }), el('span', { class: 'count', text: g.items.length + (g.items.length === 1 ? ' leaderboard' : ' leaderboards') })]);
       const grid = el('div', { class: 'cards' });
       g.items.forEach(b => grid.appendChild(card(b, g)));
       box.appendChild(el('section', { class: 'group' }, [head, grid]));

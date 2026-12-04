@@ -171,12 +171,12 @@ tr.detail .facts { font-size: .85em; color: var(--muted); margin-top: 4px; }
 
 /* overview: header, toolbar, grouped cards */
 .ov-head h2 { margin: 0 0 4px; font-size: 1.6em; }
-.ov-lead { margin: 0 0 10px; color: var(--muted); max-width: 62ch; line-height: 1.45; }
+.ov-lead { margin: 0 0 10px; color: var(--muted); max-width: 100ch; line-height: 1.45; text-wrap: balance; }
 .ov-stats { display: flex; flex-wrap: wrap; gap: 4px 22px; color: var(--muted); font-size: .9em; }
 .ov-stats b { color: var(--text); font-variant-numeric: tabular-nums; }
 .ov-stats .when { margin-left: auto; }
 .ov-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 18px 0 4px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.ov-bar input[type=search] { width: 250px; }
+.ov-bar input[type=search] { flex: 1 1 250px; width: 250px; max-width: 460px; }        /* grows into the free room of a wide screen */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; font: inherit; font-size: .9em; cursor: pointer; }
 .chip:hover { border-color: var(--muted); }
@@ -214,7 +214,7 @@ a.ovcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; 
 
 @media (max-width: 640px) {
   body { padding: 14px; }
-  .ov-bar input[type=search] { width: 100%; }
+  .ov-bar input[type=search] { width: 100%; max-width: none; }
   .ov-bar .seg, .ov-bar .sel { margin-left: 0; }
   .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
   .chip { flex: none; }
