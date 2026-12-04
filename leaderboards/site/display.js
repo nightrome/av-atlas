@@ -309,25 +309,31 @@
     return { text: text.toUpperCase(), hue: h % 360 };
   }
 
-  // The long tasks under a shorter name, so that the heading of a group fits above its cards (24 characters at most, a test
+  // The long tasks under a shorter name, so that the heading of a group fits above its cards (21 characters at most, a test
   // checks every task of the config). Only the text that is shown changes: the groups keep the full task.
   const SHORT_TASKS = {
     'online vectorized hd map construction': 'HD Map Construction',
-    'scenario mining, temporal track': 'Temporal Scenario Mining',
+    'scenario mining, temporal track': 'Temporal Scenarios',
     '3d semantic occupancy prediction': '3D Semantic Occupancy',
-    'monocular 3d object detection': 'Monocular 3D Detection',
+    '3d occupancy prediction': '3D Occupancy',
+    'point cloud registration': 'Registration',
+    'driving video generation': 'Video Generation',
+    'lidar scene generation': 'LiDAR Generation',
+    'monocular 3d object detection': 'Mono 3D Detection',
+    '3d multi-object tracking': '3D Object Tracking',
+    '4d occupancy forecasting': 'Occupancy Forecast',
     'lidar semantic segmentation': 'LiDAR Semantic',
     'lidar panoptic segmentation': 'LiDAR Panoptic',
     'monocular depth estimation': 'Monocular Depth',
     'spatial question answering': 'Spatial QA',
     'driving question answering': 'Driving QA',
     'driving visual question answering': 'Driving VQA',
-    'bev future instance prediction': 'BEV Instance Prediction',
+    'bev future instance prediction': 'BEV Future Instances',
     'vehicle trajectory prediction': 'Vehicle Trajectory',
     'driving scene reconstruction': 'Scene Reconstruction',
     'future object localization': 'Future Localization',
   };
-  const MAX_TITLE = 24;
+  const MAX_TITLE = 21;
   function shortTask(task) {
     const t = taskBase(task);
     return SHORT_TASKS[t.toLowerCase()] || t;

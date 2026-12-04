@@ -408,7 +408,7 @@ run('every task of the config has a title that fits above the cards of its group
 
 run('a long task is shown shorter, a short one and its group are left alone', () => {
   assert.strictEqual(D.shortTask('Online Vectorized HD Map Construction'), 'HD Map Construction');
-  assert.strictEqual(D.shortTask('Scenario Mining, Temporal Track'), 'Temporal Scenario Mining');
+  assert.strictEqual(D.shortTask('Scenario Mining, Temporal Track'), 'Temporal Scenarios');
   assert.strictEqual(D.shortTask('Stereo Matching'), 'Stereo Matching');
   assert.strictEqual(D.shortTask('LiDAR Scene Flow (Five Datasets)'), 'LiDAR Scene Flow');
   const g = D.groupBoards([{ task: 'LiDAR Semantic Segmentation', dataset: 'A', entries: 1 }, { task: 'LiDAR Panoptic Segmentation', dataset: 'B', entries: 1 }], 'task', 'results');

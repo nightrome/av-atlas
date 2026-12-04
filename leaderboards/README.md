@@ -140,7 +140,7 @@ touch it. A row with no paper behind it, as on an official leaderboard, counts o
 it) and is marked `noindex`. It appears by itself when a later update adds papers; nothing else has to be done.
 `data/built/index.json` carries `paper_count` and `revealed` per board for the overview, and `papers` once for the whole index: the
 different papers behind the listed boards, each counted once (rows with no paper add nothing), shown in the header next to the numbers
-of leaderboards and results. The headings of the overview groups use `shortTask()` in `display.js` for the long tasks (24 characters at
+of leaderboards and results. The headings of the overview groups use `shortTask()` in `display.js` for the long tasks (21 characters at
 most; a test checks every task of the config). The reason for five: the boards with
 bad row labels or repeated numbers in the December 2026 review were mostly the ones with fewer papers, since there a single
 paper's table is most of the board. Boards that are part of another (`hidden`) are never shown on their own.

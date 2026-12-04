@@ -186,8 +186,8 @@ tr.detail .facts { font-size: .85em; color: var(--muted); margin-top: 4px; }
 .seg.wide button { width: auto; padding: 7px 14px; }
 .ov-bar .seg, .ov-bar .sel { margin-left: auto; }
 .ov-bar .seg + .sel { margin-left: 0; }
-.grp { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 10px; }
-.grp h3 { margin: 0; font-size: 1.1em; }
+.grp { display: flex; align-items: baseline; gap: 8px; margin: 26px 0 10px; }
+.grp h3 { margin: 0; font-size: 1.05em; }
 .grp .count { color: var(--muted); font-size: .85em; }
 .empty { padding: 28px 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
