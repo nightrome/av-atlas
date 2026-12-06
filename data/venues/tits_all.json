@@ -1778,7 +1778,7 @@
     "year": 2026,
     "title": "Transparent and Trustworthy Blockchain-Based Scheme for the Protection of Vehicular Soft Integrity in Shared Mobility",
     "authors": "Urooj Ghani, Mudassar Aslam, Subhan Ullah, Tahir Ahmad, Attaullah Buriro, Palash Yuvraj Ingle, Rutvij H. Jhaveri",
-    "abstract": null,
+    "abstract": "The automotive industry is transforming from traditional private vehicle ownership to innovative shared mobility solutions, presenting unprecedented cybersecurity challenges. This transition introduces complex security vulnerabilities where malicious actors could exploit the access of a rental vehicle to manipulate the software systems on board. Unlike physical damage, which can be easily detected, software modifications represent an insidious threat that can compromise user safety and vehicle integrity. Our research proposes a blockchain-based approach to address these critical security challenges. We introduce a novel method for ensuring data authenticity and integrity within vehicle systems by leveraging blockchain’s immutable ledger and advanced encryption technologies. Our methodology utilizes the Trusted Platform Module (TPM) to securely archive vehicle data in the central gateway, creating a tamper-evident environment that fundamentally transforms traditional data management approaches. The key innovation lies in the blockchain-based data binding process: when a user possesses a vehicle, they bind application-retrieved data with the vehicle’s existing data and commit them to the blockchain. Upon vehicle return, any potential tampering can be immediately detected by comparing newly acquired data against pre-existing blockchain records. We develop a proof-of-concept implementation and demonstrate significant improvements in security architecture that offer a reliable alternative to conventional database-centric approaches. Comparative evaluations between database-centric and blockchain-centric architectures testify to the operational effectiveness and practical viability of our proposed solution. By addressing the inherent vulnerabilities in shared mobility ecosystems, this research contributes to a sophisticated technological intervention that enhances user safety, data integrity, and trust in emerging transportation paradigms.",
     "doi": "10.1109/tits.2025.3581389"
   },
   {
@@ -11279,7 +11279,7 @@
     "year": 2025,
     "title": "Optimization Framework of Dynamic Train Formation Planning in Combination With a Railcar-to-Track Assignment",
     "authors": "Jushang Chi, Shiwei He, Rui Song",
-    "abstract": null,
+    "abstract": "To support intelligent transportation systems and autonomous freight rail development, in this study, we have developed a novel optimization framework for dynamic train formation planning. It optimizes network-dimension decisions including railcar routing, blocking, train makeup, and train routing, while incorporating railcar-to-track assignments in technical yards. This integrates decisions across previously isolated network and yard dimensions, addressing imprecision and infeasibility caused by conceptual reduction in existing frameworks. Furthermore, the framework subdivides schedule length to incorporate railcar and train scheduling, responding to demand fluctuations. A state-space-time network captures spatiotemporal characteristics of railcars and trains. A practical method that partitions classification tracks into two states is implemented to maintain a compact network scale. An integer-linear programming model is developed to minimize overall transportation, operation, and delay costs. Practical factors and operational methods are considered to ensure feasibility and effectiveness of dynamic train formation planning. A multi-variable-exploration branch-and-price algorithm is designed to solve the model, which estimates and branches on multiple variables in each iteration for promising convergence progress. A general constraint-driven coactive branching technique is embedded to impose multiple branches simultaneously to strengthen lower bounds. Numerical experiments based on real-world railroad networks with up to 21 yards and 964 shipments (28 473 railcars) assess the framework’s performance and practicality. The improved branch-and-price algorithm demonstrates significant improvements over conventional approaches, reducing total cost and computational time by up to 4.13% and 98.40%, respectively.",
     "doi": "10.1109/tits.2025.3584535"
   },
   {
@@ -18202,7 +18202,8 @@
     "year": 2024,
     "title": "Autonomous Driving Decision Algorithm for Complex Multi-Vehicle Interactions: An Efficient Approach Based on Global Sorting and Local Gaming",
     "authors": "Daofei Li, Jiajie Zhang, Guanming Liu",
-    "abstract": null
+    "abstract": "For autonomous driving, it is important to develop safe and efficient decision algorithms to handle multi-vehicle interactions. Game theory is suitable to manage the interactive driving decision modelling, however, common approaches of multi-player game formulation is computationally complex for dynamic and intense interactions. The main contributions of this work are two-fold: 1) a global sorting-local gaming framework, namely GLOSO-LOGA, is proposed to solve the intersection interaction problem for autonomous driving, which can comprehensively consider the advantages of multi-vehicle collaboration and single-vehicle intelligence approaches; 2) an interaction disturbance function is used to quantify the impact of indirect interactions on ego vehicle. To validate the algorithm performances, corner case simulations and human-in-the-loop simulator experiments are carried out, in which a four-armed intersection scenario with various urgent and challenging interaction conditions is used. Compared to a traditional approach that decomposes a multi-vehicle game into multiple two-vehicle games, the proposed algorithm can improve both safety and traffic efficiency in intensively interactive driving scenarios.",
+    "doi": "10.1109/tits.2023.3346048"
   },
   {
     "year": 2024,
@@ -23694,7 +23695,8 @@
     "year": 2024,
     "title": "SMPC-Based Motion Planning of Automated Vehicle When Interacting With Occluded Pedestrians",
     "authors": "Daofei Li, Yangye Jiang, Jiajie Zhang, Bin Xiao",
-    "abstract": null
+    "abstract": "Driving in scenarios with occlusion is challenging but common in daily traffic, especially in urban and rural areas. To handle the potential interaction between the ego vehicle and pedestrian that possibly exists but is occluded by front vehicle, a stochastic model predictive control (SMPC)-based motion planning algorithm is proposed in this study. Firstly, a naturalistic driving dataset of vehicle-pedestrian interaction is established, based on which it is found that in the case of pedestrians passing or not, there are significant differences in front vehicle driving behavior. Then, a probability estimation approach for the presence of pedestrians in the occluded area is designed, which can achieve 91.9% accuracy in the naturalistic driving dataset. A phantom pedestrian model is established to quantify the uncertainty in the occluded area, which is further used to construct the chance constraint of the SMPC planning problem. Finally, a naturalistic driving data based simulation and a pedestrian-driver-in-the-loop experiment are carried out to validate the proposed algorithm. Both simulation and experiments show that our algorithm can effectively utilize the perceived information to speculate pedestrian presence beyond sensing range, thereby enabling proactive decisions to achieve safety, comfort and traffic efficiency in vehicle-pedestrian interactions. The proposed framework may find applications in interaction planning problems with uncertainty challenges.",
+    "doi": "10.1109/tits.2024.3465571"
   },
   {
     "year": 2024,
@@ -43837,7 +43839,8 @@
     "year": 2021,
     "title": "Combining Machine Learning and Dynamic Time Wrapping for Vehicle Driving Event Detection Using Smartphones",
     "authors": "Rui Sun 0005, Qi Cheng 0004, Fei Xie 0010, Wenyu Zhang, Ting Lin, Washington Yotto Ochieng",
-    "abstract": null
+    "abstract": "The detection of driving events could be useful for reducing accidents, fleet management and insurance premiums etc. Currently, top of the range vehicles and large fleets employ expensive driver monitoring systems. However, most drivers do not have access to such systems. The required monitoring platform would have to deliver the required performance while also being affordable and accessible. A candidate with considerable promise is the smartphone with sensors built-in that could be exploited for the detection of driving events. However, to date it has not been possible to achieve the required correct, missed and false detection rates in addition to the computational efficiency for real-time operations. This paper proposes a novel bagging tree and dynamic time warping (DTW) integrated algorithm for the detection of driving events employing acceleration and orientation data from a smartphone’s low cost three-axis accelerometers and gyroscopes. The bagging tree-based machine learning algorithm provides the initial maneuver detection results, as well as the location of the event start and end points. Event detection is then achieved by calculating the similarity of the results predicted through the bagging tree algorithm with the corresponding templates extracted from the experience datasets, while also applying a number of constraints to verify the calculated results. Field test results show that the proposed integrated algorithm is superior to the state-of-the-art, achieving a high correct detection accuracy of 97.5%, a low missed detection of 2.5% and a false detection rate of 2.9%. The corresponding results for the best alternative candidate method are 90.2%, 9.8% and 11.7%. Furthermore, the improvement in computational efficiency offered by our proposed approach is three to more than ten times greater than that of the other state-of-the-art algorithms.",
+    "doi": "10.1109/tits.2019.2955760"
   },
   {
     "year": 2021,
@@ -47748,7 +47751,8 @@
     "year": 2020,
     "title": "A Review of Sensing and Communication, Human Factors, and Controller Aspects for Information-Aware Connected and Automated Vehicles",
     "authors": "Ankur Sarker, Haiying Shen, Mizanur Rahman, Mashrur Chowdhury, Kakan C. Dey, Fangjian Li, Yue Wang 0011, Husnu S. Narman",
-    "abstract": null
+    "abstract": "Information-aware connected and automated vehicles (CAVs) have drawn great attention in recent years due to their potentially significant positive impacts on roadway safety and operational efficiency. In this paper, we conduct an in-depth review of three basic and key interrelated aspects of a CAV: sensing and communication technologies; human factors; and information-aware controller design. First, the different vehicular sensing and communication technologies and their protocol stacks, to provide reliable information to the information-aware CAV controller, are thoroughly discussed. Diverse human factors, such as user comfort, preferences, and reliability, to design the CAV systems for mass adaptation are also discussed. Then, the different layers of a CAV controller (route planning, driving mode execution, and driving model selection) considering human factors and information through connectivity are reviewed. In addition, the critical challenges for the sensing and communication technologies, human factors, and information-aware controller are identified to support the design of a safe and efficient CAV system while considering user acceptance and comfort. Finally, the promising future research directions of these three aspects are discussed to overcome existing challenges to realize a safe and operationally efficient CAV.",
+    "doi": "10.1109/tits.2019.2892399"
   },
   {
     "year": 2020,
@@ -47772,7 +47776,8 @@
     "year": 2020,
     "title": "Prediction of Taxi Destinations Using a Novel Data Embedding Method and Ensemble Learning",
     "authors": "Xiaocai Zhang, Zhixun Zhao, Yi Zheng 0002, Jinyan Li 0001",
-    "abstract": null
+    "abstract": "The accurate and timely destination prediction of taxis is of great importance for location-based service applications. Over the last few decades, the popularization of vehicle navigation systems has brought the era of big data to the taxi industry. Existing destination prediction approaches are mainly based on various Markov chain models or trip matching ideas, which require geographical information and may encounter the problem of data sparsity. Other machine learning prediction models are still unsatisfactory in providing favorable results. In this paper, first, we propose use of a novel and efficient data embedding method for time-related feature pre-processing. The key idea behind this is to embed the data into a two-dimensional space before feature selection. Second, we propose use of a novel data-driven ensemble learning approach for destination prediction. This approach combines the respective superiorities of support vector regression and deep learning at different segments of the whole trajectory. Our experiments are conducted on two real data sets to demonstrate that the proposed ensemble learning model can get superior performance for taxi destination prediction. Comparisons also confirm the effectiveness of the proposed data embedding method in the deep learning model.",
+    "doi": "10.1109/tits.2018.2888587"
   },
   {
     "year": 2020,
@@ -47910,7 +47915,8 @@
     "year": 2020,
     "title": "Non-Dominated Immune-Endocrine Short Feedback Algorithm for Multi-Robot Maritime Patrolling",
     "authors": "Li Huang 0004, MengChu Zhou, Kuangrong Hao",
-    "abstract": null
+    "abstract": "Multi-robot systems can be used to patrol a concerned part of ocean to ensure maritime safety under severe weather conditions. Seeking its optimal patrolling strategy to fulfill multi-optimization objectives is challenging. This paper presents a novel approach inspired by an immune-endocrine short feedback system to do so. Regulations produced by an endocrine system act on two phases of an artificial immune algorithm. First, a kind of hormone applied in a mutation process is proposed to decrease the number of undesirable solutions with the help of a Bayesian formula. Second, it is performed at a memory cell to suppress high-concentration antibodies and save high-quality individuals. To verify the feasibility of the proposed method, simulation experiments are conducted. The experimental results illustrate the desired effects of two regulation phases and the proposed method’s performance in solving a maritime patrolling problem. Its high search ability and convergence speed are shown via its comparison with the other well-known algorithms.",
+    "doi": "10.1109/tits.2019.2892377"
   },
   {
     "year": 2020,
@@ -47964,7 +47970,8 @@
     "year": 2020,
     "title": "Bioinspired Computational Intelligence and Transportation Systems: A Long Road Ahead",
     "authors": "Javier Del Ser, Eneko Osaba, Javier J. S&#225;nchez Medina, Iztok Fister Jr., Iztok Fister 0001",
-    "abstract": null
+    "abstract": "This paper capitalizes on the increasingly high relevance gained by data-intensive technologies in the development of intelligent transportation system, which calls for the progressive adoption of adaptive, self-learning methods for solving modeling, simulation, and optimization problems. In this regard, certain mechanisms and processes observed in nature, including the animal brain, have proved themselves to excel not only in terms of efficiently capturing time-evolving stimuli, but also at undertaking complex tasks by virtue of mechanisms that can be extrapolated to computer algorithms and methods. This paper comprehensively reviews the state-of-the-art around the application of bioinspired methods to the challenges arising in the broad field of intelligent transportation system (ITS). This systematic survey is complemented by an initiatory taxonomic introduction to bioinspired computational intelligence, along with the basics of its constituent techniques. A focus is placed on which research niches are still unexplored by the community in different ITS subareas. The open issues and research directions for the practical implementation of ITS endowed with bioinspired computational intelligence are also discussed in detail.",
+    "doi": "10.1109/tits.2019.2897377"
   },
   {
     "year": 2020,
@@ -48204,7 +48211,8 @@
     "year": 2020,
     "title": "Hybridizing Basic Variable Neighborhood Search With Particle Swarm Optimization for Solving Sustainable Ship Routing and Bunker Management Problem",
     "authors": "Arijit De, Junwei Wang 0001, Manoj Kumar Tiwari",
-    "abstract": null
+    "abstract": "This paper studies a novel sustainable ship routing problem considering a time window concept and bunker fuel management. Ship routing involves the decisions corresponding to the deployment of vessels to multiple ports and time window concept helps to maintain the service level of the port. Reducing carbon emissions within the maritime transportation domain remains one of the most significant challenges as it addresses the sustainability aspect. Bunker fuel management deals with the fuel bunkering issues faced by different ships, such as selection of bunkering ports and total bunkered amount at a port. A novel mathematical model is developed capturing the intricacies of the problem. A hybrid particle swarm optimization with a basic variable neighborhood search algorithm is proposed to solve the model and compared with the exact solutions obtained using Cplex and other popular algorithms for several problem instances. The proposed algorithm outperforms other popular algorithms in all the instances in terms of the solution quality and provides good quality solutions with an average cost deviation of 5.99% from the optimal solution.",
+    "doi": "10.1109/tits.2019.2900490"
   },
   {
     "year": 2020,
@@ -48216,7 +48224,8 @@
     "year": 2020,
     "title": "Modeling Curbside Parking as a Network of Finite Capacity Queues",
     "authors": "Chase P. Dowling, Lillian J. Ratliff, Baosen Zhang",
-    "abstract": null
+    "abstract": "Paid curbside parking can be advantageously modeled as a network of interdependent queues. To this end, we introduce methods for analyzing a special class of networks of finite capacity queues where drivers arrive from an exogenous source, join the queue if there is an available parking space, or continue to search at an adjacent queue for an available space. Furthermore, we apply this model to estimate the proportion of drivers cruising in the neighborhood of Belltown, Seattle, WA, USA. Using occupancy approximated by parking transaction data, we estimate the percentage of drivers cruising for curbside parking by comparing the rate of drivers unable to find parking to bulk through-traffic measurement data. We find percentages of up to 50% for a Belltown’s 1st Ave. depending on the time, day, and direction of travel. We then calculate a per vehicle travel-time cost to social welfare incurred by this proportion: upward of a 10% increase in travel time to all drivers along 1st Ave. Last, we introduce a simulation tool and test assumptions made when estimating interesting performance metrics like the probability of a block-face being full. Our results suggest that while assuming exponential service time distributions is not justified, mean rate solutions under a Markovian relaxation of the problem is comparable to service times representative of parking transaction data in simulation.",
+    "doi": "10.1109/tits.2019.2900642"
   },
   {
     "year": 2020,
@@ -48228,7 +48237,8 @@
     "year": 2020,
     "title": "Multipoint Relaying Versus Chain-Branch-Leaf Clustering Performance in Optimized Link State Routing-Based Vehicular Ad Hoc Networks",
     "authors": "Lucas Rivoirard, Martine Wahl, Patrick Sondi",
-    "abstract": null
+    "abstract": "Routing protocols for vehicular ad hoc networks resort to clustering in order to optimize network performance. Concerning the optimized link state routing protocol and the plethora of its derivatives, the multipoint relaying (MPR) technique has proven its efficiency as an accurate clustering scheme over the last two decades. However, it has been emphasized recently that the MPR technique, which was originally designed for open areas, does not benefit from the particular configuration of road sections, which are intrinsically spatially constrained. A clustering scheme exploiting this particularity, namely chain-branch-leaf (CBL), has been introduced in order to enhance the flooding of broadcast traffic, including that related to routing operations. In this paper, both MPR and CBL are evaluated through MATLAB simulation over several scenarios based on realistic road configurations and traffic generated with SUMO simulator. The results show that CBL actually reduces the number of nodes acting as relays (cluster-heads) in the network, thus decreasing the routing traffic related to creation and retransmission of topology control messages. Also, they show that, with CBL, the nodes chosen as relays remain longer in this role, thus favoring the overall network stability, and that most of the nodes remain attached longer to the same relay than with the MPR technique.",
+    "doi": "10.1109/tits.2019.2900767"
   },
   {
     "year": 2020,
@@ -48276,7 +48286,8 @@
     "year": 2020,
     "title": "Cooperative Position Prediction: Beyond Vehicle-to-Vehicle Relative Positioning",
     "authors": "Keyvan Ansari",
-    "abstract": null
+    "abstract": "Reliable and accurate relative position prediction techniques are vital to the integrity of cooperative intelligent transportation systems (C-ITS) because most C-ITS safety applications should constantly access a (relative-) localization mechanism that satisfies not only a certain (relative-) position accuracy range but also a minimal computational complexity. A global navigation satellite system (GNSS) coupled with dedicated short-range communications (DSRC) links is a candidate for the localization system required for vehicular relative positioning. The vehicle-to-vehicle (V2V) exchange of safety-related data such as raw GNSS measurements, as accurate and frequent as possible, via DSRC links allows the vehicular localization mechanism to maintain real-time relative positioning (RRP) vectors. However, V2V DSRC safety messages may include inaccurate positioning data or may fast become outdated, and/or DSRC links may occasionally fail due to various adverse scenarios including network overheads that drop the bandwidth of vehicular ad-hoc networks. Hence, each DSRC-enabled vehicle may not necessarily know the latest positioning data of neighboring vehicles. This calls upon reliable and accurate relative position prediction mechanisms to cover the DSRC-related deficiencies of relative positioning. This paper, at first, studies the benefits of a terrestrial communications system complementing DSRC-based V2V RRP and then considers position prediction techniques suitable for V2V RRP and examines a few existing solutions and makes a detailed comparison based on a set of required positioning performance parameters for vehicle safety application.",
+    "doi": "10.1109/tits.2019.2902572"
   },
   {
     "year": 2020,
@@ -52522,7 +52533,8 @@
     "year": 2019,
     "title": "Deadlock Prevention of Self-Driving Vehicles in a Network of Intersections",
     "authors": "Florent Perronnet, Jocelyn Buisson, Alexandre Lombard, Abdeljalil Abbas-Turki, Mourad Ahmane, Abdellah El Moudni",
-    "abstract": null
+    "abstract": "Recently, new research activities have emerged for controlling traffic. Since future vehicles will travel autonomously and communicate with their surrounding environment, they will then be able to negotiate the right-of-way at intersections [cooperative intersection management (CIM)] as well as reserve their itinerary (road reservation). Both concepts, i.e., CIM and road reservation, are very promising for relieving traffic congestion. The scope of this paper is to prevent deadlock under real-time conditions, by taking advantage of these two concepts. This paper presents an appropriate graph to model the network of intersections and a sufficient condition for obtaining deadlock-free traffic with a specified route from their origin to their destination. In addition, it proposes a hierarchical approach in which a network server, intersection servers, and vehicles contribute to improving the traffic condition. Simulations were performed on a network of 25 interconnected intersections, as well as, on a real urban network to prove the effectiveness of the model. The results are presented and discussed.",
+    "doi": "10.1109/tits.2018.2886247"
   },
   {
     "year": 2019,
@@ -52667,7 +52679,8 @@
     "year": 2019,
     "title": "Hybrid Mechanisms for On-Demand Transport",
     "authors": "Malcolm Egan, Nir Oren, Michal Jakob",
-    "abstract": null
+    "abstract": "Market mechanisms are now playing a key role in the allocation and pricing of on-demand transportation services. In practice, most such services use posted-price mechanisms, where both passengers and drivers are offered a journey price which they can accept or reject. However, providers such as Liftago and GrabTaxi have begun to adopt a mechanism whereby auctions are used to price drivers. These latter mechanisms are neither posted-price nor classical double auctions and can instead be considered a hybrid mechanism. In this paper, we describe and study the properties of a novel hybrid on-demand transport mechanism. As these mechanisms require knowledge of passenger demand, we analyze the data-profit tradeoff as well as how the passenger and driver preferences influence mechanism performance. We show that the revenue loss for the provider scales with $\\sqrt {n\\log n}$ for $n$ passenger requests under a multi-armed bandit learning algorithm with beta-distributed preferences. We also investigate the effect of subsidies on both profit and the number of successful journeys allocated by the mechanism, comparing these with a posted-price mechanism, showing improvements in profit with a comparable number of successful requests.",
+    "doi": "10.1109/tits.2018.2886579"
   },
   {
     "year": 2019,
@@ -52679,7 +52692,8 @@
     "year": 2019,
     "title": "Online EV Charging Scheduling With On-Arrival Commitment",
     "authors": "Bahram Alinia, Mohammad Hassan Hajiesmaili, No&#235;l Crespi",
-    "abstract": null
+    "abstract": "The rapid proliferation of electric vehicles has resulted in a drastic increase in the total energy demand of EVs. Given the limited charging rate capacity of charging stations and uncertainty of EV arrivals, the aggregate demand might go beyond the charging station capacity, even with proper scheduling. This paper formulates a social welfare maximization problem for EV charging scheduling with charging capacity constraint. Even though the underlying problem is linear, it is difficult to tackle since the input to the problem, i.e., the charging profile of EVs, reveals in online fashion. We devise charging scheduling algorithms that not only work in the online scenario, but also provide the following two key features: 1) on-arrival commitment; respecting the capacity constraint may hinder fulfilling charging requirement of the deadline-constrained EVs entirely. Therefore, committing a guaranteed charging amount upon arrival of each EV is highly essential; 2) (group)-strategy-proofness as a salient feature to promote EVs to reveal their true type and do not collude with other EVs. Extensive simulations using real traces demonstrate the effectiveness of our online scheduling algorithms as compared to the optimal non-committed offline solution.",
+    "doi": "10.1109/tits.2018.2887194"
   },
   {
     "year": 2019,
@@ -58505,7 +58519,8 @@
     "year": 2016,
     "title": "Saving Energy and Improving Service Quality: Bicriteria Train Scheduling in Urban Rail Transit Systems",
     "authors": "Yeran Huang, Lixing Yang, Tao Tang 0004, Fang Cao, Ziyou Gao",
-    "abstract": null
+    "abstract": null,
+    "doi": "10.1109/tits.2016.2549282"
   },
   {
     "year": 2016,
@@ -67134,7 +67149,7 @@
     "year": 2026,
     "title": "BIPP: Bidirectional Interactive Prediction and Planning Toward Safe and Efficient Autonomous Driving",
     "authors": "Xiang Zhao, Keqiang Li, Jianqiang Wang, Yunhao Hu, Hanxiao Ren, Yugong Luo",
-    "abstract": null,
+    "abstract": "Safe and efficient autonomous driving in dense urban environments requires both accurate modeling of multi-agent interaction and robust closed-loop execution. However, many existing methods still use a one-pass sequential predict-then-plan implementation, in which the current plan does not feed back to the current surrounding-agent prediction and the fixed update order introduces a structural asymmetry between the autonomous vehicle (AV) and surrounding agents. In addition, purely learning-based planners often suffer from distribution shift and error accumulation during closed-loop execution, and consequently rely on heavy post-processing to maintain safety. To address these limitations, we propose BIPP, a Bidirectional Interactive Prediction and Planning framework for autonomous driving. BIPP reformulates conventional sequential decision making as a parallel-iterative process, in which prediction and planning are performed in parallel within each stage and progressively refined across stages using shared future context. A unified bidirectional interaction modeling mechanism jointly leverages historical motion evidence and iteratively updated future intentions to capture mutual adaptation between the AV and surrounding agents. Moreover, a hybrid planning strategy combines rule-based lateral trajectory generation with a learning-based longitudinal policy to improve feasibility, adaptability, and closed-loop performance. Closed-loop experiments on nuPlan and interPlan show that BIPP achieves the best overall performance among the compared baselines in the evaluated benchmark settings, with notable gains in highly interactive and long-tail scenarios.",
     "doi": "10.1109/tits.2026.3730243"
   },
   {
@@ -67183,7 +67198,7 @@
     "year": 2026,
     "title": "A Filter-Free Inertial Approach for Track Irregularity Measurement on In-Service Trains",
     "authors": "Jiangbo Chai, Qijin Chen, Kai Yi, Lingkan Zeng, Yue Guan, Xiaoji Niu",
-    "abstract": null,
+    "abstract": "Dynamic track irregularity inspection is essential for the maintenance of railway transportation systems. However, conventional inertial reference methods are prone to reduced accuracy and waveform distortion in long-wavelength irregularity measurements, which is attributed to the inherent limitations of an overly simplified single-axis processing framework, namely the double integration of acceleration and the application of high-pass filtering (HPF). Leveraging the high short-term relative accuracy of inertial navigation systems (INS), this paper presents a filter-free approach for track irregularity measurement on in-service trains, without relying on frequency-domain filtering. A two-layer structure of global integrated navigation and a sliding window is developed to obtain a INS-derived bogie trajectory, which is then transferred onto the rail via dynamic lever-arm compensation using 2D laser measurements, thereby yielding track geometry estimates. The proposed method employs a complete INS algorithm that fully accounts for the three-dimensional motion of the bogie, including the solution of complex attitude dynamics and the compensation of various detrimental accelerations, thus reducing information loss compared with conventional HPF-based approaches. The proposed solution is evaluated through theoretical analysis and field experiments, covering over 90 km of underground metro rail. The results demonstrate that the repeatability accuracy in the measurements of gauge, cross level, lateral irregularity, and vertical irregularity are all better than 1 mm. Compared with conventional methods, the proposed method exhibits advantages in vertical irregularity measurement and avoiding waveform distortion. It also offers a clearer geometric interpretation that enables direct use in guiding track adjustment.",
     "doi": "10.1109/tits.2026.3730102"
   },
   {
@@ -67253,7 +67268,7 @@
     "year": 2026,
     "title": "Hyperspectral Remote Sensing for Pavement Infrastructure in ITS: A Review of Physical–Chemical Perception, Predictive Maintenance, and Digital Twins",
     "authors": "Xiao Feng, Chengwei Xing, Tong Lu, Jiyuan Li, Wei Jiang",
-    "abstract": null,
+    "abstract": "The transition of Intelligent Transportation Systems (ITS) toward Predictive Maintenance (PDM) and autonomous mobility is hindered by a perceptual blind spot regarding the micro-chemical aging of pavement materials. This review systematically examines Hyperspectral Remote Sensing (HRS) as a next-generation chemical perceptual module for ITS integration. We first establish the principle of “chemical fingerprints”, confirming HRS’s unique ability to provide non-contact, quantitative diagnostics of early material deterioration. The paper synthesizes HRS’s demonstrated potential across three key applications: early aging diagnosis, structural distress identification, and contaminant perception. Crucially, we highlight the strategic value of HRS for Autonomous Driving Safety: unlike geometric sensors (LiDAR/RGB), HRS can identify “invisible” hazards such as oil spills and friction loss, providing critical friction coefficient estimates for autonomous braking systems. Furthermore, we critically analyze three systemic bottlenecks impeding its large-scale deployment: Spectral Confusion, Data Drift, and the Semantic Gap. Finally, we propose a strategic roadmap focused on physics-driven AI modeling and a unified spectral-chemical metric framework. The ultimate objective is to leverage HRS data fusion to construct the Pavement Digital Twin (PDT), laying a robust data foundation for future smart infrastructure and safe autonomous navigation.",
     "doi": "10.1109/tits.2026.3729210"
   },
   {
@@ -67267,14 +67282,14 @@
     "year": 2026,
     "title": "Cluster-Based Blockchain and Dynamic V2V Offloading for Optimized V2G Energy Trading",
     "authors": "Zhishang Wang, Achraf Ben Ahmed, Khanh N. Dang, Abderazek Ben Abdallah",
-    "abstract": null,
+    "abstract": "Current vehicle-to-grid (V2G) systems face significant inefficiency challenges, particularly as the number of electric vehicles (EVs) and energy transactions increases. This leads to substantial communication and computational overhead. Additionally, the absence of intelligent, autonomous solutions for energy distribution and task offloading leads to the underutilization of vehicular energy resources. To address these issues, this paper proposes a novel architecture featuring a cluster-based blockchain of electric vehicles and an integrated task offloading framework for vehicle-to-vehicle (V2V) networks. The clustering method organizes EVs utilizing active scores and a heartbeat-based leader selection mechanism, with cluster leaders serving as intermediaries between the control system and the energy distribution. Furthermore, a proximity-bounded task offloading framework facilitates dynamic task transfers among nearby vehicles, intentionally preserving the battery capacity of high-capacity electric vehicles and enhancing overall energy availability. Experimental results demonstrate the advantages of the proposed system. Across different cluster settings, the cluster-based blockchain reduces the communication latency by 15.9%-48.7% and achieves a speedup of approximately 1.9 times at 200 EVs, while maintaining similar communication overhead. Meanwhile, the V2V task offloading framework increases total available grid energy by up to 3.0% and improves the fulfillment rate by up to 3.1%, with higher participation from electric vehicles yielding more significant benefits. These findings highlight the system’s effectiveness in enhancing energy trading efficiency and optimizing EV energy utilization within V2G networks.",
     "doi": "10.1109/tits.2026.3732129"
   },
   {
     "year": 2026,
     "title": "FedUCANet-MoE: In-Vehicle Communication Anomaly Detection Based on Federated Mixture-of-Experts Model",
     "authors": "Zhuowei Shen, Yixuan Cheng, Shaobo Niu",
-    "abstract": null,
+    "abstract": "Anomaly detection in vehicular communication is critical for ensuring the safety of the Internet of Vehicles (IoV). Although deep learning methods have achieved strong performance, their deployment is limited by privacy concerns and centralized data collection. Federated learning (FL) provides a privacy-preserving solution, but its effectiveness is often degraded by non-IID data, resource constraints, and unstable client participation. To address these challenges, we propose FedUCANet-MoE, a lightweight personalized federated learning framework for in-vehicle anomaly detection. First, we design UCANet, a compact model based on the Universal Inverted Bottleneck (UIB), enabling efficient feature extraction under resource constraints. Then, we introduce a mixture-of-experts (MoE) mechanism that adaptively fuses a global model and a locally specialized model through a lightweight router, achieving sample-level personalization. Experiments on two CAN bus datasets, Car-Hacking and CICIoV2024, demonstrate that UCANet achieves over 99% accuracy with only 1.8M parameters and 0.7 ms inference latency, significantly outperforming existing lightweight models. Furthermore, FedUCANet-MoE consistently outperforms FedAvg, local fine-tuning, FedProx, and Ditto under various non-IID settings and partial client participation scenarios. These results indicate that the proposed framework effectively balances global generalization and local specialization, providing a practical and robust solution for privacy-preserving anomaly detection in IoV systems. The source code of this study is available at https://github.com/chng2504/FedUCANet-MoE",
     "doi": "10.1109/tits.2026.3731813"
   },
   {
@@ -67365,7 +67380,7 @@
     "year": 2026,
     "title": "MMGA: A Multi-Scale Multi-Layer Gated Attention Mechanism for Train Number Recognition",
     "authors": "Zizheng Guo, Qilin Zhao, Guofa Li, Xinpeng Jiang, Jun Zhang, Yuqiang He",
-    "abstract": null,
+    "abstract": "Accurate and efficient train number recognition is essential for railway operation. Current models focus on extracting character features, but ignore the impact of character noise in complex scenarios. To this end, this study proposes a novel plug-and-play deep learning module for railway train number recognition, namely Multi-Scale Multi-Layer Gated Attention mechanism (MMGA). We created and released the Chinese Railway Train Number Dataset (CRND). We proposed a Convolutional Multi-Layer Gated Unit (CMGU) to control the flow of relevant information and effectively suppress character noise. The Multi-Scale Attention Unit (MAU) extracts key information, while information fusion unit integrates attention and gating signals to achieve efficient train number recognition. Ablation experiments demonstrate that CMGU and MAU enhance the overall recognition performance by 0.73% and 0.31%, respectively, yielding a comprehensive improvement of 0.82%. Extensive experiments conducted on CRND show that our MMGA outperforms baseline models across YOLO11, ResNet18, and MobileNetV4 networks. Compared to the original baseline model, MMGA achieves performance improvements of 0.82%, 0.79%, and 0.30%, respectively. Furthermore, it outperforms baseline attention models in most scenarios. We also evaluated our proposed method on the Chinese City Parking Dataset (CCPD) to examine the transferability and reliability of our MMGA. The above studies address some shortcomings of existing methods, thus contributing to train number recognition in real-world railway scenarios, especially complex scenarios. Code and data are available at https://github.com/Zhaoqilin-502/CRND",
     "doi": "10.1109/tits.2026.3730441"
   },
   {
@@ -67379,14 +67394,14 @@
     "year": 2026,
     "title": "An Intelligent Degradation Identification Framework for Maglev Transportation Systems Using SDP Images and Concept-Guided Learning",
     "authors": "Mingda Zhai, Lu Zhang, Leliang Wang, Zhiqiang Long",
-    "abstract": null,
+    "abstract": "Maglev train represents an eco-friendly and intelligent mode of transportation. Due to vibration and environmental disturbances, the degradation of maglev systems poses a serious threat to the operational stability and safety. However, existing degradation identification methods suffer from low accuracy, primarily because degradation features tend to be weak and difficult to extract effectively. To address these challenges, this paper proposes an intelligent degradation identification framework based on Symmetrized Dot Pattern (SDP) images and concept-guided learning. First, SDP is employed to transform time-series signals from the levitation system into two-dimensional geometric images. Meanwhile, multi-source heterogeneous signals, including levitation gap, acceleration, and current, are fused through SDP images to enhance weak degradation feature representation. Furthermore, a concept-guided learning model (CGLM) is developed by combining global modeling capability with local fine-grained perception. Finally, experiments are conducted on real-line operational data collected from the Changsha maglev line. The average F1-score of the proposed CGLM is 95.96% and the FPR is 0.68%. The proposed framework provides a new solution for intelligent operation and maintenance of maglev transportation systems and supports resilient and efficient lifecycle operation.",
     "doi": "10.1109/tits.2026.3727593"
   },
   {
     "year": 2026,
     "title": "Expert-Prior-Guided Reinforcement Learning for Cooperative Virtual Coupling Train Control",
     "authors": "Hairong Dong, Sunyue Qiao, Zixuan Zhang, Shaoqing Liu, Ling Liu",
-    "abstract": null,
+    "abstract": "Designing safe, efficient, and comfortable control strategies for virtual coupling (VC) train operation remains challenging due to nonlinear train dynamics and high-dimensional decision spaces. This paper proposes a cooperative expert-prior reinforcement learning strategy for multi-agent VC train operation, in which the leading and following trains are modeled as cooperative agents with heterogeneous control objectives. By embedding the learned expert policy prior as a regularization term into the actor–critic framework, the proposed approach biases policy exploration toward regions informed by expert demonstrations while still allowing the policy to be optimized through reinforcement learning, thereby reducing the dependence on heavily engineered reward functions and improving exploration efficiency. Specifically, a Kullback–Leibler divergence penalty is integrated into the optimization objective to regularize policy updates along the expert manifold while maintaining autonomous optimization capabilities. In addition, a multi-objective reward function is constructed by integrating reward shaping based on allowable error margins for tracking accuracy and safety with quadratic penalty terms for energy consumption and passenger comfort. Extensive simulation results demonstrate that the proposed approach accelerates training convergence and achieves superior control performance compared with baseline methods, ensuring safe, efficient, and comfortable operation under challenging VC scenarios.",
     "doi": "10.1109/tits.2026.3734144"
   },
   {
@@ -67463,14 +67478,14 @@
     "year": 2026,
     "title": "Trust-Aware Coordinated Control for Human–Machine Cooperation in Intelligent Vehicles: A Comprehensive Review",
     "authors": "Zhenwu Fang, Jiahui Huang, Mingxi Yao, Jinxiang Wang, Wenshuo Wang, Guodong Yin",
-    "abstract": null,
+    "abstract": "Human drivers will remain involved in vehicle supervision and control before fully autonomous driving can be safely deployed in open traffic environments. In this transitional stage, human-machine coordinated control provides a promising way to combine human contextual reasoning with machine computation and execution. However, effective cooperation depends not only on control performance, but also on whether the driver and the machine can appropriately rely on each other under uncertainty. This review investigates trust-aware human-machine coordinated control for intelligent vehicles from a control-oriented perspective. First, it clarifies the operational meaning of trust by distinguishing driver trust in the machine from machine trust in the driver and by separating trust states from observable evidence, contextual factors, and control outcomes. Then, it reviews representative human-machine coordinated control architectures, including switched/traded, coupled shared, and uncoupled/input-mixing control, and analyzes their implications for interaction channels, authority sharing, and trust-aware adaptation across different driving-task levels. Human-machine interaction modeling is further discussed as the source of trust-related evidence, covering driver state and capability, intention prediction, haptic conflict, and shared mental models. Subsequently, bidirectional trust evaluation methods are surveyed, followed by trust-aware coordinated control and authority allocation strategies that translate estimated trust states into assistance adaptation, takeover management, conflict mitigation, and authority adjustment. Finally, open challenges and future directions are summarized, including real-time trust estimation, personalized calibration, benchmark validation, robustness, interpretability, and safe deployment of next-generation cooperative intelligent vehicles.",
     "doi": "10.1109/tits.2026.3739341"
   },
   {
     "year": 2026,
     "title": "3-D Gaussian Splatting in Autonomous Driving: A Survey of Applications and Directions",
     "authors": "Ke Wang, Tianyi Shao, Zhikang Li, Weilin Gao, Jianbo Lu",
-    "abstract": null,
+    "abstract": "With the rapid development of autonomous driving technology, the understanding and interaction of the driving environment, as a core component, has increasingly higher requirements for real-time performance and accuracy. 3D Gaussian Splatting (3DGS), as an efficient 3D scene reconstruction method, features real-time rendering, high-fidelity reconstruction, and flexible editing capabilities. It can indirectly support perception, planning, and decision-making by providing high-fidelity scene reconstruction, editable data augmentation, and realistic simulation environments. While implicit reconstruction methods represented by Neural Radiance Fields (NeRF) remain competitive in geometric continuity, 3DGS is emerging as a powerful alternative in various real-time and interactive scenarios due to its superior efficiency and explicit editability. This paper systematically outlines the key contributions and latest advancements of 3DGS in autonomous driving. We first revisit the background of 3DGS, including point-based explicit representations and NeRF, and then introduce its core principles. Subsequently, we categorize and discuss four major application areas of 3DGS in autonomous driving: scene reconstruction, scene editing, Simultaneous Localization and Mapping (SLAM), and autonomous driving simulation. Finally, we analyze the challenges faced by 3DGS in autonomous driving applications and explore future research directions, including structural optimization, integration with other large models, Space-Air-Ground integration, Vehicle-Road-Cloud integration, and quantum computing. This paper aims to provide comprehensive guidance for researchers, fostering further innovation and application of 3DGS in autonomous driving. We have established an open-source GitHub project for ongoing updates on the latest advancements in 3DGS-related technologies: https://github.com/huamnalou-sty/3DGS-in-Autonomous-Driving.git",
     "doi": "10.1109/tits.2026.3738052"
   },
   {
@@ -67484,28 +67499,28 @@
     "year": 2026,
     "title": "Spatiotemporal Collaborative Optimization Control Method for Multilane Merging Areas in Connected Traffic Environments",
     "authors": "Xiancai Jiang, Xinyue Zhang, Cong Xu, Deqi Chen",
-    "abstract": null,
+    "abstract": "To address spatial resource allocation and merging-sequence control in multilane merging areas, this paper proposes a Spatiotemporal Collaborative Optimization Control Method for Multilane Merging Areas in connected traffic environments (SCOM-MMA). The framework comprises three hierarchical stages mapped to the traffic flow detection zone, the flow optimization allocation zone, and the merging control zone. Model 1 jointly determines dynamic lane functions and lane-level traffic-flow allocation using detected vehicle counts and states, lane geometry, traffic demand, and the connected and automated vehicle (CAV) penetration rate. Model 2 converts these lane-level decisions into selected lane-changing vehicles, target lanes, and post-lane-change vehicle states. Considering the compliance rate of connected human-driven vehicles (CHVs) and the presence of noncompliant human-driven vehicles (NCHVs), Model 3 optimizes the merging sequence and vehicle trajectories for CAV-dedicated-lane and mixed-traffic-lane scenarios using NSGA-II, with traffic efficiency and fuel consumption as objectives and vehicle safety as a constraint. Compared with the no-optimization baseline, the complete SCOM-MMA strategy improves overall average speed by 13.3%; relative to trajectory optimization alone, it provides an additional 0.93% speed improvement with a marginal 0.91% increase in fuel consumption. Under high traffic demand and low CAV penetration, SCOM-MMA increases average speed by 38.18% and 27.24% and reduces average fuel consumption by 30.57% and 23.57% relative to FIFO and FB, respectively. At the system level, relative to GT-CCSR under a common ramp-to-mainline benchmark, SCOM-MMA changes average speed by −4.76% to 36.25% and reduces average fuel consumption by 33.65%–66.45%. Sensitivity analysis further shows that both CAV penetration and CHV compliance materially affect optimization performance.",
     "doi": "10.1109/tits.2026.3738758"
   },
   {
     "year": 2026,
     "title": "Behavior-Aware Multi-Agent Reinforcement Learning-Based USV–UAV Cooperative Hunting for Maritime Security Protection",
     "authors": "Changsheng Qu, Zihong Gao, Pengfu Wan, Gangyan Xu",
-    "abstract": null,
+    "abstract": "Efficiently capturing suspicious vessels at sea is a vital task for protecting maritime security and maintaining traffic safety. While unmanned autonomous systems offer a promising alternative to high-risk, low-efficiency manned operations, implementing an effective Unmanned Aerial Vehicle (UAV) and Unmanned Surface Vehicles (USVs) cooperative hunting framework faces severe bottlenecks. The cooperation between heterogeneous units with limited local sensing horizons and the various unknown behaviors of target vessels make joint policy design highly challenging. To address the problem, this work proposes an integrated system using both UAV and USVs, and develops a behavior-aware Multi-Agent Reinforcement Learning (MARL) model to efficiently pursue and capture the evader with different behaviors. Specifically, a behavior-aware structure is proposed to extract the behavioral characteristics of the evader with partial observations, and facilitate the coordinated actions of USVs and UAV. An all-parameter-sharing MARL model with the behavior-aware network structure is further developed, which is adaptive to both policy-based and value-based centralized training and decentralized execution framework. Additionally, a potential field mask is designed for basic traffic safety, which avoids the collision with ambient vessels around. In the process of decentralized execution, each agent can make decisions barely based on its historical observation practically. We applied the behavior-aware structure in both policy-based and value-decomposition-based methods, and the experimental result shows that our framework outperforms recent Reinforcement Learning (RL) and existing opponent modeling algorithms.",
     "doi": "10.1109/tits.2026.3739249"
   },
   {
     "year": 2026,
     "title": "Fast Background Construction and Accurate Filtering Method for Roadside LiDAR",
     "authors": "Hui Liu, Ciyun Lin, Bowen Gong, Hongchao Liu",
-    "abstract": null,
+    "abstract": "Real-time and robust traffic perception constitutes the foundation of modern Intelligent Transportation Systems (ITS). Although background filtering is critical for extracting traffic data from roadside LiDAR, achieving both high speed and accuracy remains a bottleneck for dynamic ITS applications. To address this problem, a novel framework of background filtering method was proposed. Firstly, the background points were extracted from the static background object points to fill the background mathematical matrix. Specifically, a matrix operation algorithm and a compression strategy for background construction were proposed to reduce the time and size of background construction. Subsequently, to preserve accuracy against the spatial loss induced by compression, a physics-informed background optimization framework was developed to analytically recover the constructed background. Finally, a systematic multi-condition filtering criterion was introduced to improve the filtering accuracy by mitigating universal error sources. The experimental results demonstrate that the proposed method exhibits strong adaptability across multiple LiDAR sensors and diverse traffic scenarios. The time of background construction requires only 19.07s, and the real-time filtering speed reaches up to 176 FPS. In addition, the filtering performance achieves 96.82% in mean Intersection over Union (mIOU) and 99.65% in overall accuracy (OA). The collected and labeled roadside background point cloud dataset has been publicly released at: https://doi.org/10.57760/sciencedb.13337",
     "doi": "10.1109/tits.2026.3738813"
   },
   {
     "year": 2026,
     "title": "Foundation Models on the Road: A Semantic-Aware Fusion Approach for Road Anomaly Synthesis",
     "authors": "Kunpeng Zhang, Xu Wu, Yuqing Zheng, Boqiang Zhang, Na Xie",
-    "abstract": null,
+    "abstract": "The development of robust road anomaly detectors, a critical task for autonomous driving, is constrained by data scarcity. While foundation models can generate data, they present a trade-off: global style editors lack precise spatial control, whereas object placement models cannot modify scene-wide atmospherics. This paper introduces SAFR-Road (Semantic-Aware Frequency Reconciler), a framework that harmonizes these complementary models for safety-critical applications. SAFR-Road synthesizes complex scenes by simultaneously performing localized object insertion and global style modification, enabling anomalies to be placed at exact bounding box coordinates while concurrently applying transformations like weather changes. The framework operates in the frequency domain, fusing high-frequency details from a spatially-grounded model with the low-frequency atmospherics of a globally-edited scene. We validate this approach by augmenting training data for anomaly detectors. Models trained with SAFR-Road data exhibit significant performance gains on real-world benchmarks, outperforming competing methods on most configurations and demonstrating an effective pathway for leveraging foundation models to improve autonomous driving safety.",
     "doi": "10.1109/tits.2026.3738801"
   },
   {
@@ -67533,28 +67548,28 @@
     "year": 2026,
     "title": "Distributed Adaptive Tracking Control With Prescribed-Time Prescribed Performance for High-Speed Trains",
     "authors": "Bang-Chang Fan, Chun-Hua Xie, Hui Yang, Jin-Xi Zhang, Kangkang Zhang, Zhongqi Li",
-    "abstract": null,
+    "abstract": "This paper investigates distributed adaptive tracking control with prescribed-time prescribed performance for high-speed trains (HSTs) under unknown aerodynamic resistance, actuator faults, and external disturbances. First, a multiple point-mass model of the HST system is established to characterize the in-train coupling. Second, by integrating a filtered tracking error and a time-varying scaling function, an auxiliary tracking error is constructed for each car to facilitate the imposition of performance constraints and prescribed-time convergence. To guarantee precise tracking, a novel prescribed-time prescribed performance function is proposed, which replaces the exponential decay function employed in traditional prescribed performance control. Through function mapping, the constrained tracking error is converted into an unconstrained one, reducing control design complexity. Furthermore, by leveraging the adaptive mechanism, the effects of aerodynamic resistance and actuator faults can be comprehensively compensated. Compared with existing asymptotic tracking control strategies for HSTs, the proposed method can not only ensure that the tracking error converges within a prescribed settling time but also achieve convergence to a prescribed residual region. In addition, unlike traditional centralized control for HSTs, the proposed controller is distributed, which uses only information from itself and adjacent cars. Each car only needs to update one adaptive parameter online. Finally, simulation results on the CRH380B HST validate the theoretical results.",
     "doi": "10.1109/tits.2026.3741730"
   },
   {
     "year": 2026,
     "title": "Maritime Intelligent Transportation Systems in Extreme Weather: A Dual-Enhanced Deep Q-Network Approach for Dynamic Vessel Routing",
     "authors": "Hanlin Li, Mei Hong, Longxia Qian, Zexun Wei, Yongchui Zhang, Yunxiang Zhang, Jian Shi, Zilong Guo",
-    "abstract": null,
+    "abstract": "Maritime intelligent transportation systems face critical challenges in extreme weather routing: highly nonlinear oceanic environments impede perception, traditional algorithms lack computational efficiency for dynamic replanning, and sparse-reward conditions hinder reinforcement-learning convergence. This paper proposes a Dual-Enhanced Deep Q-Network framework with two coordinated methodological contributions. First, an Improved Double Deep Q-Network (IDDQN) introduces a dual-modal state representation that fuses a $33\\times 33\\times 4$ spatial tensor with a 6-dimensional navigation vector through a vision-like receptive-field encoder, enabling the agent to better represent typhoon-scale meteorological structures that standard DQN/DDQN architectures do not explicitly encode. Second, a Cyclical Replay Reassessment and Maintenance (CR2AM) mechanism manages the experience replay buffer at the trajectory level—augmenting, repairing, and pruning stored trajectories rather than merely re-prioritizing individual transitions—to accelerate convergence under sparse-reward maritime scenarios. The framework is validated through a Typhoon Talim (2023) global-planning experiment and Typhoon Kong-rey (2024) dynamic evaluations across two vessel types and 33 time points in the South China Sea. In the Talim benchmark, it achieves a 316.8% reward increase and 92.4% training-time reduction relative to standard DQN, while reducing the IMO-violation rate to 3.15% in the global-planning path-quality evaluation. In the Kong-rey dynamic cross-vessel evaluation, it maintains a 0% IMO-violation rate across all runs. In dynamic replanning tests, the frozen policy generates a complete route online in about 20 seconds even at 100% route-deviation probability, whereas the two A*-based methods require approximately 3200 and 9500 seconds under the same complete-route protocol. Across the evaluated scenarios, the framework improves heading stability and provides preliminary evidence for integrating enhanced perception with structured experience management in extreme-weather maritime routing.",
     "doi": "10.1109/tits.2026.3740024"
   },
   {
     "year": 2026,
     "title": "Unveiling Patterns in Public Transportation: A Benchmarking Survey of Graph-Based Deep Learning Approaches",
     "authors": "Marcos V. Ferreira, Matheus Souza, Tatiane N. Rios, Islame F. C. Fernandes, Jorge Nery, João Gama, Albert Bifet, Ricardo A. Rios",
-    "abstract": null,
+    "abstract": "Efficient public transportation management is essential for large urban centers, improving mobility coverage, strengthening local economies, lowering travel costs, mitigating congestion, and reducing environmental impacts through lower greenhouse gas emissions. Achieving these benefits requires, first, a deep understanding of population and traffic patterns, and second, intelligent methods that capture the multiple spatial, temporal, and relational dependencies in transit systems. This work contributes a novel, sub-minute–resolution dataset that integrates complementary public-transportation sources and graph-based learning for real-world behavior modeling and prediction. The dataset spans daily activity from approximately 710,000 passengers in Salvador, Brazil, and detailed system data covering about 2,000 vehicles operating across nearly 400 lines and 3,000 stops and stations. Beyond enabling diverse modeling formulations on real urban mobility data, the dataset supports investigations into open problems in Intelligent Public Transportation Management and Artificial Intelligence. We further provide a thorough benchmark of almost 20 models across two learning tasks, classification and regression, designed to exploit spatial–temporal structure in passenger and operations data. For classification, CHEB achieved the best performance on node labels and PAN led on edge labels, underscoring the added difficulty of edge-label prediction. For regression, LEConv obtained the best results across all evaluation metrics. In our final experiment, we frame an operational task in public transportation, using classification to identify max load patterns that inform service planning and vehicle scheduling.",
     "doi": "10.1109/tits.2026.3741405"
   },
   {
     "year": 2026,
     "title": "Taming Volatile Trajectories: Sup-HMM, a Bayesian-Optimized Hidden Markov Model for Map-Matching of Location-Based Service Data",
     "authors": "Ruohan Li, Xin Wu, Weiyu Luo, Arash Tavakoli, Chandrasekhar Nataraj, Chenfeng Xiong",
-    "abstract": null,
+    "abstract": "Map-matching is a critical step in data-driven transportation modeling, enabling accurate path reconstruction and improved observability of mobility patterns. However, its performance on Location-Based Service (LBS) data is often compromised by varying sampling rates, cross-regional inconsistencies, and heterogeneous noise. To address these challenges, this study proposes Sup-HMM, a robust map-matching framework based on a Hidden Markov Model (HMM), enhanced with automated hyperparameter tuning using Bayesian Optimization (BO) and Markov Chain Monte Carlo (MCMC). The model introduces three supplementary mechanisms, (a) Unreasonable Detour Penalties (UDP), (b) Moving Direction Recognition (MDR), and (c) Free Speed Restriction (FSR), to penalize detours, directional inconsistencies, and speed violations. These components are jointly tuned offline to improve robustness across varying sampling intervals and urban scenarios. Extensive experiments on three real-world datasets, including LBS trajectories and high-frequency GPS trajectories, demonstrate the effectiveness and versatility of the proposed Sup-HMM. On the highly sparse and noisy LBS data, Sup-HMM achieves up to 69.7% error reduction, significantly outperforming HMM with non-emitting states. Moreover, the model exhibits strong transferability, achieving consistently high performance across two additional benchmark datasets from different urban regions.",
     "doi": "10.1109/tits.2026.3740031"
   },
   {
@@ -67568,7 +67583,7 @@
     "year": 2026,
     "title": "Safe Quadratic-Enhanced MADRL for Robust and Efficient CAVs Ramp Merging in Mixed Traffic",
     "authors": "Haigen Min, Yong Liu, Xia Wu, Sen Xia, Xiangmo Zhao, Guoqiang Mao",
-    "abstract": null,
+    "abstract": "Ramp merging is a critical challenge for the safety of connected autonomous vehicles (CAVs), particularly due to the high incidence of traffic accidents in mixed-traffic environments. To address this, this paper introduces the Safe Quadratic-Enhanced Double Buffer Independent Twin Delayed Deep Deterministic Policy Gradient (SQD-ITD3) method, which aims to achieve robust and safe merging decisions for CAVs in such environments. First, we propose an efficient and scalable multi-agent deep reinforcement learning (MADRL) framework that incorporates parameter sharing, distributed learning, and invalid action masking strategies to address ramp merging problems in mixed traffic conditions. Second, quadratic neurons and an adaptive double buffers mechanism are integrated into the MADRL model to enhance feature representation and improve experience utilization efficiency. Furthermore, a safety strategy based on an extended two-dimensional car-following model is introduced to improve safety during the merging process. Finally, the effectiveness of the proposed method is validated through numerical simulations across traffic scenarios of varying difficulty levels. It is shown that the proposed method consistently outperforms several state-of-the-art benchmarks.",
     "doi": "10.1109/tits.2026.3740303"
   },
   {
@@ -67589,14 +67604,14 @@
     "year": 2026,
     "title": "FLARES: Flight Time and Route Optimization for Efficient Solar Harnessing in Urban Air Mobility",
     "authors": "Debjyoti Sengupta, Anurag Satpathy, Sajal K. Das",
-    "abstract": null,
+    "abstract": "Rapid urbanization and increasing commute demands have accelerated interest in Urban Air Mobility (UAM) as a next-generation transport paradigm. A key challenge in UAM is energy-efficient path planning, as aerial vehicles expend most of their energy during flight, making charging downtime a critical bottleneck. To address this, we propose FLARES, a solar-aware path-planning framework that leverages spatial and temporal variations in solar irradiance to enable in-flight energy harvesting. FLARES integrates solar exposure, quantified via global horizontal irradiance (GHI), into routing decisions through a Phototropic Index. The framework employs a two-stage formulation: solar-aware path selection under traversal constraints, followed by traversal-time optimization to maximize energy harvesting. Extensive simulations using real-world NSRDB data demonstrate an energy gain of approximately 21.77 kWh for the ALIA-250, equivalent to nearly 3 hours of regular charging or 26 minutes of fast charging using commercially available ground chargers. These results confirm FLARESs viability for sustainable UAM path planning and its potential for large-scale urban aerial transportation.",
     "doi": "10.1109/tits.2026.3740367"
   },
   {
     "year": 2026,
     "title": "Dynamic-RNN-Integrated Distributed MPC for Longitudinal-Lateral Coupled Control in Heterogeneous Truck Platoons",
     "authors": "Yingfeng Cai, Ruixin Yang, Hai Wang, Xiaoqiang Sun, Long Chen",
-    "abstract": null,
+    "abstract": "Truck platooning enhances freight efficiency but existing research predominantly focuses on homogeneous platoons with single optimization objectives, which is inadequate for effective control in real freight scenarios. To address this challenge, this study proposes a novel framework integrating a Recurrent Neural Network (RNN) with Distributed Model Predictive Control (DMPC) for dynamic state prediction and coordinated control of heterogeneous electric truck platoons. An adaptive weight update mechanism is proposed to dynamically adjust the RNN’s weights, improving prediction accuracy. Additionally, the Differential Non-dominated Sorting Genetic Algorithm II (DNSGA-II) is implemented to resolve the multi-objective optimization problem in DMPC, effectively mitigating computational complexity and accelerating the attainment of a globally optimal solution. Stability and convergence analyses confirm the control system’s reliability. Simulation results demonstrate superior prediction accuracy of the dynamic RNN model and better performance in path following, energy conservation and ride comfort of the proposed DMPC system compared to traditional MPC controllers.",
     "doi": "10.1109/tits.2026.3740706"
   },
   {
@@ -67610,21 +67625,21 @@
     "year": 2026,
     "title": "Incorporating Evolutionary Relations Into Cross-City Forecasting: A Two-Stage Recursively Updated Transfer Framework",
     "authors": "Qianqian Zhou, Ningke Wang, Zhengyang Zhou, Nan Chen, Xiujing Gao",
-    "abstract": null,
+    "abstract": "Cross-city traffic forecasting (CTF) has become a crucial technique for enabling sustainable urban development under incomplete sensing infrastructure. Some CTF models enhance knowledge transferability by taking the regional relation as the core. However, increasingly fine-grained urban observations make it difficult to directly establish these relations, while evolutionary regional relations remain largely unexplored. To this end, we propose RUT-City, a two-stage recursive updating framework for cross-city forecasting. In the first stage, a Regional Distillation Network (RDN) distills transferable regional representations across multiple cities. In the second stage, the distilled representations are used to guide recursive evolutionary relation updating through a Recursively Updated Knowledge Generator (RUKG), which progressively aggregates evolving relations into relation-enhanced knowledge. Furthermore, a Transfer-oriented Knowledge Optimization (TKO) strategy decouples city-specific residual variations while enhancing domain generalization, thereby balancing the adaptability and transferability of knowledge during the updating stage. Extensive experiments on four real-world traffic datasets demonstrate the effectiveness of RUT-City. Compared with optimal baselines, RUT-City achieves an average improvement of 2.20%–3.08% under the full-data setting and 4.95%–6.39% under the few-shot and zero-shot settings. Ablation studies and visualization analyses further verify that evolutionary regional relations serve as an effective carrier of transferable knowledge.",
     "doi": "10.1109/tits.2026.3740139"
   },
   {
     "year": 2026,
     "title": "Ultra-Reliable Satellite–Terrestrial Integrated mmWave Communications for eVTOL Networks: Joint Resource Allocation, Computation Offloading, and Trajectory Adjustment",
     "authors": "Xuezhen Yan, Xuming Fang, Xianbin Wang, Baolin Yin",
-    "abstract": null,
+    "abstract": "With the rapid advancement of Urban Air Mobility (UAM), electric vertical takeoff and landing (eVTOL) vehicles are emerging as a promising solution to mitigate ground traffic congestion. Operating within predefined UAM corridors, passenger-carrying eVTOL vehicles require ultra-reliable connectivity and low-latency computation offloading to support safety-critical artificial intelligence (AI) functions, such as real-time perception and obstacle avoidance. To address the severe vulnerability of millimeter-wave (mmWave) links to urban blockages, this paper proposes a satellite-terrestrial integrated network (STIN) architecture, where satellite-assisted access provides heterogeneous redundancy and multi-beam mmWave enables high-capacity terrestrial offloading. Because trajectory efficiency has categorical priority in passenger-carrying eVTOL operations, only bounded trajectory adjustments are allowed within predefined flight corridors to recover mmWave line-of-sight (LOS) links or bypass no-fly zones (NFZs). Based on this setting, we formulate an optimization problem to minimize the normalized weighted sum of flight arrival time and average offloading latency by jointly optimizing the allowed flight time, multi-beam selection, satellite access, power control, and bounded trajectory adjustments. The formulated problem is highly coupled and non-convex, for which an efficient iterative optimization algorithm is developed. Numerical results indicate that the proposed scheme significantly outperforms benchmark schemes in terms of transmission reliability, flight arrival time, and offloading latency.",
     "doi": "10.1109/tits.2026.3738882"
   },
   {
     "year": 2026,
     "title": "Electric Vehicle Fleet Routing Using Deep Reinforcement Learning With Graph Convolutional Networks and Attention",
     "authors": "Ayan Maity, Sudeshna Sarkar",
-    "abstract": null,
+    "abstract": "In this paper, we study the Electric Vehicle Fleet Routing Problem (EVFRP) with the objective of energy minimization. We propose a novel two-stage graph embedding module that combines Graph Convolutional Networks (GCN) and cross-attention to capture both local network structure and global routing context. In particular, the cross-attention mechanism integrates the current routing state with the local node representations to construct a context-aware global representation of the entire routing network, enabling informed routing decisions using network-wide information. We introduce a heuristic reward function designed to guide the agent toward successful trip completion without additional computational overhead. We integrate the proposed graph embedding module with a Deep Q Networks-based routing method to find energy-efficient routes for EV fleet routing. We trained and evaluated our routing method on synthetic Euclidean routing networks and real-world road networks of various sizes. Experimental results demonstrate that the proposed method achieves lower energy consumption, better scalability, and significantly shorter training times than existing routing methods.",
     "doi": "10.1109/tits.2026.3741558"
   },
   {
@@ -67638,35 +67653,35 @@
     "year": 2026,
     "title": "Safety in Autonomous Driving Decision-Making: A Review of Challenges, Methods, and Technological Evolution",
     "authors": "Jiahui Xu, Yiming Shu, Jiwei Tang, Jiaru Zhong, Hong Wang, Weida Wang, Chen Sun",
-    "abstract": null,
+    "abstract": "Although autonomous driving technology holds great promise for eliminating human errors, safety issues remain a significant challenge and may hinder the future development of intelligent transportation systems. In the decision-making domain, the progress of safety assurance has lagged behind the rapid advancements in autonomous driving technologies in recent years. Therefore, this review aims to examine safety assurance methods within decision-making systems. This paper provides a comprehensive review of safety in autonomous driving decision-making by categorizing major safety challenges, summarizing common mitigation strategies, and discussing their evolution alongside the development of decision-making technologies in autonomous vehicles. Then, the scope is extended to the vehicle-to-everything perspective, presenting safety-oriented decision-making methods in connected environments. Then, based on the above classification of safety algorithms, this paper develops a plug-in safety decision tool and constructs a benchmark to demonstrate the safety gains achieved by different algorithms. Finally, the paper identifies existing research gaps and outlines potential directions for future work. The review seeks to raise awareness of safety issues in decision-making and serve as a reference for researchers interested in advancing safety in this field. The benchmark implementation is available at https://github.com/salt0107fish/DMS-benchmark",
     "doi": "10.1109/tits.2026.3740988"
   },
   {
     "year": 2026,
     "title": "CMDRNet: Coordinate Multi-Scale Dilated and Refinement Network for Real-Time Stereo Perception in Resource-Constrained Autonomous Driving",
     "authors": "Bifa Liang, Yichao Wang, Yiming Zeng, Ziyang Hu, Haifeng Hu, Jianming Xu, Dihu Chen",
-    "abstract": null,
+    "abstract": "Stereo matching is essential for autonomous driving perception, yet high-precision networks incur heavy computation that precludes real-time deployment on resource-limited hardware. Conversely, existing lightweight methods often suffer from severe qualitative degradation, specifically blurring depth boundaries and obscuring thin structures. To address these qualitative issues, we introduce CMDRNet, a lightweight stereo architecture built around three key modules: a Residual Coordinate-Attention Feature Extractor (RCAFE) that decouples horizontal and vertical contexts to capture long-range dependencies while explicitly preserving original structural signals; a Multi-Scale Dilated 3D Convolution Stack (MD3CS) that interleaves sparse dilated kernels to efficiently fuse global context and local detail without heavy memory transfers; and an End-to-End Lightweight Disparity Refinement Module (ELDRM) that applies direct residual correction to restore sharp edges with negligible overhead. Extensive experiments on KITTI benchmarks demonstrate that CMDRNet achieves a state-of-the-art precision-efficiency trade-off. By effectively mitigating boundary blurring and preserving fine details, it maintains high-quality disparity estimations comparable to state-of-the-art accuracy-oriented methods, while delivering highly competitive, real-time running speeds on resource-constrained platforms. These results validate our design’s ability to balance high accuracy with real-time performance for practical autonomous applications.",
     "doi": "10.1109/tits.2026.3739863"
   },
   {
     "year": 2026,
     "title": "Toward Safe and Socialized Autonomous Driving in Lane Change Scenarios: Risk-Aware Maskable Reinforcement Learning With Pareto-Based Guidance",
     "authors": "Zhiming Fang, Jie He, Pengcheng Qin, Haoze Chen, Shijiao Yuan, Changjian Zhang, Xintong Yan",
-    "abstract": null,
+    "abstract": "Ensuring safety is typically treated as the primary objective in autonomous driving research. However, beyond safety, social awareness is also critical for building public trust and enabling real-world deployment in mixed traffic, particularly in lane change scenarios with frequent vehicle interactions. Therefore, we propose Risk-Aware Maskable Reinforcement Learning With Pareto-Based Guidance (RM-RL-PG), a dual-supervised RL framework for learning safe and socialized autonomous driving policies via discrete action control. Specifically, the risk-aware pre-masking mechanism acts before action selection by filtering unsafe actions according to friction-aware risk assessment, thereby constraining the executable action boundary. The Pareto-based post-guidance mechanism acts after action selection by assigning guidance reward according to the Pareto non-dominance relationship between AV-side and SV-side objectives, thereby encouraging socially-aware behavior. In this way, hard safety screening and soft social guidance are coupled at different stages of the learning loop to promote robust autonomous driving policies. Extensive training and evaluation experiments under stochastic dynamic traffic flows demonstrate that RM-RL-PG improves policy convergence and training stability. Compared with its ablated variants, scalarized reward baselines, a state-of-the-art RL, and a rule-based method, RM-RL-PG demonstrates superior safety and socialization performance while maintaining competitive efficiency, especially in high-density scenarios.",
     "doi": "10.1109/tits.2026.3741086"
   },
   {
     "year": 2026,
     "title": "Performance Monitoring-Based Fault-Tolerant Control for Vehicular Platoons: Unified Failure Accommodation and Multi-Level Recovery",
     "authors": "Hanzheng Ju, Fazhan Tao, Wei Zhang, Nan Wang, Zhumu Fu",
-    "abstract": null,
+    "abstract": "To address the problem of cooperative instability in vehicular platoons caused by multiple levels of actuator failures, a unified performance monitoring-based fault-tolerant control scheme is proposed in this paper. Firstly, a dynamic dual-redundant actuator switching strategy is developed by monitoring tracking accuracy and convergence speed, which accommodates different failure phases ranging from moderate to severe cases and eliminates the strong assumption of non-zero fault factor commonly required in existing literature. Secondly, by presenting a distributed smooth nonlinearity approximation method, the non-smoothness problem in control design induced by the coupling of saturation and multiple failures is resolved without needing prior knowledge of boundaries, thereby avoiding the phenomenon of platoon uncontrollable oscillation. Then, by constructing a dynamically heterogeneous virtual recovery function, a unified adaptive fault-tolerant control algorithm based on envelope mapping is proposed such that the deteriorative platoon tracking error recovers to the predefined performance bounds within prescribed time, while avoiding collision and maintaining communication. Finally, a co-simulation platform based on Prescan/Matlab is developed to verify the effectiveness of the proposed scheme.",
     "doi": "10.1109/tits.2026.3740135"
   },
   {
     "year": 2026,
     "title": "On the Tradeoff at Autonomous Intersections: Mobility Versus Sustainability",
     "authors": "Haoran Jiang, Yingying Zhao, Yan Li, Yangsheng Jiang, Zhihong Yao, Zhengbing He",
-    "abstract": null,
+    "abstract": "Autonomous Intersection Management (AIM) has been widely studied to enhance traffic mobility, yet the critical objective of sustainability is often overlooked, and the trade-off between the two is poorly understood. This neglect risks undermining broader societal goals of carbon reduction and energy efficiency. To address this gap, this paper formally models, quantifies, and manages the trade-off between mobility and sustainability at autonomous intersections. A bi-objective mixed-integer linear programming model is developed to co-optimize system-wide travel time and an acceleration-based proxy for fuel consumption. A two-stage $\\boldsymbol {\\varepsilon }$ -constraint method is employed to generate the non-dominated solutions, enabling systematic exploration of the mobility-sustainability relationship under diverse traffic conditions. Numerical experiments reveal that trade-offs are not inherent to autonomous intersections but depend on the design of control strategies and operational constraints. To explain the observed synergy-conflict duality, the concept of “acceleration debt” is introduced, which represents the kinetic energy lost during a forced deceleration that must be repaid. High-performance AIM methods result in minimal vehicle delays and small speed variations, leading to low acceleration debt and, consequently, providing significant potential to simultaneously achieve mobility- and sustainability-optimal outcomes. Conversely, suboptimal strategies or restrictive operational constraints increase delays and induce substantial speed reductions, thereby amplifying acceleration debt and widening the trade-off space. Comparative analyses show that, in terms of solution quality, the joint optimization framework outperforms the evaluated single-objective and sequential-objective AIM methods, yielding a more effective balance between efficiency and sustainability. These findings provide new insights into the mechanisms governing mobility-sustainability interactions and underscore the importance of multi-objective approaches in autonomous intersection management.",
     "doi": "10.1109/tits.2026.3739120"
   },
   {
@@ -67722,14 +67737,14 @@
     "year": 2026,
     "title": "A Two-Timescale MADRL Approach for Computation Offloading in UAV-Assisted Vehicular Networks",
     "authors": "Jingwei Geng, Jing Yu, Shunfu Jin",
-    "abstract": null,
+    "abstract": "Vehicular edge computing (VEC) provides an efficient offloading paradigm by deploying cloud resources on road side units (RSUs). In high traffic flow scenarios, the RSU may not meet user requirements. Uncrewed aerial vehicles (UAVs) mitigate this impediment by providing computing services as aerial servers due to their ignoring terrain and flexible deployment characteristics. However, for the highly dynamic environment and the limited battery capacity of UAVs, it is still challenging to ensure long-term reliable service. In this paper, we investigate computation offloading in UAV-assisted vehicular networks and formulate a problem to jointly optimize task offloading, resource allocation, and UAV trajectory. Considering the differential decision-making overhead, we propose a two-timescale optimization scheme to achieve asymmetric updating of decisions. We apply the Lyapunov theory to decompose the original problem into subproblems at large/small timescales and transform them into two partially observable markov decision processes (POMDPs). Moreover, we propose the corresponding multi-agent deep reinforcement learning (MADRL) algorithms. Specifically, for the large timescale subproblem, we develop a hybrid actions proximal policy optimization (HAPPO) algorithm to deal with the continuous-discrete hybrid action space; for the small timescale optimization problem, we develop a multi-agent deep deterministic policy gradient (MADDPG) algorithm to deal with the continuous action space. The simulation results verify the superiority of the proposed two-timescale scheme compared to other schemes.",
     "doi": "10.1109/tits.2026.3741685"
   },
   {
     "year": 2026,
     "title": "Accident-Prone Road Feature Screening With Spatial and Textual Interpretability",
     "authors": "Sumit Mishra, Medhavi Mishra, Kuk Won Ko, Dongsoo Har",
-    "abstract": null,
+    "abstract": "Vehicle accidents caused by road-environment design create persistent accident hotspots. Identifying roadway features associated with these hotspots is crucial for safe navigation systems and urban infrastructure planning. Visual inspection using class activation maps (CAM) is limited to spatial attribution and cannot express candidate features in natural language, while concept bottleneck models (CBMs) provide text-based interpretability but require expensive concept labels unavailable for accident-prone features in the wild. This work proposes VisText-Net, a dual-output framework that screens accident-prone road infrastructure from street-view imagery. It provides two complementary interpretations per image: spatial localization via CAM from a CNN branch, and candidate textual descriptors retrieved through a CLIP-aligned linear perceptron (LP) layer, without labeled concept datasets. Irrelevant dynamic elements (sky, vehicles) are masked to make both branches focus on static road features. A two-stage scheme first trains the classifier with cross-entropy loss, then regularizes LP weights toward CLIP text embeddings of nearest-neighbor concept names. VisText-Net attains 90.3% accuracy on NYC street-view imagery, which is 21.3 points above zero-shot CLIP and 34.3 above a 7B-parameter multimodal LLM. The CLIP-DenseNet configuration transfers to Austin, TX without retraining at 75.6% accuracy and 85.9% recall. Sensitivity analysis shows a 64.25% confidence drop when concept-weight representations are shifted toward non-hotspot distributions, and population-level weight analysis surfaces patterns consistent with established traffic-safety literature.",
     "doi": "10.1109/tits.2026.3741989"
   },
   {
@@ -67764,7 +67779,7 @@
     "year": 2026,
     "title": "Intelligent Optimization of Wireless Access Point Deployment for Communication-Based Train Control Systems Using Deep Reinforcement Learning",
     "authors": "Kunyu Wu, Qiushi Zhao, Zihan Feng, Yunxi Mu, Hao Qin, Xinyue Zhang, Xingqi Zhang",
-    "abstract": null,
+    "abstract": "Urban railway systems increasingly rely on communication-based train control (CBTC) systems, where optimal deployment of access points (APs) in tunnels is critical to ensure robust wireless coverage. Traditional methods, such as empirical model-based optimization algorithms, suffer from excessive measurement requirements and suboptimal solutions, while machine learning (ML) approaches often face limited adaptability in complex tunnel environments. This paper proposes a deep reinforcement learning (DRL)-driven framework that integrates PWE channel modeling methods, conditional generative adversarial network (cGAN)-based data augmentation, and a dueling deep Q-network (dueling DQN) for AP placement optimization in tunnels. The PWE method produces high-fidelity path loss distributions for a small subset of AP positions, which are then expanded by the cGAN to generate realistic high-resolution path loss maps for all candidate positions, significantly reducing simulation cost while preserving physical accuracy. In the proposed DRL formulation, the state space captures AP positions and signal coverage, the action space defines discrete AP adjustments, and the reward function incentivizes signal improvement while penalizing deployment costs. The dueling DQN architecture decouples state value and action advantage estimation to enhance convergence speed, improve exploration–exploitation balance, and increase the likelihood of reaching globally optimal configurations. Comparative experiments against a conventional Hooke and Jeeves (HJ) optimizer and a traditional DQN demonstrate that the proposed hybrid method achieves superior performance, delivering AP configurations with higher average received power and better worst-case coverage, while being more computationally efficient. This work bridges high-fidelity electromagnetic simulation, generative modeling, and AI-driven optimization, offering a scalable and data-efficient solution for next-generation CBTC systems in complex tunnel environments.",
     "doi": "10.1109/tits.2026.3743508"
   },
   {
@@ -67785,28 +67800,28 @@
     "year": 2026,
     "title": "AMTSPN: An Anomaly-Aware Multi-Source Traffic State Perception Network for Accurate Traffic Flow Prediction",
     "authors": "Yizhou Liu, Yunchang Cheng, Xinzheng Niu, Jiahui Zhu, Philippe Fournier-Viger",
-    "abstract": null,
+    "abstract": "Traffic flow prediction is a critical challenge in urban governance. Most existing models focus on capturing the temporal and spatial dependencies of traffic flow to enhance prediction accuracy. However, temporal and spatial correlations alone are insufficient in complex urban environments, as cities are continually affected by various anomalous events, such as traffic accidents, rush hours, and holidays, that disrupt regular traffic flow patterns. Moreover, traffic flow variations differ significantly across regions, a factor often overlooked by existing approaches. To explicitly model urban anomalies, node heterogeneity, and comprehensive multi-source traffic state perception, this paper presents a novel Anomaly-aware Multi-source Traffic State Perception Network (AMTSPN). The model first employs a Traffic Situation Awareness Module to jointly extract features from traffic flow, occupancy, and speed, enabling comprehensive multi-source traffic state perception. A Graph Interaction Module further fuses flow and occupancy information to capture congestion-related representations of the road network. An Anomaly Extraction Module is then designed to reconstruct normal traffic patterns and isolate abnormal deviations, explicitly modeling non-recurrent disturbances. In addition, a Traffic Flow Trend Change Learning mechanism is incorporated within the attention layer to capture node-level variation dynamics through temporal differencing, where a Dynamic Mode Memory Matrix is embedded to adaptively match traffic variation patterns, enhancing heterogeneity modeling and improving prediction accuracy across different road segments. Experiments conducted on four real-world traffic datasets demonstrate that AMTSPN achieves state-of-the-art performance. An extensive ablation study further validates the effectiveness of the proposed modules.",
     "doi": "10.1109/tits.2026.3740097"
   },
   {
     "year": 2026,
     "title": "RQ-CSR: An Efficient Lightweight Vehicle-Infrastructure Cooperative Perception Framework for 3-D Object Detection",
     "authors": "Lingfeng Qi, Guofa Li, Wenbo Chu, Xiao Luo, Xiaolin Tang, Keqiang Li",
-    "abstract": null,
+    "abstract": "Cooperative perception leveraging multi-sensor fusion has attracted considerable interest for its ability to mitigate occlusions and extend perceptual boundaries in intelligent transportation systems (ITS). However, practical deployment is constrained by bandwidth-limited V2X links, resource-constrained edge nodes, and variable communication latency. To address these challenges, we propose RQ-CSR, a Residual-Quantized and Channel–Spatial-Redundancy Cross-Guided framework for vehicle–infrastructure cooperative perception. RQ-CSR employs a residual quantization mechanism to encode intermediate features alongside their residuals, substantially reducing the payload for feature sharing and shortening the required codebook sequence. To exploit the complementarity between vehicle and infrastructure viewpoints, a lightweight network estimates channel- and spatial-level redundancy and uses it to guide selective and efficient feature fusion. Experiments on DAIR and V2X-Seq demonstrate that RQ-CSR achieves competitive object detection performance while exhibiting empirical robustness under communication latency settings. Compared with conventional vector quantization baselines, RQ-CSR reduces codebook size by $16\\times $ , lowering memory footprint and computational overhead. These properties make RQ-CSR well-suited for scalable ITS deployment on bandwidth and resource-constrained edge platforms, enabling reliable and low-latency cooperative perception for connected and automated vehicles and infrastructure.",
     "doi": "10.1109/tits.2026.3742417"
   },
   {
     "year": 2026,
     "title": "Iterative “Better” Than “Best”: Denoising Diffusion Framework for Few-Shot Road Anomaly Detection",
     "authors": "Liangliang Cai, Qichuan Geng, Xuanqian Wang, Zhong Zhou",
-    "abstract": null,
+    "abstract": "Road anomaly detection reduces the risk of traffic accidents and enhances driving safety. Mainstream detection methods, such as Faster R-CNN and the YOLO series, rely on “best-oriented” optimization strategies that depend on high-quality candidate regions. However, diverse appearances, irregular shapes, and scarce anomaly samples introduce boundary noise. This poses significant challenges to accurate boundary discrimination, limiting the reliability and coverage of candidate regions. To address this issue, DiffusionAnomaly is proposed as a “better-oriented” framework for few-shot road anomaly detection. This framework reduces reliance on high-quality candidate regions, enhances generalization under data-scarce conditions, and improves adaptability to diverse anomaly shapes. First, during the base training stage, a label-robust detection head with global feature enhancement is developed, while a probabilistic soft matching loss is introduced to mitigate the instability caused by human annotation noise and blurred boundaries. Second, in the fine-tuning stage, an anomaly-adapted transfer pipeline is designed. This pipeline employs an anomaly-adapted gradient rectification strategy to improve the feature discriminability of novel anomalies while preserving the boundary detection capability. Finally, experimental results demonstrate that the proposed method improves the 10-shot novel class detection mAP by 6.0 and 6.4 percentage points on the CODA and RDD datasets, respectively, outperforming state-of-the-art approaches. Code will be available at https://gitee.com/VR_NAVE/diffudionanomaly",
     "doi": "10.1109/tits.2026.3740993"
   },
   {
     "year": 2026,
     "title": "Proactive Personalized Car-Following Behavior Generation: A Lateral-Safety-Prior Approach Based on Inverse Reinforcement Learning",
     "authors": "Xiaoyun Qiu, Yue Pan, Xianda Chen, Tinhei Lam, Sheng Gu, Liuqing Yang, Xinhu Zheng",
-    "abstract": null,
+    "abstract": "Despite a broad range of applications achieved by adaptive cruise control (ACC) systems, they often fail to deliver a satisfactory human-like driving experience, owing to the heterogeneity of driving preferences across driver groups and the unpredictability of human driving behaviors. To address this limitation, we propose P2Follower, a proactive car-following model that personalizes behavior at the driving-style group level. It uses maximum entropy inverse reinforcement learning (MaxEnt IRL) and accounts for the potential influence of adjacent vehicles’ cut-in tendencies through a lateral safety coefficient that normalizes the lateral distance to adjacent-lane vehicles by the ego vehicle’s speed. Subsequently, we design a distinct reward function that balances efficiency, lateral and longitudinal safety, and comfort, which enables the generation of human-like trajectories with enhanced proactivity. The efficacy of P2Follower is evaluated on car-following episodes extracted from the next generation simulation (NGSIM) I-80 dataset. P2Follower predicts trajectories more accurately than the baselines at 1–5 s horizons. In ego-vehicle closed-loop simulation with replayed traffic, it completes all validation episodes without collision and keeps unsafe time-headway exposure to 2.2% of driving time, using only causal constant-velocity forecasts of surrounding vehicles. On highD, the same reward structure and pipeline remain effective after in-domain re-estimation. Furthermore, the learned reward weights vary across driving styles, indicating adaptability to diverse behavioral patterns. These findings show the potential of P2Follower to advance ACC systems toward human-centric and context-aware autonomous driving.",
     "doi": "10.1109/tits.2026.3740186"
   },
   {
@@ -67834,7 +67849,7 @@
     "year": 2026,
     "title": "Can Large Language Models Infer Driver Mental State Dynamics? A Fatigue-Focused Case Study",
     "authors": "Yubo Jiao, Luis Miranda-Moreno, Jiangbo Yu",
-    "abstract": null,
+    "abstract": "Accurately estimating drivers latent mental states is critical for safe and human-centered driving, yet these states are unobservable and must be inferred from behavioral and physiological cues. To address this challenge, we propose a large language model (LLM)-empowered, state-space-inspired framework with three components. First, an offline pipeline with filtering-style updating followed by smoothing-style refinement uses a state-space-inspired representation to integrate driving context and multimodal behavioral and physiological observations into pseudo-labels. Second, a compact online filtering-style estimator, trained using these labels and adapted with low-rank adaptation, relies only on deployable real-time physiological and contextual inputs during runtime. Third, a prompt-tuning workflow refines task instructions and domain priors to improve label quality and real-time detection. In a driver-fatigue case study, the offline pseudo-labels exhibit expected directional separations across subjective, behavioral, and physiological indicators. For online estimation, the compact model achieves strong performance under the stratified split and more conservative but informative performance under grouped and subject-independent evaluations. Moreover, iterative prompt optimization further improves offline-label plausibility and online fatigue-detection performance. Overall, the framework provides a state-space-inspired structured inference workflow that links offline trajectory refinement to deployable online inference for practical, structured, and context-aware driver-state estimation.",
     "doi": "10.1109/tits.2026.3741466"
   },
   {
@@ -67848,7 +67863,7 @@
     "year": 2026,
     "title": "A Depth-Guided Pre-Fusion Network for RGB-LiDAR Depth Completion in Autonomous Driving",
     "authors": "Libo Sun, Yidong Yan, Yifan Li, Wenhu Qin",
-    "abstract": null,
+    "abstract": "In intelligent transportation systems, reliable 3D object detection is critical for autonomous vehicle safety, but it is fundamentally limited by the inherent sparsity of LiDAR point clouds, especially in highly occluded traffic scenarios. While RGB-guided depth completion can recover dense geometry, existing methods typically fail to preserve object boundaries under severe occlusion, posing significant perception risks. To address this, we propose a Depth-Guided Pre-Fusion Network (DG-PFNet) engineered specifically for robust and real-time onboard environment perception. Beyond traditional module stacking, our approach integrates earlier cross-modal fusion mechanisms, leverages RGB semantic boundaries to prevent the loss of critical geometric information, and employs a multi-scale architecture tailored to enhance spatial reasoning in safety-critical occluded regions. This framework is further reinforced by a sector-based pseudo point cloud denoising strategy physically constrained by vehicle kinematics to directly filter out boundary artifacts. Extensive evaluations demonstrate that DG-PFNet meets realistic real-time onboard requirements, achieving highly competitive depth accuracy on the KITTI benchmark and a minimum degradation rate of 37.2% in highly occluded regions. Finally, by providing high-fidelity geometric priors, DG-PFNet improves downstream 3D detection mAP by 4.05%, proving its practical value in complex traffic environments.",
     "doi": "10.1109/tits.2026.3742966"
   },
   {
@@ -67869,7 +67884,7 @@
     "year": 2026,
     "title": "Estimating Fine-Grained Traffic Flow of Various Vehicle Types on Expressways With Sparse Sensor Coverage Using a Bi-TSENet Framework",
     "authors": "Tongtong Shi, Meiting Tu, Ye Li, Xiyang Chu",
-    "abstract": null,
+    "abstract": "Accurate traffic state estimation in areas with sparse sensor coverage remains a key challenge for large-scale expressway perception. However, existing research rarely considers fine-grained variations in traffic flow, spatial propagation effects, and the timeliness of predictions at sensor-free locations. To address these limitations, we propose Bi-TSENet, a Bi-layer Traffic State Estimation Network that integrates traffic flow theory with graph-based deep learning. The first layer predicts traffic states at sensor-equipped locations using a multi-graph spatial encoder with a multi-relation aggregation mechanism and a bidirectional temporal convolutional network (TCN), while the second layer estimates traffic states at sensor-free locations by incorporating traffic flow principles and infrastructure constraints. Specifically, the spatial encoder captures spatial dependencies by modeling adjacency, distance, and traffic flow pattern similarity, while the Bidirectional TCN processes sequences in both forward and backward directions to capture multi-scale temporal dependencies. Additionally, the framework introduces fine-grained vehicle classification and a traffic-dynamics-aware “scene unit,” whose boundaries reflect infrastructure-induced changes in traffic flow or speed regimes rather than purely geometric or sensor-based partitioning. By accounting for ramp diversion, tortuous paths, and tunnel speed limits, each scene unit provides the physical basis for travel-time allocation and fine-grained traffic flow estimation at sensor-free locations. Experiments using real-world expressway data, including Electronic Toll Collection (ETC) gantry records, show that Bi-TSENet accurately estimates travel times and traffic flow across the evaluated scene units and time periods, outperforming baseline methods. The proposed framework supports fine-grained traffic perception in expressways with sparse sensor coverage.",
     "doi": "10.1109/tits.2026.3737625"
   },
   {
@@ -67890,14 +67905,14 @@
     "year": 2026,
     "title": "Dynamically Acquired Risk Assessment for Real-World Autonomous Vehicle Operations",
     "authors": "Wei Ming Dan Chia, Li Xue Tan, Sye Loong Keoh, Cindy Goh",
-    "abstract": null,
+    "abstract": "Existing Autonomous Vehicle risk assessment methodologies are static processes that rely on prior knowledge and lessons learned to evaluate risk during development only. The control actions or safety measures established during development may not be the most effective for real-world operations. One of the challenges faced in AV deployment is the ability to measure and quantify risk during operations while proposing improved control or safety actions to enhance AV’s safe operations. This paper introduces a real-time end-to-end algorithm, Dynamic Acquired Risk Assessment (DARA) to enhance traditional static risk assessment approaches. The process involves quantifying environmental risk coupled with the AV’s lateral and longitudinal controls to continuously derive a predicted risk number while AV is in operation. This score indicates how effectively the AV mitigates its environmental risks through its control actions and DARA serves as a new approach to evaluate the risk of AV’s operating environment. The proposed method functions as an additional monitoring system alongside standard AV operations.",
     "doi": "10.1109/tits.2026.3740388"
   },
   {
     "year": 2026,
     "title": "Airport-Level Flight Delay Recovery Using Elite-Guided Dynamic Balancing Pool Harris Hawk Optimization Under Multi-Resource Constraints",
     "authors": "Shifu Liu, Chengzhuo Jiang, Sizhe Ying, Huimin Zhao, Lixuan Zhang, Jiongbin Zheng, Xiangbing Zhou, Wu Deng",
-    "abstract": null,
+    "abstract": "Pushing the envelope in airport disruption recovery, this paper addresses the highly fragmented, computationally heavy problem of single-airport flight delay recovery under unexpected disruptions. A comprehensive coordination framework integrating five key operational dimensions is constructed: aircraft assignment, runway sequencing, and gate allocation are modeled through explicit mathematical constraints, while crew connectivity and passenger service capabilities are incorporated via operationally validated aggregate proxies, the minimum turnaround time for crew handover and seat capacity with cancellation costs for passenger re-accommodation. The framework simultaneously minimizes economic loss, total delay duration, and flight unfairness. To solve this problem efficiently, an elite-guided Harris Hawk optimization algorithm with a dynamic balancing pool mechanism, named E-PLRHHO, is proposed to maintain multiple elite solutions, detect similarity to preserve diversity, and enhance global exploration. Dynamic perturbations are employed to avoid local optima and improve robustness. A real-world case study on more than 200 disrupted flights shows that E-PLRHHO reduces total economic loss by 2% by comparing with PLRHHO and 24.3% by comparing with GWO-WOA, outperforming NSGA-II/III and other metaheuristics. The proposed method provides a theoretically rigorous and practically deployable solution for near-real-time airport adjustment, contributing to enhanced resilience in airport operations.",
     "doi": "10.1109/tits.2026.3740574"
   },
   {
@@ -67925,21 +67940,21 @@
     "year": 2026,
     "title": "Value-Decomposed Reinforcement Learning Framework for Taxiway Routing With Hierarchical Conflict-Aware Observations",
     "authors": "Shizhong Zhou, Haifeng Liu, Zheng Zhang, Shiyu Zhang, Bo Yang, Yi Lin",
-    "abstract": null,
+    "abstract": "Taxiway routing and conflict avoidance on the airport surface are coupled and safety-critical decision problems. Existing preplanning methods are tailored to specific traffic scenarios, resulting in limited robustness under uncertainties, whereas learning-based methods still face challenges in coordinating destination-directed routing with conflict avoidance and preserving sparse yet safety-critical reward signals during value learning. In this work, a reinforcement learning (RL) framework, termed Conflict-aware Taxiway Routing (CaTR), is proposed to generate coordinated taxiway trajectories for multiple aircraft in real time, while ensuring robust conflict avoidance under varying traffic conditions. CaTR is implemented in a direction-aware grid environment, where action masks exclude infeasible aircraft movements. An integrated mechanism combining a Hierarchical Foresight Traffic Representation (HFTR) with dual-branch feature learning separates routing and conflict information and coordinates them according to the current routing state, thereby supporting joint destination-directed routing and conflict avoidance. For critic learning, a Gradient-Weighted Value Decomposition method is proposed to estimate the returns of individual reward components using separate value heads and dynamically adjust the contribution of each value loss according to its gradient magnitude, thereby preserving sparse yet safety-critical reward signals. Changsha Huanghua International Airport, with two parallel runways and associated crossing operations, serves as the benchmark. Experimental results demonstrate that CaTR achieves better conflict avoidance and routing efficiency results than the baselines across the evaluated traffic densities, while maintaining a high success rate and a runtime below four seconds per episode. Ablation studies further validate the effectiveness of the proposed techniques.",
     "doi": "10.1109/tits.2026.3741669"
   },
   {
     "year": 2026,
     "title": "Energy-Aware Multi-UAV Coverage Routing Over Mountainous Terrain via Contour-Aligned Primitives and Clustering-Based Fleet Allocation",
     "authors": "Wenbin Xu, Qi Shao, Xiangdong Liu, Zhi Wang, Ying Feng, Xuefei Mao, Zhen Li",
-    "abstract": null,
+    "abstract": "Aerial inspection of mountainous transportation corridors and adjacent slopes requires complete coverage while controlling the energy demand of each uncrewed aerial vehicle (UAV). Contour-aligned primitives preserve terrain-following geometry, but long paths can limit workload sharing when assigned as indivisible tasks. We develop a primitive-to-fleet framework that adapts both primitive construction and task granularity. Adaptive Contour-Aligned Primitive Generation (A-CAPG) builds on the original Contour-Aligned Primitive Generation (CAPG). It uses coverage-aware candidate selection and adaptive growth to produce a less fragmented, coverage-complete primitive set. Primitive Reorganization (PR) converts oversized paths into fleet-scaled task units while preserving coverage. Workload-aware allocation and energy-aware routing then form the UAV routes. Across six mountainous benchmarks, A-CAPG achieved complete planning-grid coverage without explicit fallback residual-fill primitives. CAPG produced 438 such primitives. Under a common planning-level rotary-wing energy model, the complete framework reduced estimated average maximum per-UAV route energy from 1119 Wh to 761 Wh while maintaining comparable total fleet energy. The coefficient of variation (CV) of per-UAV energy decreased from 0.352 to 0.128. Additional tests with larger fleets, irregular masks, steep terrain, and wind-aware costs examine its planning-level applicability.",
     "doi": "10.1109/tits.2026.3740292"
   },
   {
     "year": 2026,
     "title": "Long-Distance Pavement Crack Segmentation via Biologically Inspired Visual Mechanism and Spatiotemporal Feature Fusion",
     "authors": "Zhenguang Zhang, Bo Peng, Tingyu Zhao, Ali Rahman",
-    "abstract": null,
+    "abstract": "Uncrewed aerial vehicles (UAVs), inspection vehicles, and other platforms have been widely used for road crack acquisition, detection, and segmentation due to their convenience, efficiency, and adaptability. However, under long-distance imaging conditions, the acquired crack images often suffer from small target sizes, weak feature representation, and substantial background interference, resulting from imaging distance, limited resolution, and complex environments. To address these challenges, this paper proposes a multi-source long-distance crack image segmentation network that integrates biologically inspired visual mechanisms with spatio-temporal features, aiming to enhance the perception and segmentation of tiny crack targets in complex environments. Specifically, the Biologically Inspired Multi-Source Crack Segmentation Network (BioCrack-MSNet) consists of three main components: an adaptive biologically inspired image sequence generator, a spatio-temporal feature extraction module, and a high-frequency attention feature fusion module. The adaptive image sequence generator is inspired by the focusing adjustment and magnification mechanisms of biological vision and generates a sequence of gradually zoomed-in crack images based on the input long-distance crack image. The spatio-temporal feature extraction module integrates convolutional neural networks with spiking neural networks to capture fine crack structures as well as correlations across sequential images, thereby mitigating potential information loss. The high-frequency attention feature fusion module enables comprehensive extraction of effective crack features by integrating outputs from different hierarchical levels. Extensive experiments on publicly available UAV-based and vehicle-mounted road crack datasets demonstrate that BioCrack-MSNet achieves state-of-the-art segmentation performance. In addition, the road condition assessment results for intelligent transportation systems demonstrate that the proposed method performs well in supporting intelligent transportation infrastructure monitoring and maintenance. The code can be found at https://github.com/zwuser1227/BioCrack-MSNet",
     "doi": "10.1109/tits.2026.3740188"
   },
   {
@@ -68018,5 +68033,698 @@
     "authors": "Dipanwita Sadhukhan, Sangram Ray, Mou Dasgupta, Ashok Kumar Das, Youngho Park",
     "abstract": "The inclusion of unmanned aerial vehicles (UAVs) in conventional vehicular networks (VANET) facilitates efficacious and flexible data dissemination by enabling optimised solutions for disrupted communication while the physical obstacles limit the onboard units (OBUs)/vehicles(contact. Though a UAV-supported IoV network achieves an intelligent and promising solution for efficient data transfer in an infrastructure-less IoV network, malicious UAVs provide a huge penetration surface for attackers due to the unsatisfactory trustworthiness of the drones, which also leads to endangering the security and confidentiality of the users’ credentials. A robust authentication guarantees a potential solution for providing trust, credibility, and integrity. However, state-of-the-art authentication protocols in VANET suffer from ever-increasing cyber threats or huge computation overheads. In this paper, we have developed a blockchain-assisted, robust and efficient authentication and key agreement protocol for the VANET framework using Elliptic Curve Cryptography (ECC) where the interplanetary file system (IPFS) is employed to preserve the information blocks in an entirely distributed approach. The proposed protocol is formally appraised using a well-accepted Random Oracle Model (ROR) and simulated using a widely known AVISPA tool. We have also compared the performance of our scheme in terms of computation and communication overheads. All the results demonstrate the superior accomplishment and higher quality of service of the proposed scheme compared to other benchmark authentication schemes. This security-efficiency trade-off of our scheme makes it significantly adaptable in the real-time mobility environment.",
     "doi": "10.1109/tits.2026.3728289"
+  },
+  {
+    "year": 2022,
+    "title": "Retracted: Softwarized Resource Management and Allocation With Autonomous Awareness for 6G-Enabled Cooperative Intelligent Transportation Systems",
+    "authors": "Haotong Cao, Sahil Garg, Georges Kaddoum, Satinder Singh, M. Shamim Hossain",
+    "abstract": "Cooperative intelligent transport system (C-ITS) is one emerging application scenario in 6G. Within the content of 6G, softwarization is the dominant attribute of networks. 6G networks are required to have the intelligence and autonomy attributes, too. With softwarization and autonomy, not only the network capable of flexibly managing softwarized resources can be achieved, but also the network can learn and adapt itself with respect to the dynamic networking environment. However, multiple issues stand in the way of developing 6G networks, requiring to be addressed. In this paper, the softwarized resource management and allocation with autonomy and intelligence awareness in 6G networks for C-ITS application is researched. Firstly, key enabling technologies and problem model of 6G-enabled C-ITS are described. Then, an architecture design enabling to achieve the intelligent and softwarized resource management and allocation per service request, abbreviated as ReMaAl-AutoNet, is proposed. The proposed architecture design, based on reinforcement learning (RL), can realize the intelligent resource management and allocation by undergoing the training. Afterwards, simulations are illustrated to validate the proposed ReMaAl-AutoNet architecture. For instance, the successful ratio of ReMaAl-AutoNet has an advantage of over ten percentages than the direct counterpart without training.",
+    "doi": "10.1109/tits.2022.3209899"
+  },
+  {
+    "year": 2024,
+    "title": "Retracted: Tensor-Based Secure Truthful Incentive Mechanism for Mobile Crowdsourcing in IoT-Enabled Maritime Transportation Systems",
+    "authors": "Ruonan Zhao, Laurence T. Yang, Debin Liu, Xianjun Deng, Xueming Tang, Sahil Garg",
+    "abstract": "The evolution of the Internet of Things-enabled Maritime Transportation Systems (IoT-MTS) provides a sturdy data cornerstone for efficient maritime traffic scheduling and management. However, due to task heterogeneity and the limited computing power of individual vessels or stakeholders, although third-party clouds could provide powerful computing support for MTS, directly aggregating data from vessels to the cloud may cause privacy leakage and security concerns. Crowdsourcing as a newly distributed problem-solving paradigm could provide new solutions for conducting maritime big data computing, deep learning and sensing tasks by leveraging the crowd intelligence and computing power of vessels, but strong incentives are required to stimulate vessels to participate because of their selfishness and rationality. Nevertheless, existing incentives rarely consider the security problems caused by the man-in-the-middle attacks, honest-but-curious platform attacks and inference attacks simultaneously, and ignore the redundant winners and multi-attribute characteristics of participants. Toward this end, this paper proposes a tensor-based secure truthful incentive for IoT-MTS dubbed CrowdTensor to maximize the social welfare by eliminating redundant winners and meanwhile guaranteeing the desired economic properties, where the multi-attribute features and the complex association relationships of crowdsourcing systems are characterized by utilizing the tensor tool. A two-phase bid-preserving mechanism based on the cryptographic hash function and digital signature is introduced against malicious attacks. Both the rigorous theoretical analysis and extensive experimental results show that CrowdTensor outperforms other compared incentives and the desired properties can be achieved simultaneously.",
+    "doi": "10.1109/tits.2023.3300892"
+  },
+  {
+    "year": 2026,
+    "title": "Security of Deep Reinforcement Learning for Autonomous Driving: A Survey",
+    "authors": "Ambra Demontis, Srishti Gupta, Maura Pintor, Luca Demetrio, Kathrin Grosse, Hsiao-Ying Lin, Chengfang Fang, Battista Biggio, Fabio Roli",
+    "abstract": "Reinforcement learning (RL) enables agents to learn optimal behaviors through interactions with their environment and has been increasingly deployed in safety-critical applications, including autonomous driving. Despite its promise, RL is susceptible to attacks designed either to compromise policy learning or to induce erroneous decisions by trained agents. Although the literature on RL security has grown rapidly and several surveys exist, these categorizations often fall short in guiding the selection of appropriate defenses for specific systems. In this work, we present a comprehensive survey of 86 recent studies on RL security, addressing these limitations by systematically categorizing attacks and defenses according to defined threat models for single- versus multi-agent settings. Furthermore, we examine the relevance and applicability of state-of-the-art attacks and defense mechanisms within the context of autonomous driving, providing insights that inform the design of robust RL systems.",
+    "doi": "10.1109/tits.2026.3740283"
+  },
+  {
+    "year": 2026,
+    "title": "A Deep Graph Learning Approach for Large-Scale Hub-Based Truck Platoon Coordination Problem",
+    "authors": "Bingci Liu, Na Wu, Ruixuan Zhang, Zhigang Xu, Liyuan Zhao, Lichen Luo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742013"
+  },
+  {
+    "year": 2026,
+    "title": "A Trajectory-Based Unified Traffic Flow Estimation Model Handling Both Interrupted and Uninterrupted Flow",
+    "authors": "Binghong Jiang, Zhiheng Li, Boqi Li, Li Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742981"
+  },
+  {
+    "year": 2026,
+    "title": "Deep Reinforcement Learning-Based Cooperative Highway Merging Sequence and Trajectory Co-Optimization With Transformer",
+    "authors": "Weichao Zhuang, Chen Jiang, Hao Sun, Bingbing Li, Haoji Liu, Sunan Zhang, Hao Zhang, Boli Chen, Guodong Yin",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746766"
+  },
+  {
+    "year": 2026,
+    "title": "Prediction of Public Bike Sharing Demand Based on Multi-View Spatiotemporal Graph Convolutional Network",
+    "authors": "Guangnian Xiao, Yuanshuai Ou, Hailin Tong, Ruijing Wu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747818"
+  },
+  {
+    "year": 2026,
+    "title": "Urban Air Mobility Fleet Management Under Uncertainty: A Deep Reinforcement Learning Approach",
+    "authors": "Emin Burak Onat, Shangqing Cao, Mark Hansen, Raja Sengupta",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743377"
+  },
+  {
+    "year": 2026,
+    "title": "Self-Interest and Systemic Benefits: Emergence of Collective Rationality in Mixed Autonomy Traffic Through Deep Reinforcement Learning",
+    "authors": "Di Chen, Jia Li, Michael Zhang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3733581"
+  },
+  {
+    "year": 2026,
+    "title": "ShibuyaSocial: Multi-Scale Model of Pedestrian Flows in Scramble Crossing",
+    "authors": "Akihiro Sakurai, Naoya Kajio, Ko Yamamoto",
+    "abstract": "This paper presents a learning-based model of pedestrian flows that integrates multi scale behaviors such as global route selection and local collision avoidance in urban spaces, particularly focusing on pedestrian movements at Shibuya scramble crossing. Since too much congestion of pedestrian flows can cause serious accidents, mathematically modeling and predicting pedestrian behaviors is important for preventing such accidents and providing a safe and comfortable environment. Although numerous studies have investigated learning-based modeling methods, most of them focus only on the local behavior of pedestrians, such as collision avoidance with neighbors and environmental objects. In an actual environment, pedestrian behavior involves more complicated decision making including global route selection. Moreover, a state transition from stopping to walking at a traffic light should be considered simultaneously. In this study, the proposed model integrates local behaviors with global route selection, using an Attention mechanism to ensure consistent global and local behavior predictions. We recorded video data of pedestrians at Shibuya scramble crossing and trained the proposed model using pedestrian walking trajectory data obtained from the video. Simulations of pedestrian behaviors based on the trained model qualitatively and quantitatively validated that the proposed model can appropriately predict pedestrian behaviors.",
+    "doi": "10.1109/tits.2026.3742851"
+  },
+  {
+    "year": 2026,
+    "title": "Spatio-Temporal Cooperative Multi-Agent Reinforcement Learning for Intelligent Traffic Signal Control",
+    "authors": "Shixiang Tang, Weiqiang Jin, Jingjing Yang, Biao Zhao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743338"
+  },
+  {
+    "year": 2026,
+    "title": "An Accelerated Column Generation Approach With Adaptive Large Neighborhood Search for Time-Coupled Drone Scheduling in Real-Time Vessel Emission Monitoring",
+    "authors": "Hao Li, Bo Liu, Wenchao Xue, Haitao Fang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747992"
+  },
+  {
+    "year": 2026,
+    "title": "Traffic Image Restoration Under Adverse Weather via Frequency-Aware Mamba",
+    "authors": "Liwen Pan, Longguang Wang, Guangwei Gao, Jun Wang, Jun Shi, Juncheng Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746748"
+  },
+  {
+    "year": 2026,
+    "title": "Data-Driven Online Mass Estimation of Heavy-Duty Truck Using Multi-Task Learning and Low-Frequency Cloud Data",
+    "authors": "Rui Song, Bin Li, Qiao Wang, Chunxiao Feng, Chenyang Hu, Hajar Riad",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3745908"
+  },
+  {
+    "year": 2026,
+    "title": "Terminal-Feedback Receding-Horizon Control for Energy and Motion-Sickness-Aware Battery Electric Vehicle Car-Following",
+    "authors": "Shihui Wang, Zhongcheng Liu, Yibo Yi",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3748110"
+  },
+  {
+    "year": 2026,
+    "title": "FAST-IDS: A Fast Two-Stage Intrusion Detection System With Hybrid Compression for Real-Time Threat Detection in Connected and Autonomous Vehicles",
+    "authors": "S. Devika, Vishnu Hari, Pratik Narang, Tejasvi Alladi, Vinay Chamola",
+    "abstract": "In the realm of Intelligent Transportation Systems (ITS) and Connected and Autonomous Vehicles (CAVs), the ever-growing connectivity among vehicles, roadside infrastructure, and the Internet opens the door to a wide array of cybersecurity threats. Intrusion Detection Systems (IDSs) have thus been essential for ensuring safety and efficiency in ITS. While prior studies highlight the importance of detecting novel attacks, adopting multi-stage IDS architectures, and maintaining computational efficiency, only a few frameworks address all these aspects collectively, and many overlook deployment in resource-constrained environments. To address these gaps, we introduce a novel two-stage IDS optimized through hybrid model compression, integrating structural pruning and static quantization, achieving a $6.04\\times $ compression ratio while maintaining computational efficiency. Validated on the VeReMi Extension dataset, the lightweight model supports real-time deployment on RTX A6000, Colab CPU, and Jetson Nano, achieving per-vehicle attack detection within 0.195 seconds, achieving approximately 50.05% reduction in inference time. The first stage employs a coarse-grained Convolutional Neural Network (CNN) integrated with a Bidirectional Generative Adversarial Network (BiGAN) to distinguish between normal and anomalous vehicular data, achieving a recall rate of 92.79%. The second stage employs a fine-grained hybrid CNN–Long Short-Term Memory (CNN–LSTM) classifier, featuring a 2-layer CNN and a 1-layer LSTM, to discriminate among 19 known attack types with an accuracy rate of 97.822%. By leveraging reconstruction error metrics and combining supervised with unsupervised techniques, the proposed framework significantly enhances the detection of zero-day attacks. Experimental evaluations show that the proposed IDS surpasses existing methods, providing a robust, scalable cybersecurity solution for next-generation intelligent transportation.",
+    "doi": "10.1109/tits.2026.3717363"
+  },
+  {
+    "year": 2026,
+    "title": "Bridging Simulation and Reality: A Latent Alignment World Model for End-to-End Autonomous Driving",
+    "authors": "Jiatong Du, Ye Li, Huailong Peng, Meng Li, Yanjun Huang, Hong Chen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742396"
+  },
+  {
+    "year": 2026,
+    "title": "LIORNet: Self-Supervised LiDAR Snow Removal Framework for Autonomous Driving Under Adverse Weather Conditions",
+    "authors": "Ji-il Park, Inwook Shim",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746535"
+  },
+  {
+    "year": 2026,
+    "title": "Manifold-Guided Lifelong Trajectory Prediction With Isotropic Spatial-Aware Attention for Autonomous Vehicles",
+    "authors": "Wen Hu, Pingyi Zhang, Bangji Zhang, Yang Wu, Zejian Deng, Dongpu Cao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3725462"
+  },
+  {
+    "year": 2026,
+    "title": "DiHMap: Direction-Consistent Hybrid Learning for Vectorized HD Map Construction",
+    "authors": "Guirong Zhang, Yingfeng Cai, Hai Wang, Ze Liu, Qingchao Liu, Tong Luo, Long Chen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746598"
+  },
+  {
+    "year": 2026,
+    "title": "MapDiffuser: An HD-Map-Guided Diffusion Framework for Robust Multi-Modal Perception in Complex Scenarios",
+    "authors": "Fuxin Xie, Jian Zhou, Rui Yang, Ziqin Yang, Bijun Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747304"
+  },
+  {
+    "year": 2026,
+    "title": "BEV-Enabled Multi-Objective Eco-Driving for Intelligent Connected Vehicles in Urban Congestion",
+    "authors": "Mei Yan, Haowen Yao, Menglin Li, Jingda Wu, Hongwen He",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747338"
+  },
+  {
+    "year": 2026,
+    "title": "A Signal Control Diagnosis Method Leveraging BiasSVD-Based Recommendation System for Urban Arterials",
+    "authors": "Hao Wu, Peizhe Kang, Chaopeng Tan, Edward Chung, Keshuang Tang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3741594"
+  },
+  {
+    "year": 2026,
+    "title": "Analysis and Simulation of Cooperative Buffer Strategies for Traffic Wave Mitigation",
+    "authors": "Raphael Korbmacher, Daniel Straub, Antoine Tordeux, Claudia Totzeck",
+    "abstract": "Stop-and-go waves in traffic flow pose a persistent challenge, compromising safety, efficiency, and environmental sustainability. This paper presents a novel mitigation strategy identified through an exploratory multi-agent deep reinforcement learning experiment in a ring-road environment. In this experiment, the agents are observed to develop a driving policy in which most vehicles maintain minimal headways to maximize throughput, while a single\"buffer\"vehicle adopts a larger headway to absorb perturbations and prevent wave propagation. We demonstrate within a parametrised analytical framework, under a linearized long-wavelength string-stability criterion, that this strategy optimises overall flow among non-uniform time-gap distributions. We further show through simulation that adapting this cooperative strategy to classical nonlinear car-following models, such as the Intelligent Driver and Full Velocity Difference models, yields improvements in stability, traffic efficiency, and speed oscillation across broad parameter sweeps. We additionally show that sharing the buffering role among multiple vehicles reduces the per-vehicle buffering time and mitigates intra-platoon instabilities in larger platoons, which may offer a more practically feasible strategy.",
+    "doi": "10.1109/tits.2026.3747465"
+  },
+  {
+    "year": 2026,
+    "title": "Context-Aware Deep Generative Modeling for Synthetic Nonrecurrent Traffic Incident Data",
+    "authors": "Collin Meese, Danielle Lee, Kurt Hammen, Mark Nejad",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747649"
+  },
+  {
+    "year": 2026,
+    "title": "End-to-End Autonomous Driving: An Analytical Survey Through the Structure--Capability Framework",
+    "authors": "Xinyu Wang, Bingli Zhang, Xiaomin Zhao, Can Xu, Junzhao Jiang, Chongfeng Wei",
+    "abstract": "End-to-end (E2E) architectures that jointly learn perception, prediction, planning, and control from raw sensor data have emerged as a dominant paradigm in autonomous driving, yet principled analytical methodologies have not kept pace. Existing approaches rely on fragmented, task-specific metrics that obscure cross-paradigm trade-offs. This survey presents the Structure–Capability Analytical Framework (SCAF) for systematic analysis of E2E autonomous driving. This survey covers both complete end-to-end systems and component-level innovations that shape downstream driving capability. The Structure Axis characterizes methods by their coverage of five functional stages: Perception, Representation, Prediction, Planning, and Control (PRPPC). The Capability Axis characterizes methods across five complementary criteria: Driving Safety, Driving Efficiency, Training Efficiency, Social-awareness, and Interpretability (DDTSI). Each dimension is credited only when it is both designed for and experimentally validated. Applying SCAF to 33 representative methods (2020–2026) across five structural categories, we examine single-stage innovations, identify six cross-stage coupling strategies, and generate radar-chart capability profiles through eight case studies. The analysis reveals characteristic trade-offs: full-stack integration couples safety with efficiency but sacrifices interpretability; world models trade training efficiency for imagination-based planning; language-augmented systems gain interpretability at the expense of real-time efficiency; and social-awareness remains the least targeted design objective. Six open challenges are discussed to guide future research.",
+    "doi": "10.1109/tits.2026.3738669"
+  },
+  {
+    "year": 2026,
+    "title": "Assessing Traffic Facilities With Dual-Agents: Interpretable Road Hazard Evaluation via Regulation-Enhanced Reasoning With LLM",
+    "authors": "Lu Gan, Chen Yan, Qiyuan Gao, Qi Wang, Weibin Zhang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742780"
+  },
+  {
+    "year": 2026,
+    "title": "From Semantic-Calibration to Decoupling-Fusion: Hierarchical Multi-Modal Complementarity for RGB-T Tracking in Road Traffic Scenarios",
+    "authors": "Xin Zhang, Yang Li, Binyi Su, Yanxia Jin, Haiyong Chen",
+    "abstract": "With the growing complexity of vehicle traffic management systems, RGB-Thermal (RGB-T) tracking leverages complementary multi-modal features to improve tracking accuracy, leading to its wide application in intelligent transportation surveillance. Current research neglects the spatial offset resulting from the different spatial positions of the two types of surveillance equipment. This leads to the loss of semantic consistency between multi-modal features, posing challenges for feature fusion. Furthermore, the lack of distinction between different information within features increases uncertainty in the fusion process. To address such issues, we propose the Semantic-Calibration Decoupling-Fusion Tracking Network (SDTNet), which incorporates the Semantic-Cognition Spatial Calibration Module (SCSC) and the Multi-Modal Decoupling-Fusion Module (MMDF). The SCSC module utilizes semantic flow between different modal features to calibrate spatial offsets. It ensures the dual consistency in high-level semantics and spatial positions. The MMDF module decouples features to enable the network to explicitly learn to distinguish complementary and modality-specific information within features. It accomplishes the adaptive fusion of complementary tracking information, enhancing feature expressiveness and tracking performance. Extensive experiments are conducted on three datasets: GTOT, RGBT234, and LasHeR. The results demonstrate that the proposed method is effective in real-world road traffic scenarios, achieving the PR of 93.3%, 87.9%, and 70.5%, respectively, and higher performance than state-of-the-art RGB-T trackers.",
+    "doi": "10.1109/tits.2026.3742726"
+  },
+  {
+    "year": 2026,
+    "title": "BPMamba: Bidirectional Propagation Mamba Model for Autonomous Vehicle Trajectory Prediction",
+    "authors": "Zhichao Cui, Haifeng Xu, Chi Zhang, Fangfang Xu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749423"
+  },
+  {
+    "year": 2026,
+    "title": "Collaborative Vision Mamba With Receptive Field Priors for Real-World Train Crash Perception",
+    "authors": "Yanjie Wen, Ping Xu, Xin Ma, Min Jiang, Wangtu Xu, Sitong Yang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747321"
+  },
+  {
+    "year": 2026,
+    "title": "Geo-ORBIT: A Federated Digital Twin Framework for Scene-Adaptive Lane Geometry Detection",
+    "authors": "Rei Tamaru, Pei Li, Bin Ran",
+    "abstract": "Transportation digital twins (DTs) can support proactive traffic management and operations by maintaining dynamic virtual representations of transportation systems. Developing transportation DTs requires accurate lane-level geometry, which is commonly obtained from static maps or dedicated sensors. However, these sources limit scalability and may fail to reflect changes in roadway configuration in a timely manner. Moreover, transportation DTs rely on large volumes of multi-source data, and centralizing these data across locations raises privacy and communication concerns. To address these limitations, we introduce Geo-ORBIT (Geometrical Operational Roadway Blueprint with Integrated Twin), a decentralized, privacy-aware framework that adapts to geometry changes. Geo-ORBIT combines label-free lane detection from roadside cameras, DT synchronization, and federated meta-learning. Its core model, GeoLane, infers lane geometry from vehicle trajectories without human labels. Meta-GeoLane adapts the detection parameters to each scene, while FedMeta-GeoLane learns a shared adaptation across sites under federated updates that keep raw data local. Geo-ORBIT connects to SUMO and CARLA to render highway scenes and replay traffic, and supports a closed-loop update in which detected changes in lane geometry are propagated to the running simulation. Validated against independent human annotations on real-world data, the detected geometry achieves an error of approximately 3 m, representing nearly an order-of-magnitude improvement over the public map that supervises training. Moreover, FedMeta-GeoLane transfers a single global model across sites without per-site training and reduces per-camera communication by more than 99% relative to centralizing trajectories. The framework is publicly available at https://github.com/raynbowy23/FedMeta-GeoLane.git",
+    "doi": "10.1109/tits.2026.3740049"
+  },
+  {
+    "year": 2026,
+    "title": "Seeing Complexity Like a Controller: A Task-Based, Airspace-Independent Air Traffic Complexity Model",
+    "authors": "Bruno Antulov-Fantulin, Biljana Juričić, Tomislav Radišić, Karolina Krajček Nikolić",
+    "abstract": "The continuous growth in air traffic mandates the development of intelligent systems capable of mitigating operational complexity for air traffic controllers (ATCOs). A critical prerequisite for such systems is the ability to accurately predict scenarios that ATCOs perceive as complex. However, existing complexity models often struggle with generalizability, as they are tied to specific airspace geometries or require manual tuning. This paper presents a novel, data-driven framework that leverages machine learning to model air traffic complexity directly from the perspective of controller tasks. Using a comprehensive dataset from an empirical study involving 18 ATCOs, which evaluated over 120 traffic scenarios, our model achieved a predictive correlation (Pearson $r =0.867$ ) with controllers’ subjective complexity ratings on new, real-world airspace not used for training. This controller-centric, patent-protected approach enables both accurate replication of expert assessments and interpretability of the underlying complexity drivers. The framework thereby offers a dynamic and adaptable tool for real-time complexity prediction, supporting proactive traffic management strategies such as dynamic capacity balancing and adaptive sectorization. This research aims to develop and validate a framework that follows the ‘Learn Once, Apply Anywhere’ (LOAA) paradigm, with the potential to offer a scalable and transferable solution for enhancing the safety, resilience, and efficiency of future air transportation systems.",
+    "doi": "10.1109/tits.2026.3743564"
+  },
+  {
+    "year": 2026,
+    "title": "CoSMIC: A Cognitively-Inspired System With Memory Interpretability and Consolidation in Autonomous Driving",
+    "authors": "Chien-Wen Sun, Chih-Wei Tseng, Yu-Chen Lin, Bing-Fei Wu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3748571"
+  },
+  {
+    "year": 2026,
+    "title": "Mathematical Formulation and Discrete Rapid-Exploring Random Tree Framework for Cooperative Multi-Agent Pathfinding",
+    "authors": "Jianbin Xin, Yuze Duan, Hongcai Wu, Andrea D'Ariano, Jing Liang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746314"
+  },
+  {
+    "year": 2026,
+    "title": "Balanced Decoding of Constructive Neural Solvers for Vehicle Routing Problems",
+    "authors": "Pengzhi Cheng, Chaoyang Wang, Jingze Li, Weiwei Sun",
+    "abstract": "Deep reinforcement learning has demonstrated remarkable effectiveness in solving vehicle routing problems (VRP), with multi-start decoding emerging as a standard approach for various problems, including the traveling salesman problem (TSP), the capacitated vehicle routing problem (CVRP), and its variant with time windows (CVRPTW). However, its application to other VRPs has been limited due to performance issues arising from high sensitivity to the starting node selection after the depot. To address this limitation, we introduce a novel approach called Balanced Decoding (BD), which redefines the depot’s role as an intermediate node and allows every node to initiate the tour for closed-loop routing problems. Balanced Decoding enables access to an expanded solution space, allowing neural solvers to access a broader set of equivalent solution variants and effectively reducing sensitivity to initial conditions. Experiments demonstrate that our method achieves competitive or superior performance to existing learning-based methods, and outperforms several heuristic baselines on OP and PCTSP benchmarks. The results verify the effectiveness of the balanced decoding strategy in enhancing the solution space exploration capability and improving solution robustness, offering a practical enhancement for neural combinatorial optimization in route planning.",
+    "doi": "10.1109/tits.2026.3739787"
+  },
+  {
+    "year": 2026,
+    "title": "2S-ELATP: Two-Stage LLM-Augmented Trajectory Prediction With Ego-Centric Semantic Reasoning",
+    "authors": "Yiming Huang, Faliang Chang, Chunsheng Liu, Jun Zhou, Penghui Hao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742348"
+  },
+  {
+    "year": 2026,
+    "title": "Human-Interactive Anomaly Detection Benchmark in Real-Transportation Scenarios",
+    "authors": "Yan Cai, Junyu Lu, Ruhao Liu, Shang Wang, Shicheng Zhang, Yuzhe Zhou, Yang Rao, Yi Xie, Huaidong Zhang, Xuemiao Xu",
+    "abstract": "Ensuring safety in urban transportation requires robust anomaly detection, yet existing datasets often lack diverse, real-world operational data from public transit environments. This makes generalization hard across lighting, occlusion, crowd density, and vehicle interiors. To address this gap, we introduce the Traffic Anomaly Detection Dataset (TADD), a large-scale, multimodal dataset designed for safety-critical anomaly detection in urban transit settings. In total, TADD features 38 distinct anomaly categories. TADD includes RGB surveillance footage from bus platforms and RGBD sensor data from taxi cabins, covering 29 fine-grained anomaly categories across 212 video sequences and over 20,000 manually annotated frames. Additionally, the dataset contains 17 anomaly categories with unlabeled RGBD sensor data from bus cabins, 9 of which represent new categories not found in taxi cabins. The labeled footage spans 5.67 hours, while the unlabeled footage from bus cabins alone contributes 5.23 hours. By incorporating scene, pose, and occlusion variations, TADD provides a challenging testbed for evaluating anomaly detection models. We establish benchmark evaluations with state-of-the-art detection and classification frameworks, highlighting performance gaps in temporal reasoning, spatial context understanding, and multimodal fusion. These findings suggest that further improvements are needed to enhance model robustness in real-world transit applications. By offering a diverse and operationally realistic dataset, we hope TADD can contribute to the advancement of intelligent transportation safety monitoring. The benchmark will be made publicly available at https://github.com/Yanc3113/TADD",
+    "doi": "10.1109/tits.2026.3742534"
+  },
+  {
+    "year": 2026,
+    "title": "Observability-Driven Sensor Placement and Delay-Resilient Kalman Filtering for Traffic State Estimation on Ring Roads",
+    "authors": "Mohammad Azimi, Shima Sadat Mousavi, Hajar Atrianfar, Kevin Riehl, Anastasios Kouvelas",
+    "abstract": "Accurate traffic state estimation on large-scale ring-road motorways is challenged by sparse sensing and delayed or out-of-sequence measurements. This paper presents a framework based on the macroscopic traffic-flow model METANET that combines graph-theoretic sensor-placement rules for strong structural observability with nonlinear Kalman filtering, including the Extended Kalman Filter (EKF), Unscented Kalman Filter (UKF), Modified Re-iterated Kalman Filter (MRIKF), and Modified Re-iterated Unscented Kalman Filter (MRIUKF). The proposed placement yields an observability-sufficient sparse sensor layout under the adopted ring-road graph structure, while the re-iterated filters process delayed measurements by updating historical states and propagating the correction forward. Synthetic tests and a calibrated Simulation of Urban MObility (SUMO) case study of Amsterdam’s A10 Ring Road show that the sensor layout reduces sensing requirements by over 40%. Under stress-test delays, MRIKF reduces density mean absolute error (MAE) by up to 86.17% relative to EKF and 5.58% relative to the delay-aware Bar-Shalom out-of-sequence measurement (BS-OOSM) baseline, demonstrating a sensor-efficient and delay-resilient framework for real-time motorway traffic state estimation.",
+    "doi": "10.1109/tits.2026.3741214"
+  },
+  {
+    "year": 2026,
+    "title": "String Stability of High-Altitude Heterogeneous Vehicle Platoons: Drivetrain-Aware Dynamics, Communication Degradation, and Variable Time Headway",
+    "authors": "Jianqiang Wang, Boyu Tang, Wenlong Zhao, Chenglin Liu, Haigen Min",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3740948"
+  },
+  {
+    "year": 2026,
+    "title": "End-to-End Autonomous Vehicle Following System Using Monocular Fisheye Camera",
+    "authors": "Jiale Zhang, Yeqiang Qian, Tong Qin, Mingyang Jiang, Siyuan Chen, Ming Yang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746474"
+  },
+  {
+    "year": 2026,
+    "title": "Cognitive Refinement Loop: A Collaborative Dual-Network Optimization Framework for Rail Surface Defect Detection",
+    "authors": "Yuqi Li, Caie Xu, Wujie Zhou, Fangfang Qiang, Xiena Dong",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743162"
+  },
+  {
+    "year": 2026,
+    "title": "BRSF-MADDPG: Bellman-Residual Successor Feature Transfer for Multi-Agent Reinforcement Learning in Heterogeneous CACC",
+    "authors": "Jiapeng Yan, Hang Zhao, Fei Yan, Qiyue Li, Zhihong Man, Wenjing Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742602"
+  },
+  {
+    "year": 2026,
+    "title": "Generative Data-Driven MPC for Autonomous Driving Guidance at Freeway Accident Bottleneck",
+    "authors": "Xudong Qi, Yue Zuo, Guiping Wang, Ping Wang, Zhigang Xu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749987"
+  },
+  {
+    "year": 2026,
+    "title": "Prompt Fusion: A Deployment-Oriented Multimodal 3-D Object Detection Framework for AGV Platooning Perception",
+    "authors": "Xiao Li, Haibin Liu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749917"
+  },
+  {
+    "year": 2026,
+    "title": "Urban Wide-Area Traffic Flow Forecasting: A Spatio-Temporal Multifractal Attention-Based Approach",
+    "authors": "Yixuan Wang, Yong Zhou, Kangshuai Zhang, Yunduan Cui, Yang Yang, Lei Peng",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749587"
+  },
+  {
+    "year": 2026,
+    "title": "Convolution-Simulated Self-Attention Guided Enhanced Detection of Small-Scale Traffic Signs in Dense Fog Scenes",
+    "authors": "Yangbin Huang, Qiaoyue Li, Wenjuan E, Weiguo Huang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749249"
+  },
+  {
+    "year": 2026,
+    "title": "Multi-Objective Optimization for Train Timetable Rescheduling With Appropriate Robustness Against Uncertain Arrival Deviations",
+    "authors": "Yukun Wang, Xuewu Dai, Yixiang Yue, Dongliang Cui, Guoqi Feng, Shengping Yu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746633"
+  },
+  {
+    "year": 2026,
+    "title": "A Network Flow Approach to Battery Electric Bus Charge Scheduling and Battery Health Conscious Optimization",
+    "authors": "Matthew J. Hansen, Greg Droge, Jake Gunther",
+    "abstract": "A battery-health-conscious (BHC) approach is introduced to determine a least-cost charging solution for a fleet of battery electric buses (BEB). The optimal solution is defined as that which minimizes total daily cost, comprised of both energy cost and a monetary value of battery degradation. The approach models flow through a circular graph to assign chargers to buses throughout the day. A formulation to translate a given bus schedule to a graph is presented; the graph search can be realized as a mixed-integer nonlinear program (MILP). Relevant real-world constraints are expressed as constraints in the MILP. The framework is demonstrated with 14 buses and two different optimization strategies, the battery health conscious approach and a baseline approach. The key contributions to this approach are first, the introduction of a BHC approach into fleet charging optimization; second, the development of a circular graph to accurately capture a planning horizon; and third, an approach to reduce the search space of the MILP by using the kernel of a matrix used in the MILP.",
+    "doi": "10.1109/tits.2026.3741076"
+  },
+  {
+    "year": 2026,
+    "title": "Generalizable Foggy-Scene Semantic Segmentation by Trident Wavelet Guidance",
+    "authors": "Qi Bi, Shaodi You, Theo Gevers",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3748694"
+  },
+  {
+    "year": 2026,
+    "title": "SAGE: Social-Aware Adaptive Graph Experts for Multi-Modal Prediction Among Heterogeneous Traffic Participants",
+    "authors": "Chu Wang, Di Liu, Simone Baldi, Jia Hu, Wenwu Yu, Wenguan Wang, Chen Lv",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749323"
+  },
+  {
+    "year": 2026,
+    "title": "GTC-Planner: Geometry- and Type-Aware Interaction Modeling With Curvature-Aware Decoding for End-to-End Autonomous Planning",
+    "authors": "Dongzhuo Wang, Yang Li, Yuanfan Wang, Yougang Bian, Guofa Li, Jianqiang Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743356"
+  },
+  {
+    "year": 2026,
+    "title": "Fairness-Promoting Strategies for CAVs in Lane-Free Traffic",
+    "authors": "Kimia Chavoshi, Antonella Ferrara, Anastasios Kouvelas",
+    "abstract": "This paper proposes a novel control framework for Connected and Automated Vehicles (CAVs) that promotes fair collaboration for collision-free movement in lane-free traffic. To manage the problem’s dimensionality, traffic is dynamically divided into Threatening Vehicle Clusters (TVCs) based on collision risk. A threat detection algorithm identifies CAVs at risk of collision, while a bi-level control strategy governs their movement within each TVC. At the lower level, a modified Karma game assigns priority values to CAVs based on their interaction history to promote fairness. At the upper level, Model Predictive Control (MPC) coordinates CAVs to enforce overall fairness and avoid collisions. The approach is validated through simulations of a group overpass scenario, with results demonstrating promising performance in terms of efficiency, safety, fairness, and computational cost.",
+    "doi": "10.1109/tits.2026.3744202"
+  },
+  {
+    "year": 2026,
+    "title": "Explainable Driving Safety Boundary Augmentation for Automated Vehicles: A Knowledge Distillation Approach",
+    "authors": "Haowei Xu, Yougang Bian, Hongmao Qin, Yang Li, Xin Chen, Jingyi Zhang, Songyuan Tang, Jingjia Teng, Manjiang Hu, Hua Zhang, Jinjin Shao, Hao Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3729457"
+  },
+  {
+    "year": 2026,
+    "title": "Latency-Compensated Digital Twin Visualization for Teleoperated Driving: A Comprehensive Field Evaluation",
+    "authors": "Jon Ander Iñiguez de Gordoa, Josu Pérez, Martí Sánchez, Mikel García, Gorka Velez, Andoni Mujika",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747349"
+  },
+  {
+    "year": 2026,
+    "title": "An Energy-Saving Oriented Control Technique for Heavy-Duty Vehicle Platoon Experiencing Communication Delays Based on Quadratic Programming-Free Algorithm With Optimized Type-II Fuzzy System",
+    "authors": "Muyao Wang, Chao Yang, Liuquan Yang, Xuelong Du, Ruihu Chen, Weida Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742589"
+  },
+  {
+    "year": 2026,
+    "title": "LiteFusion: Taming 3-D Object Detectors From Vision-Based to Multi-Modal With Minimal Adaptation",
+    "authors": "Xiangxuan Ren, Zhongdao Wang, Pin Tang, Guoqing Wang, Jilai Zheng, Chao Ma",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749289"
+  },
+  {
+    "year": 2026,
+    "title": "Blockchain-Based Regulatory Computing Framework for Privacy-Preserving Data Sharing Among Intelligent Vehicles",
+    "authors": "Ming Li, Haolun Huang, Yuhui Su",
+    "abstract": "In the field of intelligent vehicles, collecting data to optimize the user experience often raises regulation and privacy issues, hindering effective data utilization. This paper presents a blockchain-based regulatory computing framework for privacy-preserving data sharing among intelligent vehicles. First, a federated learning environment is established on the basis of blockchain. This environment effectively addresses regulation issues and provides an infrastructure for the responsible use of intelligent vehicle data. A secure aggregation method is then introduced on the basis of grouped Shamir secret sharing. This method addresses the critical issue of privacy data leakage, ensuring that user data are well protected during sharing. Moreover, we explore incentive mechanisms and weight distribution strategies. The incentive mechanism aims to encourage active collaboration among participants, and the weight distribution strategy ensures optimal results during the training process and supports sustainable development. Finally, to verify the effectiveness of the proposed system, we conduct a series of experiments using different datasets. The results show that our mechanism performs exceptionally well in terms of key performance indicators such as performance, latency, and training effectiveness while also providing sufficient data protection. This study offers a reliable method of regulation and privacy protection for intelligent vehicle data.",
+    "doi": "10.1109/tits.2026.3745265"
+  },
+  {
+    "year": 2026,
+    "title": "Images Assist You More: Cross-Modal Self-Supervised Learning for Autonomous Driving LiDAR Point Clouds",
+    "authors": "Yao Wu, Jianxiang Xie, Zhengyu Li, Yachao Zhang, Yanyun Qu",
+    "abstract": "Self-supervised pre-training is a viable technique to unleash the scalability and generalization of the network. Compared to point clouds, RGB images have better strength in providing fine-grained semantic and long-distance information. Nevertheless, the representations learned by existing cross-modal self-supervised methods are still insufficient for 2D-3D interaction owing to the loss of plentiful contextual information. In this paper, we propose a framework of Cross-Modal Self-Supervised Learning for large-scale LiDAR point clouds, dubbed xMSSL, focusing on exploring the knowledge of images to facilitate 3D pre-training. Specifically, two self-supervised learning methods are proposed: Voxel-driven Cross-modal Contrastive Learning and Color-driven Intra-modal Contrastive Learning. The former establishes an alterable 2D-3D correspondence based on the variable density of the point cloud from near to far, transferring knowledge from the 2D pre-trained network to the 3D network. The latter enhances the semantic consistency between the point cloud and its fusion representation by exploiting pixel color to help the 3D branch improve the perception of local texture. In this way, modality-specific information can be effectively learned, and reasonable 2D-3D interactions enable sufficient knowledge transfer across modalities. We conducted extensive experiments on various autonomous driving benchmarks for both 3D semantic segmentation and 3D object detection. The results showcase the effectiveness of xMSSL in learning useful representations without any annotation, compared to existing approaches.",
+    "doi": "10.1109/tits.2026.3728479"
+  },
+  {
+    "year": 2026,
+    "title": "Situation Awareness-Enhanced Spoofing Cancellation for Train Positioning Using GNSS",
+    "authors": "Si-Qi Wang, Jiang Liu, Bai-Gen Cai, Ying-Ying Li, De-Biao Lu, Wei Jiang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3748479"
+  },
+  {
+    "year": 2026,
+    "title": "Integrated Noise and Safety Management in UAM via a Unified Reinforcement Learning Framework",
+    "authors": "Surya Murthy, Zhenyu Gao, John-Paul Clarke, Ufuk Topcu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3745286"
+  },
+  {
+    "year": 2026,
+    "title": "Pedestrian Path Planning in Dynamic Environments: An Optimized Dueling DQN With Coupled Pedestrian Preferences",
+    "authors": "Xue Yang, Chengen Wu, Yunbo Ran, Wenhao Zhou, Fayong Zhang, Luliang Tang",
+    "abstract": "Dynamic environments and preferences are the critical factors of pedestrian navigation field. However, most models for pedestrian path recommendation cannot do both very well. In this paper, we present an optimized Dueling DQN model with coupled pedestrian preferences (denoted as PP-DQN) to obtain the optimal path for different travelling demands in the real road network environment with dynamic and irregular obstacles. First, the reward function of the PP-DQN is reshaped by coupling pedestrian preferences (e.g., roads convenience, roads walk score, and roads pollution exposure) under the real road network environment. Secondly, the training process of the PP-DQN is enhanced by introducing trajectory teaching experience and a self-adaptive training mechanism. We validate our method to cities of Wuhan, Shenzhen and Beijing by comparing with the existing typical model, i.e., DQN, Double DQN, Dueling DQN, PPO, and Dynamic A ${}^{\\ast }$ . The analyses under different dynamic obstacles in different road network environments demonstrate the performance in exploring path planning problems.",
+    "doi": "10.1109/tits.2026.3733680"
+  },
+  {
+    "year": 2026,
+    "title": "Structuring End-to-End Autonomous Driving: A BEV-Centric Framework With Diffusion-Based Feature Enhancement and Optimal Response Ratio Planning",
+    "authors": "Yingfeng Cai, Mingyue Feng, Hai Wang, Qingchao Liu, Long Chen, Xiaoqiang Sun",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3753035"
+  },
+  {
+    "year": 2026,
+    "title": "Hybrid Framework for Bicycle Route Optimization: Integrating Multi-Criteria GIS Analysis and Machine Learning in Rural Tourism Contexts",
+    "authors": "Jurica Ðerek, Marjan Sikora, Luka Kraljević, Dubravka Pešorda",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3741448"
+  },
+  {
+    "year": 2026,
+    "title": "ProtoLight: A Method for Generalization of Traffic Signal Control With Prototypical Representation Learning and Meta-Reinforcement Learning",
+    "authors": "Chenxi Gong, Ruihan Liu, Dayang Liang, Yunlong Liu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3752936"
+  },
+  {
+    "year": 2026,
+    "title": "MDCR-Net: Multi-Scale Decomposed Convolutional Residual Network With Strip Pooling Attention for Nighttime Lane Detection",
+    "authors": "Yu-e Lin, Xu Zhang, Xingzhu Liang, Haifeng Xu, Shui Yu, Chenxing Xia, Xianjin Fang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746691"
+  },
+  {
+    "year": 2026,
+    "title": "A Semantic Object-Assisted INS/GNSS/Monocular Camera/LiDAR Integrated Navigation Engine Empowered by HD Maps for Land Vehicular Applications in Urban Areas",
+    "authors": "Kai-Wei Chiang, Tung-Hua Yeh, Surachet Srinara, Meng-Lun Tsai, Chi-Hsin Huang, Chih-Yun Hsieh, Jyun-Yang Hung, Chalermchon Satirapod, Naser El-Sheimy",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749054"
+  },
+  {
+    "year": 2026,
+    "title": "A Benchmark-Oriented Framework for Design, Simulation, and Evaluation of Urban Low-Altitude Structured Air Route Systems",
+    "authors": "Zichun Zhao, Yuejie Lin, Tao Ma",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3752188"
+  },
+  {
+    "year": 2026,
+    "title": "Event-Triggered Hierarchical Trajectory Planning for Mixed Traffic in Multi-Lane Scenarios: A Vehicle-Cloud Collaborative Approach",
+    "authors": "Changchang He, Min Zhao, Dihua Sun, Liuping Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3751150"
+  },
+  {
+    "year": 2026,
+    "title": "Language-Guided Hybrid Sequence Modeling for Vehicle Relocalization via Pose Estimation",
+    "authors": "Zhenyu Li, Tianyi Shang, Pengjie Xu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749245"
+  },
+  {
+    "year": 2026,
+    "title": "Adaptive Event-Triggered Formation Control of Autonomous Vehicles",
+    "authors": "Ziming Wang, Yihuai Zhang, Chenguang Zhao, Huan Yu",
+    "abstract": "This paper presents adaptive event-triggered formation control strategies for autonomous vehicles (AVs) subject to longitudinal and lateral motion uncertainties. The proposed framework explores various vehicular formations to enable safe and efficient navigation in complex traffic scenarios, such as narrow passages, collaborative obstacle avoidance, and adaptation to cut-in maneuvers. In contrast to conventional platoon control strategies that rely on predefined communication topologies and continuous state transmission, our approach employs a sampling-based observer to reconstruct vehicle dynamics. Building upon an adaptive backstepping continuous-time controller, we design three distinct event-triggered mechanisms, each offering a different trade-off between formation tracking performance and control efficiency by reducing the frequency of control signal updates. The Lyapunov-based stability analysis and string stability are conducted to guarantee bounded tracking errors and to avoid Zeno behavior. Finally, the proposed event-triggered controllers are validated through simulations of vehicular formation in three scenarios, highlighting their impact on traffic safety and mobility.",
+    "doi": "10.1109/tits.2026.3739121"
+  },
+  {
+    "year": 2026,
+    "title": "A Multi-Objective Framework for Travel Mode Identification Across Hierarchical Travel Semantics",
+    "authors": "Jiaqi Zeng, Meng Zhang, Donglei Rong, Yulang Huang, Sheng Jin, Dianhai Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3750194"
+  },
+  {
+    "year": 2026,
+    "title": "A Novel Kalman Filter-Based Data-Driven Recursive Model-Free Adaptive Control for High-Speed Maglev Train Levitation System",
+    "authors": "Zhen Li, Shangtai Jin, Zhongsheng Hou, Sergio Vazquez, Leopoldo Garcia Franquelo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3753299"
+  },
+  {
+    "year": 2026,
+    "title": "Efficient Puncturable Certificateless Encryption With Adaptive Security for Internet of Vehicles",
+    "authors": "Hu Xiong, Baichuan Shao, Jinhao Chen, Saru Kumari",
+    "abstract": "Most existing public key encryption schemes for ensuring the confidentiality of communication message in Internet of Vehicles (IoV) environment raise several vital challenges, such as easing the burden of key management, performing fine-grained key update and achieving the adaptive security under standard assumptions. Motivated by these challenges, we propose a puncturable certificateless encryption (P-CLE) scheme to effectively guarantee the fine-grained forward security for real-time communication in the IoV. The presented approach enables that each message recipient updates it own private key to revoke its decryption capacity of the selected messages. More importantly, the certificateless-based mechanism not only circumvents the problems of certificateless management but also achieves the key escrow resistance. Moreover, the proposed P-CLE construction is proven to achieve adaptive security under the conventional decisional bilinear Diffie-Hellman (DBDH) and computational Diffie-Hellman (CDH) assumptions in random oracle model (ROM). In the end, both theoretical analyses as well as experimental evaluation reveal that our proposed scheme possesses excellent efficiency, effectiveness and practicality.",
+    "doi": "10.1109/tits.2026.3731632"
+  },
+  {
+    "year": 2026,
+    "title": "Closed-Box Adversarial Propagation Attack on Spatiotemporal Graph-Based Flight Delay Prediction",
+    "authors": "Zhengyang Zhao, Buhong Wang, Jing Yang, Jiwei Tian, Muhammad Attique Khan, Por Lip Yee, Theyazn H. H. Aldhyani",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3741893"
+  },
+  {
+    "year": 2026,
+    "title": "Modeling 2-D Interactive Motion Trajectories of Vehicles and Pedestrians at Mid-Block Crosswalks Using Mixed-Strategy Game Theory",
+    "authors": "Jiawen Wang, Yudi Zhang, Jing Zhao, Hao Chen, Hwasoo Yeo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3749155"
+  },
+  {
+    "year": 2026,
+    "title": "MiningCoT: Safety-Oriented Decision-Making for Mining Trucks in Mixed-Traffic Open-Pit Mines",
+    "authors": "Siyu Teng, Ran Yan, Junyuan Lin, Xiaotong Zhang, Yuchen Li, Mingxing Peng, Meixin Zhu, Jiasong Zhu, Jing Wang, Long Chen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3746444"
+  },
+  {
+    "year": 2026,
+    "title": "Patch-Mamba:A Novel Trajectory Prediction Model for Various Real-World Ship Trajectory Data With Irregular Multivariate Time Series",
+    "authors": "Jiangnan Zhang, Huiyu Zhou, Zeli Wang, Zhenxing Liu, Junyu Dong",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742122"
+  },
+  {
+    "year": 2026,
+    "title": "Stochastic Neural Network-Based Modeling of Pedestrian Crossing Behavior at Unsignalized Crosswalks",
+    "authors": "Zvonimir Dabčević, Branimir Škugor, Joško Deur, Vladimir Ivanović, Hongtei Eric Tseng",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3751515"
+  },
+  {
+    "year": 2026,
+    "title": "Interaction Complexity in Autonomous Driving: A Dual-Perspective Metric",
+    "authors": "Kun Chen, Cailin Lei, Yuxiong Ji, Yuchuan Du, Cong Zhao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742379"
+  },
+  {
+    "year": 2026,
+    "title": "Inland-LOAM: Voxel-Based Structural Semantic LiDAR Odometry and Mapping for Inland Waterway Navigation",
+    "authors": "Zhongbi Luo, Yunjia Wang, Jan Swevers, Peter Slaets, Herman Bruyninckx",
+    "abstract": "Accurate geospatial information is crucial for safe, autonomous Inland Waterway Transport (IWT), as existing charts (IENC) lack real-time detail and conventional LiDAR SLAM fails in waterway environments. These challenges lead to vertical drift and non-semantic maps, hindering autonomous navigation. This paper introduces Inland-LOAM, a LiDAR SLAM framework for waterways. It uses an improved feature extraction and a water surface planar constraint to mitigate vertical drift. A novel pipeline transforms 3D point clouds into structured 2D semantic maps using voxel-based geometric analysis, enabling real-time computation of navigational parameters like bridge clearances. An automated module extracts shorelines and exports them into a lightweight, IENC-compatible format. Evaluations on a real-world dataset show Inland-LOAM achieves superior localization accuracy over state-of-the-art methods. The generated semantic maps and shorelines align with real-world conditions, providing reliable data for enhanced situational awareness. The code and dataset will be publicly available.",
+    "doi": "10.1109/tits.2026.3756570"
+  },
+  {
+    "year": 2026,
+    "title": "Substation Power-Demand-Driven Joint Optimization of Metro Timetabling and Energy-Efficient Operation",
+    "authors": "Pengfei Sun, Chengcheng Fu, Zhongcheng Zhang, Qingyuan Wang, Xiaoyun Feng",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756733"
+  },
+  {
+    "year": 2026,
+    "title": "TDGM-SLAM: A Robust Two-Stage Dynamic SLAM With Guided Motion Segmentation",
+    "authors": "Liang Qin, Chang Wu, Jingtao Lv, Sheng Qin",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3740989"
+  },
+  {
+    "year": 2026,
+    "title": "PortAgent: Large Language Model-Driven Vehicle Dispatching Agent for Port Terminals",
+    "authors": "Jia Hu, Junqi Li, Weimeng Lin, Peng Jia, Yuxiong Ji, Jintao Lai",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3740627"
+  },
+  {
+    "year": 2026,
+    "title": "Radiomap-Assisted Vehicle Trajectory Retrieving in Massive MIMO Networks",
+    "authors": "Zheng Xing, Weibing Zhao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3755917"
+  },
+  {
+    "year": 2026,
+    "title": "Cluster-Integrated-Predict: A Joint Training Framework for Holiday Passenger Flow Prediction in Urban Rail Systems",
+    "authors": "Jiarui Yu, Ximing Chang, Haodong Yin, Jianjun Wu, Wei Zhang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3755454"
+  },
+  {
+    "year": 2026,
+    "title": "MetaOcc: Spatio-Temporal Fusion of Surround-View 4-D Radar and Camera for 3-D Occupancy Prediction With Dual Training Strategies",
+    "authors": "Long Yang, Lianqing Zheng, Wenjin Ai, Minghao Liu, Sen Li, Qunshu Lin, Shengyu Yan, Jie Bai, Zhixiong Ma, Tao Huang, Xichan Zhu",
+    "abstract": "Robust 3D occupancy prediction is essential for autonomous driving, particularly under adverse weather conditions where traditional vision-only systems struggle. While the fusion of surround-view 4D radar and cameras offers a promising low-cost solution, effectively extracting and integrating features from these heterogeneous sensors remains challenging. This paper introduces MetaOcc, a novel multi-modal framework for omnidirectional 3D occupancy prediction that leverages both multi-view 4D radar and images. To address the limitations of directly applying LiDAR-oriented encoders to sparse radar data, we propose a Radar Height Self-Attention module that enhances vertical spatial reasoning and feature extraction. Additionally, a Hierarchical Multi-scale Multi-modal Fusion strategy is developed to perform adaptive local-global fusion across modalities and time, mitigating spatio-temporal misalignments and enriching fused feature representations. To reduce reliance on expensive point cloud annotations, we further propose a pseudo-label generation pipeline based on an open-set segmentor. This enables a semi-supervised strategy that achieves 90% of the fully supervised performance using only 50% of the ground truth labels, offering an effective trade-off between annotation cost and accuracy. Extensive experiments demonstrate that MetaOcc under full supervision achieves state-of-the-art performance, outperforming previous methods by +0.47 SC IoU and +4.02 mIoU on the OmniHD-Scenes dataset, and by +1.16 SC IoU and +1.24 mIoU on the SurroundOcc-nuScenes dataset. These results demonstrate the scalability and robustness of MetaOcc across sensor domains and training conditions, paving the way for practical deployment in real-world autonomous systems. Code and data are available at https://github.com/LucasYang567/MetaOcc.",
+    "doi": "10.1109/tits.2026.3752602"
+  },
+  {
+    "year": 2026,
+    "title": "L-DSTNet: Link-Level Dual-Pathway Spatio-Temporal Network for Sparse Urban Traffic Prediction",
+    "authors": "Shuxuan Yuan, Yuheng Kuang, Zhenni Zeng, Zhou Huang, Zhengning Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3753721"
+  },
+  {
+    "year": 2026,
+    "title": "Adaptive Differential Privacy-Enabled Federated Learning in Intelligent Transportation System",
+    "authors": "Zounkaraneni Ngoupayou Limbepe, Keke Gai, Jing Yu, Shuo Wang, Liehuang Zhu, Weizhi Meng",
+    "abstract": "Federated Learning (FL) has shown significant potential for enabling privacy-preserving traffic optimization in Intelligent Transportation Systems (ITSs) by facilitating decentralized machine Learning model training without sharing the raw data. However, FL is vulnerable to privacy breaches and consequently needs further reinforcement to optimize both privacy protection and model performance in ITSs. Standard Differential Privacy-enabled FL (DP-FL) methods often apply static noise, leading to less-than-ideal privacy-utility trade-offs. This work introduces Fed-ADP, a FL approach with Adaptive Differential Privacy (ADP) that enables real-time traffic signal optimization while ensuring strong privacy guarantees and enhanced model utility, by applying adaptive DP to train models on local traffic data from roadside units. Fed-ADP includes three main mechanisms, Real-time Sensitivity Assessment, Dynamic Noise Adjustment, and Privacy Budget Management, to dynamically adjust privacy guarantees based on real-time assessments of the sensitivity and model accuracy requirements in ITSs. Our experimental validation on MNIST, Fashion-MNIST, and CIFAR-10 datasets under both IID and non-IID demonstrated that Fed-ADP outperformed state-of-the-art DP-FL methods in terms of accuracy, privacy protection, and scalability. It achieved 98.30% accuracy on MNIST, improving upon baselines by 0.35–5.97%, and outperformed the best baseline by 8.29% on CIFAR-10. We further validated its applicability to real-world ITss by evaluating ITSs operational metrics through simulations with the SUMO (Simulation of Urban Mobility) platform.",
+    "doi": "10.1109/tits.2026.3724947"
+  },
+  {
+    "year": 2026,
+    "title": "Clustering-Based Task Assignment for Multi-Truck Multi-Drone Package Delivery",
+    "authors": "Xiaoshan Bai, Jiye Li, Youqiang Ye, Inam Ullah, Ali Arishi, Hazrat Bilal, Athanasios V. Vasilakos, Bo Zhang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742592"
+  },
+  {
+    "year": 2026,
+    "title": "A Closed-Loop Generative Traffic Modeling Framework for Autonomous Driving Simulation",
+    "authors": "Ruixue Zong, Lei He, Kaibo Huang, Weiwen Deng",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3750344"
+  },
+  {
+    "year": 2026,
+    "title": "Distributed Testing for Transportation Research: Real-Time Cloud-Based Co-Simulation of Heterogeneous Cooperative Driving Systems With V2X Communication",
+    "authors": "Debashis Das, Xu Han, Anye Zhou, Darian Hogue, Miriam Di Russo, Jinghui Yuan, Zhijie Qiao, Shengyin Shen, Derek Johnson, Kevin Stutenberg, Adian Cook, Chieh Wang, Jiaqi Ma, Henry Liu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3716849"
+  },
+  {
+    "year": 2026,
+    "title": "Integrated Train Rescheduling for High-Speed Railway Hubs Under Delays",
+    "authors": "Jinke Gao, Jing Teng, Siyuan Qu, Jin-Yang Li, Yiwen Lan, Liuyang Lu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747795"
+  },
+  {
+    "year": 2026,
+    "title": "Causal Intervention-Based Generation of Safety-Critical Scenarios for Autonomous Driving Testing",
+    "authors": "Lei Tang, Ruijie Wang, Zhanwen Liu, Yue Wang, Xiangmo Zhao, Tao Gao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3745080"
+  },
+  {
+    "year": 2026,
+    "title": "Large Language Models in Transportation Systems Management and Operations: From Text Reasoning to Multi-Modal Decision Support",
+    "authors": "Siyan Li, Zehao Wang, Jiachen Li, Kanok Boriboonsomsin, Matthew J. Barth, Guoyuan Wu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3754036"
+  },
+  {
+    "year": 2026,
+    "title": "MAFE-Net: A Multi-Receptive Field Adaptive Feature Enhance Network for Pedestrian Detection",
+    "authors": "Kaikui Zheng, Kangyou Ji, Jun Li, Qiming Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756767"
+  },
+  {
+    "year": 2026,
+    "title": "Dynamic Dispatching and Routing for Autonomy-Enabled Last-Mile Feeder Services:A Rolling Horizon Optimization Approach",
+    "authors": "Chunling Luo, Zixiang Wang, Tian Tian, Yuxuan Qian",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757461"
+  },
+  {
+    "year": 2026,
+    "title": "EVASP: Extended V2X Application Spoofing Platform With Attack Detection",
+    "authors": "Shubham Tomar, Meenakshi Tripathi",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756752"
+  },
+  {
+    "year": 2026,
+    "title": "Risk-Aware Trajectory Prediction in Heterogeneous Traffic via Interaction Circles and Consistency Regularization",
+    "authors": "Xunhao Li, Jian Zhang, Yu Qian",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743157"
+  },
+  {
+    "year": 2026,
+    "title": "A Fair and Privacy-Preserving Blockchain-Based Data Trading Scheme for Internet of Vehicles",
+    "authors": "Xu Yang, Chenyang Li, Wei Wei, Saiyu Qi, Zheng He, Shenghui Liang, Xinpei Dong, Yue Yang, Wenjia Zhao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756944"
   }
 ]
