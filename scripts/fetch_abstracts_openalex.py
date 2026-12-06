@@ -15,7 +15,12 @@ fetch_abstracts_web.py --apply) records the source found for each venue and
 which (venue, year) pages are finished. Rate limits are handled by waiting for
 Retry-After (OpenAlex sends the seconds until its budget resets, which can be
 hours; the script simply sleeps that long) and by exponential backoff for other
-errors. An OPENALEX_API_KEY in the environment or .env is used when present.
+errors. An OPENALEX_API_KEY in the environment or .env is used when present. A
+key is free (https://openalex.org/settings/api-key) and gives a bigger daily
+budget and cursor paging; without one the listings use page=N, which stops
+after the first 10,000 works of a source and year. A request OpenAlex refuses
+(401 or 403: a bad or not yet activated key) ends the run with status 75
+instead of waiting.
 
 Usage:
   python fetch_abstracts_openalex.py                 # run until done
@@ -41,6 +46,8 @@ OUT_FILE = DATA_DIR / "abstracts_web_openalex_bulk.json"
 API = "https://api.openalex.org"
 GAP = 0.3
 MAX_WAIT = 8 * 3600  # an exhausted daily budget resets within the day
+MAX_PLAIN_PAGES = 50  # page=N stops at 10,000 results; cursor paging, which needs a key, goes on
+EXIT_REFUSED = 75  # same number as fetch_s2_references.EXIT_RATE_LIMITED: stopped early, run again later
 MIN_MISSING = 100
 
 # Venue (as papers_full.json spells it) -> what to search for in OpenAlex's source list.
@@ -75,6 +82,11 @@ def api_key():
     return key
 
 
+class Refused(Exception):
+    """OpenAlex said no (401 or 403): a missing, invalid or not yet activated key.
+    Waiting does not change that, so the script stops instead of retrying."""
+
+
 def get_json(path_and_query, sleep=time.sleep, clock=time.monotonic, fetch=http_get):
     """One API call with the waiting rules above; returns parsed JSON."""
     url = API + path_and_query + ("&" if "?" in path_and_query else "?") + "mailto=" + CONTACT
@@ -91,10 +103,42 @@ def get_json(path_and_query, sleep=time.sleep, clock=time.monotonic, fetch=http_
             raw = fetch(url)
             return json.loads(raw) if raw else {}
         except Unavailable as e:
+            if str(e) in ("HTTP 401", "HTTP 403"):
+                raise Refused(f"OpenAlex answered {e}: the {'API key was' if key else 'request was'} "
+                              "refused. Set OPENALEX_API_KEY to a free key from "
+                              "https://openalex.org/settings/api-key") from e
             wait = min(max(e.retry_after, backoff), MAX_WAIT)
             print(f"  OpenAlex {e}; waiting {wait / 60:.0f} min", flush=True)
             sleep(wait)
             backoff = min(backoff * 2, BACKOFF_CAP)
+
+
+def work_pages(filter_expr, select, per_page=200, get=None):
+    """The pages of a /works listing, each a non-empty list of works.
+
+    With an API key this follows cursor=. Without one OpenAlex refuses cursor
+    paging past the first page (HTTP 401), so it asks for page=N instead, which
+    reaches the first 10,000 results of a listing (MAX_PLAIN_PAGES pages)."""
+    get = get or get_json
+    base = f"/works?filter={filter_expr}&per-page={per_page}&select={select}"
+    if api_key():
+        cursor = "*"
+        while cursor:
+            data = get(base + f"&cursor={urllib.parse.quote(cursor)}")
+            results = data.get("results") or []
+            if results:
+                yield results
+            cursor = (data.get("meta") or {}).get("next_cursor") if results else None
+        return
+    for page in range(1, MAX_PLAIN_PAGES + 1):
+        results = get(base + f"&page={page}").get("results") or []
+        if not results:
+            return
+        yield results
+        if len(results) < per_page:
+            return
+    print(f"  stopped at {MAX_PLAIN_PAGES * per_page} works: a listing without an API key ends there",
+          flush=True)
 
 
 def invert(index):
@@ -115,20 +159,17 @@ def resolve_source(venue):
 
 def harvest_year(source_id, year, wanted, found):
     """List all works of one source and year; keep abstracts of the wanted titles."""
-    cursor = "*"
     pages = seen = 0
-    while cursor:
-        data = get_json(f"/works?filter=primary_location.source.id:{source_id},publication_year:{year}"
-                        f"&per-page=200&select=title,abstract_inverted_index&cursor={urllib.parse.quote(cursor)}")
+    for results in work_pages(f"primary_location.source.id:{source_id},publication_year:{year}",
+                              "title,abstract_inverted_index"):
         pages += 1
-        for work in data.get("results", []):
+        for work in results:
             seen += 1
             nt = norm(work.get("title"))
             if nt in wanted and nt not in found:
                 text = clean_abstract(invert(work.get("abstract_inverted_index")))
                 if text:
                     found[nt] = {"text": text, "source": "openalex"}
-        cursor = (data.get("meta") or {}).get("next_cursor") if data.get("results") else None
     return pages, seen
 
 
@@ -160,29 +201,34 @@ def main(argv=None):
     totals = Counter({v: sum(len(t) for t in ys.values()) for v, ys in missing.items()})
     venues = [v for v, n in totals.most_common() if n >= args.min_missing and (not args.venue or v == args.venue)]
     print(f"{len(venues)} venues with at least {args.min_missing} papers missing an abstract", flush=True)
-    for venue in venues:
-        if venue not in state["sources"]:
-            state["sources"][venue] = resolve_source(venue)
-            print(f"{venue}: OpenAlex source {state['sources'][venue]}", flush=True)
-            write_json_atomic(OUT_FILE, state)
-        for src in state["sources"][venue]:
-            for year in sorted(missing[venue], reverse=True):
-                key = f"{src['id']}:{year}"
-                wanted = checked_titles.left(state, key, {t for t in missing[venue][year] if t not in state["abstracts"]},
-                                             state["done"])
-                if not wanted:
-                    continue
-                if args.max_hours and time.monotonic() - started > args.max_hours * 3600:
-                    print("Time budget used up; stopping.", flush=True)
-                    write_json_atomic(OUT_FILE, state)
-                    return 0
-                before = len(state["abstracts"])
-                pages, seen = harvest_year(src["id"], year, wanted, state["abstracts"])
-                checked_titles.mark(state, key, wanted)
+    try:
+        for venue in venues:
+            if venue not in state["sources"]:
+                state["sources"][venue] = resolve_source(venue)
+                print(f"{venue}: OpenAlex source {state['sources'][venue]}", flush=True)
                 write_json_atomic(OUT_FILE, state)
-                print(f"{venue} {year}: {seen} works in {pages} pages, "
-                      f"{len(state['abstracts']) - before} of {len(missing[venue][year])} missing abstracts found",
-                      flush=True)
+            for src in state["sources"][venue]:
+                for year in sorted(missing[venue], reverse=True):
+                    key = f"{src['id']}:{year}"
+                    wanted = checked_titles.left(
+                        state, key, {t for t in missing[venue][year] if t not in state["abstracts"]}, state["done"])
+                    if not wanted:
+                        continue
+                    if args.max_hours and time.monotonic() - started > args.max_hours * 3600:
+                        print("Time budget used up; stopping.", flush=True)
+                        write_json_atomic(OUT_FILE, state)
+                        return 0
+                    before = len(state["abstracts"])
+                    pages, seen = harvest_year(src["id"], year, wanted, state["abstracts"])
+                    checked_titles.mark(state, key, wanted)
+                    write_json_atomic(OUT_FILE, state)
+                    print(f"{venue} {year}: {seen} works in {pages} pages, "
+                          f"{len(state['abstracts']) - before} of {len(missing[venue][year])} missing abstracts found",
+                          flush=True)
+    except Refused as e:
+        write_json_atomic(OUT_FILE, state)
+        print(f"Stopping: {e}", flush=True)
+        return EXIT_REFUSED
     print(f"Finished: {len(state['abstracts'])} abstracts in total.", flush=True)
     return 0
 

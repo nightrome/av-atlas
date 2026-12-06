@@ -17,8 +17,12 @@ run-name: monthly-update${{ inputs.dry_run && ' (dry run)' || '' }}${{ inputs.fe
 #                             push made with GITHUB_TOKEN doesn't start a Pages
 #                             build, and a PR it opens doesn't run tests.yml.
 #   SEMANTIC_SCHOLAR_API_KEY  the Semantic Scholar API key.
-#   OPENALEX_API_KEY          optional: the OpenAlex key. Without it the OpenAlex
-#                             steps still run, at the lower anonymous rate limit.
+#   OPENALEX_API_KEY          optional: a free OpenAlex key from
+#                             https://openalex.org/settings/api-key. Without it the
+#                             OpenAlex steps still run, but on a daily budget that
+#                             every client behind the runner's IP address shares
+#                             (OpenAlex refuses cursor paging without a key, so the
+#                             listings page by number and stop at 10,000 works).
 #
 # Retries: when a source is down (arXiv unavailable, say) the run still
 # publishes what it has, ends green and says nothing; it is tried again at
