@@ -169,6 +169,7 @@ def plan(work_dir):
         Step("web_apply", "soft", 15, before_build=True, needs=("premerge",),
              cmds=(("fetch_abstracts_web.py", "--apply"),)),
         Step("affiliations", "soft", 60, before_build=True, needs=("premerge",), timeout_ok=True,
+             partial_codes=(EXIT_TRANSIENT,),
              cmds=(("fetch_affiliations_openalex.py", "--max-hours", "0.75"),)),
         Step("aff_apply", "soft", 15, before_build=True, needs=("premerge",),
              cmds=(("fetch_affiliations_openalex.py", "--apply"),)),
@@ -413,7 +414,7 @@ class Orchestrator:
             if step.transient and code == EXIT_TRANSIENT:
                 return "retry", f"{cmd[0]}: source unavailable, will retry"
             if code in step.partial_codes:
-                return "partial", f"{cmd[0]} was rate limited and stopped; it resumes next run"
+                return "partial", f"{cmd[0]} was rate limited or refused and stopped; it resumes next run"
             if code != 0:
                 return "failed", f"{cmd[0]} exited with {code}"
         return "ok", ""

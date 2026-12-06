@@ -20,7 +20,10 @@ fetch_abstracts_openalex.py, in two passes:
 
 Results go to data/affiliations_openalex.json, so a crash or a rate limit loses
 nothing, and the script resumes where it stopped. Rate limits are waited out
-with the same Retry-After and backoff rules as the abstract backfill. --apply
+with the same Retry-After and backoff rules as the abstract backfill. Without an
+OPENALEX_API_KEY the venue pass pages with page=N (first 10,000 works of a source
+and year) because OpenAlex wants a key for cursor paging; a refused request ends
+the run with status 75 rather than waiting. --apply
 writes them into papers_full.json (authors_detail): papers with no author
 details get OpenAlex's list, papers that already have author names keep them
 and only get affiliations and country codes filled in by matching names.
@@ -42,7 +45,7 @@ from collections import Counter, defaultdict
 from atomic_write import write_json_atomic
 from checked_titles import left, mark
 from fetch_abstracts_openalex import OUT_FILE as ABSTRACT_STATE_FILE
-from fetch_abstracts_openalex import get_json
+from fetch_abstracts_openalex import EXIT_REFUSED, Refused, get_json, work_pages
 from fetch_abstracts_web import DATA_DIR, PAPERS_FILE, load_json, norm
 
 OUT_FILE = DATA_DIR / "affiliations_openalex.json"
@@ -112,11 +115,9 @@ def pass_venues(papers, state, max_deadline):
                     continue
                 if time.monotonic() > max_deadline:
                     return False
-                cursor, seen, got = "*", 0, 0
-                while cursor:
-                    data = get_json(f"/works?filter=primary_location.source.id:{src['id']},publication_year:{year}"
-                                    f"&per-page=200&select={SELECT}&cursor={urllib.parse.quote(cursor)}")
-                    for work in data.get("results", []):
+                seen = got = 0
+                for results in work_pages(f"primary_location.source.id:{src['id']},publication_year:{year}", SELECT):
+                    for work in results:
                         seen += 1
                         nt = norm(work.get("title"))
                         if nt in wanted and "t:" + nt not in state["details"]:
@@ -124,7 +125,6 @@ def pass_venues(papers, state, max_deadline):
                             if d:
                                 state["details"]["t:" + nt] = d
                                 got += 1
-                    cursor = (data.get("meta") or {}).get("next_cursor") if data.get("results") else None
                 mark(state, key, wanted)
                 write_json_atomic(OUT_FILE, state)
                 print(f"{venue} {year}: {seen} works, affiliations for {got} of {len(wanted)}", flush=True)
@@ -217,10 +217,15 @@ def main(argv=None):
     papers = json.loads(PAPERS_FILE.read_text(encoding="utf-8"))
     print(f"{len(targets(papers))} AV papers without an affiliation", flush=True)
     done = True
-    if args.only in (None, "venues"):
-        done = pass_venues(papers, state, deadline)
-    if done and args.only in (None, "dois"):
-        done = pass_dois(papers, state, deadline)
+    try:
+        if args.only in (None, "venues"):
+            done = pass_venues(papers, state, deadline)
+        if done and args.only in (None, "dois"):
+            done = pass_dois(papers, state, deadline)
+    except Refused as e:
+        write_json_atomic(OUT_FILE, state)
+        print(f"Stopping: {e}", flush=True)
+        return EXIT_REFUSED
     write_json_atomic(OUT_FILE, state)
     print(f"{'Finished' if done else 'Stopped on the time budget'}: {len(state['details'])} papers with affiliations.")
     return 0
