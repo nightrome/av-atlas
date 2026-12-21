@@ -239,8 +239,9 @@ class PublishEndToEndTests(unittest.TestCase):
 
             with mock.patch.object(deploy, "PUBLIC_DIR", public), \
                  mock.patch.object(deploy, "CACHE_DIR", root / "cache"), \
-                 mock.patch.object(deploy, "BASE", repo):
-                h1 = deploy.publish("staging", str(remote), deploy.make_preview_bytes, "staging", "one")
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=[]):
+                h1 =deploy.publish("staging", str(remote), deploy.make_preview_bytes, "staging", "one")
                 (public / "stats.json").write_text('{"v": 2}')
                 h2 = deploy.publish("staging", str(remote), deploy.make_preview_bytes, "staging", "two")
 
@@ -275,7 +276,8 @@ class PublishEndToEndTests(unittest.TestCase):
             with mock.patch.object(deploy, "PUBLIC_DIR", public), \
                  mock.patch.object(deploy, "CACHE_DIR", cache), \
                  mock.patch.object(deploy, "STATE_FILE", cache / "state.json"), \
-                 mock.patch.object(deploy, "BASE", repo):
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=[]):
                 deploy.deploy_staging(str(remote))
                 staged = json.loads(git("show", f"gh-pages:{deploy.BUILD_INFO_NAME}", cwd=remote))
                 deploy.deploy_production()

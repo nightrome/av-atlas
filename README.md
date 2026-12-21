@@ -85,6 +85,10 @@ python scripts/deploy.py --promote   # publish the previewed build to production
   `robots.txt` blocks all crawlers.
 - `--promote` refuses to publish if `public/` has changed since the preview.
   `--force-promote` overrides that.
+- Every publish is checked: nothing is pushed unless each page and each file the pages
+  load is in the tree, and afterwards the live site gets the same check
+  (`python scripts/check_site.py public`, or `--url <site>`). The test suite runs it on
+  the real page sources too, so a page that loads a file that doesn't exist fails in CI.
 - Running `python scripts/deploy.py` with no flags skips staging. It builds,
   publishes to production, and backs up the corpus. No deploy commits to
   `main`; source changes go through pull requests. The backup uses the GitHub
@@ -229,9 +233,12 @@ ends green (see "Retries" below). It runs `scripts/monthly_update.py`, which:
 3. builds the site with `build_public_site.py`, including the tests and the check
    that the corpus didn't shrink;
 4. publishes to production with `deploy.py --skip-build --no-main-commit` (it never
-   commits to `main`);
-5. backs the corpus up again (`backup_corpus.py`);
-6. if any tracked file changed, such as a new venue file or the arXiv ledger, pushes
+   commits to `main`). The runner has none of the gitignored leaderboard data, so the
+   publish keeps the `leaderboards/` folder that is live;
+5. checks the live site with `check_site.py`: every page answers and every script,
+   style, link and data file it loads is there. The run goes red if not;
+6. backs the corpus up again (`backup_corpus.py`);
+7. if any tracked file changed, such as a new venue file or the arXiv ledger, pushes
    it to the `auto/monthly-update` branch and opens or updates a pull request.
 
 Nothing waits for a review. The site stays correct even if that pull request is never

@@ -101,7 +101,8 @@ EXIT_TRANSIENT = 75  # see fetch_arxiv_monthly.EXIT_TRANSIENT and fetch_s2_refer
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 BASE = SCRIPTS_DIR.parent
-PRODUCTION_STATS_URL = "https://nightrome.github.io/av-atlas/stats.json"
+PRODUCTION_SITE_URL = "https://nightrome.github.io/av-atlas/"
+PRODUCTION_STATS_URL = PRODUCTION_SITE_URL + "stats.json"
 ENV_FILE = BASE / ".env"
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "nightrome/av-atlas")
@@ -180,6 +181,9 @@ def plan(work_dir):
         Step("commit", "soft", 5, func="commit_data", needs=("build",)),
         Step("publish", "hard", 45, needs=("build",), drop_env=("GITHUB_TOKEN",),
              cmds=(("deploy.py", "--skip-build", "--no-main-commit"),)),
+        # Every page and the files it loads, on the live site: GitHub Pages can take a few minutes.
+        Step("verify", "soft", 20, needs=("publish",),
+             cmds=(("check_site.py", "--url", PRODUCTION_SITE_URL, "--wait-minutes", "12"),)),
         Step("backup", "soft", 30, needs=("publish",), cmds=(("backup_corpus.py",),)),
         Step("pr", "soft", 10, func="open_pr", needs=("publish", "commit")),
         Step("mark_done", "soft", 5, func="mark_done", needs=("publish",)),

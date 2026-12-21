@@ -153,7 +153,7 @@ class StepOrderTests(unittest.TestCase):
             "fetch_abstracts_web.py", "fetch_abstracts_pmlr.py", "fetch_abstracts_crossref.py",
             "fetch_abstracts_web.py", "fetch_affiliations_openalex.py", "fetch_affiliations_openalex.py",
             "fetch_s2_references.py", "build_public_site.py", "commit_data()", "deploy.py",
-            "backup_corpus.py", "open_pr()", "mark_done()"])
+            "check_site.py", "backup_corpus.py", "open_pr()", "mark_done()"])
         summary = (self.work / "summary.md").read_text(encoding="utf-8")
         self.assertIn("| publish | ok |", summary)
         self.assertIn("data/venues/x.json", summary)
@@ -191,6 +191,18 @@ class StepOrderTests(unittest.TestCase):
         self.assertEqual(orch.run(), 1)
         self.assertNotIn("backup_corpus.py", orch.calls)
         self.assertNotIn("open_pr()", orch.calls)
+
+    def test_a_page_missing_on_the_live_site_fails_the_run_and_is_not_tagged_done(self):
+        orch = ScriptedOrchestrator(self.work, {"check_site.py": (1, False, 1)})
+        self.assertEqual(orch.run(), 1)
+        self.assertEqual(orch.results["verify"][0], "failed")
+        self.assertEqual(orch.results["mark_done"][0], "skipped")  # no tag, so the next slot publishes again
+        self.assertIn("backup_corpus.py", orch.calls)  # the data is still saved
+
+    def test_verify_looks_at_the_production_site(self):
+        verify = next(s for s in mu.plan("w") if s.name == "verify")
+        self.assertEqual(verify.cmds[0][:3], ("check_site.py", "--url", mu.PRODUCTION_SITE_URL))
+        self.assertEqual(verify.needs, ("publish",))
 
     def test_s2_timeout_is_partial_not_a_failure(self):
         orch = ScriptedOrchestrator(self.work, {"fetch_s2_references.py": (-2, True, 999)})
@@ -555,13 +567,84 @@ class DeployFromFreshRunnerTests(unittest.TestCase):
 
             with mock.patch.object(deploy, "PUBLIC_DIR", public), \
                  mock.patch.object(deploy, "CACHE_DIR", cache), \
-                 mock.patch.object(deploy, "BASE", repo):
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=[]):
                 deploy.publish("production", str(remote), None, "production", "Publish AV Atlas")
 
             files = git("ls-tree", "--name-only", "gh-pages", cwd=remote).split()
             self.assertEqual(sorted(files), [deploy.BUILD_INFO_NAME, "index.html", "stats.json"])
             self.assertEqual(git("show", "gh-pages:index.html", cwd=remote), "new")
             self.assertEqual(git("rev-list", "--count", "gh-pages", cwd=remote), "1")
+
+    def live_site_with_leaderboards(self, root):
+        remote = root / "remote.git"
+        subprocess.run(["git", "init", "--bare", "--quiet", str(remote)], check=True)
+        old = root / "old"
+        (old / "leaderboards" / "data").mkdir(parents=True)
+        git("init", "--quiet", cwd=old)
+        (old / "index.html").write_text("old", encoding="utf-8")
+        (old / "leaderboards" / "index.html").write_text("boards", encoding="utf-8")
+        (old / "leaderboards" / "data" / "index.json").write_text('{"boards": []}', encoding="utf-8")
+        commit_all(old, "old site")
+        git("push", "--quiet", str(remote), "HEAD:refs/heads/gh-pages", cwd=old)
+        public = root / "public"
+        public.mkdir()
+        (public / "index.html").write_text("new", encoding="utf-8")
+        (public / "stats.json").write_text("{}", encoding="utf-8")
+        repo = root / "repo"
+        repo.mkdir()
+        git("init", "--quiet", cwd=repo)
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "--allow-empty", "-m", "x", cwd=repo)
+        return remote, public, repo
+
+    def test_a_build_without_leaderboards_keeps_the_ones_that_are_live(self):
+        # The monthly job's runner has no built leaderboard data: publishing its build used to delete /leaderboards/.
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            remote, public, repo = self.live_site_with_leaderboards(root)
+            with mock.patch.object(deploy, "PUBLIC_DIR", public), \
+                 mock.patch.object(deploy, "CACHE_DIR", root / "cache"), \
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=[]):
+                deploy.publish("production", str(remote), None, "production", "Publish AV Atlas")
+
+            files = git("ls-tree", "-r", "--name-only", "gh-pages", cwd=remote).split()
+            self.assertIn("leaderboards/index.html", files)
+            self.assertIn("leaderboards/data/index.json", files)
+            self.assertEqual(git("show", "gh-pages:leaderboards/index.html", cwd=remote), "boards")
+            self.assertEqual(git("show", "gh-pages:index.html", cwd=remote), "new")  # the rest is the new build
+
+    def test_a_build_with_leaderboards_replaces_the_live_ones(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            remote, public, repo = self.live_site_with_leaderboards(root)
+            (public / "leaderboards").mkdir()
+            (public / "leaderboards" / "index.html").write_text("new boards", encoding="utf-8")
+            with mock.patch.object(deploy, "PUBLIC_DIR", public), \
+                 mock.patch.object(deploy, "CACHE_DIR", root / "cache"), \
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=[]):
+                deploy.publish("production", str(remote), None, "production", "Publish AV Atlas")
+
+            files = git("ls-tree", "-r", "--name-only", "gh-pages", cwd=remote).split()
+            self.assertEqual(git("show", "gh-pages:leaderboards/index.html", cwd=remote), "new boards")
+            self.assertNotIn("leaderboards/data/index.json", files)
+
+    def test_a_tree_with_a_page_missing_is_not_pushed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            remote, public, repo = self.live_site_with_leaderboards(root)
+            before = git("rev-parse", "gh-pages", cwd=remote)
+            with mock.patch.object(deploy, "PUBLIC_DIR", public), \
+                 mock.patch.object(deploy, "CACHE_DIR", root / "cache"), \
+                 mock.patch.object(deploy, "BASE", repo), \
+                 mock.patch.object(deploy, "verify_tree", return_value=["page missing: about.html"]), \
+                 self.assertRaises(SystemExit) as ctx:
+                deploy.publish("production", str(remote), None, "production", "Publish AV Atlas")
+
+            self.assertIn("NOT PUBLISHED", str(ctx.exception))
+            self.assertIn("about.html", str(ctx.exception))
+            self.assertEqual(git("rev-parse", "gh-pages", cwd=remote), before)
 
 
 class FetchOnlyTests(unittest.TestCase):
@@ -573,7 +656,7 @@ class FetchOnlyTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_fetch_only_skips_everything_from_the_build_on(self):
-        self.assertEqual(mu.FETCH_ONLY_SKIPS, ["build", "commit", "publish", "backup", "pr", "mark_done"])
+        self.assertEqual(mu.FETCH_ONLY_SKIPS, ["build", "commit", "publish", "verify", "backup", "pr", "mark_done"])
         orch = ScriptedOrchestrator(self.work, skip=mu.FETCH_ONLY_SKIPS)
         self.assertEqual(orch.run(), 0)
         self.assertEqual(orch.calls[-1], "fetch_s2_references.py")

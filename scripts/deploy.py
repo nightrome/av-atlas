@@ -23,7 +23,10 @@ A full run:
    through pull requests. --no-main-commit is still accepted and does nothing.)
 3. Publishes public/ to the target repo's `gh-pages` branch through a
    persistent clone in .deploy-cache/, so only files that changed since the
-   last deploy are re-hashed and uploaded.
+   last deploy are re-hashed and uploaded. A build without leaderboards/ (any
+   machine but the owner's, such as the monthly job) keeps the copy that is
+   live, and nothing is pushed unless every page and the files it loads are in
+   the tree (check_site.py). After the push the live site gets the same check.
 
 Targets:
   production -- this repo's gh-pages (https://nightrome.github.io/av-atlas/)
@@ -53,6 +56,10 @@ STAGING_REPO = os.environ.get("AV_ATLAS_STAGING_REPO", "https://github.com/night
 STAGING_URL = os.environ.get("AV_ATLAS_STAGING_URL", "https://nightrome.github.io/av-atlas-staging")
 
 BUILD_INFO_NAME = "BUILD_INFO.json"
+# Folders built from data that only the owner's machine has (leaderboards/data/ is gitignored, see
+# leaderboards/README.md). A build anywhere else, the monthly job's runner for one, has none of it, so
+# publishing that build keeps the copy that is live instead of deleting the folder.
+LOCAL_ONLY_DIRS = ("leaderboards",)
 TRANSFORMED_SUFFIXES = (".html",)
 TRANSFORMED_NAMES = ("robots.txt", "sitemap.xml")
 
@@ -280,6 +287,41 @@ def ensure_cache_clone(name, remote):
     return clone
 
 
+def keep_live_copies(clone, public=None):
+    """Put back the LOCAL_ONLY_DIRS the build did not produce, from what is live (the clone's index
+    still holds the tip of gh-pages). Returns the folders kept."""
+    public = Path(public or PUBLIC_DIR)
+    kept = []
+    for name in LOCAL_ONLY_DIRS:
+        if (public / name / "index.html").exists():
+            continue
+        files = [f for f in git_out(["ls-files", "-z", "--", name], clone).split("\0") if f]
+        if not files:
+            continue
+        subprocess.run(["git", "checkout-index", "-f", "-q", "-z", "--stdin"], cwd=clone, check=True,
+                       input="\0".join(files) + "\0", text=True)
+        print(f"  this build has no {name}/ (built from data on one machine); kept the {len(files)} live files")
+        kept.append(name)
+    return kept
+
+
+def verify_tree(root):
+    """Problems that would put a broken page on the site; check_site.check_tree, replaceable in tests."""
+    from check_site import check_tree
+    return check_tree(root)
+
+
+def verify_live(url, wait_minutes=10):
+    """Fail loudly when the site just published has a page or a file missing."""
+    from check_site import check_live
+    print(f"\n--- Checking every page at {url} ---")
+    problems = check_live(url, wait_minutes)
+    if problems:
+        raise SystemExit(f"\nThe published site at {url} has {len(problems)} problem(s):\n  "
+                         + "\n  ".join(problems))
+    print("Every page and the files it loads are there.")
+
+
 def publish(name, remote, transform, label, commit_msg):
     """Sync public/ into the cache clone and force-push it to gh-pages as a single
     parentless commit (gh-pages is pure build output -- see DECISIONS.md)."""
@@ -288,6 +330,7 @@ def publish(name, remote, transform, label, commit_msg):
         raise SystemExit(f"{PUBLIC_DIR} not found -- build did not produce output")
     clone = ensure_cache_clone(name, remote)
     written, removed = sync_tree(PUBLIC_DIR, clone, transform)
+    keep_live_copies(clone)
     content_hash = hash_tree(PUBLIC_DIR)
     built = build_info(PUBLIC_DIR)
     info = {
@@ -299,6 +342,10 @@ def publish(name, remote, transform, label, commit_msg):
     }
     (clone / BUILD_INFO_NAME).write_text(json.dumps(info, indent=2), encoding="utf-8")
     print(f"Synced: {written} file(s) written, {removed} removed.")
+    problems = verify_tree(clone)
+    if problems:
+        raise SystemExit(f"\nNOT PUBLISHED: what would go to {label} has {len(problems)} problem(s):\n  "
+                         + "\n  ".join(problems))
 
     if info["version"]:
         commit_msg = f"{commit_msg} v{info['version']}"
@@ -422,16 +469,19 @@ def main():
                 "or pass --force-promote to publish it anyway.")
         save_state(promoted_hash=deploy_production())
         backup_corpus()
+        verify_live(PROD_URL)
         print("\nDone.")
         return
 
     build("skip" if args.skip_build else "full" if args.full else "auto", allow_shrink=args.allow_shrink)
     if args.preview:
         save_state(previewed_hash=deploy_staging(args.staging_repo))
+        verify_live(STAGING_URL)
         print(f"\nPreview: {STAGING_URL}/\nLooks right? python scripts/deploy.py --promote")
         return
     save_state(promoted_hash=deploy_production())
     backup_corpus()
+    verify_live(PROD_URL)
     print("\nDone.")
 
 
