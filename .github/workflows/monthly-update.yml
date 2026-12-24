@@ -6,9 +6,10 @@ run-name: monthly-update${{ inputs.dry_run && ' (dry run)' || '' }}${{ inputs.fe
 # The monthly data update: restore the corpus backup, fetch what's new
 # (arXiv, new conference editions, journal updates on Crossref, Semantic
 # Scholar abstracts and references), rebuild, publish to production, back
-# up, and propose any changed tracked files in a pull request. All of it is
-# in scripts/monthly_update.py; README.md ("Monthly update") covers the
-# secrets and what to do when it fails. No LLM, no PDFs.
+# up, and put any changed tracked files into main through a pull request it
+# merges once the tests pass. All of it is in scripts/monthly_update.py;
+# README.md ("Monthly update") covers the secrets and what to do when it
+# fails. No LLM, no PDFs.
 #
 # Needs two repo secrets:
 #   AV_ATLAS_BOT_TOKEN        fine-grained token on nightrome/av-atlas with
@@ -29,7 +30,8 @@ run-name: monthly-update${{ inputs.dry_run && ' (dry run)' || '' }}${{ inputs.fe
 # 03:17 and 15:17 UTC through the 10th until a run finishes everything, which
 # it records with a tag called monthly-done-YYYY-MM. Only a real problem (a
 # crash, a failed build or publish) or a source still down on the last slot
-# (the 10th, 15:17) turns the run red and opens the failure issue.
+# (the 10th, 15:17) turns the run red and opens the failure issue. The next
+# run that finishes everything closes it again.
 # Each retry resumes where the last one stopped (the arXiv harvest checkpoint
 # is cached between runs; the Semantic Scholar crawlers keep their own side
 # files in the corpus backup) and republishes the site, so a source that is
@@ -182,3 +184,21 @@ jobs:
         run: python scripts/monthly_update.py --report-failure "$RUNNER_TEMP/monthly-update.log" --work-dir "$RUNNER_TEMP/monthly-update"
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # Does nothing unless every step of this run finished.
+      - name: Close the failure issue
+        if: success() && inputs.dry_run != true && inputs.fetch_only != true
+        continue-on-error: true
+        run: python scripts/monthly_update.py --close-failure-issue --work-dir "$RUNNER_TEMP/monthly-update"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Read-only apart from the issue, so dry runs do it too: a way to see the
+      # expiry date without waiting for the 4th.
+      - name: Check when the bot token expires
+        if: always()
+        continue-on-error: true
+        run: python scripts/monthly_update.py --check-token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AV_ATLAS_BOT_TOKEN: ${{ secrets.AV_ATLAS_BOT_TOKEN }}

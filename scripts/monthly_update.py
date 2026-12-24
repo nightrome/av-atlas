@@ -35,6 +35,8 @@ Steps, in order:
   backup        backup_corpus.py -- refuses if another machine backed up since
                 the restore, so it can't overwrite newer data
   pr            pushes the bot branch and opens or updates its pull request
+  merge         merges that pull request once the tests pass on it
+  mark_done     tags the month as finished, when every step did
 
 restore, build and publish are "hard": if one fails, the run stops and nothing
 is published. Every other step is "soft": a failure is recorded and the run
@@ -53,10 +55,11 @@ it once on the laptop is quicker; see README.md, "Monthly update").
 
 Why the bot branch is carried forward: new venue files and the arXiv ledger
 are tracked files, so this job can only hand them back to main through a pull
-request. Nobody has to merge it for the site to stay right. Each run starts
-from main plus whatever the bot branch has that main doesn't, and the bot
-branch is rebuilt each time as main plus one commit, so the PR always shows
-exactly what main is missing. A file that changed on both sides is taken from
+request, which it merges itself. Branch protection on main requires the tests,
+so GitHub refuses the merge until they pass. If it isn't merged in this run,
+the next one starts from main plus whatever the bot branch has that main
+doesn't, and rebuilds the bot branch as main plus one commit, so the PR always
+shows exactly what main is missing. A file that changed on both sides is taken from
 main. The branch is never a merge of main: pushing a merge commit that
 touches .github/workflows/ needs a token with the workflows permission, and
 this job's token doesn't have it.
@@ -69,7 +72,8 @@ Secrets come from the environment (the workflow sets them from repo secrets):
   SEMANTIC_SCHOLAR_API_KEY  written to .env for the scripts that read it there
   GITHUB_TOKEN              restore_corpus.py / backup_corpus.py (the bot token)
   AV_ATLAS_BOT_TOKEN        git pushes (through the workflow's credential helper)
-  GH_TOKEN                  the gh CLI, for the pull request
+  GH_TOKEN                  the gh CLI, for the pull request (the failure and
+                            token issues use the workflow's own token)
 GITHUB_TOKEN is taken out of deploy.py's environment, so deploy.py's own
 backup call skips and the backup runs once, as its own step.
 
@@ -80,6 +84,8 @@ Usage:
   python scripts/monthly_update.py --fetch-only          # fetchers only: no build, commit,
                                                          # publish, backup or PR
   python scripts/monthly_update.py --report-failure LOG  # open or update the failure issue
+  python scripts/monthly_update.py --close-failure-issue # after a run that finished everything
+  python scripts/monthly_update.py --check-token         # warn before the bot token expires
 """
 import argparse
 import json
@@ -110,6 +116,13 @@ BASE_BRANCH = "main"
 BOT_BRANCH = "auto/monthly-update"
 PR_TITLE = "Monthly data update"
 ISSUE_TITLE = "Monthly update failed"
+TOKEN_ISSUE_TITLE = "Renew the monthly update token"
+# Longer than the gap to next month's last slot, so a token that would run out
+# before then is reported while this month's run is still going.
+TOKEN_WARN_DAYS = 40
+# How long one run waits for the tests on its pull request (they take a minute).
+MERGE_WAIT_MINUTES = 10
+MERGE_POLL_SECONDS = 30
 DONE_TAG_PREFIX = "monthly-done-"
 BOT_NAME = "AV Atlas monthly update"
 BOT_EMAIL = "holger@it-caesar.com"
@@ -186,6 +199,7 @@ def plan(work_dir):
              cmds=(("check_site.py", "--url", PRODUCTION_SITE_URL, "--wait-minutes", "12"),)),
         Step("backup", "soft", 30, needs=("publish",), cmds=(("backup_corpus.py",),)),
         Step("pr", "soft", 10, func="open_pr", needs=("publish", "commit")),
+        Step("merge", "soft", 15, func="merge_pr", needs=("pr",)),
         Step("mark_done", "soft", 5, func="mark_done", needs=("publish",)),
     ]
 
@@ -301,6 +315,7 @@ class Orchestrator:
         self.bot_remote_sha = ""
         self.carried = []
         self.committed = []
+        self.pr_number = ""
 
     # -- plumbing (tests replace these)
 
@@ -335,8 +350,11 @@ class Orchestrator:
             raise RuntimeError(f"git {' '.join(args)} failed: {r.stderr.strip()}")
         return r.stdout.strip() if check else r
 
-    def gh(self, *args):
-        r = subprocess.run(["gh", *args], cwd=self.base, capture_output=True, text=True)
+    def sleep(self, seconds):
+        time.sleep(seconds)
+
+    def gh(self, *args, env=None):
+        r = subprocess.run(["gh", *args], cwd=self.base, capture_output=True, text=True, env=env)
         if r.returncode != 0:
             raise RuntimeError(f"gh {args[0]} {args[1] if len(args) > 1 else ''} failed: {r.stderr.strip()}")
         return r.stdout.strip()
@@ -361,6 +379,8 @@ class Orchestrator:
             if step.kind == "hard" and status not in ("ok", "dry run", "skipped"):
                 stopped = step.name
         self.write_summary()
+        # --close-failure-issue runs as its own workflow step and reads this.
+        (self.work_dir / "result.json").write_text(json.dumps({"complete": self.complete()}), encoding="utf-8")
         return 1 if self.failed() else 0
 
     def failed(self):
@@ -563,10 +583,31 @@ class Orchestrator:
                          "--json", "number", "--jq", ".[0].number // empty")
         if number:
             self.gh("pr", "edit", number, "--repo", self.repo, "--body-file", str(body))
+            self.pr_number = number
             return "ok", f"updated PR #{number}"
         url = self.gh("pr", "create", "--repo", self.repo, "--base", BASE_BRANCH, "--head", BOT_BRANCH,
                       "--title", PR_TITLE, "--body-file", str(body))
+        self.pr_number = url.rstrip("/").rsplit("/", 1)[-1]
         return "ok", f"opened {url}"
+
+    def merge_pr(self):
+        """Merge the data PR. Branch protection does the gating: GitHub refuses
+        until the tests have passed on it, so this just asks until it agrees.
+        "retry" leaves the PR open for the next slot; on the month's last slot
+        it turns the run red."""
+        if not self.pr_number:
+            return "ok", "nothing to merge"
+        head = self.git("rev-parse", "HEAD")
+        began = self.clock()
+        while True:
+            try:
+                self.gh("pr", "merge", self.pr_number, "--repo", self.repo, "--merge", "--delete-branch",
+                        "--match-head-commit", head)
+                return "ok", f"merged PR #{self.pr_number}"
+            except RuntimeError as e:
+                if (self.clock() - began) / 60 >= MERGE_WAIT_MINUTES:
+                    return "retry", f"PR #{self.pr_number} could not be merged: {e}"
+            self.sleep(MERGE_POLL_SECONDS)
 
     # -- reporting
 
@@ -609,8 +650,9 @@ class Orchestrator:
     def pr_body(self):
         text = (self.summary() + "\n---\n"
                 "Opened by the monthly update job (`scripts/monthly_update.py`). The site is already "
-                "published from this data. Merging keeps main in step with it, but nothing breaks if "
-                "this sits unmerged: the next run starts from main plus this branch.\n")
+                "published from this data. The job merges this pull request itself once the tests "
+                "pass. If it is still open, the next run starts from main plus this branch and tries "
+                "again.\n")
         return text[:60000]
 
     @staticmethod
@@ -636,20 +678,63 @@ def report_failure(log_path, work_dir, gh, repo=REPO, run_url=None):
     summary = summary_path.read_text(encoding="utf-8") if summary_path.exists() else ""
     secrets = [os.environ.get(k, "") for k in SECRET_ENV]
     excerpt = redact("\n".join(lines[-LOG_EXCERPT_LINES:]), secrets)
-    run_url = run_url or (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}"
-                          f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+    run_url = run_url or run_url_from_env(repo)
     body = (f"The monthly update failed: {run_url}\n\n{redact(summary, secrets)}\n"
             f"Last {min(len(lines), LOG_EXCERPT_LINES)} lines of the log:\n\n{code_block(excerpt)}\n")[:60000]
     body_file = Path(work_dir) / "issue_body.md"
     body_file.parent.mkdir(parents=True, exist_ok=True)
     body_file.write_text(body, encoding="utf-8")
-    listed = json.loads(gh("issue", "list", "--repo", repo, "--state", "open", "--search",
-                           f'"{ISSUE_TITLE}" in:title', "--json", "number,title") or "[]")
-    existing = [i["number"] for i in listed if i.get("title") == ISSUE_TITLE]
+    existing = open_issues(gh, repo, ISSUE_TITLE)
     if existing:
         gh("issue", "comment", str(existing[0]), "--repo", repo, "--body-file", str(body_file))
         return f"commented on issue #{existing[0]}"
     return "opened " + gh("issue", "create", "--repo", repo, "--title", ISSUE_TITLE, "--body-file", str(body_file))
+
+
+def open_issues(gh, repo, title):
+    """Numbers of the open issues with exactly this title."""
+    listed = json.loads(gh("issue", "list", "--repo", repo, "--state", "open", "--search",
+                           f'"{title}" in:title', "--json", "number,title") or "[]")
+    return [i["number"] for i in listed if i.get("title") == title]
+
+
+def run_url_from_env(repo):
+    return (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}"
+            f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+
+
+def close_failure_issue(work_dir, gh, repo=REPO, run_url=None):
+    """A run that finished every step settles whatever earlier runs reported."""
+    result = Orchestrator.read_json(Path(work_dir) / "result.json")
+    if not (isinstance(result, dict) and result.get("complete")):
+        return "not every step finished; leaving any failure issue open"
+    existing = open_issues(gh, repo, ISSUE_TITLE)
+    for number in existing:
+        gh("issue", "close", str(number), "--repo", repo, "--comment",
+           f"A later run finished every step: {run_url or run_url_from_env(repo)}")
+    return f"closed issue #{', #'.join(map(str, existing))}" if existing else "no open failure issue"
+
+
+def check_token(bot_gh, gh, repo=REPO, today=None):
+    """Ask GitHub when the bot token expires, and keep an issue open while
+    that is too close for next month's run."""
+    headers = bot_gh("api", "--include", "rate_limit")
+    found = re.search(r"^github-authentication-token-expiration:\s*(\d{4}-\d{2}-\d{2})", headers, re.I | re.M)
+    if not found:
+        return "AV_ATLAS_BOT_TOKEN: GitHub reports no expiry date"
+    expires = date.fromisoformat(found.group(1))
+    left = (expires - (today or date.today())).days
+    message = f"AV_ATLAS_BOT_TOKEN expires on {expires.isoformat()} ({left} days from now)"
+    existing = open_issues(gh, repo, TOKEN_ISSUE_TITLE)
+    if left >= TOKEN_WARN_DAYS:
+        for number in existing:
+            gh("issue", "close", str(number), "--repo", repo, "--comment", message + ".")
+    elif not existing:
+        gh("issue", "create", "--repo", repo, "--title", TOKEN_ISSUE_TITLE, "--body",
+           f"{message}. The monthly update stops working then. Regenerate the token (GitHub, Settings, "
+           "Developer settings, Fine-grained tokens) and save it as the AV_ATLAS_BOT_TOKEN secret of this "
+           "repository (Settings, Secrets and variables, Actions).")
+    return message
 
 
 def main(argv=None):
@@ -667,11 +752,23 @@ def main(argv=None):
     ap.add_argument("--deadline-minutes", type=float, default=DEFAULT_DEADLINE_MINUTES)
     ap.add_argument("--report-failure", metavar="LOG",
                     help="open or update the failure issue with the end of this log, then exit")
+    ap.add_argument("--close-failure-issue", action="store_true",
+                    help="close the failure issue if the run in --work-dir finished every step, then exit")
+    ap.add_argument("--check-token", action="store_true",
+                    help="open an issue if AV_ATLAS_BOT_TOKEN expires soon, then exit")
     args = ap.parse_args(argv)
 
     if args.report_failure:
         orch = Orchestrator(args.work_dir)
         print(report_failure(args.report_failure, args.work_dir, orch.gh))
+        return 0
+    if args.close_failure_issue:
+        print(close_failure_issue(args.work_dir, Orchestrator(args.work_dir).gh))
+        return 0
+    if args.check_token:
+        orch = Orchestrator(args.work_dir)
+        bot_env = {**os.environ, "GH_TOKEN": os.environ.get("AV_ATLAS_BOT_TOKEN", "")}
+        print(check_token(lambda *a: orch.gh(*a, env=bot_env), orch.gh))
         return 0
 
     skip = list(args.skip)

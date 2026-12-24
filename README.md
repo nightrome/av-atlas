@@ -239,15 +239,18 @@ ends green (see "Retries" below). It runs `scripts/monthly_update.py`, which:
    style, link and data file it loads is there. The run goes red if not;
 6. backs the corpus up again (`backup_corpus.py`);
 7. if any tracked file changed, such as a new venue file or the arXiv ledger, pushes
-   it to the `auto/monthly-update` branch and opens or updates a pull request.
+   it to the `auto/monthly-update` branch, opens or updates a pull request, and merges
+   it once the tests pass on it.
 
-Nothing waits for a review. The site stays correct even if that pull request is never
-merged: each run starts from `main` plus whatever the bot branch has that `main`
-doesn't, and everything else a run needs is in the backup. Merge it when convenient
-to keep `main` in step. There is no LLM step, and no PDF is involved.
+Nothing waits for a person. `main`'s branch protection requires the tests, so keep it
+that way: it is what stops the job from merging data that fails them. A pull request
+that can't be merged stays open and the next slot tries again; each run starts from
+`main` plus whatever the bot branch has that `main` doesn't, and everything else a run
+needs is in the backup. There is no LLM step, and no PDF is involved.
 
 If a step fails, the job opens an issue called "Monthly update failed" (or comments on
-the open one) with the step table and the end of the log. A failed source (arXiv down,
+the open one) with the step table and the end of the log. The next run that finishes
+every step closes it. A failed source (arXiv down,
 say) doesn't stop the rest; a failed restore, build or publish does, and then
 production keeps last month's site.
 
@@ -286,11 +289,12 @@ variables, Actions):
   write. It is used for the gh-pages push, the backup release and the pull request.
   It can't be the built-in `GITHUB_TOKEN`: a gh-pages push made with that doesn't
   start a Pages build, and a pull request it opens doesn't run the tests. Fine-grained
-  tokens expire, so renew it before then; an expired token shows up as a failed
-  restore in the issue.
+  tokens expire: when this one has less than 40 days left, the job opens an issue
+  called "Renew the monthly update token". An expired token shows up as a failed
+  restore.
 - `SEMANTIC_SCHOLAR_API_KEY`: the same key as in `.env`.
 
-The failure issue and keeping the schedule switched on use the built-in token. GitHub
+The two issues and keeping the schedule switched on use the built-in token. GitHub
 turns off scheduled workflows in a public repo after 60 days without activity, so each
 run switches its own workflow back on, which resets that clock.
 

@@ -16,6 +16,7 @@ import sys
 import tempfile
 import time
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -127,6 +128,12 @@ class ScriptedOrchestrator(mu.Orchestrator):
         self.calls.append("open_pr()")
         return "ok", ""
 
+    def merge_pr(self):
+        self.calls.append("merge_pr()")
+        return self.merge_result
+
+    merge_result = ("ok", "")
+
     def mark_done(self):
         self.calls.append("mark_done()")
         return ("ok", "") if self.complete() else ("skipped", "incomplete")
@@ -153,7 +160,7 @@ class StepOrderTests(unittest.TestCase):
             "fetch_abstracts_web.py", "fetch_abstracts_pmlr.py", "fetch_abstracts_crossref.py",
             "fetch_abstracts_web.py", "fetch_affiliations_openalex.py", "fetch_affiliations_openalex.py",
             "fetch_s2_references.py", "build_public_site.py", "commit_data()", "deploy.py",
-            "check_site.py", "backup_corpus.py", "open_pr()", "mark_done()"])
+            "check_site.py", "backup_corpus.py", "open_pr()", "merge_pr()", "mark_done()"])
         summary = (self.work / "summary.md").read_text(encoding="utf-8")
         self.assertIn("| publish | ok |", summary)
         self.assertIn("data/venues/x.json", summary)
@@ -494,6 +501,51 @@ class BotBranchTests(unittest.TestCase):
         self.assertEqual(git("rev-parse", f"{pushed}~1", cwd=self.remote), git("rev-parse", "main", cwd=self.remote))
         self.assertEqual(git("show", f"{pushed}:data/venues/c.json", cwd=self.remote), "[]")
 
+    def opened_pr(self, merge_answers):
+        """An orchestrator with PR 7 open, whose merges get these answers in turn
+        (an exception is raised). Returns it and the list of gh calls."""
+        o = self.orch(self.clone())
+        (o.base / "data" / "venues" / "c.json").write_text("[]", encoding="utf-8")
+        o.commit_data()
+        calls = []
+
+        def fake_gh(*args):
+            calls.append(args)
+            if args[:2] == ("pr", "merge"):
+                answer = merge_answers.pop(0) if len(merge_answers) > 1 else merge_answers[0]
+                if isinstance(answer, Exception):
+                    raise answer
+                return answer
+            return "" if args[:2] == ("pr", "list") else "https://github.com/x/y/pull/7"
+
+        clock = FakeClock()
+        o.clock, o.gh = clock, fake_gh
+        o.sleep = lambda seconds: setattr(clock, "t", clock.t + seconds)
+        o.open_pr()
+        return o, calls
+
+    def test_the_pr_is_merged_once_github_allows_it(self):
+        pending = RuntimeError("Required status check \"test\" is expected")
+        o, calls = self.opened_pr([pending, pending, ""])
+        self.assertEqual(o.merge_pr(), ("ok", "merged PR #7"))
+        merges = [c for c in calls if c[:2] == ("pr", "merge")]
+        self.assertEqual(len(merges), 3)
+        # Only the commit this run pushed, never whatever is on the branch by then.
+        self.assertEqual(merges[0][-2:], ("--match-head-commit", git("rev-parse", "HEAD", cwd=o.base)))
+
+    def test_a_pr_github_keeps_refusing_is_left_for_the_next_slot(self):
+        o, _ = self.opened_pr([RuntimeError("Required status check \"test\" failed")])
+        status, note = o.merge_pr()
+        self.assertEqual(status, "retry")
+        self.assertIn("PR #7", note)
+        self.assertIn("test", note)
+
+    def test_nothing_to_propose_means_nothing_to_merge(self):
+        o = self.orch(self.clone())
+        o.gh = lambda *a: self.fail(f"called gh {a}")
+        o.open_pr()
+        self.assertEqual(o.merge_pr(), ("ok", "nothing to merge"))
+
     def test_nothing_changed_means_no_commit_and_no_pr(self):
         repo = self.clone()
         o = self.orch(repo)
@@ -535,6 +587,81 @@ class ReportFailureTests(unittest.TestCase):
         result, calls, _ = self.run_report([{"number": 4, "title": mu.ISSUE_TITLE}])
         self.assertEqual(result, "commented on issue #4")
         self.assertEqual(calls[-1][:3], ("issue", "comment", "4"))
+
+
+class IssueGh:
+    """A gh that knows which issues are open and records what it is asked."""
+
+    def __init__(self, listed=()):
+        self.listed, self.calls = list(listed), []
+
+    def __call__(self, *args):
+        self.calls.append(args)
+        return json.dumps(self.listed) if args[:2] == ("issue", "list") else ""
+
+    def writes(self):
+        return [c[:3] for c in self.calls if c[:2] != ("issue", "list")]
+
+
+class CloseFailureIssueTests(unittest.TestCase):
+    def close(self, orch_run, listed):
+        with tempfile.TemporaryDirectory() as d:
+            gh = IssueGh(listed)
+            orch_run(Path(d))
+            mu.close_failure_issue(d, gh, repo="x/y", run_url="https://run/2")
+        return gh
+
+    def test_a_run_that_finished_everything_closes_the_issue(self):
+        gh = self.close(lambda d: ScriptedOrchestrator(d).run(), [{"number": 4, "title": mu.ISSUE_TITLE}])
+        self.assertEqual(gh.writes(), [("issue", "close", "4")])
+        self.assertIn("https://run/2", gh.calls[-1][-1])
+
+    def test_it_stays_open_while_something_is_unfinished(self):
+        waiting = {"fetch_arxiv_monthly.py": (75, False, 5)}
+        for run in (lambda d: ScriptedOrchestrator(d, waiting, retry_later=True).run(),
+                    lambda d: ScriptedOrchestrator(d, skip=["arxiv"]).run(),
+                    lambda d: None):  # no result at all
+            gh = self.close(run, [{"number": 4, "title": mu.ISSUE_TITLE}])
+            self.assertEqual(gh.calls, [])
+
+    def test_an_unmerged_pr_keeps_it_open(self):
+        def run(d):
+            orch = ScriptedOrchestrator(d, retry_later=True)
+            orch.merge_result = ("retry", "not merged")
+            self.assertEqual(orch.run(), 0)
+            self.assertEqual(orch.results["mark_done"][0], "skipped")
+
+        self.assertEqual(self.close(run, [{"number": 4, "title": mu.ISSUE_TITLE}]).calls, [])
+
+    def test_other_issues_are_left_alone(self):
+        gh = self.close(lambda d: ScriptedOrchestrator(d).run(), [{"number": 9, "title": "Monthly update failed (old)"}])
+        self.assertEqual(gh.writes(), [])
+
+
+class CheckTokenTests(unittest.TestCase):
+    def check(self, expires, listed=()):
+        headers = "HTTP/2.0 200 OK\r\n"
+        if expires:
+            headers += f"Github-Authentication-Token-Expiration: {expires} 20:14:08 UTC\r\n"
+        gh = IssueGh(listed)
+        message = mu.check_token(lambda *a: headers + "\r\n{}", gh, repo="x/y", today=date(2026, 12, 1))
+        return message, gh
+
+    def test_a_token_that_runs_out_soon_opens_one_issue(self):
+        message, gh = self.check("2026-12-27")
+        self.assertIn("2026-12-27 (26 days", message)
+        self.assertEqual([c[:2] for c in gh.writes()], [("issue", "create")])
+        _, again = self.check("2026-12-27", [{"number": 5, "title": mu.TOKEN_ISSUE_TITLE}])
+        self.assertEqual(again.writes(), [])
+
+    def test_a_renewed_token_closes_the_issue(self):
+        _, gh = self.check("2027-12-01", [{"number": 5, "title": mu.TOKEN_ISSUE_TITLE}])
+        self.assertEqual(gh.writes(), [("issue", "close", "5")])
+
+    def test_a_token_without_an_expiry_date(self):
+        message, gh = self.check(None)
+        self.assertIn("no expiry", message)
+        self.assertEqual(gh.calls, [])
 
 
 class DeployFromFreshRunnerTests(unittest.TestCase):
@@ -656,7 +783,7 @@ class FetchOnlyTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_fetch_only_skips_everything_from_the_build_on(self):
-        self.assertEqual(mu.FETCH_ONLY_SKIPS, ["build", "commit", "publish", "verify", "backup", "pr", "mark_done"])
+        self.assertEqual(mu.FETCH_ONLY_SKIPS, ["build", "commit", "publish", "verify", "backup", "pr", "merge", "mark_done"])
         orch = ScriptedOrchestrator(self.work, skip=mu.FETCH_ONLY_SKIPS)
         self.assertEqual(orch.run(), 0)
         self.assertEqual(orch.calls[-1], "fetch_s2_references.py")
