@@ -41,3 +41,14 @@ jobs:
       # suite, do not need them.
       - name: Run tests
         run: python scripts/run_tests.py
+
+      # The monthly job runs the same suite with the crawlers' packages
+      # installed, so the tests that skip above run there. Run them here too:
+      # a package missing from requirements.txt, or a test that only fails
+      # with the packages, then shows up on the pull request rather than on
+      # the 4th. Same job, so branch protection's "test" check covers it.
+      - name: Install the monthly job's packages
+        run: python -m pip install -r scripts/requirements.txt
+
+      - name: Run tests as the monthly job does
+        run: python scripts/run_tests.py
