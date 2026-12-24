@@ -423,7 +423,7 @@
     "year": 2026,
     "title": "Corrections to &#34;Characterizing Trust and Resilience in Distributed Consensus for Cyberphysical Systems&#34;",
     "authors": "Michal Yemini, Angelia Nedic, Andrea J. Goldsmith, Stephanie Gil",
-    "abstract": null,
+    "abstract": "In this correspondence, we correct the following points in the above paper.",
     "doi": "10.1109/tro.2025.3645896"
   },
   {
@@ -9957,7 +9957,8 @@
     "year": 2019,
     "title": "Model-Based Active Source Identification in Complex Environments",
     "authors": "Reza Khodayi-mehr, Wilkins Aquino, Michael M. Zavlanos",
-    "abstract": null
+    "abstract": "In this paper, we consider the problem of Active Source Identification in steady-state advection–diffusion (AD) transport systems. Unlike existing bioinspired heuristic methods, we propose a model-based approach that employs the AD–partial differential equation (PDE) to capture the transport phenomenon. Specifically, we formulate the source identification (SI) problem as a PDE-constrained optimization problem in function spaces. To obtain a tractable solution, we reduce the dimension of the concentration field using Proper Orthogonal Decomposition and approximate the unknown source field using nonlinear basis functions, drastically decreasing the number of unknowns. Moreover, to collect the concentration measurements, we control a robot sensor through a sequence of waypoints that maximize the smallest eigenvalue of the Fisher Information matrix of the unknown source parameters. Specifically, after every new measurement, an SI problem is solved to obtain a source estimate that is used to determine the next waypoint. We show that our algorithm can efficiently identify sources in complex AD systems and nonconvex domains, in simulation and experimentally. This is the first time that PDEs are used for robotic SI in practice.",
+    "doi": "10.1109/tro.2019.2894039"
   },
   {
     "year": 2019,
@@ -14132,7 +14133,7 @@
     "year": 2013,
     "title": "Path Planning Under Kinematic Constraints by Rapidly Exploring Manifolds",
     "authors": "Leonard Jaillet, Josep M. Porta",
-    "abstract": null,
+    "abstract": "The situation arising in path planning under kinematic constraints, where the valid configurations define a manifold embedded in the joint ambient space, can be seen as a limit case of the well-known narrow corridor problem. With kinematic constraints, the probability of obtaining a valid configuration by sampling in the joint ambient space is not low but null, which complicates the direct application of sampling-based path planners. This paper presents the AtlasRRT algorithm, which is a planner especially tailored for such constrained systems that builds on recently developed tools for higher-dimensional continuation. These tools provide procedures to define charts that locally parametrize a manifold and to coordinate the charts, forming an atlas that fully covers it. AtlasRRT simultaneously builds an atlas and a bidirectional rapidly exploring random tree (RRT), using the atlas to sample configurations and to grow the branches of the RRTs, and the RRTs to devise directions of expansion for the atlas. The efficiency of AtlasRRT is evaluated in several benchmarks involving high-dimensional manifolds embedded in large ambient spaces. The results show that the combined use of the atlas and the RRTs produces a more rapid exploration of the configuration space manifolds than existing approaches.",
     "doi": "10.1109/tro.2012.2222272"
   },
   {
@@ -14620,7 +14621,7 @@
     "year": 2013,
     "title": "Planning Reliable Paths With Pose SLAM",
     "authors": "Rafael Valencia, Marti Morta, Juan Andrade-Cetto, Josep M. Porta",
-    "abstract": null,
+    "abstract": "The maps that are built by standard feature-based simultaneous localization and mapping (SLAM) methods cannot be directly used to compute paths for navigation, unless enriched with obstacle or traversability information, with the consequent increase in complexity. Here, we propose a method that directly uses the Pose SLAM graph of constraints to determine the path between two robot configurations with lowest accumulated pose uncertainty, i.e., the most reliable path to the goal. The method shows improved navigation results when compared with standard path-planning strategies over both datasets and real-world experiments.",
     "doi": "10.1109/tro.2013.2257577"
   },
   {
@@ -15824,7 +15825,7 @@
     "year": 2026,
     "title": "Geometric Data-Driven Multi-Jet Locomotion Inspired by Salps",
     "authors": "Yanhao Yang, Nina L. Hecht, Yousef Salaman-Maclara, Nathan Justus, Zachary A. Thomas, Farhan Rozaidi, Ross L. Hatton",
-    "abstract": null,
+    "abstract": "Salps are marine animals consisting of chains of jellyfish-like units. Their efficient underwater locomotion by coordinating multijet propulsion has aroused great interest in robotics. This article presents a geometric mechanics framework for studying salp-inspired multijet locomotion, leading to a new type of geometric mechanics model in which control inputs are not restricted to the shape axes, and distributed thrust inputs are coupled to both passive shape dynamics and body motion. We establish a reduced-order, drag-dominated model, analyze nonlinear controllability, develop motion planning and feedback control methods, and extend least-squares-based and inverse-dynamics-based system identification to learn the Riemannian metric from experimental data using Lie group differentiation. To evaluate this framework on physical hardware, we use the “LandSalp” robot as a controlled land-based testbed while avoiding many confounding factors of underwater experiments. With about three minutes of data, we identify a compact model of LandSalp whose predictions agree well with repeated hardware measurements. Simulation and hardware experiments demonstrate omnidirectional locomotion, shape regulation, and bending maneuvers, providing a methodological foundation for future studies of salp-inspired robotic locomotion.",
     "doi": "10.1109/tro.2026.3719094"
   },
   {
@@ -16041,7 +16042,7 @@
     "year": 2026,
     "title": "SMASH: Mastering Scalable Whole-Body Skills for Humanoid Ping-Pong With Egocentric Vision",
     "authors": "Junli Ren, Yinghui Li, Kai Zhang, Penglin Fu, Haoran Jiang, Yixuan Pan, Guangjun Zeng, Tao Huang, Weizhong Guo, Peng Lu, Tianyu Li, Jingbo Wang, Li Chen, Hongyang Li, Ping Luo",
-    "abstract": null,
+    "abstract": "Existing humanoid table tennis systems remain limited by their reliance on external sensing and their inability to achieve agile whole-body coordination for precise task execution. These limitations stem from two core challenges: achieving low-latency and robust onboard egocentric perception under fast robot motion, and obtaining sufficiently diverse task-aligned strike motions for learning precise yet natural whole-body behaviors. In this work, we present SMASH, a modular system for agile humanoid table tennis that unifies scalable whole-body skill learning with onboard egocentric perception, eliminating the need for external cameras during deployment. Our work advances prior humanoid table-tennis systems in three key aspects. First, we achieve agile and precise ball interaction with tightly coordinated whole-body control, rather than relying on decoupled upper- and lower body behaviors. This enables the system to exhibit diverse strike motions, including explosive whole-body smashes and low crouching shots. Second, by augmenting and diversifying strike motions with a generative model, our framework benefits from scalable motion priors and produces natural, robust striking behaviors across a wide workspace. Third, to the best of authors' knowledge, we demonstrate the first humanoid table-tennis system capable of consecutive strikes using egocentric ball tracking without external cameras or motion-capture systems, despite the challenges of low-latency perception, ego-motion-induced instability, and limited field of view. Extensive real-world experiments demonstrate stable and precise ball exchanges under high-speed conditions, validating scalable, perception-driven whole-body skill learning for dynamic humanoid interaction tasks. SMASH enables more agile, diverse, and natural whole-body striking behaviors while maintaining competitive table-tennis performance.",
     "doi": "10.1109/tro.2026.3734282"
   },
   {
@@ -16132,21 +16133,21 @@
     "year": 2026,
     "title": "A Safety-Projected Primal-Dual Neural Network for RCM-Gated Robot-Assisted Surgery",
     "authors": "Boyu Zheng, Jingyi Fu, Chunquan Li, Rongfa Yuan, Zhijun Zhang, Junzhi Yu, Peter X. Liu",
-    "abstract": null,
+    "abstract": "Most existing robot-assisted surgery methods impose the remote center of motion (RCM) as an ideal fixed point, which may overconstrain the robot because soft-tissue compliance and clinical tolerances can allow small bounded deviations around the entry site. To improve dexterity while preserving RCM safety, this article proposes an RCM-gated robot-assisted surgery scheme (RCMG-RASS), in which the RCM is modeled as a bounded safety neighborhood through a smooth RCM-gated inequality constraint. A safety-projected primal–dual neural network (SP-PDNN) is further developed for real-time implementation. By combining feedback-coupled neural dynamics with a three-step safety-projection mechanism, the proposed SP-PDNN enforces RCM distance-rate safety while preserving task-consistent motion during online motion generation. Theoretical analysis establishes the frozen-time stability of the proposed SP-PDNN. Comparative simulations and hardware experiments demonstrate that the proposed RCMG-RASS and SP-PDNN framework achieves higher tracking accuracy, more effective RCM constraint handling, and improved motion flexibility compared with existing state-of-the-art methods.",
     "doi": "10.1109/tro.2026.3737887"
   },
   {
     "year": 2026,
     "title": "DynaHMRC: Decentralized Heterogeneous Multi-Robot Collaboration for Dynamic Tasks with Large Language Models",
     "authors": "Wenhao Yu, Yu'ang Xie, Yifan Duan, Jie Peng, Guanting Ye, Ka-Veng Yuen, Yanyong Zhang, Jianmin Ji",
-    "abstract": null,
+    "abstract": "Large language models (LLMs) offer robots richer task understanding and stronger adaptability, showing substantial potential for coordinating multirobot systems in long-horizon, heterogeneous tasks. Despite this promise, several key challenges remain underexplored. First, centralized LLM schedulers struggle to scale with increasing team sizes and environmental complexity. Even with extended context windows, models cannot reliably attend to all salient information, and long-context approximations degrade reasoning quality. Second, existing task formulations insufficiently consider dynamic settings, whereas robust adaptation to evolving task conditions is essential for real-world deployment. Third, domain-specific data scarcity limits specialized reasoning ability, making proprietary general-purpose models inefficient when applied to expert robotic tasks. To address these limitations, we propose DynaHMRC, a decentralized framework in which each robot operates as a role-aware LLM agent. This design alleviates the single-model context bottleneck and supports flexible collaboration across different heterogeneous team configurations. DynaHMRC organizes collaboration as a four-stage closed-loop process, including self-description, task allocation with leadership bidding, leader election, and reflective execution. Executable robot interfaces support this process. We further develop a comprehensive benchmark spanning three task families, four dynamic variations, and six team configurations to systematically study dynamic task modeling. In addition, we conduct an empirical analysis to guide the construction of domain-specific expert datasets and fine-tune pretrained LLMs to enhance specialized competence. Experiments show that, compared with strong baselines, DynaHMRC achieves higher success rates (SUCC) with fewer action and communication steps while showing promising scalability trends as team size grows within the evaluated settings.",
     "doi": "10.1109/tro.2026.3740789"
   },
   {
     "year": 2026,
     "title": "DST-Calib: A Dual-Path, Self-Supervised, Target-Free LiDAR-Camera Extrinsic Calibration Network",
     "authors": "Zhiwei Huang, Yanwei Fu, Yi Zhou, Xieyuanli Chen, Qijun Chen, Rui Fan",
-    "abstract": null,
+    "abstract": "LiDAR-camera extrinsic calibration is essential for multimodal data fusion in robotic perception systems. However, existing approaches typically rely on handcrafted calibration targets (e.g., checkerboards) or specific, static scene types, limiting their adaptability and deployment in real-world autonomous and robotic applications. This article presents a self-supervised LiDAR-camera extrinsic calibration network that operates in an online fashion and eliminates the need for specific calibration targets. This article first identifies a significant generalization degradation problem in prior methods, caused by the conventional single-sided data augmentation strategy. To overcome this limitation, this study proposes a novel double-sided data augmentation technique that generates multiple perspective camera views using estimated depth maps, thereby enhancing robustness and diversity during training. Built upon this augmentation strategy, a dual-path, self-supervised calibration framework is designed to reduce the dependence on high-precision ground truth labels and support fully adaptive online extrinsic calibration. Furthermore, to improve cross-modal feature association, we replace the traditional dual-branch feature extraction design with a difference map construction process that explicitly correlates LiDAR and camera features. This not only enhances calibration accuracy but also reduces model complexity. Extensive experiments conducted on five public benchmark datasets, as well as a newly created real-world dataset, demonstrate that the proposed method achieves state-of-the-art performance in terms of generalizability and calibration precision.",
     "doi": "10.1109/tro.2026.3741440"
   },
   {
@@ -16160,7 +16161,7 @@
     "year": 2026,
     "title": "Nonlinear $\\mathcal {H}_{\\infty }$ Inverse-Optimal Impedance Control for Robotic Systems",
     "authors": "Geonho Park, Jonghoon Park, Youngjin Choi",
-    "abstract": null,
+    "abstract": "Impedance control is a widely adopted strategy for robotic systems physically interacting with their environments. However, it is well known that impedance control is vulnerable to disturbances and parametric uncertainties. This article proposes a control design to impart robustness against disturbances and parametric uncertainties to impedance control, in the sense of nonlinear $\\mathcal {H}_{\\infty }$ optimality—namely, nonlinear $\\mathcal {H}_{\\infty }$ impedance control. An analytic solution to the nonlinear $\\mathcal {H}_{\\infty }$ inverse-optimal control problem is derived for the interconnected system of the robot and its environment. The resulting optimal control takes the form of reference error feedback. Robust stability is guaranteed by extended disturbance input-to-state stability. Passivity of the interconnected robot–environment system is ensured, thereby realizing robust and passive impedance control. Experimental validations demonstrate that the proposed $\\mathcal {H}_{\\infty }$ impedance control achieves robust stability and performance in the presence of disturbances and parametric uncertainties.",
     "doi": "10.1109/tro.2026.3741518"
   },
   {
@@ -16188,14 +16189,14 @@
     "year": 2026,
     "title": "Cooperative Geometry-Aware Collision Avoidance for Heterogeneous Robots Via Negotiation on Separating Hyperplanes",
     "authors": "Zeming Wu, Chengcheng Fu, Yahui Hao, Lu Liu",
-    "abstract": null,
+    "abstract": "This article presents a distributed cooperative-planning framework for heterogeneous robots operating in shared and space-constrained environments. We propose novel geometry-aware collision-free constraints that support low-conservatism representations of heterogeneous robot shapes. These constraints are analytical and separable, making them naturally suited for distributed optimization. Leveraging this separable nature, we develop a distributed planning framework based on the alternating direction method of multipliers that decomposes the computational burden across robots. The framework directly handles nonlinear and nonconvex coupling constraints without linearization, and any converged solution satisfies the Karush–Kuhn–Tucker conditions of the original global cooperative-planning problem. To improve per-robot computational efficiency, acceleration techniques including dimension reduction and block coordinate descent are incorporated. Moreover, clear geometric interpretations of the coordination mechanism are provided to enhance algorithmic interpretability in practical deployment. Comprehensive validation through simulations, hardware experiments, and benchmark comparisons demonstrates the framework's effectiveness in enabling safe, high-quality, and efficient coordination for heterogeneous robots.",
     "doi": "10.1109/tro.2026.3742236"
   },
   {
     "year": 2026,
     "title": "CoinFT: A Coin-Sized, Capacitive 6-Axis Force Torque Sensor for Robotic Applications",
     "authors": "Hojung Choi, Jun En Low, Tae Myung Huh, Seongheon Hong, Gabriela A. Uribe, Kenneth A. W. Hoffmann, Julia Di, Tony G. Chen, Andrew A. Stanley, Mark R. Cutkosky",
-    "abstract": null,
+    "abstract": "We introduce CoinFT, a capacitive six-axis force/torque (F/T) sensor that is compact, light, low-cost, and robust with an average root-mean-squared error of 0.16 N for force and 1.08 mN$\\cdot$m for moment when the input ranges from 0 to 14 N and 0 to 5 N in normal and shear directions, respectively. CoinFT is a stack of two rigid printed circuit boards with comb-shaped electrodes connected by an array of silicone rubber pillars. A microcontroller interrogates the electrodes in different subsets in order to enhance sensitivity for measuring six-axis F/T. The combination of features of CoinFT enables various contact-rich robot interactions across different embodiment domains, including drones, robot end-effectors, and wearable haptic devices. We demonstrate the utility of CoinFT through two representative applications: a multiaxial contact-probing experiment in which a CoinFT mounted beneath a hemispherical fingertip measures six-axis force and torque representative of manipulation scenarios, and a force-control task on a drone.",
     "doi": "10.1109/tro.2026.3742237"
   },
   {
@@ -16216,7 +16217,7 @@
     "year": 2026,
     "title": "Unifying Deep Predicate Invention With Pre-Trained Foundation Models",
     "authors": "Qianwei Wang, Bowen Li, Zhanpeng Luo, Yifan Xu, Vineet Kamat, Carol Menassa, Alexander Gray, Tom Silver, Sebastian Scherer, Katia Sycara, Yaqi Xie",
-    "abstract": null,
+    "abstract": "Long-horizon robotic tasks are hard due to continuous state-action spaces and sparse feedback. Symbolic world models help by decomposing tasks into discrete predicates that capture object properties and relations. Existing methods learn predicates either top-down, by prompting foundation models without data grounding, or bottom-up, from demonstrations without high-level priors. In this article, we introduce UniPred, a bilevel learning framework that unifies both. UniPred uses large language models (LLMs) to propose predicate effect distributions that supervise neural predicate learning from low-level data, while learned feedback iteratively refines the LLM hypotheses. Leveraging strong visual foundation model features, UniPred learns robust predicate classifiers in cluttered scenes. We further propose a predicate evaluation method that supports symbolic models beyond STRIPS assumptions. Across five simulated and two real-robot domains, UniPred achieves $2\\text{--}4\\times$ higher success rates than top-down methods and $3\\text{--}4\\times$ faster learning than bottom-up approaches, advancing scalable and flexible symbolic world modeling for robotics.",
     "doi": "10.1109/tro.2026.3742972"
   },
   {
@@ -16237,7 +16238,7 @@
     "year": 2026,
     "title": "Hybrid System Planning Using a Mixed-Integer ADMM Heuristic and Hybrid Zonotopes",
     "authors": "Joshua A. Robbins, Andrew F. Thompson, Jonah J. Glunt, Herschel C. Pangborn",
-    "abstract": null,
+    "abstract": "Embedded optimization-based planning for hybrid systems is challenging due to the use of mixed-integer programming, which is computationally intensive and often sensitive to the specific numerical formulation. To address that challenge, this article proposes a framework for motion planning of hybrid systems that pairs hybrid zonotopes—an advanced set representation—with a new alternating direction method of multipliers (ADMM) mixed-integer programming heuristic. A general treatment of piecewise affine system reachability analysis using hybrid zonotopes is presented and extended to formulate optimal planning problems. Sets produced using the proposed identities have lower memory complexity and tighter convex relaxations than equivalent sets produced from preexisting techniques. The proposed ADMM heuristic makes efficient use of the hybrid zonotope structure. For planning problems formulated as hybrid zonotopes, the proposed heuristic achieves improved convergence rates as compared to state-of-the-art mixed-integer programming heuristics. The proposed methods for hybrid system planning on embedded hardware are experimentally applied in a combined behavior and motion planning scenario for autonomous driving.",
     "doi": "10.1109/tro.2026.3744513"
   },
   {
@@ -16251,21 +16252,21 @@
     "year": 2026,
     "title": "Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation",
     "authors": "Yuzhe Huang, Pei Lin, Wanlin Li, Daohan Li, Jiajun Li, Jiaming Jiang, Chenxi Xiao, Ziyuan Jiao",
-    "abstract": null,
+    "abstract": "Vision–language–action (VLA) models have recently emerged as powerful generalists for robotic manipulation. However, their reliance on visual modalities limits physical reasoning and precise force regulation in contact-rich tasks. Existing attempts to incorporate vision-based tactile sensing into VLA models typically treat tactile inputs as auxiliary visual tokens, thereby overlooking the underlying correlation between surface deformation and interaction dynamics. To bridge this gap, we propose a shift from tactile–vision alignment to tactile–force alignment. We introduce TaF-VLA, a force-aware VLA framework that integrates tactile representations grounded by physical force and pressure supervision into action generation. To support this, we develop an automated tactile–force acquisition device and construct the TaF-Dataset, containing over ten million synchronized tactile observations, six-axis force/torque measurements, and force maps. To achieve tactile–force alignment, we introduce the tactile–force adapter, which learns force-grounded tactile representations by aligning temporal tactile embeddings with discretized force and pressure codes. This mechanism ensures that the learned representations capture history-dependent, noise-insensitive physical dynamics rather than merely static visual textures. Finally, we integrate the pretrained adapter into a VLA backbone to condition action generation on force-grounded tactile feedback. Real-world experiments across contact-rich manipulation tasks show statistically significant improvements over vision-only and tactile-vision-aligned baselines. These results demonstrate that explicit tactile–force alignment provides effective physical grounding for VLA policies, enabling more robust force-aware manipulation.",
     "doi": "10.1109/tro.2026.3744515"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "HD-SLAM: Hash-Grid Assisted Photometric-Geometric Decoupled Continuous Gaussian Splatting SLAM",
     "authors": "Xuyang Tang, Keyu Chen, Henry K. Chu, Yuxiang Sun",
-    "abstract": null,
+    "abstract": "Recent advancements in neural radiance fields and 3-D Gaussian splatting have significantly improved robust tracking and high-fidelity reconstruction in visual simultaneous localization and mapping (SLAM). However, existing methods suffer from distorted geometry despite achieving photorealistic appearance, primarily due to the coupling effect of shared 3-D Gaussians in photometric and geometric representations. In addition, the redundancy in millions of 3-D Gaussian primitives imposes significant storage overhead, while continuous camera motion remains largely overlooked in current frameworks. To overcome these limitations, we first present HD-SLAM, an anchor-based SLAM method leveraging hash-grid-assisted 2-D and 3-D Gaussians for decoupled geometric and photometric representations, respectively. The appearance feature is embedded using a multiresolution hash grid, enhancing view consistency while ensuring efficient memory usage. Second, we propose a refinement and activation strategy to adaptively control the spatial density of Gaussians, optimizing the distribution for diverse structural frequencies and textural details. Third, we model continuous camera motion via an implicit neural function defined over the temporal domain to achieve robust and smooth tracking. Extensive experiments on both synthetic and real-world datasets demonstrate outstanding performance of our method in view synthesis, geometry reconstruction, and camera trajectory estimation compared to benchmark methods.",
     "doi": "10.1109/tro.2026.3744518"
   },
   {
     "year": 2026,
     "title": "NRGS-SLAM: Monocular Non-Rigid SLAM for Endoscopy via Deformation-Aware 3D Gaussian Splatting",
     "authors": "Jiwei Shan, Zeyu Cai, Yirui Li, Yongbo Chen, Lijun Han, Yun-hui Liu, Hesheng Wang, Shing Shin Cheng",
-    "abstract": null,
+    "abstract": "Visual simultaneous localization and mapping (V-SLAM) is fundamental to autonomous perception and navigation, yet persistent soft-tissue deformation in endoscopic scenes violates the rigidity assumption and creates ambiguity between camera ego-motion and intrinsic deformation. Although recent monocular nonrigid SLAM methods have made notable progress, they often lack effective mechanisms to mitigate this ambiguity and rely on sparse or low-fidelity representations, resulting in tracking drift and limited reconstruction quality. To address these limitations, we propose NRGS-SLAM, a monocular nonrigid SLAM system for endoscopy based on 3-D Gaussian splatting. To reduce the coupling ambiguity, we introduce a deformation-aware 3-D Gaussian map that augments each Gaussian primitive with a learnable deformation probability, optimized via a Bayesian self-supervision strategy without external nonrigidity labels. Building on this representation, we design a deformable tracking module that performs robust coarse-to-fine pose estimation by prioritizing low-deformation regions, followed by efficient per-frame deformation updates. A carefully designed deformable mapping module progressively expands and refines the map, balancing representational capacity and computational efficiency. In addition, a unified robust geometric loss incorporates external geometric priors to mitigate the inherent ill-posedness of monocular nonrigid SLAM. Extensive experiments on multiple public endoscopic datasets demonstrate that NRGS-SLAM achieves more accurate camera pose estimation, with an average root mean square error reduction of 43% on full StereoMIS sequences, and higher quality photorealistic reconstructions than state-of-the-art methods. Comprehensive ablation studies further validate the effectiveness of our key design choices.",
     "doi": "10.1109/tro.2026.3744764"
   },
   {
@@ -16286,49 +16287,49 @@
     "year": 2026,
     "title": "PAFIMv2: Real-Time Multi-Source 3D Sound Source Tracking on a Drone Swarm",
     "authors": "Benjamin Yen, Ryosuke Kojima, Yusuke Hioka, Takeshi Ashizawa, Kazuhiro Nakadai",
-    "abstract": null,
+    "abstract": "In this article, we present PAFIMv2, a multisource 3-D sound source tracking method that builds on Particle Filtering with Integrated Multiple signal classification (PAFIM), implemented on a drone swarm. PAFIMv2 introduces algorithmic components to address multisource tracking failure modes that arise when multiple filters share the same integrated multiple signal classification likelihood field. Specifically, PAFIMv2 combines clustering-based association, cross-source gating, drone-centric noise gating, and adaptive particle dynamics. In addition, we extend an existing drone-placement planner for real-time execution by adding feasibility and safety constraints. Performance evaluation is carried out through experiments with one and two static and moving speech sources under strong rotor noise. Results show that baseline PAFIM achieves reliable single-source tracking, and the proposed online placement-planning extension enables autonomous closed-loop drone repositioning during tracking. In multisource scenarios, our proposed PAFIMv2 improves robustness over baseline PAFIM and representative existing methods, reducing track coalescence by up to 70% and keeping track swapping rare, while maintaining real-time operation on an indoor drone swarm.",
     "doi": "10.1109/tro.2026.3747648"
   },
   {
     "year": 2026,
     "title": "Hierarchical Learning Framework for Task-Level Autonomous Intraoperative Image-Guided Robotic Catheterization with In-Vivo Validation",
     "authors": "Tianliang Yao, Dong Liu, Tao Liu, Bo Lu, Yixuan Yuan, Lakmal Seneviratne, Kaspar Althoefer, Jian S. Dai, Peng Qi",
-    "abstract": null,
+    "abstract": "Autonomous robotic catheterization can enhance precision, safety, and consistency in endovascular interventions, yet tortuous anatomy, limited intraoperative imaging, and real-time control constraints pose significant challenges to achieving higher level autonomy. This work presents a hierarchical policy learning framework for image-guided catheter navigation, comprising a perception module for intraoperative scene extraction, a semantic planner for topological subgoal reasoning, and a reinforcement learning controller for continuous actuation. Benchtop phantom validation under pulsatile flow conditions across four distinct vascular anatomies demonstrates that the best-performing policy achieves at least 80% task success across all evaluated tasks. In vivo studies in two porcine models further validate the framework, with the robotic system successfully navigating the catheter from the femoral to the renal artery without manual intervention. Postnavigation angiography confirmed successful cannulation, with no angiographic evidence of contrast extravasation or luminal compromise in either trial. These results support the feasibility of hierarchical policy learning for autonomous, image-guided catheterization.",
     "doi": "10.1109/tro.2026.3747246"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "VLingNav: Embodied Navigation with Adaptive Reasoning and Visual-Assisted Linguistic Memory",
     "authors": "Shaoan Wang, Yuanfei Luo, Xingyu Chen, Aocheng Luo, Dongyue Li, Chang Liu, Sheng Chen, Yangang Zhang, Fanchen Meng, Junzhi Yu",
-    "abstract": null,
+    "abstract": "Vision–language–action (VLA) models have shown promising potential in embodied navigation by unifying perception and planning while inheriting the strong generalization abilities of large vision–language models. However, most existing VLA models rely on reactive mappings directly from observations to actions, lacking the explicit reasoning capabilities and persistent memory required for complex, long-horizon navigation tasks. To address these challenges, we propose VLingNav, a VLA model for embodied navigation grounded in linguistic-driven cognition. First, inspired by the dual-process theory of human cognition, we introduce an adaptive chain-of-thought (AdaCoT) mechanism, which dynamically triggers explicit reasoning only when necessary, enabling the agent to fluidly switch between fast, intuitive execution and slow, deliberate planning. Second, to handle long-horizon spatial dependencies, we develop a visual-assisted linguistic memory module that constructs a persistent, cross-modal semantic memory, enabling the agent to recall past observations to prevent repetitive exploration and infer movement trends for dynamic environments. For training, we construct Nav-AdaCoT-2.9M, the largest embodied navigation dataset with reasoning annotations to date, enriched with AdaCoT annotations that induce a reasoning paradigm capable of adjusting both when to think and what to think about. Moreover, we incorporate an online expert-guided reinforcement learning stage, enabling the model to surpass pure imitation learning and to acquire more robust, self-explored navigation behaviors. Extensive experiments demonstrate that VLingNav achieves state-of-the-art performance across a wide range of embodied navigation benchmarks. Notably, VLingNav transfers to a real-world robot platform in a zero-shot manner, successfully executing practical navigation tasks, including previously unseen and untrained tasks, and demonstrating strong cross-domain and cross-task generalization.",
     "doi": "10.1109/tro.2026.3747248"
   },
   {
     "year": 2026,
     "title": "A Novel Non-Watertight, Lightweight, Low-Voltage Piezoelectric Driven Bionic Thruster",
     "authors": "Xinrong Chen, Wen Gu, Liang Wang, Jiamei Jin",
-    "abstract": null,
+    "abstract": "The electromagnetic motor driven thrusters of unmanned submersibles require heavy metal pressure-resistant shells, strict dynamic seals, and higher costs for deep-sea operations. Bionic thrusters driven by functional materials struggle to combine low-voltage drive, large deformation, high thrust, and adaptability to low-temperature, high hydrostatic pressure environments. To address these issues, we propose a piezoelectric-friction driven bionic thruster featuring an internal cavity-free design and a water-permeable friction interface to realize a lightweight, nonwatertight solution. By investigating monostable-bistable cycle conversion rules on thin plates under the combined effects of elastic restoring force and guideway constraints, this study reveals the dynamic mechanism by which a single-mode longitudinal vibration actuation mechanism achieves reciprocating motion on the guideway. We conducted theoretical predictions and experimental analyses on the geometric kinematics-hydrodynamic optimization, frequency drift, modal detuning, and friction interface effectiveness of rigid-flexible coupled, piezoelectric-friction-driven thrusters operating under high hydrostatic pressure. Experimental results demonstrate that with a 17.68 V electrical drive, the 89-gram bionic thruster prototype achieves an average thrust of 245 mN. In experimental deep-sea conditions (110 MPa hydrostatic pressure and 6°C), the swing frequency of the swing mechanism still reaches 0.37 Hz, with the low-voltage drive.",
     "doi": "10.1109/tro.2026.3747614"
   },
   {
     "year": 2026,
     "title": "PiezoBlimp: Design, Control, and Untethered Flight of a Palm-Scale Piezoelectric Flapping-Wing Microrobotic Blimp",
     "authors": "Jie Chen, Xiang Lu, Zixin Deng, Yulie Wu, Yang Chen, Dingbang Xiao, Xuezhong Wu",
-    "abstract": null,
+    "abstract": "Benefiting from ultra-long endurance potential, microrobotic blimps exhibit significant application prospects in environmental monitoring, disaster rescue, and human–robot interaction. Conventional blimps rely on motor–propeller propulsion, and their drive units are bulky and heavy, which impedes system miniaturization. To overcome this bottleneck, we propose PiezoBlimp, a microrobotic blimp driven by bioinspired piezoelectric flapping wings. The fully integrated platform weighs 1.7 g and has a maximum dimension of 17 cm. PiezoBlimp combines the high efficiency and miniaturization of piezoelectric flapping-wing thrusters (PFTs) with the ultra-long endurance advantage of blimps. It achieves three-degree-of-freedom (3-DOF) control, which comprises yaw, altitude, and fore–aft motion, using just two PFTs. PiezoBlimp achieves 50 min of untethered, controllable flight using its custom milligram-scale avionics system and microbattery. It reaches a maximum forward speed of 35.4 cm/s and yaw rate of 62.3$^\\circ$/s, with closed-loop stability in yaw and altitude. Under wireless remote commands, PiezoBlimp demonstrates representative 3-D maneuvers. Moreover, a microimage transmission module enables onboard image acquisition during remote-controlled pipeline traversal for inspection. To the best of authors' knowledge, PiezoBlimp is the lightest and smallest microrobotic blimp capable of 3-DOF control, suggesting its potential for long-duration environmental monitoring and confined-space exploration.",
     "doi": "10.1109/tro.2026.3748858"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SCOPE: Surround-view Collision Prediction via Panoramic Oriented TTC Estimation",
     "authors": "Chunyu Feng, Yeqiang Qian, Changlin Li, Ming Yang",
-    "abstract": null,
+    "abstract": "Omnidirectional collision avoidance is a prerequisite for the safe deployment of autonomous mobile robots. While vision-based time-to-collision (TTC) methods provide robust collision risk assessment, they are typically limited to monocular forward views and suffer from directional ambiguity. In this article, we present SCOPE (Surround-view COllision Prediction via oriented TTC Estimation), a panoramic framework that delivers 360$^{\\circ }$ collision risk assessment from surround-view cameras. To achieve this, we design a unified range view (RV) representation that projects multiview features into a seamless, continuous domain. Crucially, we introduce oriented TTC (OTTC), a vector-based metric that combines collision urgency with relative motion direction, enabling the system to rank collision risks accurately across all directions. To address the scarcity of training data, we also reconstruct densified nuScenes-SceneFlow and Waymo-SceneFlow datasets from raw point clouds to enable pixel-level supervision. Experiments on nuScenes-SceneFlow and Waymo-SceneFlow show that SCOPE achieves the best overall performance among the compared baselines, and also supports zero-shot deployment on a real vehicle platform for surround-view collision warning.",
     "doi": "10.1109/tro.2026.3749199"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "RPT*: Global Planning with Probabilistic Terminals for Target Search in Complex Environments",
     "authors": "Yunpeng Lyu, Chao Cao, Ji Zhang, Howie Choset, Zhongqiang Ren",
-    "abstract": null,
+    "abstract": "Routing problems, such as Hamiltonian path problem (HPP), seek a path to visit all the vertices in a graph while minimizing the path cost. This article studies a variant, HPP with probabilistic terminals (HPP-PT), where each vertex has a probability representing the likelihood that the robot's path terminates there, and the objective is to minimize the expected path cost. HPP-PT arises in target object search, where a mobile robot must visit all candidate locations to find an object, and prior knowledge of the object's location is expressed as vertex probabilities. While routing problems have been studied for decades, few of them consider uncertainty as required in this work. The challenge lies not only in optimally ordering the vertices, as in standard HPP, but also in handling history dependence: the expected path cost depends on the order in which vertices were previously visited. This makes many existing methods inefficient or inapplicable. To address the challenge, we propose a search-based approach routing with probabilistic terminals star (RPT*) with solution optimality guarantees, which leverages dynamic programming in a new state space to bypass the history dependence and novel heuristics to speed up the computation. Building on RPT*, we design a hierarchical autonomous target search system that combines RPT* with either Bayesian filtering for lifelong target search with noisy sensors, or autonomous exploration to find targets in unknown environments. Experiments in both simulation and real robot show that our approach can naturally balance between exploitation and exploration, thereby finding targets more quickly on average than baseline methods.",
     "doi": "10.1109/tro.2026.3749200"
   },
   {
@@ -16346,24 +16347,24 @@
     "doi": "10.1109/tro.2026.3749186"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Multicopter Reinforcement Learning Control with Safety Guarantees",
     "authors": "Dafang Yu, Zhe Liu, Hesheng Wang",
-    "abstract": null,
+    "abstract": "Reinforcement learning (RL) algorithms can offer superior adaptiveness and reduced dependence on accurate system models compared to conventional control schemes; however, such adaptiveness is achieved only when techniques, such as domain randomization, are properly integrated. Moreover, RL control methods often suffer from limited interpretability, lack stability guarantees, and require extensive trial-and-error sampling, hindering their deployment in safety-critical real-world scenarios. In this article, we propose a robust RL control framework for multicopter systems that ensures stability during both training and task execution. The framework employs meta-learning to model real-time disturbance-influenced system dynamics, enabling the formulation of stability constraints that regulate the RL agent's actions. We further integrate collision avoidance constraints to achieve a high probability of obstacle-free navigation during actual task execution. Owing to these guarantees, the proposed framework allows the RL policy to be trained directly on physical multicopters, thereby eliminating the simulation-to-reality gap. We validate the effectiveness of our method through experiments focused on disturbance rejection and obstacle avoidance in both simulated and physical multicopter systems.",
     "doi": "10.1109/tro.2026.3749178"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Shared Control Framework for Mobile Robots with Planning-Level Intention Prediction",
     "authors": "Jinyu Zhang, Lijun Han, Feng Jian, Lingxi Zhang, Hesheng Wang",
-    "abstract": null,
+    "abstract": "In mobile robot shared control, effectively understanding human motion intention is critical for seamless human–robot collaboration. This article presents a novel shared-control framework with planning-level human intention prediction. It allows the operator to modify the robot's desired path based on inferred short-term motion intention. To represent future motion intentions, we introduce the concept of an intention domain and use it as a constraint for intention-aware path replanning. The intention-domain prediction and path replanning problems are jointly formulated as a Markov decision process and solved through deep reinforcement learning. In addition, a Voronoi-based human trajectory generation algorithm is further developed to train the policy entirely in simulation without human participation or demonstration data. We validate our approach through simulation and real-world experiments. In the real-robot user study, we compared the proposed method with both direct human control and a heuristic shared-control baseline. The proposed method reduced human interaction time by 60.4% and increased trajectory clearance by $\\text{13.2}\\%$ relative to direct human control, further reduced human interaction time by 10.1% relative to the heuristic shared-control baseline, and achieved the lowest mean task completion time among the three control conditions. Subjective evaluations also indicate improved usability and reduced perceived workload.",
     "doi": "10.1109/tro.2026.3749823"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "DeFM: Learning Foundation Representations From Depth for Robotics",
     "authors": "Manthan Patel, Jonas Frey, Mayank Mittal, Fan Yang, Alexander Hansson, Amir Bar, Cesar Cadena, Marco Hutter",
-    "abstract": null,
+    "abstract": "Depth sensors are widely deployed across robotic platforms, and advances in fast, high-fidelity depth simulation have enabled robotic policies trained on depth observations to achieve robust sim-to-real transfer for a wide range of tasks. Despite this, representation learning for depth modality remains underexplored compared to RGB, where large-scale foundation models now define the state of the art. To address this gap, we present depth foundation model (DeFM), a self-supervised foundation model trained entirely on depth images for robotic applications. Using a DINO-style self-distillation objective on a curated dataset of 60 M depth images, DeFM learns geometric and semantic representations that generalize to diverse environments, tasks, and sensors. To retain metric awareness across multiple scales, we introduce a novel input normalization strategy. We further distill DeFM into compact models suitable for resource-constrained robotic systems. When evaluated on depth-based classification, segmentation, navigation, locomotion, and manipulation, DeFM achieves state-of-the-art performance across several benchmarks and demonstrates strong generalization from simulation to real-world environments. We release all our pretrained models, which can be adopted off-the-shelf for depth-based robot learning.",
     "doi": "10.1109/tro.2026.3749449"
   },
   {
@@ -16391,7 +16392,7 @@
     "year": 2026,
     "title": "Normalizing Flow-Enhanced Message Passing for Multirobot Collaborative Localization",
     "authors": "Han Shen, Guanghui Wen, Liangming Chen, Ming Cao",
-    "abstract": null,
+    "abstract": "Accurate, robust, and adaptive localization is essential for various robotic operations. This paper proposes a parametric message passing (MP) algorithm for distributed collaborative localization, unifying Gaussian belief propagation (GBP) for robot state estimation and mean-field (MF) approximation for noise inference. Unlike conventional MP algorithms, the proposed formulation directly optimizes the natural parameters of beliefs, establishing a principled connection between MP and gradient estimators for handling non-conjugate terms arising from nonlinear measurement models. Beyond linearization and sampling, we further design a normalizing flow (NF)-based gradient estimator, enabling learnable sampling. End-to-end training tunes NF parameters according to the behavior of MP, improving estimation accuracy while reducing the required number of iterations. To support robot states involving rotations, the method is extended to Lie group spaces. Finally, the method is applied to a multirobot localization task fusing odometry, global navigation satellite system (GNSS) measurements, and inter-robot ultra wideband (UWB) ranging. Extensive simulations and experiments on autonomous surface vehicles (ASVs) demonstrate superior state estimation accuracy, enhanced robustness and adaptability under ranging outliers and varying noise statistics, as well as good generalization across different operating conditions.",
     "doi": "10.1109/tro.2026.3750685"
   },
   {
@@ -16400,5 +16401,166 @@
     "authors": "Guanyu Chen, Yipeng Huangfu, Mianzhi Zhou, Xiaochen Li, Jacob Rosen",
     "abstract": null,
     "doi": "10.1109/tro.2026.3750684"
+  },
+  {
+    "year": 2026,
+    "title": "A Unified Framework for Probabilistic Dynamic-, Trajectory- and Vision-based Virtual Fixtures",
+    "authors": "Maximilian Mühlbauer, Bernhard Weber, Sylvain Calinon, Freek Stulp, Alin Albu-Schäffer, João Silvério",
+    "abstract": "Probabilistic Virtual Fixtures (VFs) enable the adaptive selection of the most suitable haptic feedback for each phase of a task, based on learned or perceived uncertainty. While keeping the human in the loop remains essential, for instance, to ensure high precision, partial automation of certain task phases is critical for productivity. We present a unified framework for probabilistic VFs that seamlessly switches between manual fixtures, semi-automated fixtures (with the human handling precise tasks), and full autonomy. We introduce a novel probabilistic Dynamical System-based VF for coarse guidance, enabling the robot to autonomously complete certain task phases while keeping the human operator in the loop. For tasks requiring precise guidance, we extend probabilistic position-based trajectory fixtures with automation, allowing for seamless human interaction, geometry-awareness and optimal impedance gains. For manual tasks requiring very precise guidance, we also extend visual servoing fixtures with the same geometry-awareness and impedance behavior. We validate our approach on different robots, including an evaluation with expert users, showcasing operation modes, the ease of programming fixtures and lower interaction forces and favorable usability compared to a baseline.",
+    "doi": "10.1109/tro.2026.3751889"
+  },
+  {
+    "year": 2026,
+    "title": "Transforming Monolithic Foundation Models Into Embodied Multi-Agent Architectures for Human-Robot Collaboration",
+    "authors": "Nan Sun, Bo Mao, Yongchang Li, Chenxu Wang, Yanbiao Duan, Tao Zhi, Di Guo, Huaping Liu",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3751844"
+  },
+  {
+    "year": 2026,
+    "title": "Ergodic Heat Coverage Control: Model-Free Robotic Regulation of Temperature Distributions",
+    "authors": "Ignacio Cuiral-Zueco, John Thomas, Youcef Mezouar",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3752259"
+  },
+  {
+    "year": 2026,
+    "title": "How dexterous is your robotic hand? A model-based approach for in-hand manipulation and dexterity evaluation",
+    "authors": "Alessio Giuliani, Carlo Alberto Avizzano, Salvatore D'Avella",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3754504"
+  },
+  {
+    "year": 2026,
+    "title": "A Hierarchical Onboard Vision-Language-Navigation Framework for Aerial Robots in Complex Environments",
+    "authors": "Yuze Wu, Mo Zhu, Xingxing Li, Yuheng Du, Zhaoqi Wang, Yuxin Fan, Wenjun Li, Kenghou Hoi, Zhichao Han, Xin Zhou, Fei Gao",
+    "abstract": "Unmanned Aerial Vehicles (UAVs) are expected to achieve semantic reasoning, intelligent decision-making, and long-horizon navigation under strict onboard constraints. While recent foundation-model-driven approaches have shown promising progress toward this goal, existing methods remain limited by challenges in 3D data availability, trajectory feasibility, long-horizon reasoning, and computational efficiency in complex environments. To bridge these gaps, we propose VLN-AR, a hierarchical vision-language-navigation (VLN) framework for aerial robots. VLN-AR decouples multimodal reasoning and low-level control, enabling structured prediction of 3D pose commands and navigation intentions that are translated into dynamically feasible actions. To mitigate data scarcity and domain gaps, we introduce a fully automated 3D Gaussian Splatting (3DGS)-based pipeline to generate scalable photorealistic UAV navigation data. A progressive three-stage training strategy further enhances grounding, scene reasoning, and complex navigation. In addition, a lightweight cognitive agent improves long-horizon reasoning via memory-aware task decomposition. Finally, we design onboard optimization techniques, including token sparsification and model lightweighting, achieving 7.1x-9.4x speedup while maintaining high navigation performance on resource-limited UAV platforms. Experiments show great improvements over existing methods in both simulation and real-world UAV navigation. Project website: https://wyz000.github.io/VLN-AR/",
+    "doi": "10.1109/tro.2026.3754505"
+  },
+  {
+    "year": 2026,
+    "title": "XIT: Exploration and Exploitation Informed Trees for Active Gas Distribution Mapping in Unknown Environments",
+    "authors": "Mal Fazliu, Matthew Coombes, Sen Wang, Cunjia Liu",
+    "abstract": "Mobile robotic gas distribution mapping (GDM) provides critical situational awareness during emergency responses to hazardous gas releases. However, most systems still rely on teleoperation, limiting scalability and response speed. Autonomous active GDM is challenging in unknown and cluttered environments, because the robot must simultaneously explore traversable space, map the environment, and infer the gas distribution belief from sparse chemical measurements. We address this by formulating active GDM as a next-best-trajectory informative path planning (IPP) problem and develop XIT (Exploration and Exploitation Informed Trees), a sampling-based planner that grows a single shared tree toward multiple frontier goals, coupling exploration of unresolved regions with informative gas sampling en route. XIT draws a batch of samples from an Upper Confidence Bound (UCB) information field derived from the current gas posterior and expands the tree using a cost that trades off travel effort against information acquisition. To enable plume-aware exploration, we introduce the gas frontier concept, defined as unobserved regions adjacent to high gas concentrations, and propose the Wavefront Gas Frontier Detection (WGFD) algorithm for their identification. High-fidelity simulations demonstrate the benefits of XIT in terms of GDM quality and efficiency, and a scaled real-world experiment demonstrates its practicality. Although developed for active GDM, XIT is applicable to other robotic information-gathering tasks in unknown environments that face the exploration and exploitation trade-off.",
+    "doi": "10.1109/tro.2026.3752250"
+  },
+  {
+    "year": 2026,
+    "title": "Kent-based Bayesian Estimation for Target Tracking with a Spherical Event Camera",
+    "authors": "Maxime Robic, Fabio Morbidi, Pascal Vasseur",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3754499"
+  },
+  {
+    "year": 2026,
+    "title": "Task-Oriented Assembly and Disassembly of Modular Magnetic Microrobots",
+    "authors": "Xiaoming Liu, Dan Liu, Zhuo Chen, Qiang Huang, Tatsuo Arai, Toshio Fukuda",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3754500"
+  },
+  {
+    "year": 2026,
+    "title": "Decompose and Reorganize: Planning with Primitives and Visuomotor Policies Learned from Demonstrations",
+    "authors": "Yizhou Chen, Hang Xu, Dongjie Yu, Yupu Lu, Tengye Xu, Zeqing Zhang, Wei Zhang, Yi Ren, Ben M. Chen, Jia Pan",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3755907"
+  },
+  {
+    "year": 2026,
+    "title": "A Stochastic Framework for Continuous-Time State Estimation of Continuum Robots",
+    "authors": "Spencer Teetaert, Sven Lilge, Jessica Burgner-Kahrs, Timothy D. Barfoot",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3756231"
+  },
+  {
+    "year": 2026,
+    "title": "HEHA: Bounded Suboptimal Planning for Constrained Routing and Its Use in Heterogeneous Multi-Robot Exploration of Unknown Environments",
+    "authors": "Longrui Yang, Yiyu Wang, Jingfan Tang, Yunpeng Lyu, Shizhe Zhao, Chao Cao, Zhongqiang Ren",
+    "abstract": "This paper considers the path planning problem for autonomous exploration of an unknown environment using multiple heterogeneous robots such as drones, wheeled, and legged robots, with different capabilities to traverse complex terrains. A key challenge there is to intelligently allocate the robots to the unknown areas to be explored and determine the visiting order of those areas subject to traversability constraints, which leads to a large-scale constrained multiple hamiltonian path problem (mHPP) that needs to be quickly and iteratively solved every time when new space is explored. To address the hallenge, we propose HEHA (Hierarchical Exploration with Heterogeneous Agents) using a recent hierarchical method that decomposes the exploration into global planning and local planning. The major contribution in HEHA is its global planning, where we propose a new routing algorithm RCH (Routing with Constraints and Heterogeneity) that can quickly find bounded sub-optimal solutions for mHPP to minimize the maximum path length (i.e., makespan) among the agents subject to traversability constraints. Additionally, the local planner in HEHA also considers heterogeneity to avoid repeated and duplicated exploration among the robots. The experimental results show, in the presence of heterogeneous traversability, our RCH can solve mHPP with up to 47% smaller makespan than several baselines, and HEHA can reduce the exploration time by up to 30% compared with existing approaches.",
+    "doi": "10.1109/tro.2026.3756226"
+  },
+  {
+    "year": 2026,
+    "title": "Magnetization-Encoded Soft Millirobots: Parametric Decoupling and On-Demand Drug Delivery in Complex Environments",
+    "authors": "Shishi Li, Xianghe Meng, Jikun Chen, Jingzhi Jia, Boyu Li, Hui Xie",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3755612"
+  },
+  {
+    "year": 2026,
+    "title": "Multimodal Delta-Action-Delta-State Dynamics Networks for Iterative Residual Policies: A Study of Planar Rope-Tip Control and Grappling",
+    "authors": "Evan Harber, Veronica J. Santos",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3758115"
+  },
+  {
+    "year": 2026,
+    "title": "RMRRT: Riemannian Barrier Metric RRT for Inequality-Aware Steering on Equality Manifolds",
+    "authors": "Minhyeong Kang, Sanghyun Kim",
+    "abstract": "This paper presents a motion planning framework that unifies equality and inequality constraints within a single geometric formulation for sampling-based planning in high-dimensional robotic systems. In conventional sampling-based planners, equality constraints are typically enforced through projection, whereas inequality constraints are handled separately through binary validity checks such as collision testing, often leading to inefficient exploration. To address this limitation, we propose Riemannian Barrier Metric RRT (RMRRT), which constructs a unified local geometry for planning on equality-constrained manifolds. RMRRT first builds an ambient barrier metric from inequality-sensitive barrier terms and then induces a tangent-space metric via a G-orthogonal projection associated with the equality constraints. The resulting tangent-space metric is used consistently in both steering and nearest-neighbor selection, biasing exploration away from nearby inequality boundaries while preserving first-order equality consistency. In this work, the metric is instantiated from signed-distance-based geometric proxy inequalities to provide collision-informative tangent-space directions; hard feasibility is enforced separately through standard validity checks. Experimental results show that RMRRT achieves a 100% success rate across diverse constrained manipulation tasks in both simulation and real-world settings, while reducing planning time relative to representative constrained planning baselines. Ablation studies further demonstrate that the proposed metric improves exploration quality by reducing rejected samples and shortening path length. Experiment videos and source code are available at: https://rcilab.khu.ac.kr/rmrrt/",
+    "doi": "10.1109/tro.2026.3758139"
+  },
+  {
+    "year": 2026,
+    "title": "Adaptive Model-Predictive Control of a Soft Continuum Robot Using a Physics-Informed Neural Network Based on Cosserat Rod Theory",
+    "authors": "Johann Licher, Max Bartholdt, Henrik Krauss, Tim-Lukas Habich, Thomas Seel, Moritz Schappler",
+    "abstract": "Dynamic control of soft continuum robots (SCRs) holds great potential for expanding their applications, but remains a challenging problem due to the high computational demands of accurate dynamic models. While data-driven approaches like Koopman-operator-based methods have been proposed, they typically lack adaptability and cannot reconstruct the full robot shape, limiting their applicability. This work introduces a real-time-capable nonlinear model-predictive control (MPC) framework for SCRs based on a domain-decoupled physics-informed neural network (DD-PINN) with adaptable bending stiffness. The DD-PINN serves as a surrogate for the dynamic Cosserat rod model with a speed-up factor of up to 44,800. It is also used within an unscented Kalman filter for estimating the model states and bending compliance from end-effector position measurements. We implement a nonlinear evolutionary MPC running at 70 Hz on the GPU. In simulation, it demonstrates accurate tracking of dynamic trajectories and setpoint control with end-effector position errors below 3 mm (2.3% of the actuator's length). In real-world experiments, the controller achieves similar accuracy.",
+    "doi": "10.1109/tro.2026.3758955"
+  },
+  {
+    "year": 2026,
+    "title": "Compliant In-Hand Rolling Manipulation Using Tactile Sensing",
+    "authors": "Huan Weng, Yifei Chen, Kevin M. Lynch",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3758954"
+  },
+  {
+    "year": 2026,
+    "title": "CENIC: Convex Error-Controlled Numerical Integration for Contact",
+    "authors": "Vince Kurtz, Alejandro Castro",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3758957"
+  },
+  {
+    "year": 2026,
+    "title": "DUViN: Diffusion-Based Underwater Visual Navigation Via Knowledge-Transferred Depth Features",
+    "authors": "Jinghe Yang, Minh-Quan Le, Mingming Gong, Ye Pu",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3758952"
+  },
+  {
+    "year": 2026,
+    "title": "DexRemo: A Force-Sensing Hand Platform and Task Suite for Contact-Rich Removal Manipulation",
+    "authors": "Liman Wang, Hanyang Zhong, Zhaole Sun, Wenting Cao, Babar Jamil, Andy Tyrrell, Shan Luo, Jihong Zhu",
+    "abstract": "Many manipulation tasks require separating adhered, embedded, contaminated, or mechanically constrained targets. We study this setting as removal manipulation, where progress depends on evolving contact states that are only partially observable from vision and kinematics. We introduce DexRemo, a three-finger robotic hand with high-force actuation, modular fingertips, and three-axis fingertip force sensing, together with a nine-scenario real-robot task suite spanning adhesive detachment, surface cleaning and self-cleaning, and occluded retrieval. To make multi-finger force observations easier to fuse, we express fingertip forces in a shared wrist-centered frame, giving force components consistent geometric meaning across fingers and time. Using an Action Chunking Transformer backbone, policies fuse multi-view vision, proprioception, fingertip pose, and force observations to predict closed-loop action chunks from demonstrations. Evaluation uses six core benchmark tasks for controlled fingertip-input and force-frame ablations, plus three extension scenarios for additional held-out coverage. Across these evaluations, the learned policies achieve consistent removal performance, and ablations show that wrist-frame forces, especially with fingertip pose, improve stability and generalization over local-frame force inputs and no-force baselines. Project website: https://dexremo.github.io",
+    "doi": "10.1109/tro.2026.3758964"
+  },
+  {
+    "year": 2026,
+    "title": "RGMT: Robust and Generalized Humanoid Motion Tracking",
+    "authors": "Yubiao Ma, Han Yu, Boyang Xing, Xuemei Ren, Dongdong Zheng",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3758956"
+  },
+  {
+    "year": 2026,
+    "title": "ROLLER: Unlocking 3D SLAM for Underwater Robots With a Rotating Forward Looking Sonar",
+    "authors": "S. Archieri, A. F. Cinar, S. Pan, J. Scharff Willners, M. Grimaldi, I. Carlucho, Y. R. Petillot",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3760662"
+  },
+  {
+    "year": 2026,
+    "title": "SurgTAP-3D: A Large-Scale Cross-Surgery Video Dataset with Contact-Aware 3D Motion Tracking",
+    "authors": "Jiaxin Guo, Wenzhen Dong, Taoyu Wu, Haomin Kuang, Mengya Xu, Kejian Shi, Ziyi Wang, Tongfan Guan, Mingkai Jia, Yue Wang, Qi Dou, Yun-Hui Liu",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3760665"
+  },
+  {
+    "year": 2026,
+    "title": "CALVADOS: A Dynamic Wire-Driven Robot With Wheels, Leveraging Environmental Features for Locomotion",
+    "authors": "Sota Yuzaki, Temma Suzuki, Shintaro Inoue, Kento Kawaharazuka, Kei Okada",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3760658"
   }
 ]

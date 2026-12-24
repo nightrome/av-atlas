@@ -1150,7 +1150,7 @@
     "year": 2026,
     "title": "TARGO and TARGO-Net: Benchmarking Target-Driven Object Grasping Under Occlusions",
     "authors": "Yan Xia 0003, Ran Ding, Ziyuan Qin 0002, Guanqi Zhan, Kaichen Zhou, Long Yang, Hao Dong 0003, Daniel Cremers",
-    "abstract": null,
+    "abstract": "Predicting 6-DoF grasp poses from a single RGB-D frame has recently achieved impressive accuracy, yet performance can degrade significantly when the target object is heavily occluded by clutter. In this paper, we establish TARGO, the first benchmark dataset for TARget-driven Grasping under Occlusions, and introduce TARGO-Net, a grasp prediction model designed for visual occlusion. Our main contributions are fourfold: 1) We identify the visual occlusion challenge in single-view RGB-D 6-DoF grasping and show that current state-of-the-art models still suffer under severe occlusion. 2) We propose the TARGO dataset, which supports training and testing 6-DoF grasp models across different visual occlusion levels and enables robustness evaluation in real-world scenarios. 3) We devise TARGO-Net, a transformer-based grasping model with a target completion module and target-scene cross-attention, which achieves the most robust performance across all visual occlusion levels. 4) We show that target completion, number of occluders, and target minimum dimension also relate to grasp success in addition to visual occlusion.",
     "doi": "10.1007/s11263-025-02716-9"
   },
   {
@@ -2262,7 +2262,7 @@
     "year": 2026,
     "title": "One Aligned LLM to Serve Them All: A Transfer Recipe for Training VLMs without Visual-Language Re-Alignment",
     "authors": "Jiazuo Yu 0001, Yunzhi Zhuge, Lu Zhang 0053, Zichen Huang, Wei Zhou 0021, Dong Wang 0004, Huchuan Lu, You He 0002, Long Chen",
-    "abstract": null,
+    "abstract": "Vision Language Models (VLMs) with different vision encoders, trained under the two-stage paradigm of pre-training and fine-tuning, have shown varying strengths in different Visual Question Answering (VQA) tasks. However, it remains unclear whether an LLM that has already been aligned during vision-language pre-training can be reused without re-alignment when combined with a different vision encoder for a specific task. To investigate this, we systematically explore VLMs with five different vision encoders using various combinations of LLMs and pre-training strategies. Specifically, we first demonstrate that the aligned LLM with a general-purpose vision encoder can effectively enhance downstream VQA performance with task-specific encoders. Secondly, we investigate several alignment strategies between the aligned LLM and new task-specific encoders. These include (i) feature distillation from the projector layer using both general and task-specific encoders, (ii) a two-stage training strategy with varying the proportion of pre-training data. We find the aligned LLM has acquired transferable vision-language alignment capabilities, such that when combined with new encoders, it no longer requires additional alignment strategy. Evaluated across 13 task metrics after transfer learning with 5 different vision encoders, this new training recipe reduces pre-training time by 2 to 9 hours while achieving comparable or even superior performance.",
     "doi": "10.1007/s11263-026-02930-z"
   },
   {
@@ -2485,7 +2485,7 @@
     "year": 2026,
     "title": "Explicit Geometry-Reflectance Domain Shift Modeling for Robust LiDAR Segmentation in Adverse Weather",
     "authors": "Longyu Yang, Shangbo Yuan, Lu Zhang 0053, Jun Liu 0036, Heng Tao Shen, Xiaofeng Zhu 0001, Ping Hu 0001",
-    "abstract": null,
+    "abstract": "LiDAR semantic segmentation degrades severely in adverse weather due to heterogeneous, modality-dependent domain shifts in geometric structure and reflectance intensity. Prior work often relies on weather simulation or generic augmentation and treats geometry and reflectance as a unified signal, overlooking their distinct degradation mechanisms. We propose an explicit geometry–reflectance domain shift modeling framework for robust LiDAR segmentation under both domain generalization (DG) and unsupervised domain adaptation (UDA). At the model level, we introduce the Geometry–Reflectance Collaboration Network (GRCNet), which separately encodes geometry and reflectance and fuses them via robust multi-level feature collaboration to suppress weather-induced corruption while preserving complementary semantics. When unlabeled target data is available, we extend the same factorization to the data level with a novel Target-Driven Domain-Augmented (TDDA) strategy, which explicitly models and transfers target-domain shifts along reflectance statistics and geometric degradation, without complex physical simulation. Extensive experiments on multiple benchmarks show consistent improvements over state-of-the-art methods in both DG and UDA settings. Code will be available at https://github.com/momoyo126/GRCNet.git.",
     "doi": "10.1007/s11263-026-02959-0"
   },
   {
@@ -11003,7 +11003,8 @@
     "year": 2019,
     "title": "Large-Scale Bisample Learning on ID Versus Spot Face Recognition",
     "authors": "Xiangyu Zhu 0001, Hao Liu, Zhen Lei 0001, Hailin Shi, Fan Yang 0062, Dong Yi, Guojun Qi, Stan Z. Li",
-    "abstract": null
+    "abstract": "In real-world face recognition applications, there is a tremendous amount of data with two images for each person. One is an ID photo for face enrollment, and the other is a probe photo captured on spot. Most existing methods are designed for training data with limited breadth (a relatively small number of classes) and sufficient depth (many samples for each class). They would meet great challenges on ID versus Spot (IvS) data, including the under-represented intra-class variations and an excessive demand on computing devices. In this paper, we propose a deep learning based large-scale bisample learning (LBL) method for IvS face recognition. To tackle the bisample problem with only two samples for each class, a classification–verification–classification training strategy is proposed to progressively enhance the IvS performance. Besides, a dominant prototype softmax is incorporated to make the deep learning scalable on large-scale classes. We conduct LBL on a IvS face dataset with more than two million identities. Experimental results show the proposed method achieves superior performance to previous ones, validating the effectiveness of LBL on IvS face recognition.",
+    "doi": "10.1007/s11263-019-01162-8"
   },
   {
     "year": 2019,
@@ -11045,7 +11046,8 @@
     "year": 2019,
     "title": "Disentangling Geometry and Appearance with Regularised Geometry-Aware Generative Adversarial Networks",
     "authors": "Linh Tran, Jean Kossaifi, Yannis Panagakis, Maja Pantic",
-    "abstract": null
+    "abstract": "Deep generative models have significantly advanced image generation, enabling generation of visually pleasing images with realistic texture. Apart from the texture, it is the shape geometry of objects that strongly dictates their appearance. However, currently available generative models do not incorporate geometric information into the image generation process. This often yields visual objects of degenerated quality. In this work, we propose a regularized Geometry-Aware Generative Adversarial Network (GAGAN) which disentangles appearance and shape in the latent space. This regularized GAGAN enables the generation of images with both realistic texture and shape. Specifically, we condition the generator on a statistical shape prior. The prior is enforced through mapping the generated images onto a canonical coordinate frame using a differentiable geometric transformation. In addition to incorporating geometric information, this constrains the search space and increases the model’s robustness. We show that our approach is versatile, able to generalise across domains (faces, sketches, hands and cats) and sample sizes (from as little as ∼200-30,000\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\sim \\, 200{-}30{,}000$$\\end{document} to more than 200, 000). We demonstrate superior performance through extensive quantitative and qualitative experiments in a variety of tasks and settings. Finally, we leverage our model to automatically and accurately detect errors or drifting in facial landmarks detection and tracking in-the-wild.",
+    "doi": "10.1007/s11263-019-01155-7"
   },
   {
     "year": 2019,
@@ -11075,13 +11077,15 @@
     "year": 2019,
     "title": "Deep, Landmark-Free FAME: Face Alignment, Modeling, and Expression Estimation",
     "authors": "Feng-Ju Chang, Anh Tuan Tran 0001, Tal Hassner, Iacopo Masi, Ram Nevatia, G&#233;rard G. Medioni",
-    "abstract": null
+    "abstract": null,
+    "doi": "10.1007/s11263-019-01151-x"
   },
   {
     "year": 2019,
     "title": "Learning from Longitudinal Face Demonstration - Where Tractable Deep Modeling Meets Inverse Reinforcement Learning",
     "authors": "Chi Nhan Duong, Kha Gia Quach, Khoa Luu, T. Hoang Ngan Le, Marios Savvides, Tien D. Bui",
-    "abstract": null
+    "abstract": "This paper presents a novel subject-dependent deep aging path (SDAP), which inherits the merits of both generative probabilistic modeling and inverse reinforcement learning to model the facial structures and the longitudinal face aging process of a given subject. The proposed SDAP is optimized using tractable log-likelihood objective functions with convolutional neural networks (CNNs) based deep feature extraction. Instead of applying a fixed aging development path for all input faces and subjects, SDAP is able to provide the most appropriate aging development path for individual subject that optimizes the reward aging formulation. Unlike previous methods that can take only one image as the input, SDAP further allows multiple images as inputs, i.e. all information of a subject at either the same or different ages, to produce the optimal aging path for the given subject. Finally, SDAP allows efficiently synthesizing in-the-wild aging faces. The proposed model is experimented in both tasks of face aging synthesis and cross-age face verification. The experimental results consistently show SDAP achieves the state-of-the-art performance on numerous face aging databases, i.e. FG-NET, MORPH, aging faces in the wild (AGFW), and cross-age celebrity dataset (CACD). Furthermore, we also evaluate the performance of SDAP on large-scale Megaface challenge to demonstrate the advantages of the proposed solution.",
+    "doi": "10.1007/s11263-019-01165-5"
   },
   {
     "year": 2019,
@@ -11111,7 +11115,8 @@
     "year": 2019,
     "title": "Online Mutual Foreground Segmentation for Multispectral Stereo Videos",
     "authors": "Pierre-Luc St-Charles, Guillaume-Alexandre Bilodeau, Robert Bergevin",
-    "abstract": null
+    "abstract": "The segmentation of video sequences into foreground and background regions is a low-level process commonly used in video content analysis and smart surveillance applications. Using a multispectral camera setup can improve this process by providing more diverse data to help identify objects despite adverse imaging conditions. The registration of several data sources is however not trivial if the appearance of objects produced by each sensor differs substantially. This problem is further complicated when parallax effects cannot be ignored when using close-range stereo pairs. In this work, we present a new method to simultaneously tackle multispectral segmentation and stereo registration. Using an iterative procedure, we estimate the labeling result for one problem using the provisional result of the other. Our approach is based on the alternating minimization of two energy functions that are linked through the use of dynamic priors. We rely on the integration of shape and appearance cues to find proper multispectral correspondences, and to properly segment objects in low contrast regions. We also formulate our model as a frame processing pipeline using higher order terms to improve the temporal coherence of our results. Our method is evaluated under different configurations on multiple multispectral datasets, and our implementation is available online.",
+    "doi": "10.1007/s11263-018-01141-5"
   },
   {
     "year": 2019,
@@ -11165,7 +11170,8 @@
     "year": 2019,
     "title": "Predicting How to Distribute Work Between Algorithms and Humans to Segment an Image Batch",
     "authors": "Danna Gurari, Yinan Zhao, Suyog Dutt Jain, Margrit Betke, Kristen Grauman",
-    "abstract": null
+    "abstract": "Foreground object segmentation is a critical step for many image analysis tasks. While automated methods can produce high-quality results, their failures disappoint users in need of practical solutions. We propose a resource allocation framework for predicting how best to allocate a fixed budget of human annotation effort in order to collect higher quality segmentations for a given batch of images and automated methods. The framework is based on a prediction module that estimates the quality of given algorithm-drawn segmentations. We demonstrate the value of the framework for two novel tasks related to predicting how to distribute annotation efforts between algorithms and humans. Specifically, we develop two systems that automatically decide, for a batch of images, when to recruit humans versus computers to create (1) coarse segmentations required to initialize segmentation tools and (2) final, fine-grained segmentations. Experiments demonstrate the advantage of relying on a mix of human and computer efforts over relying on either resource alone for segmenting objects in images coming from three diverse modalities (visible, phase contrast microscopy, and fluorescence microscopy).",
+    "doi": "10.1007/s11263-019-01172-6"
   },
   {
     "year": 2019,
@@ -11183,7 +11189,8 @@
     "year": 2019,
     "title": "Deep Learning Approach in Aerial Imagery for Supporting Land Search and Rescue Missions",
     "authors": "Dunja Bozic-Stulic, Zeljko Marusic, Sven Gotovac",
-    "abstract": null
+    "abstract": null,
+    "doi": "10.1007/s11263-019-01177-1"
   },
   {
     "year": 2019,
@@ -16060,7 +16067,7 @@
     "year": 2026,
     "title": "CorrCLIPv2: Harnessing Unlabeled Images for Open-Vocabulary Semantic Segmentation",
     "authors": "Dengke Zhang, Fagui Liu, Quan Tang, C. L. Philip Chen",
-    "abstract": null,
+    "abstract": "Open-vocabulary semantic segmentation aims to classify pixels without being restricted to a fixed set of categories. Although Contrastive Language-Image Pre-training (CLIP) demonstrates remarkable potential for open-vocabulary recognition, its segmentation capability is impaired by unconstrained inter-class patch aggregation. To this end, this work proposes a unified training-free object-centric framework, named CorrCLIPv2, from three complementary aspects of patch correlation, feature representation, and output regularization. Specifically, for patch correlation, we leverage class-agnostic mask generators to explicitly disentangle inter-class interactions. Moreover, we utilize spatially-coherent features from self-supervised models to compute attention scores to mitigate mask inaccuracies. Regarding feature representation, we devise a refinement mechanism to simultaneously strengthen spatial details and semantic representation. Within the output space, we unify predictions via voting in each mask to enhance spatial consistency. To mitigate contextual bias and enhance prediction accuracy of objects, we further extend the framework by incorporating a cross-image object retrieval paradigm, which incurs minimal computational overhead. We build a memory bank of CorrCLIP-enhanced features from unlabeled images and implement a regime of multi-CLIP ensemble. By aggregating semantically consistent object features across diverse contexts retrieved from the memory bank, CorrCLIPv2 mitigates context-induced interference and obtains more robust predictions. Extensive experiments demonstrate that our approach achieves the best or tied-best results among training-free methods on 10 standard benchmarks, surpassing some fully supervised methods on individual benchmarks. Remarkably, on the 22-dataset multi-domain MESS benchmark it further exhibits stronger cross-domain robustness than fully supervised open-vocabulary methods. Code is available at: https://github.com/zdk258/CorrCLIP.",
     "doi": "10.1007/s11263-026-03027-3"
   },
   {
@@ -16291,7 +16298,231 @@
     "year": 2026,
     "title": "3D CoCa v2: Contrastive Learners with Test-Time Search for Generalizable Spatial Intelligence",
     "authors": "Hao Tang, Ting Huang, Zeyu Zhang",
-    "abstract": null,
+    "abstract": "Spatial intelligence refers to the ability to perceive, reason about, and describe objects and their relationships within three-dimensional environments, forming a foundation for embodied perception and scene understanding. 3D captioning aims to describe 3D scenes in natural language; however, it remains challenging due to the sparsity and irregularity of point clouds and, more critically, the weak grounding and limited out-of-distribution (OOD) generalization of existing captioners across drastically different environments, including indoor and outdoor 3D scenes. To address this challenge, we propose 3D CoCa v2, a generalizable 3D captioning framework that unifies contrastive vision-language learning with 3D caption generation and further improves robustness via test-time search (TTS) without updating the captioner parameters. 3D CoCa v2 builds on a frozen CLIP-based semantic prior, a spatially-aware 3D scene encoder for geometry, and a multimodal decoder jointly optimized with contrastive and captioning objectives, avoiding external detectors or handcrafted proposals. At inference, TTS produces diverse caption candidates and performs reward-guided selection using a compact scene summary. Experiments show improvements over 3D CoCa of +1.50 CIDEr@0.5IoU on ScanRefer and +1.61 CIDEr@0.5IoU on Nr3D, and +3.8 CIDEr@0.25 in zero-shot OOD evaluation on TOD3\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$^{3}$$\\end{document}Cap. Code will be released at https://github.com/AIGeeksGroup/3DCoCav2.",
     "doi": "10.1007/s11263-026-03114-5"
+  },
+  {
+    "year": 2026,
+    "title": "Feed-Forward Gaussian Splatting from Asymmetric Dual-Lens Stereo",
+    "authors": "Hyunjun Jung, Hojoon Lee, Changyeon Won, Jin-Hwi Park, Hae-Gon Jeon",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03117-2"
+  },
+  {
+    "year": 2026,
+    "title": "OODD++: Test-Time Out-of-Distribution Detection with Diversified Dictionary",
+    "authors": "Yifeng Yang, Mingtao Xian, Lin Zhu, Qinying Gu, Guang-Zhong Yang, Xinbing Wang, Nanyang Ye",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03109-2"
+  },
+  {
+    "year": 2026,
+    "title": "E$$^2$$MA-VFI: Enhancing Video Frame Interpolation with Inter-Frame Attention",
+    "authors": "Guozhen Zhang, Chunxu Liu, Limin Wang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03101-w"
+  },
+  {
+    "year": 2026,
+    "title": "Robust Reasoning Segmentation for Open-World MLLMs without Catastrophic Forgetting",
+    "authors": "Jiazhen Liu, Long Chen",
+    "abstract": "Ensuring trustworthiness and versatility in Open-World Visual Recognition is a core goal of Multimodal Large Language Models (MLLMs). While integrating segmentation is desirable, prevailing methods require invasive fine-tuning, which often leads to catastrophic forgetting of the model’s general-purpose capabilities. This trade-off between task-specific performance and general reliability fundamentally undermines the goal of building unified, trustworthy systems. We introduce LENS ( L everaging k E ypoi N ts for MLLMs’ S egmentation), a novel plug-and-play paradigm designed to equip MLLMs with pixel-level ability without compromising their foundational integrity. LENS attaches a lightweight head to a completely frozen MLLM, interpreting the intrinsic spatial cues embedded in attention maps. It extracts keypoints and translates them into prompt-compatible features for a mask decoder. Extensive experiments validate that LENS achieves segmentation performance competitive with retraining-based methods. Crucially, it largely preserves the MLLM’s open-world generalization, avoiding the degradation observed in fine-tuned counterparts. By decoupling segmentation from generation, LENS offers a robust and efficient path toward truly multi-talented and reliable vision models.",
+    "doi": "10.1007/s11263-026-03118-1"
+  },
+  {
+    "year": 2026,
+    "title": "Expediting Pre-training for Vision Transformers Through Hierarchical Data Sparsity Optimization",
+    "authors": "Zhenglun Kong, Changdi Yang, Xuan Shen, Hao Tang, Geng Yuan, Ming-Ming Cheng, Yanzhi Wang",
+    "abstract": "Pre-training cost is a crucial problem in the era of the emerging large models. This is mainly caused by high model computation complexity and the million-scale training datasets, which require extensive time to train from scratch. The substantial training cost associated with recent models poses a significant barrier for individuals and institutions with limited resources. This not only impedes their ability to reach or exceed cutting-edge advancements but also restricts the practical deployment and application of these models on resource-limited devices. Most compression algorithms focus only on efficient fine-tuning or inference from the pre-trained dense models, while time-consuming pre-training is still unavoidable. In contrast, this paper points out that training data is redundant, which is the fundamental reason for the tedious training. To address the issue, this paper aims to introduce sparsity into data and proposes an end-to-end approach for pre-training acceleration by exploiting data redundancy from three sparse perspectives, dubbed Tri-Level ViT++. Specifically, we leverage a hierarchical reduction scheme by exploring the data sparsity under three levels: the number of training samples in the dataset, the number of patches (tokens) in each sample, and the number of connections between tokens that lie in attention weights. With extensive experiments, we demonstrate that our proposed technique can noticeably accelerate both pre-training and inference for various ViT architectures while maintaining accuracy. Remarkably, under certain ratios, we are able to improve the ViT accuracy rather than compromising it. For example, we can achieve 22.3% speedup with 73.0% (+0.8) Top-1 accuracy on Deit-T, and 22.5% speedup with 80.1% (+0.3) Top-1 accuracy on Deit-S. This proves the existence of data redundancy in ViT.",
+    "doi": "10.1007/s11263-026-03124-3"
+  },
+  {
+    "year": 2026,
+    "title": "HENet++: Hybrid Encoding and Multi-task Learning for 3D Perception and Planning in Autonomous Driving",
+    "authors": "Zhongyu Xia, Zhiwei Lin, Yongtao Wang, Ming-Hsuan Yang",
+    "abstract": "Three-dimensional feature extraction and multi-task perception are fundamental components of modern autonomous driving systems. Although large image encoders, high-resolution inputs, and long temporal contexts can substantially improve representation quality and overall performance, jointly leveraging these strategies remains challenging due to prohibitive computational costs during both training and inference. Furthermore, different perception tasks often require distinct feature representations, making it difficult for a unified architecture to achieve end-to-end multi-task performance comparable to specialized single-task systems. To address these challenges, we propose HENet++, a unified framework for multi-task 3D perception and end-to-end autonomous driving that employs a hybrid image encoding strategy, using a large encoder for short-term frames and a lightweight encoder for long-term temporal context to strike a favorable balance between accuracy and efficiency. The framework jointly extracts dense background features and sparse foreground features, enabling task-specific representations that reduce cumulative errors and provide richer information for downstream prediction and planning modules. HENet++ is compatible with diverse 3D feature extraction pipelines and supports multi-modal inputs, including camera and radar data. Extensive experiments demonstrate state-of-the-art performance on the nuScenes multi-task 3D perception benchmark, achieving the lowest collision rate on the nuScenes planning benchmark and higher PDMS on the NAVSIM benchmark.",
+    "doi": "10.1007/s11263-026-03078-6"
+  },
+  {
+    "year": 2026,
+    "title": "GenHOI: Generalizing Text-driven 4D Human-Object Interaction Synthesis for Unseen Objects",
+    "authors": "Shujia Li, Haiyu Zhang, Xinyuan Chen, Yaohui Wang, Yutong Ban",
+    "abstract": "While diffusion models and large-scale motion datasets have advanced text-driven human motion synthesis, extending these advances to 4D human-object interaction (HOI) remains challenging, mainly due to the limited availability of large-scale 4D HOI datasets. In our study, we introduce GenHOI, a novel two-stage framework aimed at achieving two key objectives: (1) generalization to unseen objects and (2) the synthesis of high-fidelity 4D HOI sequences. In the initial stage of our framework, we employ an Object-AnchorNet to reconstruct sparse 3D HOI keyframes for unseen objects, learning solely from 3D HOI datasets, thereby mitigating the dependence on large-scale 4D HOI datasets. Subsequently, we introduce a Contact-Aware Diffusion Model (ContactDM) in the second stage to seamlessly interpolate sparse 3D HOI keyframes into densely temporally coherent 4D HOI sequences. To enhance the quality of generated 4D HOI sequences, we propose a novel Contact-Aware Encoder within ContactDM to extract human-object contact patterns and a novel Contact-Aware HOI Attention to effectively integrate the contact signals into diffusion models. Experimental results show that we achieve state-of-the-art results on the publicly available OMOMO and 3D-FUTURE datasets, demonstrating strong generalization to unseen object instances and novel geometries, while enabling high-fidelity 4D HOI generation. Project page: https://etach-qs.github.io/GenHOI_project/",
+    "doi": "10.1007/s11263-026-03082-w"
+  },
+  {
+    "year": 2026,
+    "title": "LEAD++: Unsupervised Fine-Grained Visual Representation Learning with Multi-context Enhanced Entropy-Based Adaptive Distillation",
+    "authors": "Jianfeng Dong, Zihao Zhang, Daizong Liu, Shujie Chen, Jie Sun, Cuizhu Bao, Xun Yang, Meng Wang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03123-4"
+  },
+  {
+    "year": 2026,
+    "title": "Block-Wise Variable Conditional Diffusion for High-Fidelity Text-to-4D Generation",
+    "authors": "Zhichao Zhang, Hui Chen, Jinsheng Deng, Ming Xu",
+    "abstract": "Text-to-4D scene generation is currently impeded by three primary challenges: the prohibitive memory cost of training high-dimensional diffusion models, the semantic misalignment arising from the failure to disentangle static object identity from dynamic motion in text conditioning, and the scarcity of high-quality datasets that accurately correlate subjects, motions, and environments. To surmount these challenges, we present Swin4D , an end-to-end framework for efficient and high-fidelity text-to-4D synthesis. First, we introduce a Block-wise Variable Conditional Diffusion strategy, which mitigates memory constraints and prevents overfitting by dynamically reconfiguring spatial dependencies during training. Second, we propose Global–Local Alignment , a hierarchical guidance mechanism that explicitly disentangles global scene context from local subject-action semantics via separate T5 and CLIP encoders, ensuring spatiotemporal consistency and fine-grained semantic fidelity regardless of prompt length. Finally, we address data limitations by curating RealSynth4D , a large-scale hybrid dataset combining 108k real-world captures with 72k AI-synthesised scenes, establishing robust correlations between subjects, actions, and complex backgrounds to significantly enhance model generalisation.",
+    "doi": "10.1007/s11263-026-03119-0"
+  },
+  {
+    "year": 2026,
+    "title": "SpaRRTa: A Synthetic Benchmark for Evaluating Spatial Intelligence in Visual Foundation Models",
+    "authors": "Turhan Can Kargin, Wojciech Jasiński, Adam Pardyl, Bartosz Zieliński, Marcin Przewiȩźlikowski",
+    "abstract": "Visual Foundation Models (VFMs), such as DINO and CLIP, excel in semantic understanding of images but exhibit limited spatial reasoning capabilities, which limits their applicability to embodied systems. As a result, recent work has incorporated some 3D tasks (such as depth estimation) into VFM training. However, VFM performance remains inconsistent across other spatial tasks, raising the question of whether these models truly possess spatial awareness or overfit to specific 3D objectives. To address this question, we introduce the Spatial Relation Recognition Task (SpaRRTa) benchmark, which evaluates the ability of VFMs to identify static directional relations between visible objects. Unlike traditional 3D objectives that focus on precise metric prediction (e.g., surface normal estimation), SpaRRTa probes a fundamental capability underpinning more advanced forms of human-like spatial understanding. SpaRRTa generates an arbitrary number of photorealistic images with diverse scenes and fully controllable object arrangements, along with freely accessible spatial annotations. Evaluating a range of state-of-the-art VFMs, we reveal significant disparities in their ability to encode directional spatial relations. Through our analysis, we provide insights into the mechanisms that support or hinder this form of spatial awareness in modern VFMs. We hope that SpaRRTa will serve as a useful tool for guiding the development of future spatially aware visual models. Our project page can be found at https://sparrta.gmum.net/ .",
+    "doi": "10.1007/s11263-026-03112-7"
+  },
+  {
+    "year": 2026,
+    "title": "SplatCo: Structure-View Collaborative Gaussian Splatting for Detail-Preserving Rendering of Large-Scale Unbounded Scenes",
+    "authors": "Haihong Xiao, Jianan Zou, Yuxin Zhou, Ying He, Wenxiong Kang",
+    "abstract": "Neural Radiance Fields (NeRFs) have achieved impressive results in novel view synthesis but are less suited for large-scale scene reconstruction due to their reliance on dense per-ray sampling, which limits scalability and efficiency. In contrast, 3D Gaussian Splatting (3DGS) offers a more efficient alternative to computationally intensive volume rendering, enabling faster training and real-time rendering. Although recent efforts have extended 3DGS to large-scale settings, these methods often struggle to balance global structural coherence with local detail fidelity. Crucially, they also suffer from Gaussian redundancy due to a lack of effective geometric constraints, which further leads to rendering artifacts. To address these challenges, we present SplatCo, a structure-view collaborative Gaussian splatting framework for high-fidelity rendering of complex outdoor scenes. SplatCo builds upon three novel components: (1) a Cross-Structure Collaboration Module (CSCM) that combines global tri-plane representations, which capture coarse scene layouts, with local context grid features that represent fine details. This fusion is achieved through the proposed hierarchical compensation mechanism, ensuring both global spatial awareness and local detail preservation; (2) a Cross-View Pruning Mechanism (CVPM) that prunes overfitted or inaccurate Gaussians based on structural consistency, thereby improving storage efficiency while avoiding Gaussian rendering artifacts; (3) a Structure-View Co-learning (SVC) Module that aggregates structural gradients with view gradients, redirecting the Gaussian geometric and appearance attribute optimization more robustly guided by additional structural gradient flow. By combining these key components, SplatCo effectively achieves high-fidelity rendering for large-scale scenes. Comprehensive evaluations on 13 diverse large-scale scenes, including Mill-19, MatrixCity, Tanks & Temples, WHU, and custom aerial captures, demonstrate that SplatCo establishes a new benchmark for high-fidelity rendering of large-scale unbounded scenes. Code and project page are available at https://splatco-tech.github.io/.",
+    "doi": "10.1007/s11263-026-03096-4"
+  },
+  {
+    "year": 2026,
+    "title": "Incremental Learning of Vision-Language Models via Task Subspace Projection and Dynamic LoRA",
+    "authors": "Hao Fu, Qian Feng, Hanbin Zhao, Jiahua Dong, Xu Tan, Lina Wei, Chao Zhang, Hui Qian",
+    "abstract": "Recent pre-trained vision-language models often encounter a Multi-Domain Task-Incremental Learning (MTIL) scenario in practice, where a set of classes of multi-modal tasks arrive incrementally. Due to privacy concerns and memory constraints, MTIL with pre-trained models encounters forgetting of knowledge from old tasks, degradation of zero-shot transfer capability, and underfitting of new-task knowledge. To overcome these challenges, previous MTIL methods attempt to learn a discriminative cross-task identification (CTI) module and an effective new-task adaptation (NTA) module. However, current CTI modules suffer from severe task confusion between seen and unseen tasks, and NTA modules cannot adaptively balance the performance and parameter cost while incorporating task-specific knowledge. To alleviate the above dilemmas, we propose an effective and efficient TSP-DLoRA method for MTIL, which consists of Task Subspace Projection (TSP) and Dynamic Low-Rank Adapter (DLoRA) modules. Specifically, our TSP module includes a task identifier classifier based on task-specific subspaces and a feature projection strategy that can determine the identifier associated with samples from both seen and unseen tasks. Our DLoRA improves the knowledge adaptation from new tasks by dynamically assigning Low Rank Adapter (LoRA) across transformer layers based on the task distributions. Experimental evaluations across 11 datasets, using three performance metrics, demonstrate the effectiveness of our proposed method. Code is available at https://github.com/FerdinandZJU/TSP-DLoRA.",
+    "doi": "10.1007/s11263-026-03079-5"
+  },
+  {
+    "year": 2026,
+    "title": "GraphBEV++: Multi-Modal Feature Alignment for Autonomous Driving",
+    "authors": "Ziying Song, Caiyan Jia, Lin Liu, Shaoqing Xu, Lei Yang, Yadan Luo",
+    "abstract": "Feature misalignment in BEV perception is a critical yet often overlooked challenge in autonomous driving, especially under calibration uncertainties between LiDAR and camera sensors. To address this issue, we propose a robust multi-modal fusion framework, GraphBEV++, which systematically mitigates projection-induced misalignment. The framework consists of two key modules: LocalAlign-v2 and GlobalAlign-v2. LocalAlign-v2 introduces neighborhood-aware depth features via graph matching to correct local misalignment. It supports both LSS-based and query-based BEV representations, making it compatible with BEVFusion and BEVFormer architectures for consistent cross-paradigm alignment. GlobalAlign-v2 encompasses two variants: Deformable and Diffusion. The Deformable variant addresses global misalignment in LSS-based multi-modal BEV by explicitly learning cross-modal feature offsets. In contrast, the Diffusion variant targets implicit misalignment in query-based BEV by injecting noise to simulate misalignment and employing a denoising process to recover aligned features. Experimental results show that GraphBEV++ achieves state-of-the-art performance under misalignment noise on nuScenes and Waymo subset, improves long-range detection on Argoverse2, and generalizes effectively to the 3D occupancy prediction task, consistently improving occupancy estimation accuracy and robustness under both clean and noisy settings. Furthermore, GraphBEV++ effectively alleviates misalignment issues in end-to-end autonomous driving. Compared with five baselines (UniAD, VAD, FusionAD, MomAD, and WoTE), it demonstrates superior performance in both open-loop (nuScenes) and closed-loop (Bench2Drive and NAVSIM) evaluations across perception, prediction, and planning tasks. Code is publicly available at: https://github.com/adept-thu/GraphBEVplus.",
+    "doi": "10.1007/s11263-026-03065-x"
+  },
+  {
+    "year": 2026,
+    "title": "WARM-CAT: Warm-Started Test-Time Comprehensive Knowledge Accumulation for Compositional Zero-Shot Learning",
+    "authors": "Xudong Yan, Jiaxin Wang, Xin Su, Songhe Feng",
+    "abstract": "Compositional zero-shot learning (CZSL) aims to recognize novel attribute-object compositions based on the knowledge learned from seen ones. Existing methods suffer from performance degradation caused by the distribution shift of label space at test time, which stems from the inclusion of unseen compositions recombined from attributes and objects. To overcome the challenge, we propose a novel approach that accumulates comprehensive knowledge in both textual and visual modalities from unsupervised data to update multimodal prototypes at test time. Building on this, we further design an adaptive update weight to control the degree of prototype adjustment, enabling the model to flexibly adapt to distribution shift during testing. Moreover, a dynamic priority queue is introduced that stores high-confidence images to acquire visual prototypes from historical images for inference. Since the model tends to favor compositions already stored in the queue during testing, we warm-start the queue by initializing it with training images for visual prototypes of seen compositions and generating unseen visual prototypes using the mapping learned between seen and unseen textual prototypes. Considering the semantic consistency of multimodal knowledge, we align textual and visual prototypes by multimodal collaborative representation learning. To provide a more reliable evaluation for CZSL, we introduce a new benchmark dataset, C-Fashion, and refine the widely used but noisy MIT-States dataset. Extensive experiments indicate that our approach achieves state-of-the-art performance on four benchmark datasets under both closed-world and open-world settings. The source code and datasets will be available at https://github.com/xud-yan/WARM-CAT.",
+    "doi": "10.1007/s11263-026-03108-3"
+  },
+  {
+    "year": 2026,
+    "title": "CoFi-M$$^{2}$$AR: A Coarse-to-Fine Multimodal Framework for Micro-Action Recognition",
+    "authors": "Qiankun Li, Qiupu Chen, Jie Zhang, Huabao Chen, Xiaolong Huang, Feng He, Jian Zhao, Xin Ning, Zhigang Zeng, Ran He",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03090-w"
+  },
+  {
+    "year": 2026,
+    "title": "LLM-Enhanced 3D Generation: A Survey",
+    "authors": "Zhi Fang, Jie Cao, Ran He, Jingyi Yu, Ming-Hsuan Yang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03051-3"
+  },
+  {
+    "year": 2026,
+    "title": "Human–AI Divergence in Ego-Centric Action Recognition Under Spatial and Spatiotemporal Manipulations",
+    "authors": "Sadegh Rahmaniboldaji, Filip Rybansky, Quoc C. Vuong, Anya C. Hurlbert, Frank Guerin, Andrew Gilbert",
+    "abstract": "Humans consistently outperform state-of-the-art AI models in action recognition, particularly in challenging real-world conditions involving low resolution, occlusion, and visual clutter.e those utilised by humans Understanding the sources of this performance gap is essential for developing more robust and human-aligned models. In this paper, we present a large-scale human AI comparative study of egocentric action recognition using human-defined Minimal Identifiable Recognition Crops (MIRCs), defined as the smallest spatial or spatiotemporal regions sufficient for reliable human recognition. We used our previously introduced, Epic-ReduAct, a systematically spatially reduced and temporally scrambled dataset derived from 36 EPIC-KITCHENS videos, spanning multiple spatial reduction levels and temporal conditions. Recognition performance is evaluated using over 3,000 human participants, Side4Video, and Qwen 3.5 9B models. Our analysis combines quantitative metrics, Average Reduction Rate and Recognition Gap, with qualitative analyses of spatial (high-, mid-, and low-level visual features) and spatiotemporal factors, including a categorisation of actions into Low Temporal Actions (LTA) and High Temporal Actions (HTA). Results show that human performance exhibits sharp declines when transitioning from MIRCs to sub-MIRCs, reflecting a strong reliance on sparse, semantically critical cues such as hand object interactions. In contrast, the model degrades more gradually and often relies on contextual and mid- to low-level features, sometimes even exhibiting increased confidence under spatial reduction. Temporally, humans remain robust to scrambling when key spatial cues are preserved, whereas the model often shows insensitivity to temporal disruption, revealing class-dependent temporal sensitivities. Overall, our findings demonstrate that strong benchmark performance can obscure fundamental human AI misalignment and highlight limitations in current spatial and spatiotemporal representations, suggesting concrete directions for more efficient and human-aligned action recognition systems.",
+    "doi": "10.1007/s11263-026-03077-7"
+  },
+  {
+    "year": 2026,
+    "title": "GRAIL: Granularity Adaptive Representation for Class-Incremental Learning with Granular-Ball",
+    "authors": "Fankang Xu, Lu Jin, Wenbin Qian, Yanpeng Sun, Zechao Li",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03091-9"
+  },
+  {
+    "year": 2026,
+    "title": "APEX: Exploiting Anatomical and Pathological Insights for Context-Aware Gaze Estimation",
+    "authors": "Shaonan Liu, Jie Liu, Jia Long, Zhuoru Wu, Leilei Zeng, Xiaoling Luo, Wenting Chen, Linlin Shen",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03127-0"
+  },
+  {
+    "year": 2026,
+    "title": "Sound2Vision: Generating Diverse Visuals from Audio through Cross-Modal Latent Alignment",
+    "authors": "Sung-Bin Kim, Arda Senocak, Hyunwoo Ha, Tae-Hyun Oh",
+    "abstract": "How does audio describe the world around us? In this work, we propose a method for generating images of visual scenes from diverse in-the-wild sounds. This cross-modal generation task is challenging due to the significant information gap between auditory and visual signals. We address this challenge by designing a model that aligns audio-visual modalities by enriching audio features with visual information and translating them into the visual latent space. These features are then fed into the pre-trained image generator to produce images. To enhance image quality, we use sound source localization to select audio-visual pairs with strong cross-modal correlations. Our method achieves substantially better results on the VEGAS and VGGSound datasets compared to previous work and demonstrates control over the generation process through simple manipulations to the input waveform or latent space. Furthermore, we analyze the geometric properties of the learned embedding space and demonstrate that our learning approach effectively aligns audio-visual signals for cross-modal generation. Based on this analysis, we show that our method is agnostic to specific design choices, showing its generalizability by integrating various model architectures and different types of audio-visual data.",
+    "doi": "10.1007/s11263-026-03106-5"
+  },
+  {
+    "year": 2026,
+    "title": "FedDyMem: Efficient Federated Learning with Dynamic Memory and Memory-Reduce for Unsupervised Image Anomaly Detection",
+    "authors": "Silin Chen, Andy Liu, Kangjian Di, Yichu Xu, Han-Jia Ye, Wenhan Luo, Ningmu Zou",
+    "abstract": "Unsupervised image anomaly detection (UAD) has become a critical process in industrial and medical applications, where models are trained on normal samples without requiring labeled anomalies. However, even normal images may contain sensitive product designs, manufacturing information, or institution-specific population characteristics, making centralized data collection difficult in practical deployments. Federated UAD provides a promising decentralized solution, but it remains challenging because clients use only normal training samples, their feature distributions remain highly heterogeneous within the same task, and communication should be efficient while limiting the exposure of sensitive client information. To address these challenges, we propose FedDyMem, an efficient federated learning method with dynamic memory and memory-reduce for unsupervised image anomaly detection. Instead of exchanging full model parameters, FedDyMem facilitates knowledge sharing between the clients and server through reduced dynamic memory banks. In the local clients, a memory generator and a metric loss are employed to improve the consistency of the feature distribution for normal samples, leveraging the local model to update the memory bank dynamically. For efficient communication and data privacy, a memory-reduce method based on weighted averages is proposed to significantly decrease the scale of memory banks. This representation reduces communication overhead and empirically lowers reconstruction fidelity under inversion attacks. On the server, global memory is constructed and distributed to individual clients through k-means aggregation. Experiments on six federated UAD tasks constructed from eleven public industrial and medical datasets show that FedDyMem consistently improves anomaly detection and localization while reducing communication cost.",
+    "doi": "10.1007/s11263-026-03125-2"
+  },
+  {
+    "year": 2026,
+    "title": "Weather4Geo: Language-Guided Weather–Content Disentangling for All-Weather Drone Visual Geo-Localization",
+    "authors": "Hang Yu, Jiahao Wen, Junjie Zhu, Zhedong Zheng",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03064-y"
+  },
+  {
+    "year": 2026,
+    "title": "Any2Caption: Interpreting Any Condition to Dense Caption for Enhancing Controllable Video Generation",
+    "authors": "Shengqiong Wu, Weicai Ye, Jiahao Wang, Quande Liu, Xintao Wang, Shuicheng Yan, Hao Fei, Tat-seng Chua",
+    "abstract": "To address the bottleneck of accurately interpreting user intent within the current video generation community, we present Any2Caption , a novel framework for controllable video generation from any condition. The key idea is decoupling various condition interpretation steps from the video synthesis step. By leveraging modern multimodal large language models (MLLMs), Any2Caption interprets diverse inputs–text, images, videos, and specialized cues such as region, motion, and camera poses–into dense, structured captions that offer backbone video generators with better guidance. We also introduce Any2CapIns , a large-scale dataset with 337K instances and 407K conditions for any-condition-to-caption instruction tuning. Comprehensive evaluations demonstrate significant improvements in our system’s controllability and video quality across various aspects of existing video generation models. The project page is https://sqwu.top/Any2Cap/.",
+    "doi": "10.1007/s11263-026-03121-6"
+  },
+  {
+    "year": 2026,
+    "title": "3D Reconstruction and Novel View Synthesis on Non-Lambertian Surfaces: A Survey",
+    "authors": "Qingyuan Zhou, Xinyi Liu, Weidong Yang, Jiayi Song, Youquan Liu, Lihao Sun, Ben Fei, Ying He, Wanli Ouyang",
+    "abstract": "Non-Lambertian materials, including specular, glossy, and transparent surfaces, remain challenging for 3D reconstruction and novel view synthesis (NVS). Their strong view-dependent appearance and complex light transport violate the photometric-consistency assumptions that underline classical multi-view geometry and many modern learning-based pipelines. While early attempts often treat these effects as nuisances to be suppressed, recent progress in scene representations has shifted toward modeling view-dependent radiance, physically motivated light transport, and inverse rendering. This survey reviews state-of-the-art approaches for handling non-Lambertian effects in 3D reconstruction and NVS. We present a unified taxonomy that organizes methods by their underlying scene representations and further groups them into three paradigms: (i) View-dependent appearance modeling and component decomposition that explicitly separates diffuse and specular components; (ii) Reflection- and refraction-aware ray tracing that follows non-linear light paths; and (iii) Physically based inverse rendering that jointly estimates geometry, materials, and illumination. Methods designed for dynamic non-Lambertian scenes are regarded as a distinct research problem and are therefore discussed separately in this survey. We also summarize commonly used benchmark datasets, evaluation protocols, downstream tasks, and discuss open challenges such as geometry-material ambiguity and the trade-off between physical fidelity and computational efficiency. Overall, this survey aims to serve as a roadmap toward high-fidelity 3D scene representations for non-Lambertian surfaces. We also provide an online repository, available at https://github.com/TsingyuanChou/Awesome-3D-Non-Lambertian.",
+    "doi": "10.1007/s11263-026-03122-5"
+  },
+  {
+    "year": 2026,
+    "title": "SEVERE++: Evaluating Benchmark Sensitivity in Generalization of Video Representation Learning",
+    "authors": "Fida Mohammad Thoker, Letian Jiang, Chen Zhao, Piyush Bagad, Hazel Doughty, Bernard Ghanem, Cees G. M. Snoek",
+    "abstract": "Continued advances in self-supervised learning have led to significant progress in video representation learning, offering a scalable alternative to supervised approaches by eliminating the need for manual annotations. Despite strong performance on standard action recognition benchmarks, existing video self-supervised learning methods are predominantly evaluated within narrow protocols–typically pre-training on Kinetics-400 and finetuning on similar datasets–limiting our understanding of how well current video representation learning methods generalize across diverse human-action understanding settings. In this work, we present a comprehensive evaluation of modern video self-supervised learning models, focusing on generalization across four key downstream factors: domain shift, sample efficiency, action granularity, and task diversity. Building on our prior work analyzing benchmark sensitivity in CNN-based contrastive learning, we extend the study to state-of-the-art video-only and video-text transformer models. We benchmark 12 transformer-based methods (7 video-only and 5 video-text) alongside 10 CNN-based methods, resulting in over 1100 experiments across 8 datasets and 7 downstream tasks. Our analysis of available off-the-shelf video representation models reveals that, despite recent architectural advancements, benchmark sensitivity remains across downstream conditions. No single evaluated method generalizes consistently across all downstream factors. Among the evaluated models, video-only transformers exhibit stronger robustness to domain shift, CNN-based methods remain competitive on tasks requiring fine-grained temporal reasoning, while the evaluated video-text representation learning methods exhibit inconsistent transfer performance across several challenging downstream settings despite large-scale pretraining. We also observe that recent transformer-based approaches do not universally outperform earlier methods. These findings provide a detailed understanding of the capabilities and limitations of current video representation learning approaches and establish a unified benchmark for developing robust and transferable video representation learning models. Code will be made available at https://github.com/fmthoker/SEVERE-BENCHMARK-plus-plus.",
+    "doi": "10.1007/s11263-026-03073-x"
+  },
+  {
+    "year": 2026,
+    "title": "PiD-Ada: Generalized AI-Generated Image Detection Framework Guided by Pixelwise Decomposition Residuals",
+    "authors": "Xinghe Fu, Rui Jiang, Zheng Yang, Yu Chen, Zequn Qin, Xi Li",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03116-3"
+  },
+  {
+    "year": 2026,
+    "title": "Trigger Modulation via Motion Awareness and Sparse Keyframe Injection for Video Backdoor Attacks",
+    "authors": "Min Li, Tangfei Liao, Shuo Ye, Ziming Hong, Chaojian Yu, Lifeng Fan, Xinge You",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03102-9"
+  },
+  {
+    "year": 2026,
+    "title": "Out-of-Distribution Detection for Continual Learning: Design Principles and Benchmarking",
+    "authors": "Srishti Gupta, Riccardo Balia, Daniele Angioni, Fabio Brau, Maura Pintor, Ambra Demontis, Alessandro Sebastian Podda, Salvatore Mario Carta, Fabio Roli, Battista Biggio",
+    "abstract": "In dynamic real-world environments, machine learning systems must adapt continuously as new data arrives while reliably detecting novel, previously unseen inputs, e.g., samples from a new class. Continual learning (CL) and out-of-distribution (OOD) detection address these challenges separately, yet their integration is inherently challenging: CL mechanisms designed to preserve past knowledge can significantly alter the representations employed by the OOD detectors. While various surveys and benchmarks have examined these domains independently, how these methods should be adapted to work together has not been systematized yet, and it is unclear which combinations yield promising results. These literature shortcomings hinder the progress in addressing these challenges jointly. In this work, we present a comprehensive and unified taxonomy of existing methods across the CL and OOD domains, highlighting how out-of-distribution techniques should be adapted for integration into continual learning pipelines. Furthermore, we introduce a benchmark to systematically evaluate the performance of state-of-the-art OOD methods within varying continual learning settings. Our results highlight which combinations of methods are most promising, offering actionable insights for advancing robust, adaptable AI systems, along with guidelines for practitioners.",
+    "doi": "10.1007/s11263-026-03115-4"
+  },
+  {
+    "year": 2026,
+    "title": "Memories in the Mind’s Eye: A Systematic Review of Video Memorability",
+    "authors": "Aashutosh Ganesh, Iris Huijben, Mirela Popa, Nava Tintarev",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03134-1"
+  },
+  {
+    "year": 2026,
+    "title": "Learning Generalizable Dynamic Radiance Fields from Monocular Videos",
+    "authors": "Yueqi Duan, Haixu Song, Fengrui Tian, Shaoyi Du, Jiwen Lu, Jie Zhou",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03130-5"
+  },
+  {
+    "year": 2027,
+    "title": "Memory-Guided Completion Network for Incomplete-Modality Text-Based Person Re-Identification",
+    "authors": "Yixiu Liu, Qiang Chen, Shaoxiong Zhang, Chenggang Yan, Yunhong Wang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03141-2"
+  },
+  {
+    "year": 2027,
+    "title": "Implicit Semantic Recovery and Matching: A Unified Probabilistic Perspective for Zero-Shot Video Moment Localization",
+    "authors": "Zezhong Lv, Bing Su, Jun Zhang, Guangyue Niu, Jian Zhao, Limei Song",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03155-w"
   }
 ]
