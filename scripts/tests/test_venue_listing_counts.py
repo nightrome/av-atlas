@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Pinned paper counts for the CVF-hosted venue files (CVPR, ICCV, WACV, ACCV),
+Recorded paper counts for the CVF-hosted venue files (CVPR, ICCV, WACV, ACCV),
 so a fetch that stops partway through fails the test suite instead of
 quietly shipping. That happened once: cvpr2022.json held 774 of 2,074
 papers for months, and every CVPR trend on the site showed a fake 2022 dip.
 
-For years that come from CVF Open Access, the number is the size of the CVF
+The numbers are in data/venue_listing_counts.json. For years that come from
+CVF Open Access, the number is the size of the CVF
 listing (openaccess.thecvf.com/<CONF><YEAR>?day=all) minus the few entries
 whose paper page is a dead link (404). For the older years that came from
 DBLP (accv2012-2018, cvpr2012, wacv2012-2019) it's simply what the file held
@@ -14,14 +15,16 @@ when this test was written. A file may hold more than its pinned number
 (CVPR 2026 has 26 papers that have since dropped off the listing), never
 fewer.
 
-When a new edition is fetched, add its count here -- the last test fails
-until you do.
+fetch_cvf_history.py records the count itself when it writes a complete
+file, so the monthly job can take in a new edition on its own. A venue file
+added by hand needs its count added by hand; the last test fails until then.
 
 Usage: python -m unittest discover -s av-atlas/scripts/tests
 """
 import json
 import re
 import sys
+import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
@@ -33,27 +36,8 @@ import fetch_cvf_history as fch
 
 VENUES_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "venues"
 
-EXPECTED_MIN_PAPERS = {
-    # DBLP
-    "accv2012": 225, "accv2014": 226, "accv2016": 143, "accv2018": 269,
-    "cvpr2012": 465,
-    "wacv2012": 59, "wacv2013": 73, "wacv2014": 152, "wacv2015": 155,
-    "wacv2016": 189, "wacv2017": 140, "wacv2018": 221, "wacv2019": 230,
-    # CVF Open Access listings
-    "accv2020": 254, "accv2022": 277, "accv2024": 269,
-    "cvpr2013": 471, "cvpr2014": 540, "cvpr2015": 602, "cvpr2016": 643,
-    "cvpr2017": 783, "cvpr2018": 979, "cvpr2019": 1294, "cvpr2020": 1466,
-    "cvpr2021": 1660,
-    "cvpr2022": 2071,  # 2,074 listed, 3 dead links
-    "cvpr2023": 2353,
-    "cvpr2024": 2713,  # 2,715 listed, 2 dead links
-    "cvpr2025": 2871, "cvpr2026": 4042,
-    "iccv2013": 454, "iccv2015": 526,
-    "iccv2017": 620,  # 621 listed, 1 dead link
-    "iccv2019": 1075, "iccv2021": 1612, "iccv2023": 2156, "iccv2025": 2701,
-    "wacv2020": 378, "wacv2021": 406, "wacv2022": 406, "wacv2023": 639,
-    "wacv2024": 846, "wacv2025": 929, "wacv2026": 831,
-}
+COUNTS_FILE = VENUES_DIR.parent / "venue_listing_counts.json"
+EXPECTED_MIN_PAPERS = json.loads(COUNTS_FILE.read_text(encoding="utf-8"))
 
 CVF_FILE = re.compile(r"(cvpr|iccv|wacv|accv)\d{4}")
 
@@ -89,10 +73,34 @@ class TestVenueListingCounts(unittest.TestCase):
     def test_every_cvf_venue_file_has_a_pinned_count(self):
         names = sorted(f.stem for f in VENUES_DIR.glob("*.json") if CVF_FILE.fullmatch(f.stem))
         missing = [n for n in names if n not in EXPECTED_MIN_PAPERS]
-        self.assertEqual(missing, [], "add these to EXPECTED_MIN_PAPERS")
+        self.assertEqual(missing, [], "add these to data/venue_listing_counts.json")
 
 
 class TestFetchCvfHistoryGuards(unittest.TestCase):
+    def test_a_new_edition_records_its_count(self):
+        listing = [{"path": f"p{i}"} for i in range(3)]
+        detail = {"title": "T", "abstract": "A", "authors": "Jane Doe"}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            counts = out / "counts.json"
+            with mock.patch.object(fch, "OUT_DIR", out), \
+                    mock.patch.object(fch, "COUNTS_FILE", counts), \
+                    mock.patch.object(fch.fc, "list_papers", return_value=listing), \
+                    mock.patch.object(fch.fc, "fetch_paper", return_value=detail), \
+                    mock.patch.object(fch.time, "sleep"):
+                self.assertTrue(fch.fetch_year("ACCV", 2030))
+            self.assertEqual(json.loads(counts.read_text(encoding="utf-8")), {"accv2030": 3})
+
+    def test_a_recorded_count_is_never_lowered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            counts = Path(tmp) / "counts.json"
+            with mock.patch.object(fch, "COUNTS_FILE", counts):
+                fch.record_count("cvpr2030", 100)
+                fch.record_count("accv2030", 7)
+                fch.record_count("cvpr2030", 90)
+            self.assertEqual(json.loads(counts.read_text(encoding="utf-8")),
+                             {"accv2030": 7, "cvpr2030": 100})
+
     def test_should_write_only_complete_fetches(self):
         self.assertTrue(fch.should_write(2074, 2074, 0, 774))
         self.assertTrue(fch.should_write(2071, 2074, 3, 774))

@@ -18,7 +18,9 @@ listing still has it, the page is gone -- CVPR 2022, CVPR 2024 and ICCV 2017
 each have one or two), so it's logged and skipped rather than retried or
 counted as missing. This used to write whatever it had: CVPR 2022 sat at 774 of 2,074
 papers for a long time because a run stopped partway through and nothing
-noticed. tests/test_venue_listing_counts.py pins the expected counts too.
+noticed. The count of each written file goes into
+data/venue_listing_counts.json, which tests/test_venue_listing_counts.py
+holds the files to.
 
 Usage: python fetch_cvf_history.py CVPR 2013 2026
        python fetch_cvf_history.py ACCV 2020 2024
@@ -33,6 +35,7 @@ import fetch_cvf as fc
 
 BASE = Path(__file__).resolve().parent.parent
 OUT_DIR = BASE / "data" / "venues"
+COUNTS_FILE = BASE / "data" / "venue_listing_counts.json"
 
 PAPER_ATTEMPTS = 3
 RETRY_PAUSE = 5
@@ -69,6 +72,17 @@ def existing_count(path):
         return len(json.loads(path.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         return 0
+
+
+def record_count(name, n):
+    """Note how many papers a complete fetch wrote, so a file that shrinks
+    later fails the tests. A recorded count is never lowered."""
+    counts = json.loads(COUNTS_FILE.read_text(encoding="utf-8")) if COUNTS_FILE.exists() else {}
+    if n <= counts.get(name, 0):
+        return
+    counts[name] = n
+    COUNTS_FILE.write_text(json.dumps(dict(sorted(counts.items())), indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
 
 
 def _write(path, results):
@@ -135,6 +149,7 @@ def fetch_year(conf, year):
               f"really shrank (withdrawn papers), delete the old file and rerun.", flush=True)
         return False
     _write(out_file, ordered)
+    record_count(out_file.stem, len(ordered))
     if partial_file.exists():
         partial_file.unlink()
     print(f"{conf}{year}: done, {len(ordered)} papers with detail ({len(dead)} dead links skipped)", flush=True)
