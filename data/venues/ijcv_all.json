@@ -16524,5 +16524,68 @@
     "authors": "Zezhong Lv, Bing Su, Jun Zhang, Guangyue Niu, Jian Zhao, Limei Song",
     "abstract": null,
     "doi": "10.1007/s11263-026-03155-w"
+  },
+  {
+    "year": 2027,
+    "title": "ThinkUnify: A Unified Multimodal Framework for Multi-Round Visual Understanding and Generation Enhancement",
+    "authors": "Zhiwei Ning, Bingkun Nian, Xuanang Gao, Jie Yang, Yuanjie Zheng, Wei Liu",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03142-1"
+  },
+  {
+    "year": 2027,
+    "title": "L-ROPE: Tackling 3D Continual Test-Time Domain Shifts via LoRA Routing and Progressive Expansion",
+    "authors": "Jichun Zhao, Jun Xiao, Haiyong Jiang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03148-9"
+  },
+  {
+    "year": 2027,
+    "title": "EVolSplat4D: Efficient Volume-Based Gaussian Splatting for 4D Urban Scene Synthesis",
+    "authors": "Sheng Miao, Sijin Li, Pan Wang, Dongfeng Bai, Bingbing Liu, Yue Wang, Andreas Geiger, Yiyi Liao",
+    "abstract": "Novel view synthesis (NVS) of static and dynamic urban scenes is essential for autonomous driving simulation, yet existing methods often struggle to balance reconstruction time with quality. While state-of-the-art neural radiance fields and 3D Gaussian Splatting approaches achieve photorealism, they often rely on time-consuming per-scene optimization. Conversely, emerging feed-forward methods frequently adopt per-pixel Gaussian representations, which lead to 3D inconsistencies when aggregating multi-view predictions in complex, dynamic environments. We propose EvolSplat4D, a feed-forward framework that moves beyond existing per-pixel paradigms by unifying volume-based and pixel-based Gaussian prediction across three specialized branches. For close-range static regions, we predict consistent geometry of 3D Gaussians over multiple frames directly from a 3D feature volume, complemented by a semantically-enhanced image-based rendering module for predicting their appearance. For dynamic actors, we utilize object-centric canonical spaces and a motion-adjusted rendering module to aggregate temporal features, ensuring stable 4D reconstruction despite noisy motion priors. Far-Field scenery is handled by an efficient per-pixel Gaussian branch to ensure full-scene coverage. Experimental results on the KITTI-360, KITTI, Waymo, and PandaSet datasets show that EvolSplat4D reconstructs both static and dynamic environments with superior accuracy and consistency, outperforming both per-scene optimization and state-of-the-art feed-forward baselines.",
+    "doi": "10.1007/s11263-026-03062-0"
+  },
+  {
+    "year": 2027,
+    "title": "ENIGMA-360: An Ego-Exo Dataset for Human Behavior Understanding in Industrial Scenarios",
+    "authors": "Francesco Ragusa, Rosario Leonardi, Michele Mazzamuto, Daniele Di Mauro, Camillo Quattrocchi, Alessandro Passanisi, Irene D’Ambra, Antonino Furnari, Giovanni Maria Farinella",
+    "abstract": "Understanding human behavior from complementary egocentric (ego) and exocentric (exo) points of view enables the development of systems that can support workers in industrial environments and enhance their safety. However, progress in this area is hindered by the lack of datasets capturing both views in realistic industrial scenarios. To address this gap, we propose ENIGMA-360, a new ego-exo dataset acquired in a real industrial scenario. The dataset is composed of 180 egocentric and 180 exocentric procedural videos temporally synchronized offering complementary information of the same scene. The 360 videos have been labeled with temporal and spatial annotations, enabling the study of different aspects of human behavior in industrial domain. We provide baseline experiments for 3 foundational tasks for human behavior understanding: (1) Temporal Action Segmentation, (2) Keystep Recognition, (3) Egocentric Human-Object Interaction Detection, and (4) Video-Grounded Cross-View VQA, showing the limits of state-of-the-art approaches on this challenging scenario. These results highlight the need for new models capable of robust ego-exo understanding in real-world environments. We publicly release the dataset and its annotations at https://fpv-iplab.github.io/ENIGMA-360/.",
+    "doi": "10.1007/s11263-026-03135-0"
+  },
+  {
+    "year": 2027,
+    "title": "Scene Structure Guidance Network: Unfolding Graph Partitioning into Spatial Feature Learning",
+    "authors": "Jisu Shin, Seunghyun Shin, Hae-Gon Jeon",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03159-6"
+  },
+  {
+    "year": 2027,
+    "title": "SAR-X: Spatial-Aware Regression for Generic Object Keypoint Localization",
+    "authors": "Dongkai Wang, Jiang Duan, Liangjian Wen, Rui Zhao, Shiliang Zhang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03150-1"
+  },
+  {
+    "year": 2027,
+    "title": "RCR: Robust Crowd Reconstruction with Upright Space from a Single Image",
+    "authors": "Jing Huang, Hao Wen, Tianyi Zhou, Haozhe Lin, Yu-Kun Lai, Kun Li",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03140-3"
+  },
+  {
+    "year": 2027,
+    "title": "Guess Where I Am? Advancing Video-Based Global Geo-Localization with LVLM",
+    "authors": "Zhiling Cui, Haiyang Mei, Yunhan Liang, Yudong Chen, Liang Zhang, Xiaopeng Wei, Xin Yang",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03152-z"
+  },
+  {
+    "year": 2027,
+    "title": "Learning Across Identity Islands: Cross-Modal Domain Generalization Person ReID",
+    "authors": "Hao Ni, Yijun Xue, Lianli Gao, Sunghoon Im, Heng Tao Shen, Jingkuan Song",
+    "abstract": null,
+    "doi": "10.1007/s11263-026-03128-z"
   }
 ]

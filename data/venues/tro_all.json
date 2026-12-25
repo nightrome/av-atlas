@@ -16116,7 +16116,7 @@
     "doi": "10.1109/tro.2026.3738457"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Expanding the Workspace of Electromagnetic Navigation Systems Using Dynamic Feedback for Single- and Multi-Agent Control",
     "authors": "Jasan Zughaibi, Denis von Arx, Maurus Derungs, Florian Heemeyer, Luca A. Antonelli, Quentin Boehler, Michael Muehlebach, Bradley J. Nelson",
     "abstract": "Electromagnetic navigation systems (eMNS) enable a number of magnetically guided surgical procedures. A challenge in magnetically manipulating surgical tools is that the effective workspace of an eMNS is often severely constrained by power and thermal limits. We show that system-level control design significantly expands this workspace by reducing the currents needed to achieve a desired motion. We identified five key system approaches that enable this expansion: (i) motion-centric torque/force objectives, (ii) energy-optimal current allocation, (iii) real-time pose estimation, (iv) dynamic feedback, and (v) high-bandwidth eMNS components. As a result, we stabilize a 3D inverted pendulum on an eight-coil OctoMag eMNS with significantly lower currents (0.1-0.2 A vs. 8-14 A), by replacing a field-centric field-alignment strategy with a motion-centric torque/force-based approach. We generalize to multi-agent control by simultaneously stabilizing two inverted pendulums within a shared workspace, exploiting magnetic-field nonlinearity and coil redundancy for independent actuation. A structured analysis compares the electromagnetic workspaces of both paradigms and examines current-allocation strategies that map motion objectives to coil currents. Cross-platform evaluation of the clinically oriented Navion eMNS further demonstrates substantial workspace expansion by maintaining stable balancing at distances up to 50 cm from the coils. The results demonstrate that feedback is a practical path to scalable, efficient, and clinically relevant magnetic manipulation.",
@@ -16151,10 +16151,10 @@
     "doi": "10.1109/tro.2026.3741440"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Neural Fields and 3D Gaussian Splatting in Robotics: A Survey",
     "authors": "Muhammad Zubair Irshad, Mauro Comi, Yen-Chen Lin, Nick Heppert, Abhinav Valada, Rares Ambrus, Zsolt Kira, Jonathan Tremblay",
-    "abstract": null,
+    "abstract": "Neural fields (NFs) and 3-D Gaussian splatting (3DGS) have emerged as a transformative approach for 3-D scene representation in computer vision and robotics, enabling accurate inference of geometry, 3-D semantics, and dynamics from posed 2-D data. NFs and 3DGS encompass both continuous implicit and explicit 3-D representations, enabling high-fidelity 3-D reconstruction, integration of multimodal sensor data, and generation of novel viewpoints. This survey explores their applications in robotics, emphasizing their potential to enhance perception, planning, and control. Their compactness, memory efficiency, and differentiability make them ideal for real-time robotics applications. In addition, their seamless integration with foundation and generative models can improve robot adaptability and decision-making. This article provides a thorough review of NFs and 3DGS in robotics, categorizing applications across various domains and evaluating their strengths and limitations, based on over 250 papers. First, we present five key frameworks: occupancy networks, signed distance fields, neural radiance fields, 3DGS and feature fields. Second, we detail applications in five major robotics domains: pose estimation, manipulation, navigation, physics, and autonomous driving; highlighting key works and discussing takeaways and open challenges. Finally, we outline the current limitations of NFs and 3DGS in robotics and propose promising directions for future research.",
     "doi": "10.1109/tro.2026.3741519"
   },
   {
@@ -16165,17 +16165,17 @@
     "doi": "10.1109/tro.2026.3741518"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Inverse Dynamic Modeling of Soft Parallel Robots Actuated by Dielectric Elastomer Actuators",
     "authors": "Jung-Che Chang, Xi Wang, Fengze Yang, Dragos Axinte, Xi Dong",
-    "abstract": null,
+    "abstract": "Soft parallel robots with their manipulation safety and low commercial cost show a promising future for delicate operations and safe human–robot interactions. However, promoting the use of electroactive polymers is still challenging due to the complexity of modeling the multiactuator collaboration. Taking the viscoelasticity of the material into account, we developed an inverse dynamic model for the collaboration of multiple dielectric elastomer actuators (DEAs). Two DEA-based parallel kinematics robots were designed and fabricated to validate the model. A generic method for fabricating a high-stability conductive paint on a silicon-based film has been achieved by sandwiching photosensitive resin mixed with conductive particles on laser-engraved dielectric elastomers-film. Compared to the widely used low-cost carbon grease, the fabricated electrode shows a higher consistency in its dynamic behavior before and after a period of static resting. The validation results show a robot output force prediction with 12.1% root-mean-square error (RMSE) under static end-effector conditions, and a trajectory with 3.2% RMSE overall.",
     "doi": "10.1109/tro.2026.3741520"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Census-Based Population Autonomy For Distributed Robotic Teaming",
     "authors": "Tyler M. Paine, Anastasia Bizyaeva, Michael R. Benjamin",
-    "abstract": null,
+    "abstract": "We present a layered model of multirobot autonomy that uses the principle of census, or a weighted count of the inputs from neighbors, for collective decision-making about teaming, coupled with multiobjective behavior optimization for individual decision-making about actions. The census component is expressed as a nonlinear opinion dynamics model and the multiobjective behavior optimization is accomplished using interval programming. This model can be reduced to recover foundational algorithms in distributed optimization and control, while the full model enables new types of collective behaviors that are useful in real-world scenarios. To illustrate these points, a new method for distributed optimization of subgroup allocation is introduced where robots use a gradient descent algorithm to minimize portions of the cost functions that are locally known, while being influenced by the opinion states from neighbors to account for the unobserved costs. The utility of this model is experimentally validated with fleets of autonomous surface vehicles in three different experiments: an adaptive sampling scenario, a high-value unit protection scenario, and an adversarial game.",
     "doi": "10.1109/tro.2026.3742238"
   },
   {
@@ -16242,10 +16242,10 @@
     "doi": "10.1109/tro.2026.3744513"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning From a Steady Hand: A Weakly Supervised Agent for Robot Assistance under Microscopy",
     "authors": "Huanyu Tian, Martin Huber, Lingyun Zeng, Zhe Han, Wayne Bennett, Giuseppe Silvestri, Gerardo Mendizabal-Ruiz, Tom Vercauteren, Alejandro Chavez-Badiola, Christos Bergeles",
-    "abstract": null,
+    "abstract": "This article rethinks steady-hand robotic manipulation by using a weakly supervised framework that fuses calibration-aware perception with admittance control. Unlike conventional automation that relies on labor-intensive 2-D labeling, our framework leverages reusable warm-up trajectories to extract implicit spatial information, thereby achieving calibration-aware, depth-resolved perception without the need for external fiducials or frame-by-frame manual depth annotation. By explicitly characterizing residuals from observation and calibration models, the system establishes a task-space error budget from recorded warm-ups. Under the evaluated laboratory conditions, the recorded trajectories yielded an empirical lateral error level of approximately $\\text{49}\\,\\mu$m and a conservative axial error estimate of approximately $\\text{291}\\,\\mu$m during large in-plane moves. In a within-subject user study $(N=8)$, the learned agent reduces overall NASA-TLX workload by $77.1\\%$ relative to the simple steady-hand assistance baseline. Together, these results demonstrate successful closed-loop micromanipulation and reduced subjective workload under the evaluated laboratory conditions, without external fiducials or frame-by-frame manual depth annotation, supporting the proposed approach as a framework for microscope-guided robotic assistance.",
     "doi": "10.1109/tro.2026.3744514"
   },
   {
@@ -16389,17 +16389,17 @@
     "doi": "10.1109/tro.2026.3750786"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Normalizing Flow-Enhanced Message Passing for Multirobot Collaborative Localization",
     "authors": "Han Shen, Guanghui Wen, Liangming Chen, Ming Cao",
     "abstract": "Accurate, robust, and adaptive localization is essential for various robotic operations. This paper proposes a parametric message passing (MP) algorithm for distributed collaborative localization, unifying Gaussian belief propagation (GBP) for robot state estimation and mean-field (MF) approximation for noise inference. Unlike conventional MP algorithms, the proposed formulation directly optimizes the natural parameters of beliefs, establishing a principled connection between MP and gradient estimators for handling non-conjugate terms arising from nonlinear measurement models. Beyond linearization and sampling, we further design a normalizing flow (NF)-based gradient estimator, enabling learnable sampling. End-to-end training tunes NF parameters according to the behavior of MP, improving estimation accuracy while reducing the required number of iterations. To support robot states involving rotations, the method is extended to Lie group spaces. Finally, the method is applied to a multirobot localization task fusing odometry, global navigation satellite system (GNSS) measurements, and inter-robot ultra wideband (UWB) ranging. Extensive simulations and experiments on autonomous surface vehicles (ASVs) demonstrate superior state estimation accuracy, enhanced robustness and adaptability under ranging outliers and varying noise statistics, as well as good generalization across different operating conditions.",
     "doi": "10.1109/tro.2026.3750685"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Self-Interactive Assist-as-Needed Control for Upper Limb Rehabilitation",
     "authors": "Guanyu Chen, Yipeng Huangfu, Mianzhi Zhou, Xiaochen Li, Jacob Rosen",
-    "abstract": null,
+    "abstract": "Neurological disorders impair motor function with varying severity across joints. Assistive therapy benefits severely impaired joints, while resistive therapy suits mildly impaired ones. This reported study introduces a self-interactive assist-as-needed control scheme utilizing virtual tunnels: contact generates assistive torques for severely impaired joints and resistive torques for mildly impaired ones without prior impairment knowledge. This paradigm uniquely transforms the conventional human–robot game into an interjoint game within the user, inherently transferring the extra voluntary effort expended by mildly impaired joints to support severely impaired ones. Built on a constrained admittance framework, the controller ensures safety and trial-by-trial compliance adaptation, with analytically verified stability. Proof-of-concept experiments on an anthropomorphic upper limb exoskeleton EXO-UL8 validate the impairment simulation paradigm and demonstrate that the controller achieves self-interactive behavior, adapts to motor capabilities, and maintains stable motion. Furthermore, parametric experiments investigating the virtual tunnel radius characterize its influence on tracking performance and assistance provided. The controller mitigates insufficient voluntary effort, increasing surface electromyography-quantified engagement by 28.79%–135.96% over baselines across simulated impairments without compromising tracking performance. Ultimately, this framework establishes a novel paradigm for multijoint rehabilitation, laying a solid foundation for future research to build upon.",
     "doi": "10.1109/tro.2026.3750684"
   },
   {
@@ -16410,35 +16410,35 @@
     "doi": "10.1109/tro.2026.3751889"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Transforming Monolithic Foundation Models Into Embodied Multi-Agent Architectures for Human-Robot Collaboration",
     "authors": "Nan Sun, Bo Mao, Yongchang Li, Chenxu Wang, Yanbiao Duan, Tao Zhi, Di Guo, Huaping Liu",
-    "abstract": null,
+    "abstract": "Foundation models have become central to unifying perception and planning in robotics, yet real-world deployment exposes a mismatch between their monolithic assumption that a single model can handle all cognitive functions and the distributed, dynamic nature of practical service workflows. Vision–language models offer strong semantic understanding but lack embodiment-aware action capabilities while relying on hand-crafted skills. Vision–language–action policies enable reactive manipulation but remain brittle across embodiments, weak in geometric grounding, and devoid of proactive collaboration mechanisms. These limitations indicate that scaling a single model alone cannot deliver reliable autonomy for service robots operating in human-populated settings. To address this gap, we present InteractGen, an large language model (LLM)-powered multiagent framework that decomposes robot intelligence into specialized agents for continuous perception, dependency-aware planning, decision and verification, failure reflection, and dynamic human delegation, treating foundation models as regulated components within a closed-loop collective. Deployed on a heterogeneous robot team and evaluated in a three-month open-use study, InteractGen improves task success, adaptability, and human–robot collaboration, providing evidence that multiagent orchestration offers a more feasible path toward socially grounded service autonomy than further scaling standalone models.",
     "doi": "10.1109/tro.2026.3751844"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Ergodic Heat Coverage Control: Model-Free Robotic Regulation of Temperature Distributions",
     "authors": "Ignacio Cuiral-Zueco, John Thomas, Youcef Mezouar",
-    "abstract": null,
+    "abstract": "In this article, we present ergodic heat coverage control, a model-free framework for regulating spatial temperature distributions on material surfaces using a robotic heat source and vision-based thermal feedback. An ergodic coverage controller steers a heat source so that its time-averaged coverage matches the instantaneous temperature deficit, while an adaptive standoff controller modulates the injected heat flux through the source-to-surface distance. Because the ergodic target is recomputed from the measured error field at each instant, the closed loop compensates for material heterogeneity, unknown boundary conditions, and environmental losses, without a thermal model. For the stability analysis, we exploit the ergodic equivalence between the time-averaged actuation along the trajectory and its target spatial distribution to reduce the closed-loop thermal field to a scalar ODE on a standoff-gate state that determines the steady-state mean temperature error; a Lyapunov argument yields global uniform ultimate boundedness of the error system. To our knowledge, this is the first model-free ergodic coverage controller, with its stability analysis, for an actively evolving physical field with diffusion. The framework is evaluated in a simulation benchmark against five alternative controllers, and in real experiments on aluminum, foam, and rubber, achieving improved regulation and ultimately bounded errors without prior thermal calibration.",
     "doi": "10.1109/tro.2026.3752259"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "How dexterous is your robotic hand? A model-based approach for in-hand manipulation and dexterity evaluation",
     "authors": "Alessio Giuliani, Carlo Alberto Avizzano, Salvatore D'Avella",
-    "abstract": null,
+    "abstract": "Dexterity is typically defined as the ability to move a grasped object from a reference pose to any other pose within the hand's workspace. The actions that allow achieving such a property are collectively known as dexterous manipulations: namely, coordinated manipulation, rolling motion, sliding motion, and finger relocation (or finger gaiting). Recent literature is rich with new robotic hand designs and demonstrations of hand-specific dexterous manipulation tasks, often enabled by reinforcement learning methods that require extensive training and data. However, to understand where research concerning in-hand manipulation is heading, it is essential to have a controlled and objective way to assess dexterity. Therefore, this work introduces a model-based pipeline for in-hand manipulation that implements the three manipulation primitives currently feasible on modern robotic hands and attempts to establish a standardized method for quantifying hand dexterity. Long-horizon manipulation sequences are evaluated across all feasible, stable grasps measuring how far an object can be translated or rotated along the hand's coordinate axes, following renowned in-hand manipulation taxonomy. Since dexterity is a property linked to the mechanical structure of the hand and also to the characteristics of the manipulated object, we evaluated five robotic hands (Allegro v4, LEAP, DG-3F-M, DG-5F-M, Shadow hand) on objects of various shapes and physical characteristics using the MuJoCo physics simulator. Results are further validated through more complex, mixed long-horizon roto-translational tasks, both in simulation and in real-world experiments on mesh objects using the Allegro v5 Plus hand.",
     "doi": "10.1109/tro.2026.3754504"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Hierarchical Onboard Vision-Language-Navigation Framework for Aerial Robots in Complex Environments",
     "authors": "Yuze Wu, Mo Zhu, Xingxing Li, Yuheng Du, Zhaoqi Wang, Yuxin Fan, Wenjun Li, Kenghou Hoi, Zhichao Han, Xin Zhou, Fei Gao",
     "abstract": "Unmanned Aerial Vehicles (UAVs) are expected to achieve semantic reasoning, intelligent decision-making, and long-horizon navigation under strict onboard constraints. While recent foundation-model-driven approaches have shown promising progress toward this goal, existing methods remain limited by challenges in 3D data availability, trajectory feasibility, long-horizon reasoning, and computational efficiency in complex environments. To bridge these gaps, we propose VLN-AR, a hierarchical vision-language-navigation (VLN) framework for aerial robots. VLN-AR decouples multimodal reasoning and low-level control, enabling structured prediction of 3D pose commands and navigation intentions that are translated into dynamically feasible actions. To mitigate data scarcity and domain gaps, we introduce a fully automated 3D Gaussian Splatting (3DGS)-based pipeline to generate scalable photorealistic UAV navigation data. A progressive three-stage training strategy further enhances grounding, scene reasoning, and complex navigation. In addition, a lightweight cognitive agent improves long-horizon reasoning via memory-aware task decomposition. Finally, we design onboard optimization techniques, including token sparsification and model lightweighting, achieving 7.1x-9.4x speedup while maintaining high navigation performance on resource-limited UAV platforms. Experiments show great improvements over existing methods in both simulation and real-world UAV navigation. Project website: https://wyz000.github.io/VLN-AR/",
     "doi": "10.1109/tro.2026.3754505"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "XIT: Exploration and Exploitation Informed Trees for Active Gas Distribution Mapping in Unknown Environments",
     "authors": "Mal Fazliu, Matthew Coombes, Sen Wang, Cunjia Liu",
     "abstract": "Mobile robotic gas distribution mapping (GDM) provides critical situational awareness during emergency responses to hazardous gas releases. However, most systems still rely on teleoperation, limiting scalability and response speed. Autonomous active GDM is challenging in unknown and cluttered environments, because the robot must simultaneously explore traversable space, map the environment, and infer the gas distribution belief from sparse chemical measurements. We address this by formulating active GDM as a next-best-trajectory informative path planning (IPP) problem and develop XIT (Exploration and Exploitation Informed Trees), a sampling-based planner that grows a single shared tree toward multiple frontier goals, coupling exploration of unresolved regions with informative gas sampling en route. XIT draws a batch of samples from an Upper Confidence Bound (UCB) information field derived from the current gas posterior and expands the tree using a cost that trades off travel effort against information acquisition. To enable plume-aware exploration, we introduce the gas frontier concept, defined as unobserved regions adjacent to high gas concentrations, and propose the Wavefront Gas Frontier Detection (WGFD) algorithm for their identification. High-fidelity simulations demonstrate the benefits of XIT in terms of GDM quality and efficiency, and a scaled real-world experiment demonstrates its practicality. Although developed for active GDM, XIT is applicable to other robotic information-gathering tasks in unknown environments that face the exploration and exploitation trade-off.",
@@ -16452,10 +16452,10 @@
     "doi": "10.1109/tro.2026.3754499"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Task-Oriented Assembly and Disassembly of Modular Magnetic Microrobots",
     "authors": "Xiaoming Liu, Dan Liu, Zhuo Chen, Qiang Huang, Tatsuo Arai, Toshio Fukuda",
-    "abstract": null,
+    "abstract": "Untethered microrobots hold great promise for biomedical applications due to their remote actuation and noninvasive access to confined environments. However, achieving reconfigurable morphology and multiple functions to adapt to complex tasks remains challenging. This article presents a task-oriented modular magnetic microrobotic system capable of on-demand assembly and disassembly, providing reversible transition between multiple individuals and a collective. By programming different magnetization densities, each microrobot exhibits distinct magnetic responses, enabling selective control under a global magnetic field. The proposed independent actuation strategy achieves precise multitarget positioning, while reversible assembly (facilitated by magnetic interactions) and disassembly (triggered by high-frequency fields) allow dynamic morphology reconfiguration. The hybrid migration strategy combines the precision of independent actuation with the efficiency of collective motion, significantly reducing operation time. Comprehensive experiments demonstrated multifunctional capabilities: adapting unstructured complex environments, hydrodynamic manipulation of multiscale cells (from mouse to zebrafish eggs), enhanced microscale mixing of viscous liquids, and ex vivo targeted drug delivery with sustained release in a porcine stomach model. Ultrasound-guided control further validated clinical translatability through real-time tracking within biological tissues. This work establishes a foundation for reconfigurable multimicrorobot systems that adapt to complex environments, with significant potential for multifocal drug delivery, minimally invasive surgery, and tissue engineering.",
     "doi": "10.1109/tro.2026.3754500"
   },
   {
@@ -16473,28 +16473,28 @@
     "doi": "10.1109/tro.2026.3756231"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "HEHA: Bounded Suboptimal Planning for Constrained Routing and Its Use in Heterogeneous Multi-Robot Exploration of Unknown Environments",
     "authors": "Longrui Yang, Yiyu Wang, Jingfan Tang, Yunpeng Lyu, Shizhe Zhao, Chao Cao, Zhongqiang Ren",
     "abstract": "This paper considers the path planning problem for autonomous exploration of an unknown environment using multiple heterogeneous robots such as drones, wheeled, and legged robots, with different capabilities to traverse complex terrains. A key challenge there is to intelligently allocate the robots to the unknown areas to be explored and determine the visiting order of those areas subject to traversability constraints, which leads to a large-scale constrained multiple hamiltonian path problem (mHPP) that needs to be quickly and iteratively solved every time when new space is explored. To address the hallenge, we propose HEHA (Hierarchical Exploration with Heterogeneous Agents) using a recent hierarchical method that decomposes the exploration into global planning and local planning. The major contribution in HEHA is its global planning, where we propose a new routing algorithm RCH (Routing with Constraints and Heterogeneity) that can quickly find bounded sub-optimal solutions for mHPP to minimize the maximum path length (i.e., makespan) among the agents subject to traversability constraints. Additionally, the local planner in HEHA also considers heterogeneity to avoid repeated and duplicated exploration among the robots. The experimental results show, in the presence of heterogeneous traversability, our RCH can solve mHPP with up to 47% smaller makespan than several baselines, and HEHA can reduce the exploration time by up to 30% compared with existing approaches.",
     "doi": "10.1109/tro.2026.3756226"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Magnetization-Encoded Soft Millirobots: Parametric Decoupling and On-Demand Drug Delivery in Complex Environments",
     "authors": "Shishi Li, Xianghe Meng, Jikun Chen, Jingzhi Jia, Boyu Li, Hui Xie",
-    "abstract": null,
+    "abstract": "Untethered soft millirobots show significant promise for precision biomedicine. However, integrating multimodal locomotion, active functionality, and multirobot collaboration within a single miniaturized architecture remains fundamentally challenging. In this article, we propose a magnetically driven soft millirobot system developed based on a design paradigm of synergistic programming of 3-D soft structures and spatial magnetization. Leveraging programmable magnetization 3-D printing, we replace hardware complexity with magnetization complexity to mathematically govern three cross-domain functionalities. First, we establish dynamic models for the robot's rolling, tumbling, and spinning modes to realize multimodal navigation in complex environments. Subsequently, we design a magnetically triggered on-demand deformation mechanism to facilitate active drug pumping via two distinct states: passive sealing and active opening. Furthermore, we propose a selective control strategy based on magnetization-encoded parametric decoupling. Exploiting the physical mapping between magnetization angles and actuation thresholds within a time-division multiplexing strategy, we achieve decoupled actuation of a heterogeneous robot team under a global magnetic field. Experimental results demonstrate robust locomotion across diverse media (e.g., 1-kPa ultrasoft surfaces and 50-mPa·s high-viscosity fluids) and flexible 2-D/3-D trajectory tracking. Specifically, the navigation and targeted drug delivery via multimodal locomotion, coupled with the collaborative multitarget delivery demonstration by a three-robot team, validates the system's potential for executing complex medical tasks in in vivo environments in the future.",
     "doi": "10.1109/tro.2026.3755612"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Multimodal Delta-Action-Delta-State Dynamics Networks for Iterative Residual Policies: A Study of Planar Rope-Tip Control and Grappling",
     "authors": "Evan Harber, Veronica J. Santos",
-    "abstract": null,
+    "abstract": "Deformable linear objects (DLOs), such as ropes, offer potential as robotic tools for tasks, such as grappling. Yet, prior work has focused on quasi-static scenarios, leaving dynamic manipulation unexplored. We present a framework for accurate planar dynamic rope-tip control using an iterative residual policy (IRP) inspired by iterative learning control (ILC). To train our policy, we develop a Real2Sim2Real pipeline that combines a discrete elastic rod model, SysID, and learned forward dynamics. IRPs rely on a learned dynamics network to predict how a perturbation to the robot action will affect the resulting rope-tip state; the original formulation, delta–action–state (DAS) predicts this resulting state directly, while our novel delta-action–delta-state (DADS) instead predicts the change in state induced by the perturbation. Comparing DAS and DADS within an ILC-inspired framework, DADS offers robustness to additive estimation bias, higher signal-to-noise ratio, and residual learning of a more linear function. Our second contribution integrates multimodal (position and force) feedback into the IRP. Empirically, we find that replacing DAS with DADS reduces steady-state error by 38% with position feedback, and adding multimodal feedback further reduces steady-state error by 36%. This general trend spans bounded variations in rope length, diameter, and tip mass, demonstrating robustness beyond the rope-tool system. We further demonstrate our approach on a robotic grappling task requiring subcentimeter and subsecond spatiotemporal accuracy, where force feedback reduces the average number of attempts from 10 to 7.5. These results demonstrate that both the DADS formulation and multimodal feedback are critical for accurate spatiotemporal dynamic manipulation of DLOs, transforming ropes from difficult-to-control objects into versatile robotic tools.",
     "doi": "10.1109/tro.2026.3758115"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "RMRRT: Riemannian Barrier Metric RRT for Inequality-Aware Steering on Equality Manifolds",
     "authors": "Minhyeong Kang, Sanghyun Kim",
     "abstract": "This paper presents a motion planning framework that unifies equality and inequality constraints within a single geometric formulation for sampling-based planning in high-dimensional robotic systems. In conventional sampling-based planners, equality constraints are typically enforced through projection, whereas inequality constraints are handled separately through binary validity checks such as collision testing, often leading to inefficient exploration. To address this limitation, we propose Riemannian Barrier Metric RRT (RMRRT), which constructs a unified local geometry for planning on equality-constrained manifolds. RMRRT first builds an ambient barrier metric from inequality-sensitive barrier terms and then induces a tangent-space metric via a G-orthogonal projection associated with the equality constraints. The resulting tangent-space metric is used consistently in both steering and nearest-neighbor selection, biasing exploration away from nearby inequality boundaries while preserving first-order equality consistency. In this work, the metric is instantiated from signed-distance-based geometric proxy inequalities to provide collision-informative tangent-space directions; hard feasibility is enforced separately through standard validity checks. Experimental results show that RMRRT achieves a 100% success rate across diverse constrained manipulation tasks in both simulation and real-world settings, while reducing planning time relative to representative constrained planning baselines. Ablation studies further demonstrate that the proposed metric improves exploration quality by reducing rejected samples and shortening path length. Experiment videos and source code are available at: https://rcilab.khu.ac.kr/rmrrt/",
@@ -16515,7 +16515,7 @@
     "doi": "10.1109/tro.2026.3758954"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "CENIC: Convex Error-Controlled Numerical Integration for Contact",
     "authors": "Vince Kurtz, Alejandro Castro",
     "abstract": null,
@@ -16546,14 +16546,14 @@
     "year": 2026,
     "title": "ROLLER: Unlocking 3D SLAM for Underwater Robots With a Rotating Forward Looking Sonar",
     "authors": "S. Archieri, A. F. Cinar, S. Pan, J. Scharff Willners, M. Grimaldi, I. Carlucho, Y. R. Petillot",
-    "abstract": null,
+    "abstract": "This paper presents ROLLER, an accurate and efficient method for 3D Simultaneous Localisation and Mapping (SLAM) using a Forward-looking Sonar (FLS). We introduce an active roll-based reconstruction strategy, akin to tomography, to recover the scatterer elevation angle from 2D FLS images. ROLLER uses controlled roll motion to generate complementary elevation-arc constraints, compensates the residual vehicle motion during each sweep, filters weakly constrained voxels using projection-angle diversity, and extracts pseudo-front-view sub-maps that can be registered for drift correction. The resulting sub-maps are incorporated into a pose graph and a TSDF map representation for online SLAM. We evaluated ROLLER's performance in simulation, inside a test tank with access to ground truth data, and in an outdoor flooded quarry. Comparisons to reference trajectories and maps obtained from an underwater motion tracking system and visual Structure From Motion (SFM) demonstrate that ROLLER efficiently corrects the Inertial Navigation System (INS) drift. Trajectory errors are at most 11 cm after alignment, and below 0.6 m in absolute terms, in our field experiments, enabling safe inspection of natural or artificial underwater structures. This demonstrates a novel approach to 3D mapping using a single FLS.",
     "doi": "10.1109/tro.2026.3760662"
   },
   {
     "year": 2026,
     "title": "SurgTAP-3D: A Large-Scale Cross-Surgery Video Dataset with Contact-Aware 3D Motion Tracking",
     "authors": "Jiaxin Guo, Wenzhen Dong, Taoyu Wu, Haomin Kuang, Mengya Xu, Kejian Shi, Ziyi Wang, Tongfan Guan, Mingkai Jia, Yue Wang, Qi Dou, Yun-Hui Liu",
-    "abstract": null,
+    "abstract": "Understanding 3D scene dynamics in minimally invasive surgery (MIS) is a fundamental step toward physically intelligent and autonomous surgical systems. However, existing public datasets offer limited scalability and diversity in real-world clinical scenarios. Moreover, annotations typically focus on either tissue or instruments alone, overlooking tool-tissue interactions. This gap limits applications such as augmented reality guidance and autonomous surgery driven by vision-language-action (VLA) models or world models, which demand large-scale, high-quality 3D supervision. In this work, we construct SurgTAP-3D, a large-scale in-vivo pseudo-3D surgical motion tracking dataset and benchmark, comprising 520K frames, 4,549 action clips, and 1.4M 2D/3D point trajectories from diverse robotic and manual procedures under unified action categories. To make annotation scalable, we design a unified framework for surgical 3D point tracking that converts uncalibrated monocular surgical videos into structured 4D annotations through contact-region prompting, active-tool segmentation, dynamic bundle adjustment, and global 4D refinement. This pipeline adapts foundation priors to surgical videos and produces temporally consistent trajectories, pseudo-scale geometry, camera poses, and instrument masks. The dataset captures realistic challenges inherent to surgical environments, including occlusions, smoke, bleeding, and rapid instrument motion. We establish a comprehensive benchmark on SurgPose, SurgT, and STIR, covering both instrument and tissue tracking. We demonstrate instrument displacement estimation, deformable surface reconstruction, and foundation-model fine-tuning. Extensive experiments and analysis demonstrate the effectiveness of our dataset and annotation framework for 3D surgical point tracking, reconstruction, and surgical action understanding. Homepage: https://wrld.github.io/surgtap-3d/",
     "doi": "10.1109/tro.2026.3760665"
   },
   {
@@ -16562,5 +16562,61 @@
     "authors": "Sota Yuzaki, Temma Suzuki, Shintaro Inoue, Kento Kawaharazuka, Kei Okada",
     "abstract": null,
     "doi": "10.1109/tro.2026.3760658"
+  },
+  {
+    "year": 2026,
+    "title": "Real-Time Model Predictive Control of Cable-Driven Soft Robots via Equation-Driven Spectral-Submanifold Model Reduction",
+    "authors": "Cong Shen, Lisong Xu, Xianhao Han, Haijun Peng, Mingwu Li",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3760969"
+  },
+  {
+    "year": 2026,
+    "title": "Intention assimilation control for accurate tracking with variable impedance in teleoperation",
+    "authors": "Atsushi Takagi, Yanan Li, Hiroaki Gomi, Etienne Burdet",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3763895"
+  },
+  {
+    "year": 2026,
+    "title": "Communication-Free Collective Navigation in Swarm Robotics Through Purely Vision-Based Attention Mechanism",
+    "authors": "Zhicheng Zheng, Tao Wang, Yuan Tao, Jintao Song, Xiangyu Xiao, Xiaokang Lei, Xingguang Peng",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3763892"
+  },
+  {
+    "year": 2026,
+    "title": "Faster Sampling-Based Motion Planning via Restarts",
+    "authors": "Stav Ashur, Nancy M. Amato, Sariel Har-Peled",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3763891"
+  },
+  {
+    "year": 2026,
+    "title": "Ray-Tracing-Optimized Lossless Sensing Area Expansion for Visuotactile Sensors",
+    "authors": "Xiangyin Bao, Shaowei Cui, Hongzheng Sun, Chaofan Zhang, En Li, Zhengtao Zhang, Zhenyu Wang, Shuo Wang",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3763164"
+  },
+  {
+    "year": 2026,
+    "title": "Posterior Optimization with Clipped Objective for Bridging Efficiency and Stability in Generative Policy Learning",
+    "authors": "Yuhui Chen, Haoran Li, Zhennan Jiang, Yuxing Qin, Yuxuan Wan, Weiheng Liu, Dongbin Zhao",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3763897"
+  },
+  {
+    "year": 2026,
+    "title": "Learning Legged MPC with Smooth Neural Surrogates",
+    "authors": "Samuel Moore, Easop Lee, Boyuan Chen",
+    "abstract": null,
+    "doi": "10.1109/tro.2026.3766747"
+  },
+  {
+    "year": 2026,
+    "title": "Task and Motion Planning on Scene Graphs for Long-Horizon Object Rearrangement",
+    "authors": "Ziyuan Jiao, Xin Liu, Chenxin Ma, Hao Jing, Hangxin Liu",
+    "abstract": "Conventional Task and Motion Planning (TAMP) frameworks typically rely on flat symbolic representations that decouple high-level reasoning from low-level geometric constraints, causing computationally expensive backtracking in cluttered environments and creating a misalignment between perceptual observations and the scene representation. To address this, we propose G-TAMP, a TAMP framework grounded in the augmented contact graph ($cg^+$): a hierarchical scene representation that explicitly encodes object semantics, geometric attributes, and topological relationships. Unlike traditional forward-search methods, G-TAMP adopts a bilevel paradigm: first, the framework synthesizes a physically feasible goal graph from under-specified semantic instructions using a hybrid evolutionary strategy; this effectively prunes the search space by enforcing structural stability and collision constraints a priori. Subsequently, the framework derives an initial action skeleton via Graph Edit Distance (GED) and refines it into an executable motion plan through a constraint-aware topological sort. This process iterates between both levels to achieve an integrated TAMP framework. Extensive simulations demonstrate that G-TAMP scales favorably to complex rearrangement tasks requiring over 30 sequential actions, maintaining efficient planning performance as task complexity increases. Furthermore, real-world experiments validate the system's practical effectiveness. When integrated with a perception module, G-TAMP successfully resolves semantic ambiguities and satisfies complex physical constraints in long-horizon object rearrangement tasks.",
+    "doi": "10.1109/tro.2026.3766756"
   }
 ]

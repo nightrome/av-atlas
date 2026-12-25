@@ -4445,7 +4445,8 @@
     "year": 2025,
     "title": "Empowering Object Detection: Unleashing the Potential of Decoupled and Interactive Distillation",
     "authors": "Fulan Qian, Jiacheng Hong, Huanqian Yan, Hai Chen, Chonghao Zhang, Hang Su 0006, Shu Zhao 0005",
-    "abstract": null
+    "abstract": "Deploying state-of-the-art object detectors on resource-limited devices presents significant challenges. Knowledge distillation is an efficient and streamlined lightweight technique to improve the accuracy of compact detectors. However, its effectiveness is limited by the redundancy of different types of semantics on the feature map and the closure of same level’s feature distillation. To alleviate this problem, we propose Decoupled and Interactive Distillation, an effective and versatile method to improve knowledge distillation in some complex object detection tasks. The method has two key components. A knowledge decoupled module captures category awareness and localization awareness features. A multi-level feature interaction distillation can aggregate feature distillations from shallow to deep levels, facilitating the collaboration between feature transfers at different levels. The relevant experiments in traffic-related, 3D, rotated object detection have verified the effectiveness of the proposed method, particularly in challenging scenes.",
+    "doi": "10.1109/tits.2024.3489888"
   },
   {
     "year": 2025,
@@ -12433,7 +12434,7 @@
     "year": 2025,
     "title": "Multi-Modal BEV Enhancement Fusion for 3D Object Detection in Autonomous Driving",
     "authors": "Mu Chen, Mingchuan Yang, Yuan Zhang 0023, Tao Han, Xinchi Li, Huaici Zhao, Pengfei Liu",
-    "abstract": null,
+    "abstract": "Recent success in 3D object detection have underscored its importance in autonomous driving, particularly through the integration of diverse sensor modalities like RGB images and LiDAR point clouds. With the benefits of Lift-Splat Shift (LSS) paradigm, different data modalities can be effectively fused in Bird’s-Eye-View (BEV), significantly improving the detection performance. Although BEV-based fusion has significantly advanced 3D detection technology, the limited enhancement of image features and the inconsistency between different modalities still hinder the overall performance of the detector. In this work, we focus on effective enhancement strategies and design 3D object detection pipeline named ECL3D to further push the detection performance boundary. The first strategy, Depth-Semantic Feature Enhancement (DSE), aims to improve input features for the view transformer during training without adding computational burden during inference. This approach leverages low-resolution depth distribution supervision to maintain the accuracy of frustum generation and high-resolution depth supervision to provide richer clues for front-end features. The second strategy, Instance BEV Feature Enhancement (IBFE), introduces a mechanism to enhance instance-relevant features for multi-modal fusion. This strategy effectively suppresses background noise and enhances object-region features. Comprehensive experiments on nuScenes dataset demonstrate the effectiveness of our approach. Without any test-time-augmentation strategy, our detector achieves state-of-the-art performance in camera-LiDAR fusion 3D object detection task with mAP and NDS of 72.8% and 75.2%, respectively. The code is coming soon at: https://github.com/muchen2019/ECL3D",
     "doi": "10.1109/tits.2025.3589581"
   },
   {
@@ -12454,7 +12455,7 @@
     "year": 2025,
     "title": "Contingency-Aware Spatiotemporal Optimization for Safe Autonomous Vehicle Trajectory Planning",
     "authors": "Zhihao Lin, Jianglin Lan, Anh-Tu Nguyen, David Flynn",
-    "abstract": null,
+    "abstract": "Autonomous lane changing requires balancing safety, comfort, and efficiency while managing complex spatiotemporal vehicle interactions. Current methods often separate risk assessment from trajectory planning, leading to either conservative or unsafe maneuvers. This paper presents a contingency-aware spatiotemporal optimization framework that integrates dynamic risk assessment and trajectory optimization to ensure the autonomous host vehicle (HV) achieve safer, more efficient lane changes. First, the HV uses a dynamic risk field method to assess the collision risk with surrounding vehicles (SVs) in real-time, integrating dynamic obstacle interactions through modified Gaussian distributions. Second, a spatiotemporal safety corridor construction scheme leverages regression-based boundaries to transform spatiotemporal requirements into manageable optimization constraints. Third, the HV adopts a contingency-aware model predictive control framework that incorporates SVs uncertainty for human-like lane changes. The formulated optimization problem is solved using sequential quadratic programming with stability and recursive feasibility. Simulations confirm that our approach ensures safety and comfort of the HV across lane changing scenarios, achieving smoother trajectories, improved stability, and enhanced safety margins, with up to 95% reductions in longitudinal and lateral accelerations and a 27% decrease in lane-changing time.",
     "doi": "10.1109/tits.2025.3597234"
   },
   {
@@ -41694,7 +41695,8 @@
     "year": 2022,
     "title": "Computation Resource Configuration With Adaptive QoS Requirements for Vehicular Edge Computing: A Fluid-Model Based Approach",
     "authors": "Kun Zhu 0001, Yue Zhou, Changyan Yi, Ran Wang 0004",
-    "abstract": null
+    "abstract": "In this paper, the computation resource configuration for vehicular edge computing is investigated in this study. Dissimilar to a large portion of the current literature, we center around the problem of determining the optimal edge computing resource allocation to vehicles with computation offloading requests for maximizing the long-term management profit of the network operator (i.e., the road-side unit of the vehicular network) under the randomness of vehicular traffics and task processing. A multi-type management framework is used to characterize the heterogeneities among different vehicles in terms of their edge computing quality-of-service (QoS) requirements. A novel fluid model is proposed that facilitates the formulation of the corresponding resource optimization problem by taking into account the system’s steady state characteristics with dynamic evolutions. In addition, rather than considering fixed QoS requirements in long-run, we explore the impact of the resulted service quality on the QoS requirements determined by vehicles. The QoS requirements of each vehicle is allowed to change adaptively according to the service quality fed back by the system. Based on this, we propose a simple but efficient approach, called threshold-based computation resource configuration scheme (TCRCS). The proposed solution’s performance is assessed by theoretical analysis and simulations, which show that it outperforms competitors.",
+    "doi": "10.1109/tits.2022.3177404"
   },
   {
     "year": 2022,
@@ -59409,7 +59411,7 @@
     "year": 2015,
     "title": "Predictive and Multirate Sensor-Based Planning Under Uncertainty",
     "authors": "Marta C. Mora, Josep Tornero",
-    "abstract": null,
+    "abstract": "In this paper, a general formulation of a predictive and multirate (MR) reactive planning method for intelligent vehicles (IVs) is introduced. The method handles path planning and trajectory planning for IVs in dynamic environments with uncertainty, in which the kinodynamic vehicle constraints are also taken into account. It is based on the potential field projection method (PFP), which combines the classical potential field (PF) method with the MR Kalman filter estimation. PFP takes into account the future object trajectories and their associated uncertainties, which makes it different from other look-ahead approaches. Here, a new PF is included in the Lagrange-Euler formulation in a natural way, accounting for the vehicle dynamics. The resulting accelerations are translated into control inputs that are considered in the estimation process. This leads to the generation of a local trajectory in real time (RT) that fully meets the constraints imposed by the kinematic and dynamic models of the IV. The properties of the method are demonstrated by simulation with MATLAB and C++ applications. Very good performance and execution times are achieved, even in challenging situations. In a scenario with 100 obstacles, a local trajectory is obtained in less than 1 s, which is suitable for RT applications.",
     "doi": "10.1109/tits.2014.2366974"
   },
   {
@@ -68726,5 +68728,341 @@
     "authors": "Xu Yang, Chenyang Li, Wei Wei, Saiyu Qi, Zheng He, Shenghui Liang, Xinpei Dong, Yue Yang, Wenjia Zhao",
     "abstract": null,
     "doi": "10.1109/tits.2026.3756944"
+  },
+  {
+    "year": 2026,
+    "title": "Cost-Efficient Energy Trading Through Optimal EV Pairing With Prolonged Battery Life",
+    "authors": "Pooja, Sandeep Kumar Sood",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759119"
+  },
+  {
+    "year": 2026,
+    "title": "Role-Differentiated Joint Control of CAVs and Traffic Signals for Efficiency Improvement and Emission Reduction via Multi-Agent Deep Reinforcement Learning",
+    "authors": "Bin Zhou, Ziyang Jiang, Yongjie Xue, Simon Hu, Jintao Ke",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3753432"
+  },
+  {
+    "year": 2026,
+    "title": "Toward Reliable Car-Following Behavior Prediction: EEG-Enhanced Uncertainty Quantification",
+    "authors": "Zhentao Dong, Geqi Qi, Yifei Hao, Shuo Zhao, Wei Guan, Zhengbing He",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757026"
+  },
+  {
+    "year": 2026,
+    "title": "Demonstration of CAN–PLC Cascading Charge Interruption Attacks in CCS-Enabled EV Charging Infrastructure",
+    "authors": "Pathan Meeravali Khan, Sreedhar Madichetty, Sriranga Suprabhath Koduru, Machina Venkata Siva Prasad, Sukumar Mishra",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757105"
+  },
+  {
+    "year": 2026,
+    "title": "Spatial Hierarchical Control in Vehicle-Infrastructure Cooperation at Autonomous Signalized Intersections",
+    "authors": "Xianing Wang, Linjun Lu, Ying Wang, Haoming Li, Poly Z. H. Sun",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758962"
+  },
+  {
+    "year": 2026,
+    "title": "Integrated Metro Timetabling and Train Operation Optimization with Passenger-Dependent Mass and Regenerative Energy Coordination",
+    "authors": "Peng Wu, Xianghong Zeng, Xinyi Zhang, Lijun Tian, MengChu Zhou",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756600"
+  },
+  {
+    "year": 2026,
+    "title": "OP-SiamMOT for Vehicle Collision Accident Detection Based on Multi-Dimension Interaction Features",
+    "authors": "Yongmei Zhang, Zhirong Du, Qing Ye, Linghua Tian",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758618"
+  },
+  {
+    "year": 2026,
+    "title": "TransiChain-Gen: Adaptive and Constraint-Aware Differential Privacy for Public Transit Trajectories",
+    "authors": "Xiaoying Liu, Juanjuan Zhao, Xitong Gao, Kejiang Ye, Jingyuan Wang, Chengzhong Xu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759537"
+  },
+  {
+    "year": 2026,
+    "title": "Driverless Automated Vehicles Change How People Judge Risk in Near-Misses",
+    "authors": "Yang-Jun Joo, Jihee Hwang, Mohamed Abdel-Aty",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758461"
+  },
+  {
+    "year": 2026,
+    "title": "CGSD: Cross-Grained Sample Description Framework for Occluded Person Re-Identification",
+    "authors": "Guorong Lin, Xiaohui Deng, Chang-Dong Wang, Zhenhua Huang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759410"
+  },
+  {
+    "year": 2026,
+    "title": "Empower Large-Scale Origin-Destination Demand Estimation With Hierarchical Urban Graph Learning",
+    "authors": "Mingfei Cai, Yanbo Pang, Yoshihide Sekimoto",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757228"
+  },
+  {
+    "year": 2026,
+    "title": "ASTMFNet: Adaptive Spatio-Temporal Multimodal Fusion Network for VRU Crossing Intention Prediction",
+    "authors": "Jing Lian, Yueqiang Han, Linhui Li, Yixuan Xiao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756761"
+  },
+  {
+    "year": 2026,
+    "title": "A Distributed Dynamic Reinforced Robust Model Predictive Control Framework for Autonomous Vehicle Platooning",
+    "authors": "Wai Tong Chor, Chee Pin Tan, Abu Saleh Md Bakibillah, Ziyuan Pu, Junn Yong Loo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756660"
+  },
+  {
+    "year": 2026,
+    "title": "A Data-Driven Approach for Dynamic Airspace Sectorization in Terminal Airspace",
+    "authors": "Yifan Xu, Zeyu Wu, Xiaoqian Sun, Zhiyuan Shen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3750711"
+  },
+  {
+    "year": 2026,
+    "title": "SSA-Pyramid: A Localization-Oriented Fusion Refinement Framework for Homogeneous Cooperative Perception",
+    "authors": "Zhuo Dong, Jinlai Zhang, Zhengjie Luo, Lin Hu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759310"
+  },
+  {
+    "year": 2026,
+    "title": "Spatial-Temporal Nonlocal Traffic Dynamics: Analytical Properties, Adaptive Kernel Formulation, and Empirical Validation",
+    "authors": "Animesh Biswas, Archie Jiheng Huang, Shaurya Agarwal, Christopher Housholder",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757750"
+  },
+  {
+    "year": 2026,
+    "title": "Traffic Prediction With Accident Impact: Database and Algorithm",
+    "authors": "Hongyang Yu, Xinfeng Zhang, Yaowei Wang, Qingming Huang, Baocai Yin",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757376"
+  },
+  {
+    "year": 2026,
+    "title": "IDCode: An End-to-End Decision and Control Library for High-Level Autonomous Driving System",
+    "authors": "Yuhang Zhang, Wenjun Zou, Yao Lyu, Jingliang Duan, Yuming Yin, Jiaxin Gao, Zuoshuai Wang, Shengbo Eben Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3755774"
+  },
+  {
+    "year": 2026,
+    "title": "Joint System Sizing and Real-Time Rebalancing of Aerial Vehicles in Urban Air Mobility Systems",
+    "authors": "Zhiyuan Zheng, Ge Guo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758617"
+  },
+  {
+    "year": 2026,
+    "title": "DoS-Resilient Vehicle Platoon Synchronization Control via History-Driven Quantized Adaptive Sampling",
+    "authors": "Lulu Li, Yang Liu, Yu Kang, Yang Ma",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756181"
+  },
+  {
+    "year": 2026,
+    "title": "An Integrated Trajectory Forecasting and Planning Framework for Autonomous Driving Based on Temporal Accumulation",
+    "authors": "Xiangmo Zhao, Shaobo Li, Jiaping Wang, Zhen Wang, Tong Bai",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758637"
+  },
+  {
+    "year": 2026,
+    "title": "Snowy Environment Traffic Flow Macro–Micro Hybrid Modeling for Automated Vehicle Testing",
+    "authors": "Bing Zhu, Rui Tang, Jian Zhao, Peixing Zhang, Jiasheng Li, Chao Yang, Cheng Wu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759170"
+  },
+  {
+    "year": 2026,
+    "title": "High-Adaptability Station Entry and Dwell Control for Autonomous Modular Buses With Reinforced NMPC and Physics-Informed Learning",
+    "authors": "Yu Han, Huilong Liu, Kaiyu Yang, Xiaolei Ma, Yuan Zhu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756662"
+  },
+  {
+    "year": 2026,
+    "title": "CSDET: Coreset Selection for Data-Efficient Training in End-to-End Autonomous Driving",
+    "authors": "Jinyuan Wang, Jin Huang, Ruidong Yan, Kai Yang, Jiangbo Liu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756119"
+  },
+  {
+    "year": 2026,
+    "title": "A LiDAR-Camera Calibration Network for Dynamic Railway Scenes Based on Hybrid Attention",
+    "authors": "Tao Sun, Baoqing Guo, Kexun Wang, Tao Ruan, Dingyuan Bai, Zujun Yu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3747951"
+  },
+  {
+    "year": 2026,
+    "title": "Axial-Factorized Attention: A Fast and Efficient Approach to Real-Time Semantic Segmentation for MCU Deployment",
+    "authors": "WanSoo Kim, YoungWook Kwon, HyunJin Kim",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3760485"
+  },
+  {
+    "year": 2026,
+    "title": "A Localization Error Upper-Bound With Pseudorange Measurements to Transmitters With Uncertain Positions",
+    "authors": "Artun Sel, Samer Hayek, Zaher M. Kassas",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3757762"
+  },
+  {
+    "year": 2026,
+    "title": "TS-LSTM: A Two-Stage Trajectory Prediction Model for Autonomous Driving Vehicles With Driver Intent Recognition and Multi-Scale Feature Fusion",
+    "authors": "Zeyang Cheng, Feng Tao, Jinyang Zhu, Jin Chen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3752932"
+  },
+  {
+    "year": 2026,
+    "title": "A Hierarchical Adaptive Robust Control Framework for Self-Propelled Modular Transportation Systems: A Fuzzy Game-Theoretic Approach",
+    "authors": "Xiaomin Zhao, Bingwen Wang, Xinhua Gao, Dawei Pi, Ye-Hwa Chen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759690"
+  },
+  {
+    "year": 2026,
+    "title": "A Prediction-Guided Physics-Encoded Deep Learning Framework for Car-Following Simulation in Mixed-Autonomy Traffic",
+    "authors": "Hao Lyu, Claudio Roncoli, Zhiyuan Liu, Yanyong Guo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3758612"
+  },
+  {
+    "year": 2026,
+    "title": "Integrating Psychological Safety Margin Into Hierarchical Reinforcement Learning for Deceleration of Autonomous Vehicles in Interactions With Pedestrians and Manual Vehicles at Intersections",
+    "authors": "Hoseon Kim, Jieun Ko, Donghyeok Park, Cheol Oh",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759901"
+  },
+  {
+    "year": 2026,
+    "title": "LSTformer: Linear-Complexity Spatio-Temporal Transformer With Simplified Self-Attention for Traffic Forecasting in Large-Scale Road Networks",
+    "authors": "Min Wang, Shuai Feng, Jianqun Cui, Yanan Chang, Changyin Luo",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759288"
+  },
+  {
+    "year": 2026,
+    "title": "Knowledge-Guided Distributed Proximal Policy Optimization for Max-Pressure-Based Large-Scale Traffic Control",
+    "authors": "Beiyan He, Chunli Zhu, Lei Chen, Dezhi Zheng, Anastasios Kouvelas",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3756167"
+  },
+  {
+    "year": 2026,
+    "title": "Next-Generation LLM for UAV: From Natural Language to Autonomous Flight",
+    "authors": "Liangqi Yuan, Chuhao Deng, Dong-Jun Han, Inseok Hwang, Sabine Brunswicker, Christopher G. Brinton",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3761077"
+  },
+  {
+    "year": 2026,
+    "title": "Few-Shot Driver Identification Across Vehicles via Federated Meta-Learning of Fast-Adaptive Behavioral Prototypes",
+    "authors": "Lin Lu, Ao Guo, Xin Yan, Shouzhi Xu, Siyu Yang, Xufei Chu, Liang Zhao",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3743263"
+  },
+  {
+    "year": 2026,
+    "title": "3D Gaussian Representations in Semantic Occupancy Prediction: A Comprehensive Survey and Analysis",
+    "authors": "Seamie Hayes, Ganesh Sistu, Reenu Mohandas, Tim Brophy, Ciaran Eising",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3738972"
+  },
+  {
+    "year": 2026,
+    "title": "ATN3D: Density-Aware LiDAR-Radar Early 3-D Object Detection Under Extreme Sparsity",
+    "authors": "Debojyoti Biswas, Xianbiao Hu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3760710"
+  },
+  {
+    "year": 2026,
+    "title": "DA-VLM-RL: Difficulty-Aware Sigmoid Semantic Reward via VLM for Reinforcement Learning-Based End-to-End Autonomous Driving",
+    "authors": "Wei Yuan, Yujie Xian",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3760413"
+  },
+  {
+    "year": 2026,
+    "title": "A Theoretical Analysis of the Cooperative Lane-Changing Capacity in Mixed CAV Traffic",
+    "authors": "Yaming Guo, Xiangdong Chen, Chen Yang, Keqiang Li, Meng Li",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3763209"
+  },
+  {
+    "year": 2026,
+    "title": "A Lagrangian Relaxation Approach for Wind-Affected Drone Routing With Backhauls in Underserved Urban Delivery Areas",
+    "authors": "Ting Jiang, Daisik Nam",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3761753"
+  },
+  {
+    "year": 2026,
+    "title": "Improving Travel Time Reliability With Variable Speed Limits",
+    "authors": "Alexander Hammerl, Ravi Seshadri, Thomas Kjær Rasmussen, Otto Anker Nielsen",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3760240"
+  },
+  {
+    "year": 2026,
+    "title": "Event-Triggered Prediction of Phase Remaining Durations at Actuated Intersections via Cross-Signal Learning",
+    "authors": "Kaiwen Zhang, Zicheng Su, Can Li, Wanjing Ma",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3763465"
+  },
+  {
+    "year": 2026,
+    "title": "A Workflow-Oriented Survey of V2X Cooperative Perception: From Information Prioritization to Perception Fusion",
+    "authors": "Chunshen Li, Shengpeng Wang, Jianhua He, Wei Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3761795"
+  },
+  {
+    "year": 2026,
+    "title": "Distributed Scheduling Scheme for Sub-6 GHz V2X-Assisted mmWave Communication Under Long Highway Traffic",
+    "authors": "Lu Zhao, Chenyuan He, Yan Wan, Hongsheng Lu, Takayuki Shimizu",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3762383"
+  },
+  {
+    "year": 2026,
+    "title": "ISFusion-Attack: Instance-Scene Fusion Adversarial Attacks on Vision–Language Models for Autonomous Driving in Mixed Traffic Scenarios",
+    "authors": "Hongda Chen, Qi Wang, Shen Shen, Yongquan Zhang, Changmiao Wang, Hai Wang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759276"
+  },
+  {
+    "year": 2026,
+    "title": "A Novel Event-Driven Scheme for Road Adhesion Coefficient Estimation With Measurement Loss Under Complex Driving Scenarios",
+    "authors": "Shuo Bai, Lilin Shen, Xin Bai, Zhaoyu Qiu, Ruiqi Fang, Guodong Yin",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3742831"
+  },
+  {
+    "year": 2026,
+    "title": "Learning-Based Co-Optimization Eco-Driving Strategy for Connected Power-Split Hybrid Electric Vehicles",
+    "authors": "Qun Wang, Xiaoyu Yang, Hailong Huang",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3760774"
+  },
+  {
+    "year": 2026,
+    "title": "DiffBF-Net: Diffusion-Based Object Detection With Multi-Step Weighted Box Fusion in Low-Altitude Transportation Scenes",
+    "authors": "Peishu Wu, Zidong Wang, Zerui Cheng, Xiao Wang, Zeyu Li, Nianyin Zeng",
+    "abstract": null,
+    "doi": "10.1109/tits.2026.3759263"
   }
 ]

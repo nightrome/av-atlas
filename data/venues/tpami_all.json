@@ -5182,7 +5182,8 @@
     "year": 2025,
     "title": "Continual Learning: Forget-Free Winning Subnetworks for Video Representations",
     "authors": "Haeyong Kang, Jaehong Yoon, Sung Ju Hwang, Chang D. Yoo",
-    "abstract": null
+    "abstract": null,
+    "doi": "10.1109/tpami.2024.3518588"
   },
   {
     "year": 2025,
@@ -37994,7 +37995,7 @@
     "doi": "10.1109/tpami.2026.3690497"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Leveraging Color Naming for Image Enhancement",
     "authors": "David Serrano-Lozano, Luis Herranz, Michael S. Brown, Javier Vazquez-Corral",
     "abstract": "Enhancing images to make them visually appealing is a persistent challenge in computer vision. Many deep-learning methods train models on paired datasets to replicate expert editing styles. However, these approaches struggle with two key issues: (1) interpretability and (2) a parametrization suitable for user adjustments. To address these challenges, we present NamedCurves+, an approach inspired by the concept of Color Naming, a universal set of familiar colors widely used in software tools for intuitive editing. Our method integrates color names into a learning-based framework, enabling global adjustments for each named color through tone curves. To address local image variations, we incorporate a transformer block that captures spatial dependencies, enabling context-aware edits across the image. NamedCurves+ enhances the retouching process's interpretability and supports user interaction, allowing flexible modifications of individual tone curves to refine the retouched image according to personal preferences. Extensive experiments on tasks such as image retouching, tone mapping, and exposure correction demonstrate that NamedCurves+ outperforms state-of-the-art methods. Notably, our approach is both explainable, as the tone curves explicitly represent how each color name contributes to the enhancement, and interactive, allowing users to customize the retouching process and achieve results tailored to their liking. Source code and models will be publicly available at: https://namedcurves.github.io.",
@@ -40269,7 +40270,7 @@
     "doi": "10.1109/tpami.2026.3728832"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning Long-form Movie Prior via Large Language Models",
     "authors": "Jinheng Xie, Jiajun Feng, Mike Zheng Shou",
     "abstract": "Concepts in movies like characters, objects, and their positions and interactions, can be viewed as following an implicit prior. They are notably too complex to be comprehensively learned. Recent large language models have exhibited capacities in modeling text content even visual locations. Can these models work for learning movie prior? Instead of operating on pixel space, it is possible to represent movie prior using texts and visual locations like object bounding boxes and keypoints, which can be tokenized for consumption by language models. Due to the scarcity of suitable data, we curate the Storyboard20K from movies to serve as a representative. It includes scripts, shot-by-shot keyframes, and fine-grained annotations of film sets and characters with consistent IDs, bounding boxes, and whole body keypoints. Hence, movies can be represented by a set of tokens and learned via next-token prediction. We validate that our approach can learn movie prior and sample professional storyboards, serving as guidance for visual story generation and even inspiration for movie creation.",
@@ -40486,7 +40487,7 @@
     "doi": "10.1109/tpami.2026.3731103"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Discriminately Treating Motion Components Evolves Joint Depth and Ego-Motion Learning",
     "authors": "Mengtan Zhang, Zizhan Guo, Hongbo Zhao, Yi Feng, Zuyi Xiong, Yue Wang, Shaoyi Du, Hanli Wang, Rui Fan",
     "abstract": null,
@@ -40570,14 +40571,14 @@
     "doi": "10.1109/tpami.2026.3733497"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Dynamic in Static: Hybrid Visual Correspondence for Self-Supervised Video Object Segmentation",
     "authors": "Yazhou Yao, Gensheng Pei, Jianbo Jiao, Wenguan Wang, Liqiang Nie, Jinhui Tang",
     "abstract": "Conventional video object segmentation (VOS) methods usually necessitate a substantial volume of pixel-level annotated video data for fully supervised learning. In this paper, we present HVC, a hybrid static-dynamic visual correspondence framework for self-supervised VOS. HVC extracts pseudo-dynamic signals from static images, enabling an efficient and scalable VOS model. Our approach utilizes a minimalist fully-convolutional architecture to capture static-dynamic visual correspondence in image-cropped views. To achieve this objective, we present a unified self-supervised approach to learn visual representations of static-dynamic feature similarity. Firstly, we establish static correspondence by utilizing a priori coordinate information between cropped views to guide the formation of consistent static feature representations. Subsequently, we devise a concise convolutional layer to capture the forward / backward pseudo-dynamic signals between two views, serving as cues for dynamic representations. Finally, we propose a hybrid visual correspondence loss to learn joint static and dynamic consistency representations. Our approach, without bells and whistles, necessitates only one training session using static image data, significantly reducing memory consumption ($\\sim$ 16GB) and training time ($\\sim$2 h). Moreover, HVC achieves state-of-the-art performance in several self-supervised VOS benchmarks and additional video label propagation tasks.",
     "doi": "10.1109/tpami.2026.3735235"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "CODE: Cross-Context Identity Extraction for Value Decomposition Based Multi-Agent Reinforcement Learning",
     "authors": "Kun Hu, Xiang Zhang, Xiaoming Yan, Zhiwei Xu, Xinwang Liu, Wenjing Yang, Minglong Li, Ying Wen",
     "abstract": "The inherent challenge of adapting to varying task configurations in contextual reinforcement learning (CRL)is further exacerbated within multi-agent systems (MAS) due to complex inter-agent correlations. In MAS, agents struggle to discern their own identities within a multi-agent team and structural credit assignment consequently becomes non-trivial. As a result, multi-agent reinforcement learning (MARL) models often fail to demonstrate comparable task performance in cross-context transfer settings. This degradation substantially constrains the adaptability as well as applicability of MARL methods in dynamic open-world environments characterized by infinite diversity of task configurations. To tackle this challenge, in this research we propose Cross-Context Identity Extraction (CODE), a generic identity-aware framework designed to enhance the cross-context generalization capability of value decomposition (VD) based MARL algorithms such as VDN, QMIX and QPLEX. By extracting expressive identity representations via Vector Quantized-Variational AutoEncoder (VQ-VAE) and performing cross-context verifications during the contextual learning dynamics, CODE effectively captures agent-specific identities within a multi-agent team and transfers them across a series of similar yet configurationally distinct task scenarios, strengthening the contextual adaptability of VD MARL algorithms. Extensive experiments across several popular MARL benchmarks demonstrate that our method outperforms state-of-the-art competitors, showcasing superior data efficiency and task performance.",
@@ -40591,7 +40592,7 @@
     "doi": "10.1109/tpami.2026.3734740"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Advancing Zero-Shot Adversarial Robust Fairness: Theory and Algorithm",
     "authors": "Xiaowei Fu, Lina Ma, Fuxiang Huang, Guoyin Wang, Xiaochun Cao, Lei Zhang",
     "abstract": null,
@@ -40605,21 +40606,21 @@
     "doi": "10.1109/tpami.2026.3726307"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SPIDER: Multi-Layer Semantic Token Pruning and Adaptive Sub-Layer Skipping in Multimodal Large Language Models",
     "authors": "Tianxiang Chen, Zhentao Tan, Zi Ye, Yue Wu, Xiaobing Tu, Jinkui Ren, Xiantao Zhang, Tao Gong, Qi Chu, Nenghai Yu, Xipeng Qiu, Jieping Ye",
     "abstract": "Multimodal Large Language Models face significant efficiency challenges that stem from two distinct yet coupled sources: data redundancy and computational redundancy. While most methods focus on data redundancy by pruning visual tokens from the output of the visual encoder or computing redundancy in LLM decoders using blockwise importance, the finer-grained inter-layer representation shifts and the distribution differences within the layers themselves have not been fully explored. In this work, we comprehensively investigate this dual-level inefficiency. We posit that intermediate layer tokens from vision encoders should be considered for effective visual token pruning, as semantic focus shifts across layers, with middle-layer tokens capturing more detailed object-centric information that deeper layers may abstract away. Furthermore, we reveal the differential contributions of Attention and FFNs across distinct LLM decoder layers. Building upon these discoveries, we propose SPIDER, a training-free framework that integrates multi-layer Semantic visual token PrunIng with an aDaptive sub-layER skipping mechanism. Experimental evaluations demonstrate that SPIDER consistently maintains strong performance across various MLLM architectures and reduction ratios. For instance, on LLaVA-NeXT-7B, SPIDER reduces FLOPs by $80\\%$ while maintaining 96$\\%$ of the baseline performance.",
     "doi": "10.1109/tpami.2026.3734987"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Survey on Text-Based Person Search",
     "authors": "Haitao Shi, Meng Liu, Yongqi Li, Xianjing Han, Yangyuan He, Liqiang Nie",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3734830"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SAM2 on a Diet: Unlocking Massive Potential With Minimal Data for Semi-Supervised Video Camouflaged Object Detection",
     "authors": "Zhenni Yu, Guobao Xiao, Xiaoqin Zhang, Lianghua He",
     "abstract": null,
@@ -40633,7 +40634,7 @@
     "doi": "10.1109/tpami.2026.3734995"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Robust Bidding Strategies under Censored Feedback for Auction-Based Federated Learning",
     "authors": "Xiaoli Tang, Ying-Peng Tang, Zhuang Qi, Chuan Sun, Qianyu Li, Han Yu, Jie Zhang, Qiang Yang",
     "abstract": "Auction-based Federated Learning (AFL) provides a principled framework for incentivizing self-interested data owners (DOs) to participate in collaborative learning initiated by data consumers (DCs) through market mechanisms. A central challenge in AFL is to determine how a budget-constrained DC should bid for data-use rights. Existing methods often conflate the submitted bid with the realized payment. This treatment is inconsistent with the widely adopted second-price sealed-bid (SPSB) mechanism, in which the highest bidder wins but pays the market price determined by the competing bids rather than its own bid. Moreover, the market price is observed by a target DC only after a win; after a loss, the DC observes only that the market price exceeds its submitted bid, producing right-censored feedback. To address these challenges, we propose KMM-AFL, a return-on-investment (ROI)-aware bidding framework that explicitly separates bid price from expected SPSB payment and combines DO utility estimation with request-conditioned market-price modeling. KMM-AFL uses a conditional Kaplan Meier (KM) construction to exploit both winning and losing auction records. Because exact repetitions of high-dimensional bid requests are sparse, a conditional Markov Network estimates the observed winning-price and losing-probability terms required by KM. The recovered request-conditioned market-price distribution and the estimated DO valuation are then used to select the largest bid satisfying a common expected-return requirement and the remaining-budget constraint. Extensive evaluations across 6 benchmark datasets show that KMM-AFL outperforms state-of the-art baselines, achieving a 16.56% increase in DC utility and a 3.36% improvement in FL model accuracy.",
@@ -40647,70 +40648,70 @@
     "doi": "10.1109/tpami.2026.3736494"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Towards Transferable Black-Box Attack via Minimizing Maximum Model Discrepancy",
     "authors": "Anqi Zhao, Tong Chu, Yahao Liu, Junliang Xing, Lixin Duan, Wen Li",
     "abstract": "Adversarial attacks on black-box models, which operate without direct access to the target system, present a significant challenge due to the lack of a foundational theory for the transferability of adversarial examples. This paper introduces a paradigm shift in black-box adversarial attacks by minimizing model discrepancy. Our key insight is that adversarial transferability is fundamentally linked to the empirical attack error on the substitute model and the maximum model discrepancy among substitute models. We propose a new theory that provides a generalization error bound to analyze attack success on unseen models. Built on this new theory, we develop Minimizing Maximum Model Discrepancy (M3D), a novel framework that crafts adversarial examples with enhanced transferability and robustness against model variations. Our framework significantly boosts the success rate of black-box attacks, as evidenced by extensive experiments across two widely adopted datasets and various neural network architectures. Our algorithms consistently outperform state-of-the-art methods by a substantial margin. In some cases, our framework achieves over a 50$\\%$ increase in both targeted and untargeted attack success rates compared with previous methods. The M3D framework enables more effective and reliable black-box attack strategies, setting a new benchmark for the field.",
     "doi": "10.1109/tpami.2026.3735944"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Alternating Distillation and Resource-Adaptive Pruning for Federated Large Model Adaptation",
     "authors": "Xiao Zhang, Yangyang Wang, Xingyu Sun, Mingyi Li, Zengzhe Chen, Yuan Yuan, Yifei Zou, Rajiv Ranjan, Xiuzhen Cheng, Dongxiao Yu",
     "abstract": "Adapting large pretrained foundation models (PFMs) to private domains presents significant challenges related to data privacy and limited client resources. In this study, we delve into large PFMs adaptation in the resource-constrained federated learning environment, and propose an innovative framework, which alternates between large model distillation and resource-adaptive pruning, with guaranteed convergence. Our framework, namely ADRAP, confers a dual advantage. First, the alternating pipeline balances retaining intrinsic PFMs capabilities with assimilating new domain knowledge from local private data. Additionally, our novel distilling-while-adaptive-pruning strategy dynamically accommodates heterogeneous client resources, ensuring effective collaborative optimization under arbitrary constraints. Theoretically, we establish upper bounds for parameter updates during both the distillation and pruning-based adaptation stages and further demonstrate that ADRAP maintains an asymptotically optimal convergence rate $O(1/\\sqrt{\\rho TQ})$. Empirical results reveal that ADRAP outperforms state-of-the-art baselines by up to 14.23% (at $a=0.1$) for NLP tasks and 20.55% (under IID) for CV tasks in average accuracy across both domains, demonstrating its effectiveness and adaptability in federated large model adaptation.",
     "doi": "10.1109/tpami.2026.3736784"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "EgoMotion: Hierarchical Vision-Language Learning and Diffusion for Egocentric Motion Generation",
     "authors": "Ruibing Hou, Mingyue Zhou, Yuwei Gui, Mingshuang Luo, Bingpeng Ma, Hong Chang, Shiguang Shan, Xilin Chen",
     "abstract": "Faithfully modeling human behavior in dynamic environments is a foundational challenge for embodied intelligence. While conditional motion synthesis has achieved significant advances, egocentric motion generation remains largely underexplored due to the inherent complexity of first-person perception. In this work, we investigate Egocentric Vision-Language (Ego-VL) motion generation. This task requires synthesizing 3D human motion conditioned jointly on first-person visual observations and natural language instructions. We identify a critical optimization challenge in effectively transferring vision-language understanding to motion generation. Directly optimizing vision-language semantic learning and kinematic motion synthesis in an end-to-end manner can lead to optimization interference, limiting the quality of generated motions. To address this challenge, we propose EgoMotion, a two-stage framework for vision-language-guided egocentric motion generation. In the first stage, a vision-language model (VLM) learns motion-aware semantic representations from multimodal inputs through autoregressive motion token prediction. In the second stage, these learned VLM representations serve as expressive conditioning signals for a diffusion-based motion generator. By performing iterative denoising within a continuous latent space, the generator synthesizes physically plausible and temporally coherent trajectories. Extensive evaluations demonstrate that EgoMotion achieves state-of-the-art performance and produces motion sequences that are both semantically grounded and kinematically superior to existing approaches.",
     "doi": "10.1109/tpami.2026.3736065"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "4K4D++: Real-Time 4D View Synthesis at 4 K Resolution Using Image-Based Gaussians",
     "authors": "Zhiyuan Yu, Zhen Xu, Haotong Lin, Guangzhao He, Jiaming Sun, Yujun Shen, Hujun Bao, Xiaowei Zhou, Sida Peng",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3736075"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Alignment-Consistent Multimodal Learning under Uncertain Correspondence",
     "authors": "Qian Li, Yaheng Wang, Qian Huang, Cheng Ji, Shangguang Wang",
     "abstract": "Multimodal learning aims to integrate heterogeneous observations such as images, text, depth, and radar to improve perception and reasoning. However, most existing multimodal models implicitly assume that cross-modal observations are well aligned, an assumption that rarely holds in real-world scenarios due to viewpoint variation, sensor noise, temporal asynchrony, and incomplete observations. Such misalignment introduces substantial uncertainty in cross-modal correspondence, often leading to unreliable feature matching and unstable multimodal representations. In this paper, we revisit multimodal representation learning from the perspective of uncertain cross modal correspondence and introduce the principle of alignment consistency, which states that tokens describing the same semantic entity across modalities should preserve consistent high-level representations even when their low-level correspondence is ambiguous. Based on this principle, we propose an Alignment-Consistent Multimodal Learning (ACML) framework that explicitly models probabilistic token correspondence and enforces alignment-consistent representations through uncertainty-aware matching and globally coherent alignment. Specifically, ACML integrates probabilistic correspondence estimation with uncertainty-aware optimal transport to capture ambiguous cross-modal relations while suppressing unreliable matches, and learns modality-invariant representations via alignment-consistent representation learning. Extensive experiments on diverse multimodal bench-marks, including vision-language understanding, RGB-depth scene understanding, and multimodal remote sensing analysis, demonstrate that ACML consistently improves performance and robustness under cross-modal misalignment, missing modalities, and noisy sensing conditions. The evaluation includes matched-mechanism controls, five-seed statistics, direct SAR-optical tie-point registration, remove-one ablations, calibration diagnostics, sensitivity sweeps, and explicit failure cases. The resulting claim is deliberately bounded: ACML improves uncertainty-aware correspondence and representation stability when the modalities retain appreciable shared semantic support. These results highlight that explicitly modeling correspondence uncertainty provides a principled foundation for robust multimodal representation learning.",
     "doi": "10.1109/tpami.2026.3736070"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "LoRKD: Low-Rank Knowledge Decomposition for Medical Foundation Models",
     "authors": "Haolin Li, Yuhang Zhou, Ziheng Zhao, Siyuan Du, Jiangchao Yao, Weidi Xie, Ya Zhang, Yanfeng Wang",
     "abstract": "The widespread adoption of large-scale pre-training techniques has significantly advanced the development of medical foundation models, enabling them to serve as versatile tools across a broad range of medical tasks. However, despite their strong generalization capabilities, medical foundation models pre-trained on large-scale datasets tend to suffer from domain gaps between heterogeneous data, leading to suboptimal performance on specific tasks compared to specialist models, as evidenced by previous studies. In this paper, we explore a new perspective called \"Knowledge Decomposition\" to improve the performance on specific medical tasks, which deconstructs the foundation model into multiple lightweight expert models, each dedicated to a particular anatomical region, with the aim of enhancing specialization and simultaneously reducing resource consumption. To accomplish the above objective, we propose a novel framework named Low-Rank Knowledge Decomposition (LoRKD), which explicitly separates gradients from different tasks by incorporating low-rank expert modules and efficient knowledge separation convolution. The low-rank expert modules resolve gradient conflicts between heterogeneous data from different anatomical regions, providing strong specialization at lower costs. The efficient knowledge separation convolution significantly improves algorithm efficiency by achieving knowledge separation within a single forward propagation. Extensive experimental results on segmentation and classification tasks demonstrate that our decomposed models achieve competitive performance against the baselines and exhibit superior transferability on downstream tasks, outperforming the original foundation models in task-specific evaluations. Moreover, these compact expert models significantly reduce resource consumption, making them more efficient for practical deployment in region-specific multi-task settings. The code is available at here.",
     "doi": "10.1109/tpami.2026.3736382"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "StdGEN++: A Comprehensive System for Semantic-Decomposed 3D Character Generation",
     "authors": "Yuze He, Yanning Zhou, Wang Zhao, Jingwen Ye, Zhongkai Wu, Ran Yi, Yong-Jin Liu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3735703"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "HyperCLIP++: Fine-Tuning CLIP for Open-Vocabulary Semantic Segmentation in Hyperbolic Space",
     "authors": "Zelin Peng, Zhengqin Xu, Changsong Wen, Yu Huang, Yaoming Wang, Xiaokang Yang, Wei Shen",
     "abstract": "CLIP, a foundational vision-language model, has emerged as a powerful tool for open-vocabulary semantic segmentation. While freezing CLIP's text encoder is known to preserve its generalization capability, recent studies show that fine-tuning both CLIP's text and image encoders jointly significantly enhances segmentation performance, especially for classes from open sets. In this work, we explain this phenomenon from the perspective of hierarchy alignment, since during fine-tuning, the hierarchical level of image embeddings shifts from image-level to pixel-level. We achieve this by leveraging hyperbolic space, which naturally encodes hierarchical structures. Our key observation is that, during fine-tuning, the hyperbolic radius of CLIP's text embeddings decreases, facilitating better alignment with the pixel-level granularity of visual data. Building on this, we propose HyperCLIP++, a novel and parameter-efficient adaptation strategy. HyperCLIP++ directly adjusts the hyperbolic radius of CLIP's embeddings via scaling transformations to achieve a hierarchy alignment to the target task, i.e., segmentation. To ensure this hierarchy alignment is effected consistently across both modalities and preserves their cross-modal alignment during training, HyperCLIP++ integrates a Dual Cross-Relation Communication (DCRC) module that synchronizes these adjustments between the vision and text pathways. Our experiments show that HyperCLIP++ achieves state-of-the-art performance across three benchmarks while fine-tuning only approximately 5% of CLIP's total parameters. More importantly, we observe that after adjustment, CLIP's text embeddings exhibit a relatively fixed hyperbolic radius across datasets, suggesting that the hierarchical level required for this segmentation task might be quantified using the hyperbolic radius.",
     "doi": "10.1109/tpami.2026.3735869"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Structure-Revealing Tensor Network Paradigm and Its Applications",
     "authors": "Yu-Bang Zheng, Xi-Le Zhao, Heng-Chao Li, Junhua Zeng, Chao Li, Qibin Zhao, Ting-Zhu Huang, Qing Zhu",
     "abstract": "Tensor network (TN) decomposition is a powerful data representation tool widely used in machine learning and computer vision. However, existing TN decomposition methods are limited by fixed topologies, which constrain their representational capacity. To overcome this limitation, we introduce, for the first time, an energy-based framework that allows us to reveal a data-adaptive TN structure through the optimization of an energy function. Specifically, we propose a novel structure-revealing TN paradigm, termed SVD-inspired TN decomposition (SVDinsTN). This paradigm enables the formulation of an energy function that simultaneously considers representation error and TN structure complexity, facilitating the joint optimization of data representation and the identification of a compact TN structure. Theoretically, we present the principles behind the energy function and derive an upper bound for the TN rank. In contrast to heuristic TN structure search methods, our energy-based method achieves a remarkable acceleration of 100 to 1000 times, making it practical for real-world applications. Experimental results in neural network compression, remote sensing image cloud removal, and tensor robust principal component analysis consistently show that SVDinsTN can identify a TN structure that better aligns with the given data, achieving superior performance over fixed-topology methods.",
     "doi": "10.1109/tpami.2026.3735826"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Information-Theoretic Analysis of Positional Encoding Strategies in Vision Transformers: A Comparative Study of Four Approaches",
     "authors": "Doko Bandur, Milos Bandur, Branimir Jaksic",
     "abstract": "Vision Transformers (ViTs) rely on positional encoding (PE) because self-attention has no native notion of token order or image-grid location, yet the information-theoretic properties of different PE strategies and their downstream consequences for model behaviour remain insufficiently characterised. We present a systematic comparison of four PE approaches-Learned, Sinusoidal, Rotary Position Embedding (RoPE), and a 1D-ALiBi-style linear-bias variant-together with a targeted 2D-ALiBi-style diagnostic intervention motivated by a raster-distance mismatch diagnosis. ViT-Base models are trained on three low-to-intermediate data-regime datasets (CIFAR-100, TinyImageNet, and ImageNet-100), using a primary cross-method matrix and a canonical paired protocol for the targeted 2D-vs-1D ALiBi-style comparison. We apply a two-track diagnostic suite: embedding-space analyses (per-dimension variance, entropy, PCA, and probes) for additive PE, and attention-space intrinsic analyses (bias-tensor rank and entropy, slope schedule, and RoPE short-wavelength band counting) for attention-space PE, combined with attention-position mutual information (MI), noise ablation, and PE removal. The results reveal four qualitatively distinct encoding regimes: Learned PE is \"quiet and ubiquitous,\" Sinusoidal PE \"loud and structured,\" RoPE attains the highest accuracy with a graceful mid-depth MI decay, and the ALiBi-style variant exhibits a persistent attention-space bias. Direct attention-space analysis shows that the 1D-ALiBi-style bias tensor has full intrinsic rank. PE removal reveals a ${\\sim }10\\times$ dependency spectrum-from Sinusoidal collapse to near-chance to Learned PE retaining most of its accuracy-indicating extensive implicit positional learning. Linear probes show that Sinusoidal PE gives $0\\%$ held-out column accuracy-a protocol-level generalisation failure for the modulo-column label rather than absence of column information-while Learned PE partially recovers 2D structure. Identifying the ALiBi-style raster-scan distance $|i{-}j|$ as mismatched to the 2D geometry of image patch grids, we introduce 2D-ALiBi-style, which replaces it with the 2D Euclidean patch-grid distance. On the canonical CIFAR-100 paired cohort ($n{=}12$ seeds), fixed-slope 2D-ALiBi-style yields a statistically reliable $+0.45$ pp accuracy improvement ($p{=}0.013$), is directionally positive on TinyImageNet, and shows no statistically reliable difference on ImageNet-100. It also lowers CLS-excluded patch-only attention-position MI. The mean-magnitude-matched 2D arm reverses this MI effect and reaches $70.28\\pm 0.35\\%$, the highest accuracy among the three canonical ALiBi-style arms; a secondary within-2D paired contrast ($+1.94$ pp, $12/12$ positive) establishes bias magnitude as a substantial lever without supporting a magnitude-rather-than-geometry interpretation. We therefore frame the contribution as a controlled characterisation plus a modest, statistically supported intervention, not a state-of-the-art PE method. Overall, PE choice affects accuracy, robustness, and attention-space information flow beyond what accuracy alone captures.",
@@ -40787,14 +40788,14 @@
     "doi": "10.1109/tpami.2026.3734506"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Difference-Aware Multi-Grained Feature Learning With Memory-Attended Joint Interaction Transformer for Image Difference Captioning",
     "authors": "Yunbin Tu, Liang Li, Li Su, Zheng-Jun Zha, Qingming Huang",
     "abstract": "Image Difference Captioning (IDC) aims to describe semantic changes between a pair of similar images using natural language. Most existing approaches rely on off-the-shelf visual backbones to extract features from image pairs. However, these backbones, pre-trained for single-image understanding, often struggle to capture nuances between two images. As a result, the extracted features are less effective for IDC. In this paper, we propose a two-stage training paradigm for IDC. In the first stage, we design a difference-aware multi-grained feature learning (DAMFEL) to adapt a pre-trained CLIP to IDC by jointly modeling coarse- and fine-grained contrastive alignments between image pairs and captions. This paradigm enables the model to sufficiently capture difference-aware features for image pairs. In the second stage, based on these features, we devise a memory-attended joint interaction transformer (MAJIT) for caption generation. MAJIT establishes mutual synergy between (i) cross-image interaction for perceiving visual changes and (ii) cross-modal interaction for grounding these changes to the generated words. At each decoding step, MAJIT employs learnable triplet shared memories to record the shared information among the two images and the partially generated caption, enabling the outcomes of both interactions to complement and reinforce each other. Experiments on four public IDC benchmarks demonstrate strong performance across diverse change scenarios, with consistent advantages over lightweight methods and competitive results relative to MLLM-based approaches.",
     "doi": "10.1109/tpami.2026.3736459"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Generalizing on Diverse Shifts: A Unified Topology-Aware Reweighting Algorithm for Graphs",
     "authors": "Jiaxing Li, Jiashuo Liu, Weihuang Zheng, Jiayun Wu, Peng Cui, Youyong Kong",
     "abstract": "Graph Neural Networks (GNNs) have achieved strong performance in node classification, yet their performance often drops when facing graph distribution shifts between training and testing nodes. Existing methods have been explored to improve generalization under such shifts. However, many of them either rely on environment annotations or do not fully use graph topology, structural noise information, and uncertainty from unlabeled nodes. To address these challenges, we propose Topology-Aware Dynamic Reweighting (TAR+), a model-agnostic framework for node classification under strict graph distribution shifts and related robustness stressors. TAR+ formulates sample reweighting as a gradient flow in graph Wasserstein space, allowing node weights to depend on both prediction difficulty and graph topology. A structure-aware Huber penalty limits the influence of nodes whose losses are inconsistent with structurally related neighbors, while prediction entropy provides node-specific proxy losses for unlabeled nodes. Graph extrapolation further exposes the model to perturbed structures and features. We further provide a free-energy interpretation of the reweighting dynamics and show that each variational step admits a local distributionally robust optimization interpretation. Experiments cover covariate and concept shifts as well as noisy supervision, heterophily, class imbalance, label scarcity, unsupervised learning, and graph anomaly detection. TAR+ achieves competitive performance across these settings, supporting the broad applicability of topology-aware reweighting across heterogeneous graph learning conditions.",
@@ -40808,14 +40809,14 @@
     "doi": "10.1109/tpami.2026.3734737"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Beyond Gradient Inversion: Hidden Subset Sum Problem-Based Input Reconstruction for Federated Learning",
     "authors": "Qiongxiu Li, Lixia Luo, Agnese Gini, Changlong Ji, Zhanhao Hu, Xiao Li, Chengfang Fang, Jie Shi, Xiaolin Hu",
     "abstract": "In this paper, we introduce Hidden Subset Sum Problem (HSSP), a problem rooted in computational complexity and cryptographic applications, as a rigorous mathematical framework for analyzing privacy vulnerabilities in federated learning (FL). By applying HSSP to FL, this work addresses the limitations of gradient inversion attacks (GIA) by overcoming key challenges such as dependence on label diversity and poor performance with large batch sizes, which hinder existing empirical GIA methods. Additionally, our analysis uncovers the fundamental reasons behind the degradation of empirical GIA with increasing batch sizes. We further demonstrate that employing secure data aggregation techniques, such as secure multiparty computation, can significantly increase the attack's time complexity. To the best of our knowledge, this is the first study to establish the connection between HSSP and FL, providing a robust analytical foundation for developing defense strategies and guiding future research.",
     "doi": "10.1109/tpami.2026.3735649"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "TeZO: Empowering the Low-Rankness on the Temporal Dimension in the Zeroth-Order Optimization for Fine-Tuning LLMs",
     "authors": "Yan Sun, Qixin Zhang, Liang Ding, Li Shen, Dacheng Tao",
     "abstract": "Zeroth-order optimization (ZO) has demonstrated remarkable promise in efficient fine-tuning tasks for Large Language Models (LLMs). In particular, recent advances incorporate the low-rankness of gradients, introducing low-rank ZO estimators to further reduce GPU memory consumption. However, most existing works focus solely on the low-rankness of each individual gradient, overlooking a broader property shared by all gradients throughout the training, i.e., all gradients approximately reside within a similar subspace. In this paper, we consider two factors together and propose a novel low-rank ZO estimator, TeZO, which captures the low-rankness across both the model and temporal dimension. Specifically, we represent ZO perturbations along the temporal dimension as a 3D tensor and employ Canonical Polyadic Decomposition (CPD) to extract each low-rank 2D matrix, significantly reducing the training cost. TeZO can also be easily extended to the Adam variant while consuming less memory than MeZO-SGD, and requiring about only 35% memory of MeZO-Adam. Both comprehensive theoretical analysis and extensive experimental research have validated its efficiency, achieving SOTA-comparable results with lower overhead of training time and memory.",
@@ -40829,14 +40830,14 @@
     "doi": "10.1109/tpami.2026.3735606"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Differentiable Genetic Programming for High-dimensional Symbolic Regression",
     "authors": "Xiaotian Song, Peng Zeng, Andrew Lensen, Hengzhe Zhang, Yuwei Ou, Yanan Sun, Mengjie Zhang, Jiancheng Lv",
     "abstract": "Symbolic Regression (SR) aims to uncover hidden relationships within data by generating mathematical expressions, offering a pathway toward interpretable machine learning. Genetic Programming (GP) has traditionally dominated SR due to its flexibility in evolving expression trees. However, as the dimensionality of SR problems increases, the stochastic nature of GP leads to inefficiencies and poor scalability, particularly in high-dimensional real-world tasks. To address this, we propose a novel Differentiable Genetic Programming method, termed DGP, which enables gradient-based optimization for high-dimensional SR for the first time. Specifically, DGP proposes a differentiable symbolic tree that relaxes the discrete structure of GP trees to a continuous representation, thus allowing for efficient gradient based optimization. To bridge the gap between this continuous space and valid symbolic expressions, DGP designs a sampling strategy that ensures structural validity and introduces a di versification mechanism to escape local optima and enhance global search. Extensive experiments on complex regression and expression recovery high-dimensional benchmarks demonstrate that DGP consistently outperforms state-of-the-art GP and neural network-based SR methods, achieving superior accuracy and expression recovery across a range of noise levels. For example, DGP achieves the best R2 score of 0.32 on the DLBCL dataset with 7,400 dimensions, whereas most other methods yield nearly zero or even negative R2 scores. The results demonstrate that DGP offers a reliable and robust solution for tackling complex high-dimensional SR problems, positioning it as a compelling tool for interpretable machine learning. The source code is available at https://github.com/songxt3/DGP.",
     "doi": "10.1109/tpami.2026.3734437"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Multi-Hop Knowledge Graph Reasoning with Pre-trained Models and Continuous Rule Guidance",
     "authors": "Weidong Li, Zhiwei Ye, Sibei Chen, Zhengyun Zhou, Jingliang Chen, Jun Shen, Zhi Li",
     "abstract": "The multi-hop reasoning tasks have been formalized as a sequential decision problem, which rely on multiple walk-based agents (the entity agent and the relation agent) to extend reasoning paths, until the target answer is reached. Knowledge graph embedding models and symbol logical rules are adopted to guide the entity and the relation agents, respectively. However, in an incomplete knowledge graph environment, this formalization will be faced with two main difficulties: (1) how to choose the next step appropriately for both the entity and the relation agents, and (2) the sparse reward signals received by the relation agent, due to the discrete nature of symbolic logical rules. To conquer these two challenges, we propose a novel Pre-trained Transformer Model for Multi-hop Reasoning approach named PTM4MR. Firstly, inspired by the NSP training strategy in pre-trained language model such as BERT, we introduce three pre-trained tasks, such as next action prediction, next entity prediction, and next relation prediction, to enhance the perception ability of multiple agents for next step selection, i.e., to improve their sensitivity for path exploration. Secondly, we propose a relational argument embedding based schema to estimate a numerical and continuous reward, which can alleviate the problem of sparse reward signals caused by the limitation of symbolic logical rules. With extensive experiments on several benchmark datasets, our proposed approach PTM4MR achieves considerable performance improvements compared with state-of-the-art baselines. The source code is publicly available at https://github.com/WeidongLi-KG/PTM4MR.",
@@ -40850,35 +40851,35 @@
     "doi": "10.1109/tpami.2026.3719568"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "LLM-Agnostic Semantic Representation Attack",
     "authors": "Jiawei Lian, Jianhong Pan, Lefan Wang, Yi Wang, Tairan Huang, Shaohui Mei, Lap-Pui Chau",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3735535"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Kalmanized Recursive Least Squares Attention for Streaming Video Understanding",
     "authors": "Matthew Korban, Peter Youngs, Scott T. Acton",
     "abstract": "Streaming long-form video understanding requires online temporal reasoning over sequences far longer than typical training clips. Standard temporal self-attention is poorly matched to this setting: its cost grows quadratically with context length, it often degrades under context extrapolation, and it provides no native uncertainty estimate for temporally out-of-distribution events. We propose Kalmanized Recursive Least Squares Attention (KRLS-Attn), a drop-in replacement for temporal attention that recasts attention as online kernel ridge regression. KRLS-Attn maintains a fixed-size memory state-the posterior mean and covariance of a linear predictor-updated exactly via a recursive least-squares/Kalman recursion, eliminating explicit temporal attention matrices while preserving query-conditioned aggregation over the full history and keeping memory and per-step computation independent of stream length. The posterior covariance yields token-level predictive uncertainty, enabling adaptive token admission and confidence-weighted temporal pooling, while regularization and forgetting provide explicit control under temporal drift. We also derive the method's connections to kernel ridge regression and Bayesian filtering, including exact online updates, predictive uncertainty, and stability guarantees. Integrated into a factorized video Transformer, KRLS-Attn yields strong accuracy-efficiency trade-offs and improved context-length extrapolation on Kinetics-400, Something-Something V2, EPIC-KITCHENS-100, and Breakfast.",
     "doi": "10.1109/tpami.2026.3734826"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Toward a Multi-View Brain Network Foundation Model: Cross-View Consistency Learning across Arbitrary Atlases",
     "authors": "Jiaxing Xu, Jingying Ma, Xin Lin, Yuxiao Liu, Kai He, Qika Lin, Yiping Ke, Yang Li, Dinggang Shen, Mengling Feng",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3736359"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Diffusion Prior-based Framework for Imperceptible and Flexible Unrestricted Adversarial Attacks",
     "authors": "Zhengzhao Pan, Xiaogang Zhang, Hua Chen, Qianyu Chen, Shengjie Hu",
     "abstract": "Unrestricted Adversarial Examples (UAEs) pose a growing security challenge to Deep Neural Networks by introducing substantial, semantically natural modifications to images. While current diffusion-based methods improve the naturalness of UAEs, they suffer from two key limitations: an underutilization of the diffusion model's learned data distribution, which caps sample quality, and a lack of flexibility for diverse attack scenarios. To address these issues, we reframe the UAE generation as a Bayesian inference problem, leveraging a pre-trained diffusion model as a powerful prior to ensure UAEs are statistically consistent with real data and therefore improve their effectiveness and naturalness. Building upon this foundation, we introduce DiffAdvMAP+, an enhanced framework featuring a novel sample-specific adaptive mechanism. This module dynamically tunes key parameters, such as the diffusion step and adversarial confidence level, based on individual image complexity, thereby boosting both efficacy and efficiency. This principled approach, combining a flexible reconstruction constraint with sample-specific adaptation, allows DiffAdvMAP+ to excel at diverse tasks, including noise-originating and image-similar attacks. Extensive experiments conducted on various model structures, datasets, and defense methods demonstrate that our method achieves a favorable overall trade-off between image quality, flexibility, and transferability compared to existing approaches.",
     "doi": "10.1109/tpami.2026.3736884"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Interactive Personalized Clustering: Navigating beyond Rigid Criteria and Sample Ambiguity",
     "authors": "Honglin Liu, Joey Tianyi Zhou, Peng Hu, Yunfan Li, Xi Peng",
     "abstract": "Clustering methods have made significant strides in recent years, yet most of them remain an inherently static paradigm. Owing to the fixed optimization objective and the exclusive reliance on internal data, this static clustering paradigm faces two fundamental challenges: i) Rigid Criteria: prioritizing semantics under the dominant criterion while overlooking others, and ii) Sample Ambiguity: struggling to discriminate hard samples at cluster boundaries. Recognizing that these two challenges arise from the intrinsic data limitation, we propose incorporating external user interaction to guide the clustering process. To be specific, we present an Interactive Personalized Clustering paradigm (IPC) that consists of two stages, i.e., Criterion Alignment and Grouping Refinement, where each stage is dedicated to resolving one challenge. In the Criterion Alignment stage, IPC derives the representation aligned with the user specified criterion via text basis transformation. Subsequently, in the Grouping Refinement stage, IPC identifies high-value sample pairs for friendly user feedback, utilizing three carefully designed losses to refine cluster assignments. Extensive experiments on 6 datasets across 16 criteria demonstrate that our proposed IPC substantially outperforms state-of-the-art baselines, achieving a 23.6% average performance improvement. Furthermore, IPC exhibits robustness and generalizability across various LLMs and VLMs. The code will be released.",
@@ -40899,84 +40900,84 @@
     "doi": "10.1109/tpami.2026.3737728"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Think Before You Move: Latent Motion Reasoning for Text-to-Motion Generation",
     "authors": "Yijie Qian, Juncheng Wang, Yuxiang Feng, Chao Xu, Wang Lu, Yang Liu, Baigui Sun, Yiqiang Chen, Yong Liu, Shujun Wang",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3737484"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Unified Multi-Subject Image Reconstruction From Human Brain Activity",
     "authors": "Ruijie Quan, Xu Zhang, Wenguan Wang, Yi Yang",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3738650"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "GazeManifold: Learning Canonical Gaze Embeddings for Interpretable and Mapping-Efficient Gaze Estimation",
     "authors": "Yiwei Bao, Feng Lu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3738559"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Audit-First Recombination for Test-Time LLM Optimization Under Deterministic Verifiers",
     "authors": "Rui Li, Shuang Cao",
     "abstract": "Deterministic verifiers make test-time optimization of large language model (LLM) outputs practical, but modern search pipelines still waste budget on candidates that are structurally ineligible for semantic evaluation. Ineligibility includes parse failures, schema violations, and dependency breaks. These dead-on-arrival candidates consume the same scarce backend capacity as informative trials, reduce throughput under rate limits, and make cross-candidate reuse brittle under strict verifiers. We introduce audit-first recombination, a primitive for verifier-backed generation whose central operation is a deterministic compatibility decision for cross-candidate edits before verifier execution. We represent each candidate as an interface-typed reasoning DAG. We emit an untrusted per-edit certificate. We require every nontrivial edit to pass a deterministic structural gate before any verifier execution. The gate checks acyclicity. It checks namespace closure. It checks schema and terminal validity. It checks interface compatibility. The gate certifies structural eligibility only. Correctness remains entirely defined by the external verifier. We instantiate the primitive in Genetic Inference Search (GIS) with certificate-gated recombination (SemanticGraft). We add a stricter deterministic precondition layer (Cert++). Under strictly matched per-instance token budgets that charge all LLM calls, GIS+Cert++ improves accuracy by 4.2-10.3 points over strong same-budget baselines. It reduces wasted verifier executions. On SWE-bench Verified ($n{=}300$), it increases resolved by 7.6 points relative to Agentless. It uses 38% fewer test runs. Targeted audits show that adding Cert++ preconditions consistently reduces runnable-but-mismatched edits without changing the verifier, and that interface extraction degrades gracefully when symbol metadata is sparse. Finally, we report per-edit diagnostics (CertPass, GVR, CUR, PatchSz). They make reuse auditable and falsifiable in deployment.",
     "doi": "10.1109/tpami.2026.3738491"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning Video Exposure Correction: Large-Scale Real-World Dataset and Method",
     "authors": "Siru Zhang, Huiyuan Fu, Jin Liu, Bo Wang, Chuanming Wang, Chongqi Sun, Huadong Ma",
     "abstract": "Exposure correction aims to enhance visual data degraded by improper exposures, thereby improving perceptual quality. While substantial progress has been achieved in single-image exposure correction, its extension to videos remains largely underexplored. Applying frame- wise correction methods to videos often results in flickering artifacts and degraded visual coherence. Progress in video exposure correction has also been hindered by the lack of a large-scale paired benchmark. To address this limitation, we introduce a real-world paired video exposure correction dataset that covers both underexposed and overexposed dynamic scenes. The dataset comprises 36 K spatially aligned frame pairs acquired using a dual-camera acquisition system equipped with a beam splitter, which enables synchronized recording of ill-exposed and well-exposed videos. Based on this dataset, we develop an end-to-end dual-stream Retinex framework that jointly handles underexposure and overexposure through exposure-aware temporal modeling. To mitigate exposure-induced interference during temporal alignment, our framework aggregates the amplitude spectra of neighboring frames into a shared exposure representation while retaining phase-derived structural information for cross-frame correspondence. The framework further reinterprets residual inter-frame discrepancies as pseudo- gradient cues for inverted attention, enabling temporal fusion to preserve complementary information while suppressing unreliable content. Finally, a learned restoration module combines the disentangled reflectance and dual-stream illumination components to produce temporally consistent exposure-corrected frames. The extensive experiments based on various evaluations and user studies demonstrate the significance of our dataset and the effectiveness of our method. Our dataset is available at https://dx.doi.org/10.21227/w9yn-y292.",
     "doi": "10.1109/tpami.2026.3739518"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Exploring Multimodal Adapters with Multi-Task Decoders for Video Action Recognition",
     "authors": "Mengmeng Wang, Zeyi Huang, Boyuan Jiang, Guojiang Shen, Xiangjie Kong, Guang Dai, Yong Liu, Jingdong Wang",
     "abstract": "Large-scale vision-language pretrained models like CLIP, paired with parameter-efficient fine-tuning techniques, have emerged as promising solutions for image-to-video transfer in video action recognition. However, existing methods often prioritize strong supervised performance at the expense of transferability and generalization. To address this challenge, we propose a novel multimodal, multi-task CLIP adaptation framework, M$^{2}$-CLIP, which effectively balances high supervised performance with robust generalization. Our approach begins by enhancing individual modality architectures with multimodal adapters tailored for both the visual and textual branches. Specifically, we propose TED-Adapter, which improves temporal modeling by capturing both global temporal enhancements and local temporal differences within the visual encoder. We also integrate adapters into the text encoder to strengthen the semantic alignment between visual and textual modalities. To further boost performance, we incorporate a multi-task decoder that leverages diverse supervisory signals, including contrastive learning, cross-modal classification, masked language modeling, and visual classification tasks. This multi-task decoder ensures robust supervised performance while preserving multimodal consistency. Building on the success of M$^{2}$-CLIP, we introduce M$^{2}$-CLIP++, which enhances I2V feature modeling through advanced visual feature integration. Conventional fusion strategies typically adopt a sequential paradigm or rely on elementary operations (e.g., addition), which fail to capture the complex, non-linear correlations between spatial appearance and temporal dynamics. To address this limitation, M$^{2}$-CLIP++ is explicitly designed to enable higher-order temporal and spatial feature fusion, allowing the model to better interpret how spatial elements evolve over time. Specifically, it updates the visual adapter to TED-Adapter++, which employs a dual learnable bilinear fusion strategy to achieve this sophisticated interaction modeling. Combined with multi-head processing and low-rank decomposition, our approach optimizes computational efficiency while maintaining effective representation capacity. Additionally, M$^{2}$-CLIP++ incorporates multi-scale feature aggregation to effectively merge features across different semantic levels. Extensive experiments demonstrate that our models achieve state-of-the-art supervised learning performance while maintaining exceptional generalization capabilities. Code will be made available at https://github.com/sallymmx/m2clip.",
     "doi": "10.1109/tpami.2026.3739421"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Motion Controlled Text-to-4D Generation with Multi-View Video Diffusion Model",
     "authors": "Runxin Liu, Yang Chen, Yingwei Pan, Hongtao Xie, Yongdong Zhang, Ting Yao, Tao Mei",
     "abstract": "Recent advances in 2D and 3D generative modeling have paved the way for 4D generation. However, existing methods predominantly focus on text-to-4D generation, emphasizing temporal smoothness and spatial consistency while often neglecting precise motion control. Furthermore, due to the inherent ambiguity of text descriptions, current approaches fail to generate specific and controllable motion patterns. To address this limitation, we propose Motion4D, a rigging-free framework that animates static humanoid meshes with arbitrary initial poses by replicating the motion pattern of a reference sequence. Crucially, Motion4D adopts a generate-then-animate paradigm: it first synthesizes multi-view videos to capture precise spatiotemporal dynamics, and then explicitly uses these videos to drive the input 3D mesh without altering its topology or vertex-face connectivity. To facilitate training, we curate Motion4D-Video, a large-scale multi-view dataset featuring a paired structure where diverse characters perform identical motions under consistent camera settings. Leveraging this dataset, we develop MoMuDiff, the first motion-controlled multi-view video diffusion model. MoMuDiff is conditioned on reference videos for motion cues and static images for appearance and geometry. MoMuDiff employs a two-stage training strategy to disentangle motion from appearance, enabling the generation of multi-view videos that faithfully replicate reference dynamics while effectively preserving the target's geometry. Building upon these generated videos, we further introduce a Gaussian-Proxied Mesh Animation algorithm, which utilizes a dense, topology-aware Gaussian field to robustly transfer the synthesized dynamics onto the target mesh while leaving its topology and vertex-face connectivity unchanged. Extensive experiments demonstrate that Motion4D achieves robust, controllable motion transfer from arbitrary starting poses, outperforming prior approaches in both fidelity and controllability.",
     "doi": "10.1109/tpami.2026.3739585"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Survey on Archetypal Analysis",
     "authors": "Aleix Alcacer, Irene Epifanio, Sebastian Mair, Morten Morup",
     "abstract": "Archetypal analysis (AA) was originally proposed in 1994 by Adele Cutler and Leo Breiman as a computational procedure for extracting distinct aspects, so-called archetypes, from observations, with each observational record approximated as a mixture (i.e., convex combination) of these archetypes. AA thereby provides straightforward, interpretable, and explainable representations for feature extraction and dimensionality reduction, facilitating the understanding of the structure of high-dimensional data and enabling wide applications across the sciences. However, AA also faces challenges, particularly as the associated optimization problem is nonconvex. This is the first survey that provides researchers and data mining practitioners with an overview of the methodologies and opportunities that AA offers, surveying the many applications of AA across disparate fields of science, as well as best practices for modeling data with AA and its limitations. The survey concludes by explaining crucial future research directions concerning AA.",
     "doi": "10.1109/tpami.2026.3740133"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Flexible Targeted Adversarial Alignment with Frequency-based Visual Focus for Attacking Large Vision-Language Models",
     "authors": "Daizong Liu, Tianyao Luo, Junhao Dong, Xiaowen Cai, Hao He, Weidong Wang, Runwei Guan, Jianfeng Dong, Pan Zhou, Bo Du, Hui Xiong",
     "abstract": "Although Large Vision-Language Models (LVLMs) have shown great capabilities across various downstream tasks, they are proven to be vulnerable to adversarial examples, thus resulting in critical safety issues. Existing adversarial attacks against LVLMs predominantly rely on uniform, image-wise perturbations, while largely overlooking how these models internally perceive and prioritize visual structures during multimodal alignment. Moreover, most prior LVLM attack methods are designed for either white-box or black-box settings, heavily depending on full-model gradients or sophisticated transfer heuristics, which incur substantial computational and resource costs and limit their practical scalability. In this paper, we propose a novel and efficient gray-box attack framework for LVLMs that only accesses the visual encoder and explicitly exploits the frequency sensitive visual focus mechanisms underlying LVLM's reasoning. Our key insight is that LVLMs exhibit non-uniform sensitivity to different frequency components of visual features, and adversarial perturbations that are selectively aligned with these frequency aware visual focuses can induce more effective and controllable targeted semantic misalignment, even without interacting with the language model or cross-modal fusion modules. Specifically, we introduce a frequency-based visual focus modeling strategy that adaptively identifies and emphasizes visually salient frequency components that are most sensitive to the LVLM's intrinsic focus, enabling the extraction of key adversarially exploitable visual features. Building upon these focused visual representations, we further propose a flexible global-subject-local adversarial alignment mechanism, which jointly aligns holistic visual semantics and localized discriminative features with the target semantic embeddings. This design allows the attack to capture both coarse-grained semantic correspondence and fine grained visual cues and thereby facilitates more robust and controllable adversarial alignment. Our framework provides a practical and effective paradigm for studying frequency-aware adversarial vulnerabilities in LVLMs under realistic gray-box settings. Extensive experiments on multiple LVLM architectures and benchmarks demonstrate that our method consistently out performs state-of-the-art attacks.",
     "doi": "10.1109/tpami.2026.3740091"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Quickest Causal Change Point Detection by Adaptive Intervention",
     "authors": "Haijie Xu, Bo Zhang, Jie Guo, Chen Zhang",
     "abstract": "We consider the sequential change point detection problem in linear causal graphs that explicitly incorporates interventions. In such graphs, changes can propagate through the graph structure to multiple nodes. Under a single-change setting, we introduce a centralization technique that characterizes how the change propagated across nodes can be concentrated into a single dimension. For an edge change, we further show that appropriately selecting the intervention node can amplify the magnitude of the change, thereby improving detection performance. Accordingly, we develop an algorithm for setting intervention values, which facilitates the identification of optimal intervention nodes based on Kullback-Leibler divergence. Using these intervention values, we further propose two change detection methods, each equipped with an adaptive intervention policy that balances exploration and exploitation. Under a single-change setting, we establish the first-order asymptotic optimality of the proposed methods, and further evaluate their empirical performance, including robustness under multiple changes, through simulations and two case studies.",
     "doi": "10.1109/tpami.2026.3740105"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MORIC: CSI Delay-Doppler Decomposition for Robust Wi-Fi-based Human Activity Recognition",
     "authors": "Navid Hasanzadeh, Shahrokh Valaee",
     "abstract": "The newly established IEEE 802.11bf Task Group aims to amend the WLAN standard to support advanced sensing applications such as human activity recognition (HAR). Although studies have demonstrated the potential of sub-7 GHz Wi-Fi Channel State Information (CSI) for HAR, existing methods often degrade substantially under realistic variations across users, environments, and sensing configurations. This work addresses the poor generalization of Wi-Fi-based HAR by extracting motion-centered representations that reduce dependence on static, environment-specific, and non-activity-related CSI magnitude and phase patterns. CSI signals are transformed into the delay-profile space and decomposed into multiple Doppler velocity projections, which are modeled as observations of a moving point's velocity from different unknown directions, analogous to virtual cameras observing the same motion with varying degrees of clarity. This yields a richer activity representation than either a single aggregated Doppler estimate or the spurious, environment-dependent CSI patterns used in prior works. Since these projections are unordered and may recur due to random multipath propagation, we introduce MORIC, a novel order- and repetition-invariant time-series classification model for robust Wi-Fi-based HAR. Experimental results on the collected dataset show that the proposed method outperforms state-of-the-art approaches in cross-user hand motion recognition, especially for challenging gestures. Incorporating only a few calibration samples further improves accuracy, demonstrating MORIC's adaptability and highlighting the potential of the proposed methodology for practical Wi-Fi sensing in real-world scenarios.",
     "doi": "10.1109/tpami.2026.3740360"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Anomaly Detection and Generation with Diffusion Models: A Survey",
     "authors": "Yang Liu, Jing Liu, Chengfang Li, Rui Xi, Wenchao Li, Liang Cao, Jin Wang, Laurence T. Yang, Junsong Yuan, Wei Zhou",
     "abstract": "Anomaly detection (AD) plays a pivotal role across diverse domains, including cybersecurity, finance, healthcare, and industrial manufacturing, by identifying unexpected patterns that deviate from established norms in real-world data. Recent advancements in deep learning, specifically diffusion models (DMs), have sparked significant interest due to their ability to learn complex data distributions and generate high-fidelity samples, offering a robust framework for unsupervised AD. In this survey, we comprehensively review anomaly detection and generation with diffusion models (ADGDM), presenting a tutorial-style analysis of the theoretical foundations and practical implementations and spanning images, videos, time series, tabular, and multimodal data. Crucially, unlike existing surveys that often treat anomaly detection and generation as separate problems, we highlight their inherent synergistic relationship. We reveal how DMs enable a reinforcing cycle where generation techniques directly address the fundamental challenge of anomaly data scarcity, while detection methods provide critical feedback to improve generation fidelity and relevance, advancing both capabilities beyond their individual potential. A detailed taxonomy categorizes ADGDM methods based on anomaly scoring mechanisms, conditioning strategies, and architectural designs, analyzing their strengths and limitations. We final discuss key challenges including scalability and computational efficiency, and outline promising future directions such as efficient architectures, conditioning strategies, and integration with foundation models (e.g., visual-language models and large language models).",
@@ -40990,252 +40991,252 @@
     "doi": "10.1109/tpami.2026.3741078"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Rethinking the Aggregation Head: Competitive Slot Distillation for Robust Visual Place Recognition",
     "authors": "Guanyu Zong, Xu Li, Dong Kong, Qimin Xu, Zihang Wang, Wenkai Zhu, Dongen Li, Xieyuanli Chen, Yunhui Liu, Marcelo H. Ang Jr",
     "abstract": "Visual Place Recognition (VPR) localizes a query image by retrieving the best-matching place from a large-scale geo-tagged database. Its key challenge lies in aggregating the stable structural cues from distractor-saturated scenes into a global descriptor. Existing aggregation methods follow a single-pass paradigm that struggles to fully disentangle informative cues from distractors, and largely offload this unresolved burden onto auxiliary external modules. Inspired by natural selection, we recast aggregation as an iterative structure-distillation process, in which stable structural cues are progressively reinforced through competition, while distractor responses are suppressed to guide later iterations toward more reliable regions. Specifically, we propose the Competitive Slot Distillation (CoSDi) framework, which uses only 20 dynamically updatable learnable prototypes ($i.e.$, slots) that interact with scene features to form an affinity matrix, and imposes a zero-sum assignment along the slot dimension to drive the slots to specialize in complementary structures. Since the competition itself reveals which regions are most strongly absorbed by the slots, this affinity matrix can be directly reused as an intrinsic filtering signal to suppress unreliable regions without any auxiliary model ($e.g.$, segmentation), allowing subsequent competition to refocus on a cleaner feature pool and forming a self-reinforcing competition-filtering-refocusing loop. Experiments on eight VPR benchmarks show that CoSDi outperforms state-of-the-art methods, with a $+4.3\\%$ R@1 increase on Nordland, a structurally sparse dataset with drastic seasonal changes. Moreover, without task-specific modification, CoSDi transfers directly to Cross-View Geo-Localization (CVGL), achieving a $+6.09\\%$ R@1 gain over MEAN on SUES-200 Drone $\\to$ Satellite cross-dataset generalization, demonstrating transferability beyond its original street-level VPR setting.",
     "doi": "10.1109/tpami.2026.3740479"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Delving Deep Into Unraveling Spatio-Temporal Forgery Cues for Face Forgery Video Detection",
     "authors": "Yingjie Liu, Zonghui Guo, Ximeng Li, Jie Zhang, Haiyong Zheng, Shiguang Shan",
     "abstract": "Face Forgery Video Detection is a critical yet challenging task in determining whether a digital facial video is authentic or forged. Existing methods often rely on isolated spatial or coarsely fused spatio-temporal features, which are insufficient to mine spatio-temporal forgery cues and lead to unsatisfactory generalization performance. To this end, we strive to unravel general spatio-temporal forgery cues across three progressive levels: (1) spatial regional suspicions, (2) temporal momentary anomalies and gradual inconsistencies, and (3) spatio-temporal cumulative distortions. Accordingly, we design a hierarchical cooperation module to identify regional suspicion cues by coordinating intra-frame features across different Transformer layers of Image Encoder. Then, we devise a gradual future guidance module to unravel temporal cues by iteratively aggregating historical anomaly cues and gradually propagating inconsistency cues into future frames. Finally, we introduce a historical review module that unravels distortion cues via momentum accumulation and spatio-temporal review from future to historical frames. These three modules form Spatio-Temporal Forgery Cue Unraveling (STFCU) framework, sequentially highlighting spatial discriminative features by unraveling spatio-temporal forgery cues bidirectionally between historical and future frames. Extensive experiments and ablation studies demonstrate effectiveness of STFCU method, achieving state-of-the-art performance across diverse unseen datasets and manipulation methods.",
     "doi": "10.1109/tpami.2026.3739838"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "XS-VID: A Large-Scale Benchmark for Small Object Detection and Tracking in Videos",
     "authors": "Jiahao Guo, Ziyang Xu, Lianjun Wu, Fei Gao, Wenyu Liu, Xinggang Wang",
     "abstract": "Small object detection and tracking in videos remain critical yet underexplored challenges in computer vision, particularly for applications such as public safety, aerial surveillance, and autonomous driving. Existing benchmarks offer limited support due to limited numbers of small objects, constrained category diversity, and narrow scene coverage. To address these limitations, we introduce XS-VID, a large-scale video benchmark comprising 223K frames and 1.4M annotated bounding boxes across 374 video sequences spanning diverse scene types. XS-VID provides extensive coverage of small-object scales, particularly for extremely small (0 ∼ 122 pixels) and small (122 ∼ 202 pixels) objects, which collectively constitute over 55% of all annotations. For systematic evaluation, we establish three dedicated tracks: Detection, multiple object tracking (MOT), and single object tracking (SOT), and extensively test the existing state-of-the-art methods on each. The experimental results indicate that existing methods face significant challenges with XS-VID, mainly stemming from insufficient modeling of spatiotemporal features at small scales. To tackle these challenges, we propose a lightweight, high-precision detection framework dubbed YOLOFT. It enhances small-object feature representation and spatiotemporal integration while preserving high detection speed,thereby achieving improved accuracy and robustness onboth the XS-VID and VisDrone benchmarks.",
     "doi": "10.1109/tpami.2026.3741044"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning Group Interactions and Semantic Intentions for Multi-Object Trajectory Prediction",
     "authors": "Mengshi Qi, Yuxin Yang, Huadong Ma",
     "abstract": "Effective modeling of group interactions and dynamic semantic intentions is crucial for forecasting behaviors like trajectories or movements. In complex scenarios like sports, agents' trajectories are influenced by group interactions and intentions, including team strategies and opponent actions. To this end, we propose a novel diffusion-based trajectory prediction framework that integrates group-level interactions into a conditional diffusion model, enabling the generation of diverse trajectories aligned with specific group activity. To capture dynamic semantic intentions, we frame group interaction prediction as a cooperative game, using Banzhaf interaction to model cooperation trends. We then fuse semantic intentions with enhanced agent embeddings, which are refined through both global and local aggregation. Furthermore, we expand the NBA SportVU dataset by adding human annotations of team-level tactics for trajectory and tactic prediction tasks. Extensive experiments on three widely adopted datasets demonstrate that our model outperforms state-of-the-art methods.",
     "doi": "10.1109/tpami.2026.3740986"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Spatial-Frequency Learning for Scanning Transmission Electron Microscopy Image Enhancement",
     "authors": "Hesong Li, Ying Fu, Ziqi Wu, Ruiwen Shao, Tao Zhang",
     "abstract": "Scanning Transmission Electron Microscopy (STEM) enables the observation of atomic arrangements at sub-angstrom resolution and plays a key role in the discovery and characterization of advanced materials. Raw STEM images are often noisy and blurred due to multiple degradations. Although recent deep learning methods improve STEM images, their performance remains limited under severe degradations. In this work, we propose a spatial-frequency learning framework for STEM image enhancement. Specifically, we design a spatial-frequency fusion network that exploits periodic atomic arrangements in the frequency domain and restores local atomic details in the spatial domain. Spatial- and frequency-domain features are enhanced separately and then fused. We also present a STEM noise calibration method for synthesizing more realistic STEM images. The parameters of scan noise, pointwise noise, and background noise are estimated through statistical analysis and fitting of real STEM images. Using these calibrated parameters, we construct a diverse dataset containing a wider range of atomic arrangements, imaging modes, and degradations. Random masks combine different atomic arrangements to simulate interfaces between multiple materials. Experimental results demonstrate that our method achieves state-of-the-art enhancement performance on synthetic datasets and real images of advanced materials while improving atomic localization accuracy.",
     "doi": "10.1109/tpami.2026.3740932"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MaskGaussian++: Probabilistic Masks for General 3D Gaussian Representation",
     "authors": "Yifei Liu, Yuanyuan Gao, Yifan Zhan, Sheng Xu, Yuning Gong, Jiaqi Chen, Yuchen Yang, Dingwen Zhang, Yinqiang Zheng, Xiao Sun, Zhihang Zhong",
     "abstract": "While 3D Gaussian Splatting (3DGS) has demonstrated remarkable performance in novel view synthesis and realtime rendering, the high memory consumption due to the use of millions of Gaussians limits its practicality. To mitigate this issue, improvements have been made by pruning unnecessary Gaussians, either through a hand-crafted criterion or by using learned masks. However, these methods deterministically remove Gaussians based on a snapshot of the pruning moment, leading to sub-optimized reconstruction performance from a long-term perspective. To address this issue, we introduce MaskGaussian++, which models Gaussians as probabilistic entities rather than permanently removing them, and utilize them according to their probability of existence. To achieve this, we propose a masked-rasterization technique that enables unused yet probabilistically existing Gaussians to receive gradients, allowing for dynamic assessment of their contribution to the evolving scene and adjustment of their probability of existence. Beyond vanilla 3DGS, this probabilistic masking is a model-agnostic mechanism for the broader Gaussian family: we adapt it to neural (anchor-based) Gaussians with a shared anchor mask, and to distributed multi- GPU Gaussians with a distributed masked-rasterizer, through which we further uncover a log-linear scaling law of Gaussian Splatting spanning up to 90 million primitives, and to dynamic 4D Gaussians with a single time-invariant per-primitive mask that transfers across two structurally different 4D representations. Extensive experiments demonstrate the superiority of the proposed method: on vanilla 3DGS it prunes over 60% of Gaussians on average with only a 0.02 PSNR decline, halves the storage of neural Gaussians, scales $2\\times$ more efficiently than Grendel-GS in large-scale distributed training, and compressing dynamic 4D Gaussians several-fold at on-par or better quality.",
     "doi": "10.1109/tpami.2026.3740477"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Reverberation: Learning the Latencies Before Forecasting Trajectories",
     "authors": "Conghao Wong, Ziqian Zou, Beihao Xia, Xinge You",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3741469"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Discovering Visual Co-occurrence for Fine-grained Image Retrieval",
     "authors": "Shijie Wang, Haojie Li, Jiangran Lyu, Qi Tian",
     "abstract": "Recent fine-grained image retrieval work predominantly focuses on learning diverse visual patterns from training set and further improving the generalization capability when confronted with unseen categories. However, such a design under-exploits the compositional structure of fine-grained objects, leading to rare semantics being easily overwhelmed by more universal ones, such as large-range bird feathers, and even overlooked. Consequently, it fails to identify unknown subcategories characterized by these rare semantics, thereby decreasing retrieval performance. As a remedy, we propose a novel Visual Co-occurrence Discovery Network (VCDN) to discover semantic co-occurring relationships within objects and facilitate the inference of their compositional structures. VCDN leverages the object's compositional structures to ensure equal representation of diverse semantics, reducing the dominance of more universal semantics and highlighting rare ones. Technically, VCDN involves initially employing a sliding-window sampling strategy to uniformly extract local regions from images. From these regions, visual semantics are distilled to identify comprehensive visual representation within objects. Recognizing the disparity in saliency within these semantics, VCDN establishes local intra-semantic correspondences to adjust their saliency levels, leveraging complementary information from semantically related concepts. Furthermore, co-occurring relationships among diverse semantics are dynamically modeled through grouping and interaction, enabling precise inference of the object's compositional structure and emphasizing rare semantics. Quantitative and qualitative experiments show that VCDN achieves promising performance on fine-grained and product retrieval datasets.",
     "doi": "10.1109/tpami.2026.3741536"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Zero-Shot Video Translation and Editing With Frame Spatial-Temporal Correspondence",
     "authors": "Shuai Yang, Junxin Lin, Yifan Zhou, Ziwei Liu, Chen Change Loy",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3740757"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "A Depth Complementary Framework for Monocular 3D Object Detection in Autonomous Driving",
     "authors": "Longfei Yan, Pei Yan, Xuanyu Xiang, Yihua Tan, Yandong Wen",
     "abstract": "Monocular 3D object detection offers a cost-effective solution for 3D localization from a single image in autonomous driving, yet its accuracy remains fundamentally limited by depth estimation due to the ill-posed nature of 2D-to-3D mapping. Existing methods attempt to reduce estimation variance by ensembling predictions from multiple depth branches that primarily rely on local cues. However, we observe that these estimates exhibit systematic one-sided biases, where depth prediction errors for the same object tend to be predominantly either positive or negative. To address this limitation, we propose MonoCD, a novel framework that enhances depth complementarity through two key innovations. First, we introduce a depth branch that incorporates ground elevation as a global cue to complement conventional local cues. Second, we develop a bias-compensating formulation for depth prediction that applies an opposite-signed design to local cues, actively counteracting their systematic biases. Owing to these two components, MonoCD achieves substantially improved depth complementarity by generating more anti-correlated estimates. Extensive experiments on the KITTI and Waymo benchmarks show that MonoCD achieves state-of-the-art performance. Moreover, the proposed depth branch is lightweight and plug-and-play, making it readily applicable to boost existing monocular 3D detection frameworks.",
     "doi": "10.1109/tpami.2026.3741591"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Physics-Informed Dataset Distillation",
     "authors": "Lisheng Wen, Lei Zhang",
     "abstract": "Dataset Distillation (DD) compresses a large real dataset into a substantially smaller synthetic set for training purposes while preserving the essential semantic information. Distribution-matching DD methods empirically design statistical alignment losses to optimize the synthetic set, aiming to preserve the crucial representativeness and diversity of the real dataset. However, relying solely on statistical information is difficult to truly reflect representativeness and diversity, making it impossible to obtain such exquisite synthetic sets. To address this limitation, motivated by free energy minimization principle that governs the physical system toward the equilibrium state, we first reveal the interesting similarity between the desired state of the synthetic set in DD and the equilibrium state of a particle system. It inspires us to derive a principled optimization objective in DD to enable the solved synthetic set toward the desired state. Based on this finding, we propose a Physics-Informed Dataset Distillation (PIDD) framework that optimizes the synthetic set by minimizing free energy. To implement the free energy minimization, we mathematically prove the free energy minimization is equivalent to minimizing the Kullback-Leibler (KL) divergence between the synthetic and real distributions. By applying random projection and then approximating the projected features as a Gaussian, we obtain a sliced KL surrogate for the free energy that admits a tractable closed-form expression. Extensive experiments on standard benchmarks demonstrate that PIDD achieves the first or second place in 18 out of 26 evaluation tasks, exhibits strong cross-architecture generalization, presents interpretable evolution process following the free energy minimization principle, and highlights the potential of physics principles in dataset distillation.",
     "doi": "10.1109/tpami.2026.3741107"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "GPU-Accelerated Computation of Persistent Homology for Topological Analysis of Image Data",
     "authors": "Fan Wang, Hubert Wagner, Rezaul Chowdhury, Chao Chen",
     "abstract": "In recent years, persistent homology has seen rapid adoption in deep learning, yet its computation remains a major bottleneck in network training. This paper introduces TopoGPU, a GPU streaming pipeline that computes persistence diagrams of cubical complexes induced by 2D and 3D images. TopoGPU streams the input image chunk by chunk, processing each chunk with massively parallel GPU kernels on a grid of GPU blocks; the resulting boundary relations are accumulated in host memory, where the CPU performs the boundary matrix reduction. TopoGPU introduces a stratification-aware discrete Morse matching that provably preserves persistent homology under streaming, together with a parallel topological sorting algorithm and a parallel V-path parity algorithm for deriving Morse boundaries on the GPU. TopoGPU outperforms Cubical Ripser, a state-of-the-art method for persistent homology computation, on every benchmark evaluated, achieving an average end-to-end speedup of 53.24x and a maximum of 198.01x. We further integrate TopoGPU into a topology-preserving deep network, demonstrating that it substantially reduces the cost of persistent homology computation during network training. TopoGPU is open source, with pre-built binaries, Google Colab notebooks, and Docker images available at the project's GitHub page: https://github.com/seravee08/GPU-Computation-of-Persistent-Homology-for-Image-Data.",
     "doi": "10.1109/tpami.2026.3741473"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Causal Effect Estimation Under Networked Interference Without Networked Unconfoundedness Assumption",
     "authors": "Weilin Chen, Ruichu Cai, Jie Qiao, Yuguang Yan, José Miguel Hernández-Lobato",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3741691"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MotionRFT: Unified Reinforcement Fine-Tuning for Text-to-Motion Generation",
     "authors": "Xiaofeng Tan, Wanjiang Weng, Hongsong Wang, Fang Zhao, Xin Geng, Liang Wang",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3741371"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Dual Uncertainty-Aware Guidance for Test-Time Visual Retrieval Under Distributional Variations",
     "authors": "Yuanpeng He, Lijian Li, Linyu Li, Wenpin Jiao, Chi-Man Pun, Qingsong Wen, Zhi Jin",
     "abstract": "Visual retrieval systems remain highly vulnerable to test-time distribution shifts caused by corruption, degradation, and environmental changes. Unlike classification, retrieval-time adaptation must preserve ranking consistency in a similarity space, where the dominant failure mode is not only inaccurate prediction confidence but also unreliable similarity-induced pseudo-supervision. To address this issue, we propose Dual Uncertainty-Aware Guidance (DUG), a test-time adaptation framework for visual retrieval that explicitly separates three roles: feature modulation, pseudo-label reliability estimation, and uncertainty-calibrated optimization. DUG contains a Mixture of Prompts module for input-conditional feature modulation, a Max-Mean Uncertainty (MMU) estimator to reweight unreliable pseudo-matches in the similarity matrix, and a Dynamic Calibration via Evidential Uncertainty (DCU) mechanism to regulate the strength of test-time updates according to sample-wise evidential confidence. The resulting objective encourages the model to trust more reliable matches while avoiding over-aggressive adaptation on ambiguous samples. Extensive experiments on Revisited Oxford and Revisited Paris under 12 corruption types show that DUG consistently improves retrieval robustness over strong test-time adaptation baselines. We further clarify the adaptation protocol, the complementarity of MMU and DCU, and the practical scope of the method in terms of efficiency and deployment settings.",
     "doi": "10.1109/tpami.2026.3741282"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "On Diffusion Process of SE(3)-Invariant Manifold Over Pairwise Distance Matrices",
     "authors": "Zihan Zhou, Ruiying Liu, Jiachen Zheng, Xiaoxue Wang, Tianshu Yu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3736318"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Prototype Matters: Domain-Wise Prototype Induction for Zero-Shot Recognition",
     "authors": "Bocheng Ren, Yuanyuan Yi, Qingchen Zhang, Jun Feng, Debin Liu",
     "abstract": "Zero-Shot Learning (ZSL) has achieved remarkable progress, yet most existing methods still rely heavily on predefined semantic embeddings as supervisory signals. Such semantics are often incomplete, inaccurate, and insufficiently discriminative, resulting in ambiguous decision boundaries and limited generalization to unseen domains. In practice, predefined semantics frequently conflict with diverse instance-level visual patterns, making it extremely challenging for models to both separate classes and decode rich attribute variations under limited parameterization. Furthermore, substantial discrepancies between semantic and visual structures hinder the learning of discriminative class-level representations, especially under domain shift. Although recent efforts aim to align visual and semantic spaces, they largely overlook the importance of explicitly inducing well-separated, domain-adaptive class-level representations, which we argue is crucial for effective zero-shot recognition. Motivated by these observations, we propose a novel Domain-wise Prototype Induction Network (DPIN) that focuses on learning discriminative and adaptively separable class-level prototypes instead of directly embedding or matching predefined semantics. DPIN learns to induce prototypes guided by limited semantic priors while dynamically adjusting inter-class distances according to domain variations. Specifically, we introduce a Semantic Node Refinement with Hierarchical Guidance module to progressively rectify predefined semantics, and an Attention-based Visual Node Construction with Semantic Prior module to derive visually discriminative nodes under class- and group-level supervision. Furthermore, a Meta-Graph Learning with Interactive Knowledge Infusion mechanism collaboratively refines semantic and visual nodes at both distribution and class levels, effectively narrowing the visual-semantic gap. Based on the learned meta-graph, an Adaptive Class-level Prototype Induction strategy generates domain-wise well-separated prototypes, enabling accurate instance-level inference even under severe domain shift. Extensive experiments on three standard ZSL benchmarks demonstrate the effectiveness of DPIN, achieving 4.3% and 2.5% average accuracy improvements over state-of-the-art ZSL methods under the same settings, respectively, and validating the effectiveness of prototype-centric modeling in ZSL.",
     "doi": "10.1109/tpami.2026.3742105"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning Channel-Aware Metric Attention for Harmonised Online Visual Object Tracking",
     "authors": "Tianyang Xu, Yong Zhou, Xuefeng Zhu, Xiao-Jun Wu, Josef Kittler",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3741928"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Adaptive Incremental Fusion With Global Semantics Alignment for Multi-View Representation Learning",
     "authors": "Xiaojian Ding, Xiaoying Zhu, Lin Zhao, Xian Li",
     "abstract": "Multi-view representation learning aims to exploit complementary and consensus information from heterogeneous data sources. However, existing approaches often suffer from unstable optimization and insufficient modeling of cross-view semantic dependencies. To this end, we propose AIGA, a novel framework that unifies global consistency and adaptive complementarity. AIGA first employs residual-based attention fusion to learn cross-view incremental representations while preserving the intrinsic characteristics of current view, enabling informative and discriminative local feature enhancement. Subsequently, G-Net is introduced to dynamically regulate the intensity of complementary information flow among attention-weighted views. By adaptively filtering out redundant content and emphasizing key complementary information, G-Net effectively balances the contribution of multiple views and facilitates consistent multi-view feature integration. In addition, theoretical analysis verifies the stability of the proposed fusion process. Optimized in an end-to-end manner under reconstruction, mutual information maximization, and contrastive learning objectives, AIGA produces stable, semantically consistent, and highly discriminative multi-view representations, achieving competitive performance compared with state-of-the-art methods across multiple benchmark datasets.",
     "doi": "10.1109/tpami.2026.3742076"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Dual-View Energy-Topological Backdoor Defense for Federated Graph Learning",
     "authors": "Guancheng Wan, Yuxin Wu, Zitong Shi, Wenke Huang, Bo Du, Mang Ye",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3741546"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MaterialMVP++: High-Quality Material Generation With Neural Bump Estimation Via Multi-View PBR Diffusion",
     "authors": "Zebin He, Mingxin Yang, Shuhui Yang, Zeqiang Lai, Xiangyu Yue, Chunchao Guo, Wenhan Luo",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3742072"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SDMatte++: Grafting High-Resolution Diffusion Models for Interactive Matting",
     "authors": "Longfei Huang, Linxiao Shi, Bo Li, Peng-Tao Jiang",
     "abstract": "Recent advances in interactive image matting have achieved substantial progress in capturing the primary regions of foreground objects. However, limited generalization capability and inadequate preservation of fine-grained details remain major challenges in interactive image matting. Meanwhile, diffusion models trained on large-scale image-text pairs learn unified visual representations, which enable them to provide strong semantic priors, making them an attractive solution for interactive image matting. To this end, we propose SDMatte, a diffusion-driven interactive matting framework that leverages the strong semantic priors of diffusion models to alleviate the limited generalization capability of existing interactive image matting methods. Specifically, we transform the text-driven interaction capability of diffusion models into a visual prompt-driven interaction capability to enable interactive matting. Furthermore, we integrate coordinate embeddings and opacity embeddings of target objects into U-Net, enhancing the model's sensitivity to spatial position information and opacity information. In addition, we propose a masked self-attention mechanism that enables the model to focus on regions specified by visual prompts, leading to improved interactive performance. Nevertheless, despite the advantages of SDMatte, its large-scale architecture typically necessitates training at low resolutions, which limits its ability to effectively leverage the richer and more pronounced high-frequency information available in high-resolution images for modeling fine-grained details. To this end, we propose a high-resolution detail injection strategy that progressively incorporates high-frequency information extracted from higher-resolution images into low-resolution latent features during the upsampling process, thereby enhancing the model's capability to preserve fine-grained details. Finally, due to the substantial computational overhead of diffusion-based large-scale architectures, which poses challenges for practical deployment, we distill SDMatte and SDMatte++ to obtain lightweight variants, LiteSDMatte and LiteSDMatte++. With only slight performance degradation, the lightweight variants achieve approximately 38% reduction in parameters, around 80% reduction in FLOPs, and roughly 3× faster inference compared to the original models. Extensive experiments on multiple datasets demonstrate the superior performance of our method, validating its generalization capability, fine-grained detail preservation, and accuracy in interactive matting.",
     "doi": "10.1109/tpami.2026.3742220"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Deep Time-Series Forecasting in 10 Years: A Survey",
     "authors": "Hao Wang, Licheng Pan, Qingsong Wen, Jialin Yu, Zhichao Chen, Chunyuan Zheng, Xiaoxi Li, Zhixuan Chu, Chao Xu, Mingming Gong, Haoxuan Li, Yuan Lu, Zhouchen Lin, Philip Torr, Yan Liu",
     "abstract": "Autocorrelation is a common property of time-series, where each observation is dependent on its predecessors. In deep time-series forecasting, it raises two central challenges: ❶ designing backbone architectures to model autocorrelation in history sequences, and ❷ devising loss functions to model autocorrelation in label sequences. Recent studies have made strides in tackling these challenges, but a systematic survey examining both aspects remains lacking. To bridge this gap, this paper reviews deep time-series forecasting from an autocorrelation modeling perspective, offering two contributions beyond existing surveys. First, it introduces a taxonomy that jointly covers both backbone architectures and loss functions, whereas prior surveys provide limited coverage of the latter. Second, it analyzes the motivations and insights underlying the surveyed literature from a unified autocorrelation modeling perspective, providing a holistic overview of the field's evolution.",
     "doi": "10.1109/tpami.2026.3742172"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "VideoVista: Benchmarking Diverse and Complex Video-Language Interaction for MLLMs",
     "authors": "Yunxin Li, Xinyu Chen, Zhenran Xu, Qi Wang, Yicheng Ma, Jin Liu, Kai Chen, Youcheng Pan, Yuxin Ding, Zhefeng Wang, Baoxing Huai, Baotian Hu, Min Zhang",
     "abstract": "Multimodal AI's video comprehension reflects real-world dynamic understanding, but mainstream Video-Language Interaction (Video QA) benchmarks are primarily English-centric, narrow-domain, and only test basic perceptual or reasoning skills, lacking holistic assessment of model performance across diverse languages, domains, and complex spatiotemporal scenarios. To address these gaps, we present VideoVista, a versatile multilingual and multidomain video comprehension benchmark, built via scalable, quality-controlled automatic QA generation and manual refinement. Evaluations on 41 leading MLLMs reveal three key findings: 1) Small 7/8B open-source models rival large commercial ones with Chain-of-Thought (CoT) reasoning; 2) Models perform poorly (accuracy $\\lt $63%) on tasks requiring complex temporal reasoning (e.g., Streaming QA), with most open-source models degrading further when key information appears late in videos; 3) Fine-grained tasks (e.g., anomaly detection) see sharp performance drops and models exhibit cultural bias. We release the benchmark, automatic QA generation framework, and associated pretraining, instruction-tuning, and reinforcement learning datasets at https://github.com/HITsz-TMG/VideoVista.",
     "doi": "10.1109/tpami.2026.3741941"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Drawer Graph Neural Network for Multi-Instance Learning",
     "authors": "Jian Zhang, Jia-Xin Wu, Kai-Hong Zheng, Min-Ling Zhang",
     "abstract": "Multi-instance Learning (MIL) aims to classify data bags, while the labels of individual instances within each bag are unknown. Traditional MIL methods take the bag as the fundamental unit of analysis, classifying each bag exclusively based on the features of its constituent instances. However, when different combinations of instances form bags with distinct labels, these methods face a critical challenge: instances are isolated by bag boundaries, which prevents the model from capturing the subtle discrepancies between instance combinations across bags and thereby degrades the accuracy of bag label prediction. To tackle this issue, we design a MIL framework that takes instances as the basic analysis unit and breaks the constraints imposed by bag boundaries, explicitly extending instance correlation analysis from the intra-bag scope to the holistic instance space across bags. Under this paradigm, we propose the drawer graph neural network for MIL (DragnMIL), which formalizes the holistic instance space as a drawer graph, where bags serve as compartments that partition the space and instances are distributed among them. Bag classification is achieved by learning instance features and correlations over the drawer graph, so DragnMIL models both intra-bag instance relations and cross-bag instance correlations, enabling finer-grained discrimination of instance combinations and stronger bag classification performance. Experimental results validate that DragnMIL is effective compared with state-of-the-art methods on multiple MIL datasets.",
     "doi": "10.1109/tpami.2026.3742173"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Latency-Aware Adaptive Learning for Nonstationary Data Streams: Coordinating Concept Drift and Delayed Supervision",
     "authors": "Zeyi Liu, Zidong Wang, Songqiao Hu, Xiao He, Xuelong Li",
     "abstract": "Online learning in nonstationary environments is essential for data-stream applications, yet its reliability is often compromised by the coexistence of concept drift and verification latency. Delayed labels may introduce temporal inconsistency in model updates, while evolving distributions require timely adaptation. To address these coupled challenges, an anchor-based temporal consistency management strategy, termed ATCM, is proposed to organize delayed streams into temporally consistent sub-streams through adaptive model allocation and reuse. A drift-guided ensemble of randomized neural networks, termed DGE-RNNets, is further developed to enhance robustness via adaptive aggregation and drift-triggered refreshing. Theoretical regret analysis is provided to characterize the effect of delay patterns on long-term performance. Experiments on synthetic and real-world benchmark streams are conducted under gradual, incremental, and naturally evolving distributional changes. The results show that the proposed framework achieves competitive performance against state-of-the-art methods under the evaluated drift and verification-latency settings. In addition, the proposed framework maintains stronger robustness under increasing delay ratios while providing a balance between predictive performance and computational cost.",
     "doi": "10.1109/tpami.2026.3742576"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Efficient Incomplete Multiple Kernel Clustering With Approximation Theoretical Guarantees",
     "authors": "Weixuan Liang, Yi Zhang, Xuesong Xu, Xiaolong Li, Ke Liang, Sihang Zhou, Jiyuan Liu, Xinwang Liu",
     "abstract": "Multiple kernel clustering (MKC) algorithms achieve superior clustering performance but struggle with datasets that contain missing features. Consequently, researchers have developed incomplete multiple kernel clustering (IMKC) to address this challenge. However, existing IMKC algorithms generally suffer from low computational efficiency and lack theoretical approximation guarantees. This low efficiency makes IMKC algorithms incapable of handling large-scale datasets, limiting their applicability. The lack of theoretical approximation guarantees, in turn, leads to clustering results that are poorly interpretable and unreliable. To address these limitations, this paper proposes the Efficient Incomplete Multiple Kernel Clustering (EIMKC) algorithm, a scalable approximation framework that enables standard MKC solvers to handle incomplete kernels. Specifically, EIMKC first applies an eigen-approximation to incomplete kernels to generate a set of reduced-size base kernel matrices, which are then used to estimate kernel weights through a standard MKC algorithm. It then performs kernel imputation and consensus embedding learning in a unified alignment objective. We instantiate EIMKC with two representative MKC solvers, MKKM-MR and SMKKM, and validate it both theoretically and experimentally. Theoretically, we establish high-probability upper bounds on the learned kernel weights and the consensus embedding projector with respect to the complete-kernel solutions. Extensive experiments on multiple benchmark datasets demonstrate that the proposed EIMKC clearly outperforms current IMKC algorithms in both efficiency and clustering performance.",
     "doi": "10.1109/tpami.2026.3742483"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Beyond Convolution: Advancing Hypergraph Neural Networks with Hypergraph U-Nets",
     "authors": "Fuli Wang, Wei Qian, Daniel L Lau, Gonzalo R. Arce",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3743238"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Towards Medical Image Dataset Distillation: A Progressive Trajectory Matching and Dynamic Diversity Enhancing Method",
     "authors": "Zhen Yu, Yinsong Xu, Jiayi Xie, Yang Liu, Xiahai Zhuang, Hongbin Han, Qingchao Chen",
     "abstract": "Sharing medical image sets is essential yet challenging due to limited resource and strict regulatory, which significantly hinder the development of medical foundation models and the transfer of medical domain knowledge. In this paper, we utilize medical image dataset distillation techniques to enable effective model construction and knowledge transfer without requiring downstream users to directly access the original data. Trajectory matching has become the mainstream distillation technique, yet our empirical findings on medical image datasets reveal two critical phenomena: instability of distillation optimization and redundancy of synthetic images. To investigate these phenomena, we conduct a theoretical analysis from the perspectives of bi-level optimization and neural tangent kernel, and formally define them as two core challenges: trajectory matching drift and intra-class diversity decay, which underscore the need for more stable and diversity-preserving trajectory matching methods. Guided by the analysis results, we propose a novel progressive and diverse dataset distillation (PD$^{3}$) method, which incorporates (1) a progressive trajectory matching paradigm that progressively unrolls the student training trajectory to extend the matching horizon, while adaptively selecting optimal expert matching trajectory to ensure stable and convergent distillation optimization; and (2) a dynamic diversity enhancing module that alleviates the redundancy of synthetic images by enhancing intra-class distribution and breaking redundancy accumulation. To facilitate fair evaluation, we establish a comprehensive medical image dataset distillation benchmark covering diverse medical image modalities. Extensive experiments show that the proposed method achieves an average absolute improvement of 10.20% and a relative gain of 20.09% over prior state-of-the-art methods, highlighting its effectiveness and practical potential.",
     "doi": "10.1109/tpami.2026.3742563"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Camera-Incremental Person Re-Identification Via Geometric Representation Evolution",
     "authors": "Mang Ye, Shipeng Zhang, Wuxuan Shi, Zhijie Lu, Xingyu Gao, He Li",
     "abstract": "Person re-identification (ReID) is a core technology in large-scale intelligent surveillance systems. In practical deployments, surveillance networks evolve continuously as new cameras are incrementally integrated. As the network expands, the system not only encounters new identities but also captures previously known identities from novel camera views. However, existing LReID studies typically assume disjoint identity spaces across stages, failing to model the cumulative evolution of features induced by such expansion. To bridge this gap, we introduce Camera-Incremental Person Re-Identification (CIReID), a challenging setting that requires continuously updating representations from newly added cameras without access to historical raw data. Unlike traditional closed-set forgetting, the primary challenge in CI-ReID lies in feature space distortion and representation fragmentation across domain shifts. To address this, we propose Camera-Incremental Geometric Representation Evolution (CIGRE). First, we introduce a Dynamic Geometric Alignment (DGA) mechanism, which flexibly expands an Equiangular Tight Frame (ETF) classifier to provide a stable and scalable discriminative geometric skeleton for the evergrowing identity set. Building upon this stable structure, we propose a Cross-Camera Identity Consolidation (CCIC) strategy. By maintaining momentum-updated global prototypes, CCIC progressively aggregates the fragmented identity features revealed under novel views. Furthermore, we establish a new CI-ReID benchmark derived from standard datasets. Extensive experiments demonstrate that CIGRE effectively scales with longterm camera expansion and achieves state-of-the-art performance by strictly maintaining cross-camera consistency. Our code and models will be released.",
     "doi": "10.1109/tpami.2026.3742620"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Hierarchical Spatial-Frequency Aggregation for Spectral Deconvolution Imaging",
     "authors": "Tao Lv, Daoming Zhou, Chenglong Huang, Chongde Zi, Linsen Chen, Xun Cao",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3743399"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Mr. DETR++: Instructive Multi-Route Training for Detection Transformers with Mixture-of-Experts",
     "authors": "Chang-Bin Zhang, Yujie Zhong, Kai Han",
     "abstract": "Existing methods enhance the training of detection transformers by incorporating an auxiliary one-to-many assignment. In this work, we treat the model as a multi-task framework, simultaneously performing one-to-one and one-to-many predictions. We investigate the roles of each component in the transformer decoder across these two training targets, including self-attention, cross-attention, and feed-forward network. Our empirical results demonstrate that any independent component in the decoder can effectively learn both targets simultaneously, even when other components are shared. This finding leads us to propose a multi-route training mechanism, featuring a primary route for one-to-one prediction and two auxiliary training routes for one-to-many prediction. We propose a novel instructive self-attention mechanism, integrated into the first auxiliary route, which dynamically and flexibly guides object queries for one-to-many prediction. For the second auxiliary route, we introduce a route-aware Mixture-of-Experts (MoE) to facilitate knowledge sharing while mitigating potential conflicts between routes. Additionally, we apply an MoE to low-scale features in the encoder, optimizing the balance between efficiency and effectiveness. The auxiliary routes are discarded during inference. We conduct extensive experiments across various object detection baselines, achieving consistent improvements as demonstrated in Fig. 1. Our method is highly flexible and can be readily adapted to other tasks. To demonstrate its versatility, we conduct experiments on both instance segmentation and panoptic segmentation, further validating its effectiveness. Project page: https://visual-ai.github.io/mrdetr/",
     "doi": "10.1109/tpami.2026.3743281"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "DAAN: Mitigating Information Asymmetries for Point-Supervised Video Moment Retrieval",
     "authors": "Hao Liu, Yupeng Hu, Kun Wang, Junchao Wang, Zhiran Li, Liqiang Nie",
     "abstract": "Video Moment Retrieval (VMR), the task of identifying a specific moment in an untrimmed video from a natural language query, is a key capability for advanced video understanding. As an emerging research direction, point-supervised VMR offers a cost-effective solution by requiring minimal annotation efforts. In this paper, we explore the information asymmetries within this task: a semantic-positional asymmetry between the clarity of the visual cues and the imprecision of the annotated frame's position, and an instance-duration asymmetry between the certainty of a moment's occurrence and the ambiguity of its duration. To mitigate these asymmetries, we propose a novel framework, Dual-Asymmetry Aligned Network (DAAN), featuring two specialized components: (1) the Center-Guided Calibration module (CGC) which mitigates positional imprecision by dynamically generating a pseudo temporal center and leveraging a decomposed cross-modal attention strategy to recalibrate the feature distribution to align semantic attention with the estimated event centroid; and (2) the Duration-Aware Proposal Discriminator (DPD) which alleviates duration ambiguity by distinguishing the most plausible temporal spans. It infers missing duration information by learning query-conditioned structural compatibility between proposal content and boundary representations. Extensive experiments on TACoS, ActivityNet Captions, and Charades-STA validate the effectiveness of our proposed framework in point-supervised VMR.",
     "doi": "10.1109/tpami.2026.3742682"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "3D Reconstruction from Transient Measurements with Time-Resolved Transformer",
     "authors": "Yue Li, Shida Sun, Yu Hong, Feihu Xu, Zhiwei Xiong",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3743193"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Anchor-driven Multi-modal Multi-scale Expert Selection for Survival Prediction",
     "authors": "Tao Zhou, Ying Hu, Huazhu Fu, Yi Zhou, Xiao-Jun Wu, Haibin Ling",
     "abstract": "The integrative analysis of histopathological Whole-Slide Images (WSIs) and transcriptomic profiles holds significant promise for cancer survival prediction. However, existing methods typically project multi-modal features directly into a shared latent space without explicit alignment, leading to the entanglement of mismatched morphological cues and molecular signals. Furthermore, current fusion strategies often treat the extreme spatial heterogeneity of WSIs uniformly, lacking mechanisms to adaptively prioritize clinically relevant tissue scales for individual patients. To address these limitations, we propose an Anchor-driven Multi-modal Multi-scale Expert Selection (AM$^2$ES) framework for survival prediction. Specifically, we present an Anchor-driven Multi-modal Fusion (AMF) module, which introduces learnable semantic anchors as cross-modal mediators to bridge the semantic gap by enforcing a structurally regularized alignment between transcriptomic features and multi-scale pathology representations. Built upon this aligned semantic space, we further design a Hierarchical Mixture-of-Experts (H-MoE) selection module to decouple the hierarchical prognostic selection process. Mimicking the pathologist's diagnostic workflow, H-MoE performs (i) Intra-scale Expert Filtering to discriminatively identify salient tumor regions within each magnification, and (ii) Inter-scale Hierarchy Routing to dynamically weight and select the most informative resolution levels. Extensive experiments on multiple TCGA cancer cohorts demonstrate that our AM$^2$ES achieves state-of-the-art performance while offering fine-grained interpretability by visualizing how specific molecular pathways drive the expert routing decisions across tissue scales. The code will be released at https://github.com/taozh2017/AM2ES.",
     "doi": "10.1109/tpami.2026.3743436"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "InCLET: In-Context Learning Embeddings from LLM-Imagined Trajectories for Embodied Robot Instruction Following",
     "authors": "Peng-Yuan Wang, Chen-Yang Wang, Jing-Cheng Pang, Haoxiang Ren, Zhilong Zhang, Xuhui Liu, Tian-Shuo Liu, Hong Qian, Yang Yu",
     "abstract": null,
@@ -41249,14 +41250,14 @@
     "doi": "10.1109/tpami.2026.3743020"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Balancing Gradient Frequencies Facilitates Inductive Inference in Algorithmic Reasoning",
     "authors": "Bong Gyun Kang, Jisoo Mok, Junsung Park, Dongjin Lee, Sungroh Yoon",
     "abstract": "Inductive inference, or extrapolation of general rules from finite instances, is understood to be the foundation of human intelligence. Unfortunately, Deep Neural Networks (DNNs) struggle with inductive inference and thus fail to learn even the simplest algorithms in Algorithmic Reasoning (AR). Existing research efforts on AR with DNNs are limited to those on the architectural design for DNNs. In this study, we investigate the influence of optimization techniques on AR performance. Through toy experiments designed to understand an optimizer's susceptibility to non-generalizing solutions in AR, we reveal that Adam, the naïve choice of optimization, is easily fooled by spurious correlations. To overcome this shortcoming of Adam, we propose a novel optimizer that avoids spurious correlations by balancing gradients of low- and high-frequencies (BGF). We present extensive experiments and analyses to demonstrate the broad and multifaceted advantages of BGF across various architectures and AR tasks. In particular, BGF expands the AR capability of all explored DNN models and even shows the potential to enable learning of tasks that they previously failed at. The observed success of BGF in climbing the Chomsky hierarchy underscores the importance of optimization for developing advanced artificial intelligence with DNNs.",
     "doi": "10.1109/tpami.2026.3742445"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Hypergraph Neural Networks: Theoretical Foundations and Applications",
     "authors": "Yue Gao, Yifan Feng, Xiangmin Han, Juan Wang, Shaoyi Du, Shihui Ying",
     "abstract": "Hypergraphs, as advanced mathematical constructs, are adept at modeling complex, multi-faceted relationships across diverse disciplines, including data mining, computer vision, and life sciences. Hypergraph Neural Networks (HGNNs) represent a significant advancement over traditional graph neural networks by efficiently capturing high-order dependencies, which are prevalent in intricate systems such as biological networks, visual data structures, and large-scale relational datasets. This capability enables more precise modeling of interactions involving multiple entities, such as gene-term associations in life sciences, multi-modal data fusion in computer vision, and collaborative patterns in data mining. This article provides a systematic introduction to HGNNs, presenting the latest advancements in their theoretical foundations, architectural designs, and interpretability analysis. We elaborate on how HGNNs address the limitations of traditional graph-based models by leveraging hyperedge-based aggregation mechanisms to encode higher-order semantics. Beyond theoretical frameworks, we highlight their versatile applications across interdisciplinary fields, including drug discovery, protein interaction prediction, visual recognition, and knowledge graph completion. Particular emphasis is placed on identifying critical theoretical challenges, discussing innovative solutions to improve model efficiency and interpretability, and offering practical guidelines for deploying HGNNs in real-world research scenarios. By bridging theoretical rigor with empirical insights, this article aims to serve as a foundational resource for both researchers and practitioners seeking to engage with HGNNs in diverse domains.",
@@ -41277,56 +41278,56 @@
     "doi": "10.1109/tpami.2026.3744172"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Referring Multi-Object Tracking with Diverse Dynamic Expressions",
     "authors": "Yani Zhang, Dongming Wu, Wencheng Han, Xingping Dong, Shengcai Liao, Bo Du",
     "abstract": "Referring understanding is a fundamental task that bridges natural language and visual content by localizing objects described in free-form expressions. However, existing works are constrained by limited language expressiveness, lacking the capacity to model object dynamics in spatial numbers and temporal states. To address these limitations, we introduce a new and general referring understanding task, termed referring multi-object tracking (RMOT). Its core idea is to employ a language expression as a semantic cue to guide the prediction of multi-object tracking, comprehensively accounting for variations in object quantity and temporal semantics. Along with RMOT, we introduce a RMOT benchmark named Refer-KITTI-V2, featuring scalable and diverse language expressions. To efficiently generate high-quality annotations covering object dynamics with minimal manual effort, we propose a semi-automatic labeling pipeline that formulates a total of 9,758 language prompts. In addition, we propose TempRMOT, an elegant end-to-end Transformer-based framework for RMOT. At its core is a query-driven Temporal Enhancement Module that represents each object as a Transformer query, enabling long-term spatial-temporal interactions with other objects and past frames to efficiently refine these queries. TempRMOT achieves state-of-the-art performance on both Refer-KITTI and Refer-KITTI-V2, demonstrating the effectiveness of our approach. The source code and dataset is available at https://github.com/zyn213/TempRMOT.",
     "doi": "10.1109/tpami.2026.3745142"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Inter- and Intra-Domain Priors Guided Mosaic-Based Spectral Imaging",
     "authors": "Jinyang Liu, Fangjin Lei, Heng Yang, Shutao Li, Renwei Dian, Nan Wang",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3744888"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "HOIAnimator++: Towards a Unified Semantic-Contact Paradigm for Human-Object Interaction Generation",
     "authors": "Shuai Li, Jinghao Li, Xinyu Zhang, Wenfeng Song, Yang Gao, Aimin Hao, Xia Hou, Chenglizhao Chen, Ning Li, Hong Qin",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3744952"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Redefining 360° Video Navigation: A Novel Benchmark for Enhanced Immersive and Automated Exploration",
     "authors": "Xinyu Liu, Mengke Song, Ziming Wang, Chenglizhao Chen, Aimin Hao, Shuai Li, Hong Qin",
     "abstract": "360° video navigation aims to model users' viewing behavior in immersive videos through continuous viewport selection. This task is challenging because human viewing is not driven by instantaneous responses to local saliency, but by continuous decisions that evolve with semantic events over time, involving attention shifts across events and long-term viewport changes. However, progress remains limited, mainly due to the lack of a well-established benchmark, resulting in limitations in data, annotation, and evaluation. Current datasets are limited in scale and diversity, and mostly consist of short or single-event videos, making cross-event viewing behavior underrepresented. Existing annotation methods rely on frame-level or short-term clustering, which emphasizes local consistency but fails to capture temporal continuity and the rationality of viewport selection during event transitions. Existing metrics focus on spatial overlap or trajectory consistency, ignoring motion-direction agreement between predicted and ground-truth navigation trajectories. As a result, spatially accurate predictions may still follow incorrect motion directions, leading to unreliable evaluation of viewing behavior. To address these issues, we construct a new benchmark for 360° video navigation in multi-event scenarios, with a standardized data and annotation pipeline and a more discriminative evaluation protocol. We further develop an event-level model to capture cross-event viewing behavior and long-term viewport evolution. Extensive experiments show that the proposed benchmark provides more reliable evaluation, and the proposed model achieves superior performance to existing methods.",
     "doi": "10.1109/tpami.2026.3745073"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Rectifying GAN Gradient Supervision Via Score Functions",
     "authors": "Mengfei Xia, Ran Yi, Nan Xue, Yujun Shen, Kairui Wen, Wenping Wang, Yong-Jin Liu",
     "abstract": "Generative adversarial networks (GANs) and diffusion probabilistic models (DPMs) have emerged as the most prominent paradigms in generative modeling, and recent works suggest that combining GANs and DPMs could further enhance generative models. While the adversarial training of GANs has been applied to knowledge distillation of DPMs in the literature, the potential of leveraging DPMs to improve GAN training remains under-explored. In this work, we demonstrate the theoretical connections between GANs and DPMs, bridging the two most important paradigms of generative models for the first time. Specifically, we show that the generator supervision from the discriminators is equivalent to the score functions from DPMs. As a result, we propose a universal solution to stabilize GAN training, GraSF, which supervises the generator through backward propagation with gradients computed by pre-trained DPMs in a closed-form manner, with almost no increase in computational cost. Regarding the experimental evidence, we first design an illustrative example to show that our GraSF helps the generator achieve global optimality even if the discriminator suffers from non-optimality. As for real-world datasets, we manage to reach the 1.96 FID on ImageNet 64x64 dataset, achieving the best performance among all GAN-based methods with no pre-trained ImageNet prior, even surpassing some leading DPMs. This significant narrowing of the performance gap between GANs and DPMs confirms the practical value of our theoretical results and the efficacy of our method. Source code has been uploaded to IEEE Xplore Code Ocean.",
     "doi": "10.1109/tpami.2026.3744834"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learned Image Coding With Generative Reference of Conditional Latents",
     "authors": "Siqi Wu, Yinda Chen, Weiming Chen, Dong Liu, K. C. Ho, Zhihai He",
     "abstract": "This paper presents a learned image compression framework that exploits semantically correlated external images as conditional coding references in the latent domain. Three reference generation methods are investigated: local dictionary retrieval, web-based image search, and diffusion-based image-text-image generation. Based on rate-distortion optimization in the latent domain, we learn a network to synthesize a conditional latent map from these correlated images, providing an effective semantic reference for conditional coding of the input image. These generation processes are synchronized between the encoder and decoder with a very low communication overhead. Our theoretical analysis shows that our approach is robust to perturbations in reference samples, with a subspace recovery error bound that is inversely proportional to the correlation between the reference and original images. This indicates a high tolerance to matching errors of the reference images. Comprehensive experiments on benchmark datasets show that our proposed generative references of conditional latents (GRCL) method achieves significant improvements in coding performance, up to 1.5 dB PSNR gain over state-of-the-art methods with a very small bit-rate overhead, approximately 0.005 bits per pixel. Our work presents a new generic framework to utilize external references for learned image compression.",
     "doi": "10.1109/tpami.2026.3744812"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "ParaDeco: Frame-Level Parallel Generative Decoding for Large-Scale Surveillance Video Analytics",
     "authors": "Xiaokun Wang, Yuting Yan, Sheng Zhang, Andong Zhu, Ning Chen, Yu Chen, Lingkun Meng, Xiangyu Li, Dongxu Wang, Yu Liang, Zhuzhong Qian, Jie Wu",
     "abstract": "Video analytics pipelines (VAPs) have been a paradigm for large-scale video analytics. Due to temporal redundancy in video, frame filtering is widely used in VAPs to reduce analysis workload. While prior works have identified decoding as a significant overhead and proposed pre-decoding filtering to mitigate it, we find that codec reference dependencies still force decoders to process many unselected frames, manifesting an over-decoding trap that bounds end-to-end throughput. This limitation stems from the reference-based design in modern codecs, which requires decoding preceding frames to reconstruct any selected one. As a result, over-decoding has become the practical bottleneck in VAPs using modern decoders, highlighting a critical but under-explored problem. To address this issue, we propose ParaDeco, a high-throughput video analytics framework featuring a novel frame-level parallel generative decoder. Unlike traditional decoders, ParaDeco adopts a decode-what-matters approach with decoupled frame dependencies. To decode arbitrary frames independently, ParaDeco generates frame-wise features as standalone skeletons using compressed video metadata, then predicts pseudo frames maintaining semantic consistency with original frames. Moreover, ParaDeco identifies which frames truly matter for analysis via delicate contribution-based frame filtering. We implement ParaDeco on a cloud server and evaluate it on large-scale real-world surveillance video datasets. Our experimental results show that ParaDeco achieves a 2.76× speedup on averagparse e compared to state-of-the-art VAPs.",
     "doi": "10.1109/tpami.2026.3745357"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Beyond the Eye: Efficient Multimodal Reasoning Via Self-Regulated Implicit Visual Tools",
     "authors": "Xiuwei Chen, Quanlin Chen, Wentao Hu, Zisheng Chen, Kun Xiang, Zehua Ma, Mingyang Zhang, Jianhua Han, Hanhui Li, Hang Xu, Xiaodan Liang",
     "abstract": null,
@@ -41340,77 +41341,77 @@
     "doi": "10.1109/tpami.2026.3745900"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "QEGF: A Quantum-Inspired Geometric and Energy-Based Fusion Framework for Multimodal Sentiment Analysis",
     "authors": "Yuxuan Hu, Yushan Pan, Minghui Zhu, Xiaojiang He, Nan Xiang, Qi Huang, Ruizhi Ning, Yanlong Cao, Zhijie Xu",
     "abstract": "Conventional Euclidean fusion paradigms in multimodal sentiment analysis (MSA) fail to capture non-Euclidean correlations and probabilistic uncertainty across modalities, often leading to misaligned affective representations and limited robustness under real-world variability. To overcome these challenges, we introduce the novel Quantum-Inspired Geometric and Energy-Based Fusion (QEGF) framework that unifies geometric sentiment representation with probabilistic uncertainty modeling for more reliable affective perception. First, the Quantum-Inspired Geometric Fusion (QGF) operator represents each modality as a trace-normalized Symmetric Positive-Definite (SPD) density descriptor, enabling second-order correlation modeling and adaptive gating via a spectral entropy statistic from each trace-normalized SPD descriptor. This design decouples structural encoding from semantic refinement, significantly mitigating performance degradation under noisy and corrupted inputs, and achieving a 4.55% Acc-2 gain over Cross-Attention in domain shift scenarios. Second, Energy-Based Uncertainty Modeling (EBUM) introduces a contrastive energy objective with a batch-level energy-dispersion signal, stabilizing convergence and yielding a lower Brier score (0.172 to 0.135) in the output-level calibration diagnostic under domain shift. Comprehensive evaluations across major benchmarks confirm that QEGF achieves state-of-the-art performance and superior resilience, laying a pathway toward more interpretable and resilient affective human-machine interaction.",
     "doi": "10.1109/tpami.2026.3746701"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SpecGradFilter: A Spectral Gradient Filtering Framework for Taming Federated Heterogeneity",
     "authors": "Liyang Yuan, Yibo Yang, Dandan Guo, Peter Richtárik, Zhouchen Lin",
     "abstract": "Federated Learning (FL) is fundamentally challenged by statistical heterogeneity, where non-identically distributed (non-IID) data induces \"client drift\" that severely hampers global convergence. While existing approaches attempt to mitigate this drift through spatial-domain gradient correction or regularization, they overlook the intrinsic spectral structure of optimization signals. In this work, we revisit client drift from a frequency-domain perspective and empirically observe a \"Spectral Bias of Drift\": in the evaluated training trajectories, a disproportionate fraction of inter-client gradient disagreement is concentrated in the lower-frequency bands of the adopted structured parameter layout. Motivated by this observation, we propose SpecGradFilter, which suppresses a small low-frequency portion of selected layer gradients and can be implemented using an FFT-based projection or spatial-domain detrending approximations. For the FFT-based realization, we establish a conditional convergence guarantee when the projection retains sufficient global descent signal and the post-filtering client heterogeneity is bounded. Extensive experiments on CIFAR-10/100, Tiny-ImageNet, and additional benchmarks show improved accuracy and time-to-target in the tested non-IID settings without increasing the per-round communication payload.",
     "doi": "10.1109/tpami.2026.3747377"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Less Is More: Efficient Black-box Attribution via Minimal Interpretable Subset Selection",
     "authors": "Ruoyu Chen, Siyuan Liang, Jingzhi Li, Shiming Liu, Li Liu, Hua Zhang, Xiaochun Cao",
     "abstract": "To develop a trustworthy AI system, it is essential to understand its behavior using attribution methods, which aim to identify the input regions that most influence the model's decisions. For discrete inputs such as images, however, accurately identifying input prediction interactions is particularly challenging because of combinatorial explosion. We formulate black-box attribution as an ordered interpretable subset-selection problem. Inspired by the marginal-gain principle of submodular optimization, the formulation permits redundancy, positive complementarity, and negative interference among input sub-regions. We propose LIMA (Less input is More faithful for Attribution), which ranks sub-regions by their contributions along a sequence of selected subsets. LIMA employs a composite objective that evaluates subsets through semantic consistency, collaboration, prediction confidence, and semantic effectiveness. We further design a bidirectional greedy search to efficiently identify important and non-critical sub-regions. Experiments on eight foundation models (CLIP, ImageBind, LanguageBind, QuiltNet, etc.) and six datasets (ImageNet, VGG-Sound, CUB-200-2011, etc.) demonstrate strong generalization and faithful interpretations with fewer sub-regions. LIMA achieves state-of-the-art Insertion, Deletion, and average highest confidence, with average improvements of 36.3% in Insertion and 39.6% in Deletion; it is also 1.6 times faster than naive greedy search. For failure attribution on incorrect predictions, LIMA improves average highest confidence by 86.1% over state-of-the-art methods.",
     "doi": "10.1109/tpami.2026.3746930"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Clustering Graphs Using Minimum Factorization Distance",
     "authors": "Jicong Fan",
     "abstract": "Clustering graphs into different groups is a challenging problem due to the difficulty in quantifying the similarity or distance between graphs, especially when the graphs are large. In this work, we propose a novel approach by treating the adjacency matrices of two graphs as kernel matrices derived from some unknown indefinite kernel function applied to two discrete distributions. Based on this view, we define a measure called MMFD to quantify the dissimilarity between graphs via the distance between their underlying distributions. We prove that MMFD is a pseudo-metric. Although the initial formulation of MMFD appears complex, we demonstrate that it admits a computationally simple closed-form solution. To enhance efficiency in large-scale clustering tasks, we further propose MMFD-KM, a method with linear time and space complexity relative to the number of graphs. Additionally, we introduce a generalized version named MFD and its variant MFD$_{\\rm{OT}}$, with theoretical guarantees, which more effectively leverage factor information from adjacency matrices. Based on MFD, an efficient graph clustering algorithm called MFD-KD is established. Experiments on synthetic graphs visually confirm the effectiveness of our methods in graph comparison. Results on 18 real-world datasets show that our approaches significantly outperform competing methods in clustering performance across three evaluation metrics, while also reducing computational time.",
     "doi": "10.1109/tpami.2026.3747791"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Statistical Degradation State Modeling for Mask-Free Shadow Removal",
     "authors": "Zhixiong Yang, Jingyuan Xia, Yuxin Zhao, Shengxi Li, Shuanghui Zhang, Zhen Liu, Yaowen Fu, Weidong Jiang, Yongxiang Liu",
     "abstract": "Shadow removal is fundamentally an ill-posed physical inverse problem, often complicated by continuous photometric gradients (penumbras) and their complex entanglement with high-frequency background textures. Existing paradigms, relying either on explicit spatial masks or implicit semantic priors from massive vision models, face challenges in reliably quantifying this continuous local attenuation, leading to structural artifacts or incurring substantial computational costs. To address these limitations, we argue that shadows should be modeled as fine-grained, physics-guided degradation states rather than heuristic spatial regions. In this paper, we propose a shadow degradation state representation paradigm by mapping the classic physical model into the second-order statistical space of the Luminance-Variation (LV) domain. Within this domain, we geometrically reveal the non-orthogonal coupling between intrinsic texture dispersion and physical illumination attenuation. To mathematically operationalize this insight, we introduce an oblique decoupling mechanism, instantiated by a structured generative estimator, that robustly extracts the baseline attenuation and effectively isolates texture fluctuations from photometric uncertainty. Building upon this, we embed the state representation into a deep-unrolled Generalized Expectation-Maximization (GEM) architecture, EM-LVNet. By alternating between statistical prior inference and uncertainty-guided spatial restoration, this framework establishes a theoretically grounded optimization loop. Extensive evaluations demonstrate that EM-LVNet achieves state-of-the-art mask-free restoration with compact computational overhead. Crucially, it exhibits superior cross-dataset generalization and strong empirical inference idempotence, validating the stability and robustness of our physics-guided degradation modeling. https://github.com/XYLGroup/EM-LVNet.",
     "doi": "10.1109/tpami.2026.3747815"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "ArtHOI: Articulated Human-Object Interaction Synthesis by 4D Reconstruction From Video Priors",
     "authors": "Zihao Huang, Tianqi Liu, Zhaoxi Chen, Shaocong Xu, Saining Zhang, Lixing Xiao, Zhiguo Cao, Wei Li, Hao Zhao, Ziwei Liu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3747767"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Rotation Equivariant Mamba for Vision Tasks",
     "authors": "Zhongchen Zhao, Qi Xie, Keyu Huang, Lei Zhang, Deyu Meng, Zongben Xu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3748291"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Task Relevance-Driven Prompt Expansion for Federated Continual Learning",
     "authors": "Jiahua Dong, Wenqi Liang, Yang Cong, Yichen Li, Hongyuan Yu, Henghui Ding, Yulun Zhang, Salman Khan, Fahad Shahbaz Khan",
     "abstract": "Federated continual learning (FCL) has attracted considerable interest by enabling local clients to continually acquire knowledge from new tasks. However, most FCL methods assume that the global server has prior knowledge of the arrival times and number of categories for new tasks, which is unrealistic in the real world. Furthermore, they neglect the importance of positive inter-task semantic relationships when learning new tasks and are significantly affected by irrelevant relationships from old tasks, thereby exacerbating catastrophic forgetting. To resolve the above challenges, we develop a novel Task Relevance-driven Prompt Expansion (TRPE) model. Specifically, to eliminate the reliance on prior knowledge of new tasks, we propose an out-of-distribution detector to identify the arrival of new tasks within local clients, along with a radius-adaptive DBSCAN to infer the quantity of categories in new tasks on the proxy server. Moreover, to explore positive inter-task relationships, we calculate the affinity between the original gradient for learning new task and its gradient orthogonal to the feature space of old tasks to evaluate semantic relevance between old and new tasks from a global perspective. Then, we use this global task relevance to determine the key-prompt pair for new tasks and identify highly related old tasks. After concatenating their prompts for training, we can leverage such positive inter-task relations to improve the continual learning of newly arriving tasks. To balance the learning of new tasks and the forgetting of old ones, a soft orthogonality constraint is applied to the local key and prompt gradients. Experiments spanning diverse datasets and backbones confirm the efficacy of our TRPE model.",
     "doi": "10.1109/tpami.2026.3748054"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Towards Generalized Pedestrian Attribute Recognition Via Hierarchical Prompts and Visual-Semantic Interaction",
     "authors": "Junyi Wu, Yan Huang, Min Gao, Yuzhen Niu, Yuzhong Chen, Qiang Wu",
     "abstract": "Pedestrian attribute recognition (PAR) aims to predict multiple semantic attributes of a person from images. Existing unimodal methods focus on learning robust visual features but fail to exploit linguistic semantics, while recent bimodal approaches rely on static prompt templates and shallow fusion, limiting their ability to model intra-class attribute variability and modality collaboration. To address these limitations, we propose a generalized PAR framework based on Hierarchical Prompt Learning and Visual-Semantic Interaction (HPLVSI). Specifically, we introduce an Image-Conditional Hierarchical-Prompt Initialization Module (IHIM) to generate context-sensitive prompts from visual inputs, and a Hierarchical Prompt Optimization (HPO) strategy to mitigate prompt overfitting and enhance attribute discrimination. To further strengthen cross-modal reasoning, a Prompt Enhancement and Regularization Module (PERM) refines linguistic representations, while a Bimodal Mutual Interaction Module (BMIM) enables effective bidirectional visual-textual collaboration. In addition, to better reflect real-world distribution shifts, we construct a new large-scale dataset, Celeb-PAR, based on long-term person re-identification data, and establish a new cross-domain PAR benchmark. Extensive experiments demonstrate that our method consistently outperforms state-of-the-art approaches (e.g., 88.97% mA on PA100K) under both standard and cross-domain settings, validating its strong generalization capability and real-world applicability.",
     "doi": "10.1109/tpami.2026.3748100"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "TraceRouter++: Causal Semantic Routing Realignment via Optimal Transport",
     "authors": "Chuancheng Shi, Shangze Li, Wenhua Wu, Hengzhi Chen, Fei Shen, Li Zhuo, Zhiyong Wang, Tat-Seng Chua",
     "abstract": "Despite their remarkable capabilities, large foundation models (LFMs) remain susceptible to adversarial manipulation. Current safety intervention methods primarily rely on the locality hypothesis, rigidly suppressing isolated neurons or features. However, harmful semantics manifest as distributed, cross-layer circuits, rendering localized ablations both brittle against complex jailbreaks and detrimental to general utility. To bridge this gap, we propose TraceRouter++, a routing-level safety intervention framework that explicitly traces safety-relevant causal routing pathways activated under harmful inputs and realigns their unsafe activation states. Our framework operates in a Discover-Trace-Realign paradigm: it first pinpoints a sensitive onset layer via attention divergence and disentangles dense activations into interpretable routing features using sparse autoencoders (SAEs). Subsequently, it maps these features to downstream causal circuits via feature influence scores (FIS). Crucially, departing from rigid suppression paradigms, TraceRouter++ introduces a constrained optimal transport (OT)-based soft routing realignment. By formulating safety intervention as a tractable coordinate- wise marginal optimal transport approximation, our method redirects unsafe activation marginals toward safe-reference marginals within causally identified routing subspaces while preserving non-selected coordinates at the intervention point. This mechanism safely redirects malicious semantic flows while leaving orthogonal computational routes intact. Extensive experiments across representative large language models (LLMs), multimodal large language models (MLLMs), and diffusion models (DMs) show that TraceRouter++ outperforms evaluated baselines, improving adversarial robustness while maintaining a favorable safety-utility trade-off.",
     "doi": "10.1109/tpami.2026.3747849"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Making Binary Classification From Multiple Unlabeled Datasets Almost Free of Supervision",
     "authors": "Yuhao Wu, Xiaobo Xia, Jun Yu, Bo Han, Gang Niu, Masashi Sugiyama, Tongliang Liu",
     "abstract": null,
@@ -41445,14 +41446,14 @@
     "doi": "10.1109/tpami.2026.3748520"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Clustering-based Supervised Training for 3D Perception",
     "authors": "Tuo Feng, Wenguan Wang, Ruijie Quan, Yi Yang",
     "abstract": "Point cloud perception poses a formidable challenge, because of not only the irregular geometries of many millions of unordered points, but also the great variations caused by depth, viewpoint, occlusion, etc. Current studies put much focus on various fancy architectural designs for learning the complex geometries of point clouds, but often place less emphasis on explicitly organizing intra-class variations in the embedding space. This raises a fundamental question: how to learn an appropriate embedding space that is aware of both discriminative semantics and challenging variations? As a response, we propose a clustering based supervised training scheme for 3D perception. Unlike current de-facto, scene-wise training paradigm, our algorithm conducts within-class clustering on the embedding space for automatically discovering subclass patterns that are latent yet representative across scenes. The mined patterns are, in turn, used to refine the corresponding embedding space, so as to respect the underlying structure of the entire training dataset and improve the robustness of variations. To pursue a more robust model with better transferability, we construct separate embedding spaces and conduct the clustering based supervised training scheme within each space. This approach cultivates robust embedding spaces that accommodate the diverse intra-class variations present within complex point cloud scenarios. Our algorithm is principled and readily pluggable to modern point cloud perception networks during training, without extra overhead during testing. With various 3D network architectures (ie, voxel-based, point-based, Transformer-based, automatically searched), our algorithm shows impressive improvements on famous point cloud segmentation datasets (ie, 2.1-3.2% on single-scan and 1.8-2.7% on multi-scan of SemanticKITTI, 1.9-2.4% on S3DIS, 1.6-2.5% on ScanNet v2, 2.3-2.7% on NuScenes, in terms of mIoU). Our algorithm even demonstrates utility in instance embedding space and 3D detection, showing 2.6-3.9% mAP gains on KITTI. Moreover, a larger gain of transfer learning (1.7% vs. 0.5%) in the coarse-to-fine transfer learning is observed for our algorithm, verifying its transferability and superiority.",
     "doi": "10.1109/tpami.2026.3749159"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Adaptive Guidance for Local Training in Heterogeneous Federated Learning",
     "authors": "Jianqing Zhang, Yang Liu, Yang Hua, Zhenzhe Zheng, Han Yu, Yuyin Zhou, Jian Cao, Qiang Yang",
     "abstract": "Model heterogeneity poses a significant challenge in Heterogeneous Federated Learning (HtFL). In scenarios with diverse model architectures, directly aggregating model parameters is impractical, leading HtFL methods to incorporate an extra guiding objective alongside the original local objective on each client to facilitate collaboration. However, this often results in a mismatch between the guiding and local objectives. To resolve this mismatch and ensure the guiding objective consistently benefits each client's original objective rather than interfering with it, we propose Federated Learning-to-Guide (FedL2G), a federated method that adaptively learns to guide local training in a meta-learning manner. In this way, the client can learn the necessary knowledge from the process of aligning globally shared information, thereby compensating for the required information for its local task. We theoretically prove that FedL2G achieves a non-convex convergence rate of $\\mathcal {O}(1/T)$. We also conduct extensive experiments across three types of data heterogeneity and six model heterogeneity settings, using 14 heterogeneous model architectures (e.g., CNNs and ViTs). The results show that FedL2G consistently outperforms 12 state-of-the-art methods in terms of test accuracy (both in-distribution and out-of-distribution) as well as communication and computational overhead, across standard benchmark datasets and specialized medical scenarios.",
@@ -41466,14 +41467,14 @@
     "doi": "10.1109/tpami.2026.3749817"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "SparScene: Efficient Traffic Scene Representation via Sparse Graph Learning for Large-Scale Trajectory Generation",
     "authors": "Xiaoyu Mo, Jintian Ge, Zifan Wang, Chen Lv, Karl H. Johansson",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3750173"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Measuring, Revealing and Mitigating Harmful Content Propagation in Recommender Systems",
     "authors": "Xiaokun Zhang, Youlin Wu, Junyu Lu, Jiamin Chen, Zhaochun Ren, Hongfei Lin, Fenglong Ma, Xue Liu, Chen Ma",
     "abstract": "Recommender systems help users navigate vast amounts of information by filtering content according to their historical behaviors. As these systems increasingly shape everyday information access, they largely determine the content users are exposed to. However, current research typically prioritizes catering to user interest, while overlooking the existence and propagation of harmful content, such as violence, hate speech, and pornography. In this work, we take a systematic step toward investigating harmful content in recommender systems from three aspects: measuring, revealing, and mitigating. First, we construct datasets with harmfulness-related annotations and present new evaluation metrics to quantitatively measure the harmfulness of recommendation results. Second, our empirical analysis reveals that users tend to engage with harmful content and prevailing recommendation methods often contribute to the proliferation of such content. Third, to address this issue, we introduce a generic framework, MitiHarm, which integrates harmfulness-related signals into both item and user representation learning. Experiments show that MitiHarm can significantly mitigate the propagation of harmful content while preserving user satisfaction. This study highlights the potential risks of modern recommender systems and establishes a foundation for developing more responsible approaches1.",
@@ -41501,21 +41502,21 @@
     "doi": "10.1109/tpami.2026.3750433"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MGDT: Multigrid Anisotropic Diffusion Transformer",
     "authors": "Matthew Korban, Peter Youngs, Scott T. Acton",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3750313"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "LaverNet: Lightweight All-in-one Video Restoration via Selective Propagation",
     "authors": "Haiyu Zhao, Yiwen Shan, Wangmeng Zuo, Yuanbiao Gou, Xi Peng",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3750371"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Unlocking the Potential of Vision Foundation Models for Multi-Task Dense Prediction via Mixture of Task Adapters",
     "authors": "Yunzhi Zhuge, Xinzhuo Yu, Sitong Gong, Lu Zhang, Pingping Zhang, Huchuan Lu",
     "abstract": "Multi-task dense prediction seeks a single, coherent representation that supports simultaneously discriminative semantic recognition and regularized geometric/structural inference. For vision foundation models, pretrained semantic invariances conflict with the frequency and smoothness biases of dense objectives; joint fine-tuning and single-route adapters therefore compress competing gradients into one update channel, causing negative transfer and unstable cross-task agreement. We frame this as two-level adaptation: task-generic alignment that preserves priors, and task-aware specialization that resolves late-stage conflicts. Based on this principle, we propose D2MoE , a Mixture of Task Adapters that explicitly factorizes these roles within a frozen DINOv3 backbone. D2MoE introduces Task-Generic Low-Rank Adaptation (TG-LoRA) in attention projections throughout the network to provide a stable, shared adaptation channel, and a Task-Adaptive Mixture of Experts (TA-MoE) injected only at the final attention block of each stage to enact sparse, task-conditioned perturbations of token mixing in a single forward pass. A Semantic Prior Injector further couples multi-level task features with frozen foundation priors to reinforce semantic coherence while preserving boundary and structural fidelity. Experiments across diverse benchmarks substantiate that this structured factorization yields robust multi-task improvements with a small trainable footprint, establishing a principled and scalable route to prior-preserving, foundation-centric multi-task dense perception.",
@@ -41529,21 +41530,21 @@
     "doi": "10.1109/tpami.2026.3750637"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Text-to-Image Diffusion Sample Selector for Learning With Noisy Labels",
     "authors": "Senyu Hou, Gaoxia Jiang, Xinyi Zheng, Yaqing Guo, Wenjian Wang",
     "abstract": "Large-scale datasets inevitably contain noisy labels, compelling deep neural networks to overfit and degrade in performance. Existing learning with noisy labels (LNL) approaches partially alleviate this through sample selection. However, selection processes themselves inherently rely on models trained on noisy data, which makes them prone to self-confirmation bias. To overcome this issue, we decouple sample selection from model training by proposing a Text-to-Image Diffusion Sample Selector (TIDS), which can provide a clean initial subset for downstream learning, even under various complex and extremely noisy conditions. Theoretically, we constrain the selection criteria by minimizing the generalization error bound in noisy environments to ensure the reliability of the selected samples and facilitate the effective training of robust models. Our proposed TIDS innovatively explores the semantic understanding capabilities of diffusion models. It estimates the label noise probability by evaluating the matching confidence between noisy textual labels and corresponding images, while capturing class information that more closely approximates the ground-truth. Therefore, TIDS enables a two-stage data cleaning process: correction and selection, both of which are single-step, generic preprocessing techniques that can work out of the box with most LNL methods to improve robustness. Furthermore, we design an efficient and lightweight training framework tailored to TIDS, achieving superior performance on both synthetic and real-world noisy datasets. Code for reproducing our experiments is available at https://github.com/SenyuHou/TIDS.",
     "doi": "10.1109/tpami.2026.3750431"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MindExplore+: Towards Long-Horizon Vision-Language-Action System",
     "authors": "Weiying Xie, Daixun Li, Qingchen Zeng, Jie Du, Yunke Wang, Yusi Zhang, Mingxiang Cao, Donglai Liu, Sibo He, Leyuan Fang, Chang Xu, Yunsong Li",
     "abstract": "Vision-Language-Action (VLA) is crucial for autonomous decision-making in embodied systems. While current methods have advanced single-skill abilities, their short-horizon capability limits applicability in real-world scenarios. To address this challenge, we propose MindExplore+, a hierarchical VLA system with cross-skill capabilities for long-horizon tasks in dynamic environments. By iteratively aligning task planning and action execution, this approach ensures excellent generalization across diverse real-world scenarios. In the reasoning layer, task specific chains of thought (CoT) are designed for planning long horizon task sequences and providing meta-action signals. In the acting layer, a simple but powerful Mixture of Policy Experts strategy is built inspired by signals and multimodal inputs for adaptively selecting skill experts and generating closed-loop action sequences. Also, it presents a lightweight Multimodal Diffusion Policy (MMDP) to enhance spatial perception by fusing multi-visual modality features. Besides, the pioneering memory mechanism establishes feedback between the reasoning and acting layers, facilitating adaptive execution of long-horizon tasks and real-time replanning. Notably, we create SandGo-1k and SandThink-21k, the first expert-level multimodal embodied dataset and CoT dataset tailored for sandy environments. To further improve efficiency in embodied tasks, we introduce a Biview Token Optimization (BTO) strategy. The method prunes redundant tokens based on a set of pivot tokens to ensure preserving diversity, then low-attention tokens are aggregated to ensure preserving task relevance while further reducing sequence length. MindExplore+ is 3.01× more successful than existing methods in unstructured and dynamic environments. Furthermore, by using BTO, it achieves a 1.64× speedup and reduces FLOPs to 18.85% of the original model, while maintaining competitive task performance.",
     "doi": "10.1109/tpami.2026.3750361"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Semantic-guided Causal Representation Learning for Personalized Visual Multiple Clustering",
     "authors": "Xuechun Jing, Fuyuan Cao, Kui Yu, Jing Liu, Jiye Liang",
     "abstract": "Personalized visual multiple clustering aims to uncover multiple clustering solutions for image data based on user-specified perspectives. Existing methods typically use pre-trained Vision-Language Models to align image features with the perspective keywords for clustering. However, the pre-trained models fail to generate user-specified image representations due to the entanglement of features from different perspectives, thereby hindering the alignment between visual representations and the given keywords and ultimately degrading clustering performance. To address this, we propose Semantic-guided Causal Representation learning for Personalized Multiple Clustering (SCR-PMC), which disentangles different perspective features via semantic-guided image interventions, thereby obtaining causal visual representations for clustering. Specifically, we first construct a cross-modal structural causal model to reveal spurious correlations across different perspectives and identify the backdoor paths that affect visual representations. Following the principle of backdoor adjustment, we generate semantic-guided cross-modal confounder proxies carrying non-target perspective semantic information to construct intervention images. By enforcing representation and neighborhood consistency between the original images and their intervention images, we reduce the influence of non-target perspective factors and obtain causal visual representations. Finally, we use cross-modal alignment loss to learn optimal semantic representations that align with causal visual representations for clustering. Theoretical analysis further proves that SCR-PMC mitigates interference from non-target perspectives in target-specific representation learning. Extensive experiments demonstrate that SCR-PMC achieves competitive performance compared to existing methods on personalized visual multiple clustering tasks.",
@@ -41557,7 +41558,7 @@
     "doi": "10.1109/tpami.2026.3750284"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Revisiting Overestimation Bias of Q-learning: Breaking Bias Propagation Chains Does Well",
     "authors": "Hong Xie, Tao Tan, Defu Lian, Pu Li",
     "abstract": "This paper revisits the overestimation bias of Q-learning from a new perspective, i.e., the breaking bias propagation chains. We make five-fold contributions. First, we analyze the estimation bias propagation chains of Q-learning, and find that the bias propagated from previous steps dominates the maximum Q-value estimation bias and slows the convergence speed, instead of the current bias. Second, we propose a novel positive-negative bias alternating algorithm called Alternating Q-learning (AQ). It breaks the unidirectional estimation bias propagation chains via alternately executing Q-learning and Double Q-learning. We show theoretically that there exist suitable alternating parameters to eliminate the propagation bias. Third, we design an adaptive alternating strategy for AQ, obtaining Adaptive Alternating Q-learning (AdaAQ). It applies a softmax strategy with the absolute value of TD error to choose Q-learning or Double Q-learning for each state-action pair. Fourth, we extend AQ and AdaAQ to the large-scale settings with function approximation, i.e., including both discrete- and continuous-action Deep Reinforcement Learning (DRL). Fifth, both discrete-and continuous-action DRL experiments show that our method outperforms several state-of-the-art (SOTA) baselines drastically; tabular MDP experiments reveal fundamental insights into why our method can achieve superior performance.",
@@ -41886,14 +41887,14 @@
     "doi": "10.1109/tpami.2025.3621755"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "MvP: Learning Motion Prior for Diffusion-Based 3D Human Pose Estimation",
     "authors": "Bing Han, Chenyi Zhuang, Zhi Zuo, Pan Gao, Jie Qin, Nicu Sebe",
     "abstract": "Recent diffusion-based solutions for 3D Human Pose Estimation (HPE) leverage generative modeling to address depth ambiguity and uncertainty in 2D-to-3D lifting. While substantial progress has been made in spatial accuracy, the generation of temporally coherent trajectories remains largely underexplored, which is crucial for understanding realistic human motion. In this work, we propose to model a motion prior for temporally consistent joint trajectories, together with a pose prior for anatomically plausible 3D poses, through independent diffusion models. Specifically, we represent motion using relative joint displacements, defined as the positional differences of joints between frames. The motion prior thus refers to the distribution of relative joint-displacement sequences modeled by the displacement denoiser. Motivated by the observation that human joint motion is typically smooth over short time periods, we introduce a keyframe denoiser to estimate poses at uniformly sampled keyframes, which also serve as anchors for displacement accumulation. Accordingly, we decompose 3D HPE into keyframe estimation and displacement estimation. Two specialized denois ers with exchanged attention orders and independent objec tives are designed to capture spatial correlations and temporal dependencies, respectively. We further introduce an endpoint corrected pose aggregation scheme that accumulates predicted displacements while maintaining consistency between adjacent keyframes. Extensive evaluations on three widely used 3D HPE benchmarks, Human3.6M (H36M), MPI-INF-3DHP (3DHP), and the challenging in-the-wild 3DPW, demonstrate the effectiveness of our method in balancing spatial accuracy and temporal smoothness. Notably, MvP achieves competitive spatial accuracy under zero-shot evaluation and improved temporal consistency after adaptation to the target domain.",
     "doi": "10.1109/tpami.2026.3751442"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Learning a Conceptual Space as a Bridge for Text-Video Retrieval",
     "authors": "Yizhe Li, Sanping Zhou, Hongcheng Huo, Yonghao Dong, Le Wang",
     "abstract": "The goal of text-video retrieval is to learn a shared embedding space in which semantically relevant videos and texts have higher similarity. Recent advances employ contrastive learning to bring the paired video and text features closer. Despite these achievements, the inherent modality disparity, i.e., videos are detailed while texts are often brief, leads to the issues of incomplete correspondence and false negatives between video and text. These issues limit the effectiveness of existing contrastive learning approaches that rely on hard labels for direct text-video alignment. To this end, we present CoSTVR, a novel framework that introduces a conceptual space as a semantic bridge to enhance text-video feature alignment. Specifically, we regard concepts as a shared representation that bridges video and text modalities, and construct a conceptual codebook based on a set of concept prototypes. Building upon this codebook, we perform complementary concept-centered alignment in addition to direct text-video alignment. To implement concept-centered alignment from different feature granularities, we design token quantization and concept perception modules. Token quantization maps continuous patch-level and word-level features to discrete conceptual embeddings. Concept perception predicts the concepts present in video and text from global features, supervised by the concept labels we constructed. These two modules guide video and text features toward shared conceptual representations, grounding both modalities in a unified conceptual space. Extensive experiments demonstrate the effectiveness of CoSTVR, achieving state of-the-art performance on three popular benchmarks, MSRVTT, DiDeMo, and ActivityNet Captions. Further ablation analysis shows that our method effectively mitigates the modality gap and enhances text-video alignment.",
@@ -41921,7 +41922,7 @@
     "doi": "10.1109/tpami.2026.3751295"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Urban Architect: Steerable 3D Driving Scene Generation With Layout Prior",
     "authors": "Fan Lu, Kwan-Yee Lin, Yan Xu, Hongsheng Li, Guang Chen, Changjun Jiang",
     "abstract": "Text-to-3D generation has achieved remarkable success via large-scale text-to-image diffusion models. Nevertheless, scaling this methodology to large-scale driving scenes is underexplored. Driving scenes, characterized by numerous elements, intricate arrangement relationships, and vast scale, present a formidable barrier to the interpretability of ambiguous textual descriptions for effective model optimization. In this work, we surmount the limitations by introducing a compositional 3D layout representation into text-to-3D paradigm, serving as an additional prior. It comprises a set of semantic primitives with simple geometric structures and explicit arrangement relationships, complementing textual descriptions and enabling steerable generation. Specifically, we represent the scene via 2D Gaussian splatting and develop two innovative optimization strategies: (1) Layout-Guided Variational Score Distillation, which addresses model optimization inadequacies by conditioning the score distillation sampling process with geometric and semantic constraints of 3D layouts; (2) Semantic-Depth Score Distillation Sampling, which ensures alignment of semantics, geometry, and appearance by matching the rendered semantic and depth maps with 3D layouts. Extensive experiments substantiate the capability of our framework to scale text-to-3D generation to large-scale driving scenes that cover over 1000 m driving distance for the first time. We also present various scene editing demonstrations, showing the powers of steerable urban scene generation.",
@@ -41970,7 +41971,7 @@
     "doi": "10.1109/tpami.2026.3751756"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Spectral Super-Resolution Guided Registration for Hyperspectral and Multispectral Blind Fusion",
     "authors": "Kunjing Yang, Libin Zheng, Minru Bai, Ting Lu, Leyuan Fang",
     "abstract": null,
@@ -41998,7 +41999,7 @@
     "doi": "10.1109/tpami.2026.3751956"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Unified Human Motion Pretraining via Generative Chrono-Structural Decomposition and Alignment",
     "authors": "Jiahang Zhang, Shuai Yang, Jiaying Liu",
     "abstract": "3D human motion-language alignment remains challenging due to the complex entanglement of spatiotemporal semantics. Previous methods typically rely on holistic alignment, which overlooks fine-grained structural primitives, i.e., body parts and sub-events, inevitably leading to imprecise correspondences and limited generalization. To address this, we propose MoLA, a unified motion-language pretraining framework that explicitly decomposes and aligns motion/language at chronological and structural levels. Leveraging large language models (LLMs) as prior knowledge experts, we reformulate the coupled textual descriptions into structured part- and event-level motion concepts, enabling precise supervision for fine-grained alignment. Based on this, we further develop novel chrono-structural alignment mechanisms to facilitate correspondence learning. At the spatial level, we introduce a part-mixture learning strategy that decouples body-part motions to facilitate part-decorrelated correspondence modeling. At the temporal level, we propose Gumbel-based adaptive consistency learning coupled with a chronological order objective to address this weakly supervised event alignment task. This enables the model to dynamically localize relevant motion clips and learn temporally coherent correspondences without requiring explicit boundary annotations. Furthermore, a directional consistency regularization is involved that models semantic relationships between global motions and their local patterns. Extensive experiments on motion-text retrieval, recognition, captioning, and generation demonstrate consistent improvements over state-of-the-art methods, verifying our motivation and effectiveness for unified motion pretraining.",
@@ -42019,7 +42020,7 @@
     "doi": "10.1109/tpami.2026.3751908"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Burst Spiking Neural Networks",
     "authors": "Jiahong Zhang, Sijun Shen, Man Yao, Han Xu, Mingqiang Huang, Yonghong Tian, Bo Xu, Guoqi Li",
     "abstract": null,
@@ -42047,7 +42048,7 @@
     "doi": "10.1109/tpami.2026.3752196"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "End-to-end Semantic-centric Video-based Multimodal Affective Computing",
     "authors": "Ronghao Lin, Ying Zeng, Sijie Mai, Haifeng Hu",
     "abstract": null,
@@ -42110,7 +42111,7 @@
     "doi": "10.1109/tpami.2026.3752263"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Vector Map as Language: Toward Unified Remote Sensing Vector Mapping",
     "authors": "Yinglong Yan, Yunkai Yang, Haoyi Wang, Wei Fu, Linshan Wu, Honghu Pan, Shaobo Xia, Shanghang Zhang, Hao Chen, Leyuan Fang",
     "abstract": "Remote sensing vector mapping aims to generate structured maps of geospatial entities, such as buildings, roads, and water bodies, from remote sensing imagery. In practice, vector maps usually contain multiple category layers and heterogeneous entity structures, requiring a unified model for diverse mapping needs. However, existing methods typically represent vector objects as polygons or graphs, making them suitable only for specific categories: polygons poorly capture topological relations, while graphs often blur instance boundaries. We observe that language, as a natural medium for human communication, offers a flexible and expressive representation that can accommodate heterogeneous map elements, including geometry, semantics, and topology. Motivated by this insight, we propose Vector Map as Language (VecLang), a unified paradigm that reformulates multiclass vector mapping as structured text generation. VecLang encodes the common elements of different geospatial entities into a GeoJSON-like vector language, enabling cross-category modeling within a shared textual format. To generate this language reliably, we design a progressive vision-language mapping framework that first localizes vectorization units and then generates structured map elements. We further introduce Hierarchical Vector Language Optimization, which uses reinforcement learning to improve syntax validity, content fidelity, and map executability. We also build VecMap with 46k images and 800K instances, supporting training and evaluation across standard and generalization settings. Extensive experiments demonstrate that VecLang handles both single-class and multiclass vector mapping while achieving strong cross-dataset and open-vocabulary generalization.",
@@ -42166,7 +42167,7 @@
     "doi": "10.1109/tpami.2026.3753590"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Generative Point Cloud Registration With Match-ControlNet",
     "authors": "Haobo Jiang, Jin Xie, Jian Yang, Liang Yu, Jianmin Zheng",
     "abstract": "In this paper, we propose a novel 3D registration paradigm, Generative Point Cloud Registration, which bridges advanced 2D generative models with 3D matching tasks to enhance registration performance. Our key idea is to generate cross-view consistent image pairs that are well-aligned with the source and target point clouds, enabling geometry-color feature fusion to facilitate robust matching. To ensure high-quality matching, the generated image pair should feature both 2D-3D geometric consistency and cross-view texture consistency. To this end, we introduce DepthMatch-ControlNet and LiDARMatch-ControlNet, two matching-specific, controllable 2D generative models. Specifically, for depth camera-based 3D registration with point clouds derived from the depth maps, DepthMatch-ControlNet leverages the depth-conditioned generation capabilities of ControlNet to synthesize perspective-view RGB images that are geometrically consistent with depth maps, ensuring accurate 2D-3D alignment. Additionally, by incorporating a coupled conditional denoising scheme and coupled prompt guidance, it further promotes cross-view feature interaction, guiding texture consistency generation. To address LiDAR-based 3D registration with point clouds captured by LiDAR sensors, LiDARMatch-ControlNet extends this framework by conditioning on paired equirectangular range maps projected from 360$^\\circ$ LiDAR point clouds, generating corresponding panoramic RGB images. Our generative 3D registration paradigm is general and can be seamlessly integrated into a wide range of existing registration methods to improve their performance. Extensive experiments on the 3DMatch and ScanNet datasets (for depth-camera settings), as well as the Dur360BEV dataset (for LiDAR settings), demonstrate the effectiveness of our approach.",
@@ -42215,7 +42216,7 @@
     "doi": "10.1109/tpami.2026.3755075"
   },
   {
-    "year": 2026,
+    "year": 2027,
     "title": "Splats in Splats++: Robust and Generalizable 3D Gaussian Splatting Steganography",
     "authors": "Yijia Guo, Wenkai Huang, Tong Hu, Gaolei Li, Yang Li, Yuxin Hong, Liwen Hu, Xitong Ling, Jianhua Li, Shengbo Chen, Tiejun Huang, Lei Ma",
     "abstract": null,
@@ -42668,5 +42669,292 @@
     "authors": "Shanghui Deng, Xiao Zheng, Chang Tang, Yuanyuan Liu, Kun Sun, Jianhuan Zhuo, Jihong Zhang, Xinwang Liu",
     "abstract": null,
     "doi": "10.1109/tpami.2026.3760628"
+  },
+  {
+    "year": 2026,
+    "title": "Towards Event Enhancement: A Unified Framework for Event Denoising and Completion",
+    "authors": "Yuxing Duan, Xiaoran Zhang, Shihan Peng, Yi Chang, Haoyue Liu, Hanyu Zhou, Sheng Zhong, Luxin Yan",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761789"
+  },
+  {
+    "year": 2026,
+    "title": "Painting Generation from Classical Chinese: Dataset, Metric and Method",
+    "authors": "Guanghui Ye, Huan Zhao, Zhihua Jiang, and Keqin Li",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761794"
+  },
+  {
+    "year": 2026,
+    "title": "VISTA: Visually Guided Acoustic Transfer Filtering for 360-Degree Video-to-Spatial-Audio Generation",
+    "authors": "Guanjun Li, Zhengqi Wen, Jianhua Tao, Jiangyan Yi, Bin Liu, Ruibo Fu, Jiayi He, Xuefei Liu",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761821"
+  },
+  {
+    "year": 2026,
+    "title": "A Replicate-and-Quantize Strategy for Plug-and-Play Load Balancing of Sparse Mixture-of-Experts LLMs",
+    "authors": "Zijie Liu, Jie Peng, Jinhao Duan, Zirui Liu, Kaixiong Zhou, Mingfu Liang, Luke Simon, Xi Liu, Zhaozhuo Xu, Tianlong Chen",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761303"
+  },
+  {
+    "year": 2026,
+    "title": "Multimodal Continual Learning With MLLMs From Multi-Scenario Perspectives",
+    "authors": "Kai Jiang, Siqi Huang, Xiangyu Chen, Jiawei Shao, Hongyuan Zhang, Ping Luo, Xuelong Li",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761391"
+  },
+  {
+    "year": 2026,
+    "title": "Label Prompts Graph: Incomplete Multi-view Semi-Supervised Classification with Adaptive Graph Regularization",
+    "authors": "Tingjin Luo, Zhangqi Jiang, Xiangyao Li, Chenping Hou",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3757651"
+  },
+  {
+    "year": 2026,
+    "title": "Research on Adversarial Defense Algorithm Based on Information Geometry",
+    "authors": "Tian Wang, Jiarui Zhang, Jiacheng Chen, Aichun Zhu, Yi Yang, Baochang Zhang, Hichem Snoussi, Jinhu Lü",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761932"
+  },
+  {
+    "year": 2026,
+    "title": "FairVision: Fair Identity Scaling for Equitable Deep Learning in Eye Disease Screening",
+    "authors": "Yan Luo, Muhammad Osama Khan, Yu Tian, Zehao Dou, Hao Huang, Congcong Wen, Yi Fang, Mengyu Wang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3762017"
+  },
+  {
+    "year": 2026,
+    "title": "Bench2Drive-VL: Benchmarks for Closed-Loop Autonomous Driving with Vision-Language Models",
+    "authors": "Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, Junchi Yan",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761762"
+  },
+  {
+    "year": 2026,
+    "title": "MonoAGP: Perspective Geometry-Guided Monocular 3D Object Detection",
+    "authors": "Ruobin Gao, Yu Zhang, Yan Zhang, Jiangfan Zhang, Zhiguang Shi, Longguang Wang, Cheng Wang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3759443"
+  },
+  {
+    "year": 2026,
+    "title": "MIC-BEV: Multi-Infrastructure Camera Bird's-Eye-View Transformer with Relation-Aware Fusion for 3D Object Detection",
+    "authors": "Yun Zhang, Zhaoliang Zheng, Johnson Liu, Zhiyu Huang, Zewei Zhou, Zonglin Meng, Tianhui Cai, Jiaqi Ma",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3761844"
+  },
+  {
+    "year": 2026,
+    "title": "The Bayesian Confidence (BACON) Estimator for Deep Neural Networks",
+    "authors": "Patrick D. Kee, Max J. Brown, Jonathan C. Rice, Christian A. Howell",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3762767"
+  },
+  {
+    "year": 2026,
+    "title": "UCVCIM2: Unsupervised Cross-View Contribution Imbalance Modeling and Mitigation for Deep Multi-view Clustering",
+    "authors": "Siwei Wang, Fangdi Wang, Qing Liao, Kunlun He, Xinwang Liu, En Zhu",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3763578"
+  },
+  {
+    "year": 2027,
+    "title": "Correction to “A Time-Consistency Curriculum for Learning From Instance-Dependent Noisy Labels”",
+    "authors": "Songhua Wu, Tianyi Zhou, Yuxuan Du, Jun Yu, Bo Han, Tongliang Liu",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3744167"
+  },
+  {
+    "year": 2026,
+    "title": "Reasoning Language Models: A Blueprint",
+    "authors": "Maciej Besta, Julia Barth, Eric Schreiber, Ales Kubicek, Afonso Catarino, Robert Gerstenberger, Piotr Nyczyk, Patrick Iff, Yueling Li, Sam Houliston, Tomasz Sternal, Marcin Copik, Grzegorz Kwaśniewski, Jürgen Müller, Łukasz Flis, Hannes Eberhard, Zixuan Chen, Hubert Niewiadomski, Torsten Hoefler",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3763604"
+  },
+  {
+    "year": 2026,
+    "title": "A Differentiable Framework for End-to-End Learning of Hybrid Structured Compression",
+    "authors": "Moonjung Eo, Suhyun Kang, Wonjong Rhee",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3764236"
+  },
+  {
+    "year": 2026,
+    "title": "Unified Relational Graph Learning for Molecular Representation under Property Cliffs",
+    "authors": "Yaqing Wang, Yingjie Tan, Hansi Yang, Quanming Yao, James T. Kwok",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3762926"
+  },
+  {
+    "year": 2026,
+    "title": "MAP: Efficient and Scalable Multimodal Learning for Air Quality Forecasting",
+    "authors": "Gaoyun Lin, Jiaming Ma, Zhengyang Zhou, Binwu Wang, Yang Wang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3764305"
+  },
+  {
+    "year": 2026,
+    "title": "Learning Spatial-Angular Similarity Representations for Light Field Super-Resolution",
+    "authors": "Zeyu Xiao, Yang Zhao, Yu Liu, Zhao Zhang, Wei Jia",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3764080"
+  },
+  {
+    "year": 2026,
+    "title": "RAP++: High-Resolution Image Perception Meets Visual Retrieval-Augmented Generation",
+    "authors": "Yong Luo, Wenbin Wang, Yongcheng Jing, Liang Ding, Yingjie Wang, Bo Du, Dongjing Shan, Dacheng Tao",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765071"
+  },
+  {
+    "year": 2026,
+    "title": "MAIL++: Multi-Modal Bi-directional Agent Layer for Vision-Language Models",
+    "authors": "Kaixiang Chen, Pengfei Fang, Hui Xue",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766163"
+  },
+  {
+    "year": 2026,
+    "title": "Hyperbolic Visual Hierarchy for Small Object Referring Image Segmentation",
+    "authors": "Jinghao Bian, Mingtao Feng, Fangfang Wu, Yiqi Li, Jie Feng, Weisheng Dong",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765526"
+  },
+  {
+    "year": 2026,
+    "title": "View-Mask Perturbation Consistency for Incomplete Multi-View Multi-Label Learning",
+    "authors": "Xi Yang, Qi Zhang, Yadong Liu, Xiaohuan Lu, Qi Zhu, Xiaozhao Fang, Jie Wen, Bob Zhang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765587"
+  },
+  {
+    "year": 2026,
+    "title": "See the Text: From Text Tokenization to Input-Side Visual Reading",
+    "authors": "Ling Xing, Rui Yan, Alex Jinpeng Wang, Zechao Li, Jinhui Tang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766086"
+  },
+  {
+    "year": 2026,
+    "title": "Fast-CogNav: Efficient Cognitive Process Modeling for Object Goal Navigation with LLMs",
+    "authors": "Yihan Cao, Jiazhao Zhang, Zhinan Yu, Wengang Fan, Renjiao Yi, Chenyang Zhu, Kai Xu",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766260"
+  },
+  {
+    "year": 2026,
+    "title": "AG-Pose++: Instance-Adaptive and Geometric-Aware Keypoint Learning for Category-Level 6D Object Pose Estimation",
+    "authors": "Wenfei Yang, Xiao Lin, Tianzhu Zhang, Yongdong Zhang, Feng Wu",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765550"
+  },
+  {
+    "year": 2026,
+    "title": "UIS-Mamba++: Iterative Graph Scan and Hidden State Modulation for Robust Underwater Instance Segmentation",
+    "authors": "Zongji Yu, Hao Fang, Zhiyang Chen, Sam Kwong, Runmin Cong",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765826"
+  },
+  {
+    "year": 2026,
+    "title": "BeyondFusion: Self-Aligned Latent Diffusion for Calibration-Free Infrared Super-Resolution and Infrared-Visible Fusion",
+    "authors": "Minchong Chen, Xiaoyun Yuan, Minyu Cao, Jianing Zhang, Jun Zhang, Shuyang Liu, Xiaokang Yang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766066"
+  },
+  {
+    "year": 2026,
+    "title": "Hidden Human-Like Nature of Machine-Generated Texts: Theory and Detection Enhancement",
+    "authors": "Chenwang Wu, Yiu-ming Cheung, Bo Han, Defu Lian",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766972"
+  },
+  {
+    "year": 2026,
+    "title": "LongVLM++: Structure-Aware Hierarchical Compression for Long Video Understanding",
+    "authors": "Yulu Zhou, Sihao Lin, Yifan Ge, Mingfei Han, Xiaojun Chang, Bohan Zhuang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766770"
+  },
+  {
+    "year": 2026,
+    "title": "KERVL: Knowledge-Evidenced Remote Vision-Language Reasoning for Evidence-Aware Earth Observation",
+    "authors": "Qian Li, Yaheng Wang, Yifan Wu, Shangguang Wang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766721"
+  },
+  {
+    "year": 2026,
+    "title": "Self-Consistency as a Free Lunch: Reducing Hallucinations in Vision-Language Models Via Self-Reflection",
+    "authors": "Mingfei Han, Haihong Hao, Jinxing Zhou, Zhihui Li, Yuhui Zheng, Xueqing Deng, Linjie Yang, Xiaojun Chang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766614"
+  },
+  {
+    "year": 2026,
+    "title": "Falcon-Instruct: Towards Universal, Multi-Granularity Visual Instruction Tuning for Remote Sensing",
+    "authors": "Kelu Yao, Nuo Xu, Xiangyang Miao, Shanji Liu, Yingying Xu, Zhuoyan Gao, Rong Yang, Jin Wang, Jiannan Wu, Jiafei Wu, Junxiao Xue, Xiaogang Xu, Chao Li",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767480"
+  },
+  {
+    "year": 2026,
+    "title": "UFMDet: Unified Fourier Multi-shape Detection for Blob-like and Line-like Objects in Natural Scenes",
+    "authors": "Jin Liu, Huan Li, Zhenfeng Shao, Biyin Zhang, Mi Wang",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767436"
+  },
+  {
+    "year": 2026,
+    "title": "RoboSafe: Safeguarding Embodied Agents via Executable Safety Logic",
+    "authors": "Le Wang, Qiang Fu, Zonghao Ying, Xiao Yang, Quanchen Zou, Zhenfei Yin, Tianlin Li, Jian Yang, Siyuan Liang, Yaodong Yang, Lu Sheng, Aishan Liu, Yingxun Wang, Xianglong Liu, Dacheng Tao",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767485"
+  },
+  {
+    "year": 2026,
+    "title": "Poison Detection and Purification: Face-Centric Backdoor Defense for Face Forgery Detection",
+    "authors": "Zonghui Guo, Yingjie Liu, Wenqing Ge, Dongrui Wu, Zhenwei Du, Jie Zhang, Haiyong Zheng, Shiguang Shan",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3766990"
+  },
+  {
+    "year": 2026,
+    "title": "ARIES: Relation Assessment and Model Recommendation for Deep Time Series Forecasting",
+    "authors": "Fei Wang, Yujie Li, Zezhi Shao, Chengqing Yu, Yisong Fu, Zhulin An, Yongjun Xu, Xueqi Cheng",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767187"
+  },
+  {
+    "year": 2026,
+    "title": "Can BEV Perception Gracefully Degrade Under Sensor Failures?",
+    "authors": "Haifa Zhang, Yijing Wang, Haoyu Wang, Zheng Li, Zhiqiang Zuo",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767637"
+  },
+  {
+    "year": 2026,
+    "title": "Learning Action Manifold With Multi-View Latent Priors for Robotic Manipulation",
+    "authors": "Junjin Xiao, Dongyang Li, Yandan Yang, Shuang Zeng, Tong Lin, Xinyuan Chang, Feng Xiong, Mu Xu, Xing Wei, Zhiheng Ma, Qing Zhang, Wei-Shi Zheng",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767665"
+  },
+  {
+    "year": 2026,
+    "title": "A Birotation Solution for Relative Pose Problems",
+    "authors": "Hongbo Zhao, Ziwei Long, Mengtan Zhang, Hanli Wang, Qijun Chen, Rui Fan",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3767590"
+  },
+  {
+    "year": 2026,
+    "title": "Adaptive Parametric Activation: Unifying and Generalising Activation Functions Across Tasks",
+    "authors": "Konstantinos Panagiotis Alexandridis, Jiankang Deng, Anh Nguyen, Shan Luo",
+    "abstract": null,
+    "doi": "10.1109/tpami.2026.3765730"
   }
 ]
