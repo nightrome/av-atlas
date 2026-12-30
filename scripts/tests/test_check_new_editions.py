@@ -10,15 +10,18 @@ Usage: python -m unittest discover -s scripts/tests
 """
 import datetime
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import check_new_editions as cne
+import fetch_neurips_history as nh
 
 TODAY = datetime.date(2026, 9, 24)
 
@@ -420,6 +423,62 @@ class ReportTests(unittest.TestCase):
         self.assertIn("| RSS | 2025 | 163 | roboticsproceedings.org | fetched (163 written) | `python scripts/fetch_rss.py 2025` |", md)
         self.assertIn("| cvpr2022.json | 774 | 2074 |", md)
         self.assertIn("DBLP: reachable.", md)
+
+
+class UnfinishedFetchTests(unittest.TestCase):
+    ITEM = {"venue": "NeurIPS", "year": 2030, "command": ["fetch_neurips_history.py", "2030", "2030"]}
+
+    def run_one(self, d, existing=None, code=1):
+        out = Path(d) / "neurips2030.json"
+        if existing is not None:
+            out.write_text(existing, encoding="utf-8")
+
+        def runner(cmd):
+            out.write_text('[{"title": "T"}]', encoding="utf-8")
+            if code == "timeout":
+                raise subprocess.TimeoutExpired(cmd, 1)
+            return code
+
+        item = dict(self.ITEM)
+        cne.run_fetches([item], d, d, None, None, runner=runner)
+        return out, item
+
+    def test_a_new_file_from_an_unfinished_fetch_is_set_aside(self):
+        for code in (1, "timeout"):
+            with tempfile.TemporaryDirectory() as d:
+                out, item = self.run_one(d, code=code)
+                self.assertFalse(out.exists())
+                self.assertTrue(out.with_name(out.name + ".partial").exists())
+                self.assertEqual(item["status"], "fetch_failed")
+
+    def test_a_file_that_was_there_before_stays(self):
+        with tempfile.TemporaryDirectory() as d:
+            out, _ = self.run_one(d, existing="[]")
+            self.assertTrue(out.exists())
+
+
+class NeurIPSHistoryTests(unittest.TestCase):
+    def fetch(self, d, broken):
+        def fetch_paper(path):
+            if path in broken:
+                raise ConnectionError("dropped")
+            return {"title": path, "abstract": "A", "authors": "Jane Doe"}
+
+        with mock.patch.object(nh, "OUT_DIR", Path(d)), \
+                mock.patch.object(nh.fn, "list_papers", return_value=[{"path": f"p{i}"} for i in range(200)]), \
+                mock.patch.object(nh.fn, "fetch_paper", fetch_paper), \
+                mock.patch.object(nh.time, "sleep"):
+            return nh.fetch_year(2030)
+
+    def test_a_nearly_complete_year_is_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(self.fetch(d, {"p7"}))
+            self.assertTrue((Path(d) / "neurips2030.json").exists())
+
+    def test_a_short_year_is_not_written(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(self.fetch(d, {f"p{i}" for i in range(5)}))
+            self.assertFalse((Path(d) / "neurips2030.json").exists())
 
 
 if __name__ == "__main__":

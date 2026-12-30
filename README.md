@@ -248,18 +248,17 @@ that can't be merged stays open and the next slot tries again; each run starts f
 `main` plus whatever the bot branch has that `main` doesn't, and everything else a run
 needs is in the backup. There is no LLM step, and no PDF is involved.
 
-If a step fails, the job opens an issue called "Monthly update failed" (or comments on
-the open one) with the step table and the end of the log. The next run that finishes
-every step closes it. A failed source (arXiv down,
-say) doesn't stop the rest; a failed restore, build or publish does, and then
-production keeps last month's site.
+If a step fails, the run turns red and its summary shows the step table. The job opens
+no GitHub issues; GitHub's email about a failed run is the only notice. A failed source
+(arXiv down, say) doesn't stop the rest; a failed restore, build or publish does, and
+then production keeps last month's site.
 
 **Retries.** When a source is unavailable (arXiv down or throttling, Semantic
 Scholar rate limiting) the run still builds and publishes what it has, ends green
-and opens no issue. It is tried again twelve hours later, up to the 10th, until a
+and notifies nobody. It is tried again twelve hours later, up to the 10th, until a
 run finishes every step; that run pushes a tag `monthly-done-YYYY-MM`, and a first
 "check" job ends every later scheduled run of that month at once when it sees the
-tag. The run turns red and opens or updates the "Monthly update failed" issue only
+tag. The run turns red only
 when something needs you: a crash or other unexpected failure in any step, a failed
 restore, build or publish (these also fail at once, on every slot), a source still
 unavailable from the last slot on (the 10th, 15:17 UTC), whoever started the run. Each retry resumes where the last stopped: the arXiv harvest checkpoint is kept in the Actions cache, the Semantic
@@ -289,12 +288,11 @@ variables, Actions):
   write. It is used for the gh-pages push, the backup release and the pull request.
   It can't be the built-in `GITHUB_TOKEN`: a gh-pages push made with that doesn't
   start a Pages build, and a pull request it opens doesn't run the tests. Fine-grained
-  tokens expire: when this one has less than 40 days left, the job opens an issue
-  called "Renew the monthly update token". An expired token shows up as a failed
-  restore.
+  tokens expire: when this one has less than 40 days left, each run shows a warning.
+  An expired token shows up as a failed restore.
 - `SEMANTIC_SCHOLAR_API_KEY`: the same key as in `.env`.
 
-The two issues and keeping the schedule switched on use the built-in token. GitHub
+Keeping the schedule switched on uses the built-in token. GitHub
 turns off scheduled workflows in a public repo after 60 days without activity, so each
 run switches its own workflow back on, which resets that clock.
 
@@ -303,7 +301,7 @@ corpus, through the backup release. The rule is that every laptop session that
 changes the corpus starts with `python scripts/restore_corpus.py` and ends with
 `python scripts/backup_corpus.py` (a deploy does the backup for you). Don't run
 crawlers on the laptop while the monthly job is running. If the two do overlap, the
-second backup is refused rather than overwriting the first, and the issue says so.
+second backup is refused rather than overwriting the first, and the run fails.
 
 **The first full Semantic Scholar crawl.** `fetch_s2_references.py` has to look up
 every paper once, which takes longer than one job can run. The job gives it whatever

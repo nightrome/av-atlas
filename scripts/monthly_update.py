@@ -41,7 +41,8 @@ Steps, in order:
 restore, build and publish are "hard": if one fails, the run stops and nothing
 is published. Every other step is "soft": a failure is recorded and the run
 carries on, so one source being down doesn't hold back the rest. Any failure
-makes the exit status 1, which is what makes the workflow open an issue.
+makes the exit status 1, which turns the run red (GitHub emails about that).
+The job never opens GitHub issues.
 
 Time: the whole run has a deadline (--deadline-minutes, default 320, under the
 job's 350-minute limit and GitHub's 6 hours). Each step has its own cap, and
@@ -72,8 +73,7 @@ Secrets come from the environment (the workflow sets them from repo secrets):
   SEMANTIC_SCHOLAR_API_KEY  written to .env for the scripts that read it there
   GITHUB_TOKEN              restore_corpus.py / backup_corpus.py (the bot token)
   AV_ATLAS_BOT_TOKEN        git pushes (through the workflow's credential helper)
-  GH_TOKEN                  the gh CLI, for the pull request (the failure and
-                            token issues use the workflow's own token)
+  GH_TOKEN                  the gh CLI, for the pull request
 GITHUB_TOKEN is taken out of deploy.py's environment, so deploy.py's own
 backup call skips and the backup runs once, as its own step.
 
@@ -83,9 +83,7 @@ Usage:
   python scripts/monthly_update.py --skip arxiv --skip s2_refs
   python scripts/monthly_update.py --fetch-only          # fetchers only: no build, commit,
                                                          # publish, backup or PR
-  python scripts/monthly_update.py --report-failure LOG  # open or update the failure issue
-  python scripts/monthly_update.py --close-failure-issue # after a run that finished everything
-  python scripts/monthly_update.py --check-token         # warn before the bot token expires
+  python scripts/monthly_update.py --check-token         # warn in the run when the bot token expires soon
 """
 import argparse
 import json
@@ -115,10 +113,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "nightrome/av-atlas")
 BASE_BRANCH = "main"
 BOT_BRANCH = "auto/monthly-update"
 PR_TITLE = "Monthly data update"
-ISSUE_TITLE = "Monthly update failed"
-TOKEN_ISSUE_TITLE = "Renew the monthly update token"
 # Longer than the gap to next month's last slot, so a token that would run out
-# before then is reported while this month's run is still going.
+# before then is warned about while this month's run is still going.
 TOKEN_WARN_DAYS = 40
 # How long one run waits for the tests on its pull request (they take a minute).
 MERGE_WAIT_MINUTES = 10
@@ -134,13 +130,12 @@ RESERVE_MINUTES = 100
 MIN_STEP_MINUTES = 3
 STOP_GRACE_SECONDS = 120
 # check_new_editions.py stops any one fetcher after this long.
-EDITION_FETCH_TIMEOUT = 40 * 60
+EDITION_FETCH_TIMEOUT = 150 * 60
 
 # Never put into the bot PR, even if a .gitignore entry for them is missing:
 # local state and build leftovers.
 LOCAL_ONLY_FILES = {"data/corpus_backup_state.json", "data/publish_gate_baseline.json"}
 MAX_PR_FILE_BYTES = 50 * 1000 * 1000
-LOG_EXCERPT_LINES = 150
 
 
 @dataclass
@@ -166,7 +161,7 @@ def plan(work_dir):
         Step("prev_stats", "soft", 5, func="fetch_previous_stats", before_build=True),
         Step("arxiv", "soft", 120, before_build=True, transient=True,
              cmds=(("fetch_arxiv_monthly.py", "--summary-json", f"{w}/arxiv.json"),)),
-        Step("editions", "soft", 120, before_build=True,
+        Step("editions", "soft", 180, before_build=True, transient=True,
              cmds=(("check_new_editions.py", "--json", f"{w}/editions.json", "--markdown", f"{w}/editions.md",
                     "--fetch-timeout", str(EDITION_FETCH_TIMEOUT)),)),
         Step("crossref", "soft", 45, before_build=True, cmds=(("fetch_crossref.py", "journals"),)),
@@ -269,32 +264,6 @@ def count_records(text):
     return len(data) if isinstance(data, list) else None
 
 
-SECRET_PATTERNS = [
-    re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
-    re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
-    re.compile(r"(https?://)[^/\s:@]+:[^/\s@]+@"),
-]
-SECRET_ENV = ("GITHUB_TOKEN", "GH_TOKEN", "AV_ATLAS_BOT_TOKEN", "SEMANTIC_SCHOLAR_API_KEY")
-
-
-def redact(text, secrets=()):
-    """Masks secret values and anything token-shaped. GitHub masks secrets in
-    the job log, but not in an issue body this job posts itself."""
-    for s in secrets:
-        if s and len(s) >= 6:
-            text = text.replace(s, "***")
-    for pat in SECRET_PATTERNS:
-        text = pat.sub(lambda m: (m.group(1) + "***@") if m.groups() else "***", text)
-    return text
-
-
-def code_block(text):
-    """A fenced block whose fence can't be closed early by backticks in text."""
-    longest = max((len(m) for m in re.findall(r"`+", text)), default=0)
-    fence = "`" * max(3, longest + 1)
-    return f"{fence}\n{text}\n{fence}"
-
-
 # ---------------------------------------------------------------- orchestrator
 
 class Orchestrator:
@@ -379,8 +348,6 @@ class Orchestrator:
             if step.kind == "hard" and status not in ("ok", "dry run", "skipped"):
                 stopped = step.name
         self.write_summary()
-        # --close-failure-issue runs as its own workflow step and reads this.
-        (self.work_dir / "result.json").write_text(json.dumps({"complete": self.complete()}), encoding="utf-8")
         return 1 if self.failed() else 0
 
     def failed(self):
@@ -668,56 +635,9 @@ class Orchestrator:
         return text
 
 
-def report_failure(log_path, work_dir, gh, repo=REPO, run_url=None):
-    """Open an issue for a failed run, or comment on the open one."""
-    try:
-        lines = Path(log_path).read_text(encoding="utf-8", errors="replace").splitlines()
-    except OSError:
-        lines = ["(no log file)"]
-    summary_path = Path(work_dir) / "summary.md"
-    summary = summary_path.read_text(encoding="utf-8") if summary_path.exists() else ""
-    secrets = [os.environ.get(k, "") for k in SECRET_ENV]
-    excerpt = redact("\n".join(lines[-LOG_EXCERPT_LINES:]), secrets)
-    run_url = run_url or run_url_from_env(repo)
-    body = (f"The monthly update failed: {run_url}\n\n{redact(summary, secrets)}\n"
-            f"Last {min(len(lines), LOG_EXCERPT_LINES)} lines of the log:\n\n{code_block(excerpt)}\n")[:60000]
-    body_file = Path(work_dir) / "issue_body.md"
-    body_file.parent.mkdir(parents=True, exist_ok=True)
-    body_file.write_text(body, encoding="utf-8")
-    existing = open_issues(gh, repo, ISSUE_TITLE)
-    if existing:
-        gh("issue", "comment", str(existing[0]), "--repo", repo, "--body-file", str(body_file))
-        return f"commented on issue #{existing[0]}"
-    return "opened " + gh("issue", "create", "--repo", repo, "--title", ISSUE_TITLE, "--body-file", str(body_file))
-
-
-def open_issues(gh, repo, title):
-    """Numbers of the open issues with exactly this title."""
-    listed = json.loads(gh("issue", "list", "--repo", repo, "--state", "open", "--search",
-                           f'"{title}" in:title', "--json", "number,title") or "[]")
-    return [i["number"] for i in listed if i.get("title") == title]
-
-
-def run_url_from_env(repo):
-    return (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}"
-            f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
-
-
-def close_failure_issue(work_dir, gh, repo=REPO, run_url=None):
-    """A run that finished every step settles whatever earlier runs reported."""
-    result = Orchestrator.read_json(Path(work_dir) / "result.json")
-    if not (isinstance(result, dict) and result.get("complete")):
-        return "not every step finished; leaving any failure issue open"
-    existing = open_issues(gh, repo, ISSUE_TITLE)
-    for number in existing:
-        gh("issue", "close", str(number), "--repo", repo, "--comment",
-           f"A later run finished every step: {run_url or run_url_from_env(repo)}")
-    return f"closed issue #{', #'.join(map(str, existing))}" if existing else "no open failure issue"
-
-
-def check_token(bot_gh, gh, repo=REPO, today=None):
-    """Ask GitHub when the bot token expires, and keep an issue open while
-    that is too close for next month's run."""
+def check_token(bot_gh, today=None):
+    """Ask GitHub when the bot token expires. Too close for next month's run
+    shows as a warning on this one."""
     headers = bot_gh("api", "--include", "rate_limit")
     found = re.search(r"^github-authentication-token-expiration:\s*(\d{4}-\d{2}-\d{2})", headers, re.I | re.M)
     if not found:
@@ -725,16 +645,10 @@ def check_token(bot_gh, gh, repo=REPO, today=None):
     expires = date.fromisoformat(found.group(1))
     left = (expires - (today or date.today())).days
     message = f"AV_ATLAS_BOT_TOKEN expires on {expires.isoformat()} ({left} days from now)"
-    existing = open_issues(gh, repo, TOKEN_ISSUE_TITLE)
     if left >= TOKEN_WARN_DAYS:
-        for number in existing:
-            gh("issue", "close", str(number), "--repo", repo, "--comment", message + ".")
-    elif not existing:
-        gh("issue", "create", "--repo", repo, "--title", TOKEN_ISSUE_TITLE, "--body",
-           f"{message}. The monthly update stops working then. Regenerate the token (GitHub, Settings, "
-           "Developer settings, Fine-grained tokens) and save it as the AV_ATLAS_BOT_TOKEN secret of this "
-           "repository (Settings, Secrets and variables, Actions).")
-    return message
+        return message
+    return (f"::warning::{message}. Regenerate it (GitHub, Settings, Developer settings, Fine-grained "
+            "tokens) and save it as the AV_ATLAS_BOT_TOKEN secret of this repository.")
 
 
 def main(argv=None):
@@ -747,28 +661,17 @@ def main(argv=None):
     ap.add_argument("--fetch-only", action="store_true",
                     help="run only the restore and fetch steps; skip build, commit, publish, backup and pr")
     ap.add_argument("--retry-later", action="store_true",
-                    help="a step whose source is unavailable doesn't fail the run (exit 0, no issue): "
+                    help="a step whose source is unavailable doesn't fail the run (exit 0): "
                          "another scheduled slot will try again. Leave it off on the last slot and by hand.")
     ap.add_argument("--deadline-minutes", type=float, default=DEFAULT_DEADLINE_MINUTES)
-    ap.add_argument("--report-failure", metavar="LOG",
-                    help="open or update the failure issue with the end of this log, then exit")
-    ap.add_argument("--close-failure-issue", action="store_true",
-                    help="close the failure issue if the run in --work-dir finished every step, then exit")
     ap.add_argument("--check-token", action="store_true",
-                    help="open an issue if AV_ATLAS_BOT_TOKEN expires soon, then exit")
+                    help="warn if AV_ATLAS_BOT_TOKEN expires soon, then exit")
     args = ap.parse_args(argv)
 
-    if args.report_failure:
-        orch = Orchestrator(args.work_dir)
-        print(report_failure(args.report_failure, args.work_dir, orch.gh))
-        return 0
-    if args.close_failure_issue:
-        print(close_failure_issue(args.work_dir, Orchestrator(args.work_dir).gh))
-        return 0
     if args.check_token:
         orch = Orchestrator(args.work_dir)
         bot_env = {**os.environ, "GH_TOKEN": os.environ.get("AV_ATLAS_BOT_TOKEN", "")}
-        print(check_token(lambda *a: orch.gh(*a, env=bot_env), orch.gh))
+        print(check_token(lambda *a: orch.gh(*a, env=bot_env)))
         return 0
 
     skip = list(args.skip)

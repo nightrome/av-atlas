@@ -68,8 +68,8 @@ $GITHUB_STEP_SUMMARY. Without either, the markdown goes to stdout.
 new_editions[].status is one of: fetched, fetch_failed, no_fetcher,
 not_run (--no-fetch or --max-fetches reached). "command" is the fetcher that
 would get the edition, relative to scripts/; "missing_script" is set when
-that script isn't in this checkout (status no_fetcher). Exit status is 1 when a
-fetch it started failed, 0 otherwise (probe errors don't fail the run: a
+that script isn't in this checkout (status no_fetcher). Exit status is 75 (try
+again later) when a fetch it started failed, 0 otherwise (probe errors don't fail the run: a
 site being down for a day isn't something the monthly job can fix).
 
 Usage:
@@ -102,6 +102,8 @@ RETRY = dict(max_retries=2, retry_status=(429, 500, 502, 503, 504), backoff=10)
 # not a new edition (the NeurIPS virtual JSON answers 200 with count 0 months
 # before the conference).
 MIN_PAPERS = 50
+# "Unavailable, try later", as in monthly_update.py.
+EXIT_TRANSIENT = 75
 # Drift is reported when our file is short by more than both of these. A
 # listing that shrank (withdrawn papers) is reported past DRIFT_MIN_MISSING
 # alone, and only for sources whose count should match ours exactly.
@@ -820,11 +822,18 @@ def run_fetches(items, venues_dir, scripts_dir, max_fetches, timeout, runner=Non
             continue
         started += 1
         print(f"\n--- {item['venue']} {item['year']}: {' '.join(item['command'])}", flush=True)
+        out_file = Path(venues_dir) / expected_file(item["venue"], item["year"], item["command"])
+        existed = out_file.exists()
+        code = None
         try:
             code = runner(item["command"])
         except subprocess.TimeoutExpired:
             code = "timeout"
-        out_file = Path(venues_dir) / expected_file(item["venue"], item["year"], item["command"])
+        finally:
+            # Some fetchers save as they go. A new file from a fetch that didn't
+            # finish would be published as the whole edition, so set it aside.
+            if code != 0 and not existed and out_file.exists():
+                out_file.replace(out_file.with_name(out_file.name + ".partial"))
         written = paper_count(out_file) if out_file.exists() else None
         item["papers_written"] = written
         if code == 0 and written:
@@ -937,7 +946,7 @@ def main(argv=None):
     if not args.json and not args.markdown:
         print(md)
     failed = [i for i in to_fetch if i.get("status") == "fetch_failed"]
-    return 1 if failed else 0
+    return EXIT_TRANSIENT if failed else 0
 
 
 if __name__ == "__main__":
