@@ -30,8 +30,7 @@ run-name: monthly-update${{ inputs.dry_run && ' (dry run)' || '' }}${{ inputs.fe
 # 03:17 and 15:17 UTC through the 10th until a run finishes everything, which
 # it records with a tag called monthly-done-YYYY-MM. Only a real problem (a
 # crash, a failed build or publish) or a source still down on the last slot
-# (the 10th, 15:17) turns the run red and opens the failure issue. The next
-# run that finishes everything closes it again.
+# (the 10th, 15:17) turns the run red. The job opens no GitHub issues.
 # Each retry resumes where the last one stopped (the arXiv harvest checkpoint
 # is cached between runs; the Semantic Scholar crawlers keep their own side
 # files in the corpus backup) and republishes the site, so a source that is
@@ -90,12 +89,10 @@ jobs:
     if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     # GitHub stops a job at 6 hours. monthly_update.py plans for 320 minutes
-    # and stops its crawlers early to fit; the rest is slack for setup and
-    # the failure report.
+    # and stops its crawlers early to fit; the rest is slack for setup.
     timeout-minutes: 350
     permissions:
       contents: read
-      issues: write     # the failure issue, with GITHUB_TOKEN
       actions: write    # re-enabling this workflow, see the first step
     env:
       PYTHONUNBUFFERED: "1"
@@ -178,27 +175,11 @@ jobs:
           path: data/arxiv_harvest_checkpoint.jsonl
           key: arxiv-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # Not for a fetch-only test run: that's someone watching the log anyway.
-      - name: Open or update the failure issue
-        if: failure() && inputs.fetch_only != true
-        run: python scripts/monthly_update.py --report-failure "$RUNNER_TEMP/monthly-update.log" --work-dir "$RUNNER_TEMP/monthly-update"
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      # Does nothing unless every step of this run finished.
-      - name: Close the failure issue
-        if: success() && inputs.dry_run != true && inputs.fetch_only != true
-        continue-on-error: true
-        run: python scripts/monthly_update.py --close-failure-issue --work-dir "$RUNNER_TEMP/monthly-update"
-        env:
-          GH_TOKEN: ${{ github.token }}
-
-      # Read-only apart from the issue, so dry runs do it too: a way to see the
-      # expiry date without waiting for the 4th.
+      # Read-only, so dry runs do it too: a way to see the expiry date without
+      # waiting for the 4th.
       - name: Check when the bot token expires
         if: always()
         continue-on-error: true
         run: python scripts/monthly_update.py --check-token
         env:
-          GH_TOKEN: ${{ github.token }}
           AV_ATLAS_BOT_TOKEN: ${{ secrets.AV_ATLAS_BOT_TOKEN }}

@@ -244,9 +244,9 @@ class StepOrderTests(unittest.TestCase):
         self.assertEqual(orch.results["mark_done"][0], "ok")
 
     def test_other_timeouts_are_failures(self):
-        orch = ScriptedOrchestrator(self.work, {"check_new_editions.py": (-2, True, 999)})
+        orch = ScriptedOrchestrator(self.work, {"fix_suspect_venues.py": (-2, True, 999)})
         self.assertEqual(orch.run(), 1)
-        self.assertEqual(orch.results["editions"][0], "timed out")
+        self.assertEqual(orch.results["premerge"][0], "timed out")
 
     def test_publish_runs_without_github_token(self):
         with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "x", "AV_ATLAS_BOT_TOKEN": "y"}):
@@ -324,19 +324,6 @@ class HelperTests(unittest.TestCase):
         self.assertIsNone(mu.count_records('{"ids": {}}'))
         self.assertIsNone(mu.count_records("not json"))
 
-    def test_redact(self):
-        text = ("key abc123secret and ghp_" + "a" * 36 + " and github_pat_" + "b" * 40
-                + " push https://x-access-token:tok@github.com/x")
-        out = mu.redact(text, ["abc123secret"])
-        self.assertNotIn("abc123secret", out)
-        self.assertNotIn("ghp_a", out)
-        self.assertNotIn("github_pat_b", out)
-        self.assertNotIn("tok@", out)
-        self.assertIn("https://***@github.com/x", out)
-
-    def test_code_block_fence_outlasts_backticks(self):
-        block = mu.code_block("a ```` b")
-        self.assertTrue(block.startswith("`````\n"))
 
     def test_env_file_gets_the_key_once(self):
         with tempfile.TemporaryDirectory() as d:
@@ -554,114 +541,32 @@ class BotBranchTests(unittest.TestCase):
         self.assertEqual(git("rev-parse", "--abbrev-ref", "HEAD", cwd=repo), "main")
 
 
-class ReportFailureTests(unittest.TestCase):
-    def run_report(self, listed):
-        calls = []
-
-        def gh(*args):
-            calls.append(args)
-            if args[:2] == ("issue", "list"):
-                return json.dumps(listed)
-            return "https://github.com/x/y/issues/3"
-
+class UnmergedPrTests(unittest.TestCase):
+    def test_an_unmerged_pr_is_tried_again(self):
         with tempfile.TemporaryDirectory() as d:
-            log = Path(d) / "log.txt"
-            log.write_text("\n".join(f"line {i}" for i in range(400)) + "\nsecret-value-123\n", encoding="utf-8")
-            (Path(d) / "summary.md").write_text("| build | failed |", encoding="utf-8")
-            with mock.patch.dict(os.environ, {"GH_TOKEN": "secret-value-123"}):
-                result = mu.report_failure(log, d, gh, repo="x/y", run_url="https://run/1")
-            body = (Path(d) / "issue_body.md").read_text(encoding="utf-8")
-        return result, calls, body
-
-    def test_creates_an_issue_with_the_log_tail(self):
-        result, calls, body = self.run_report([{"number": 9, "title": "Monthly update failed (old)"}])
-        self.assertEqual(result, "opened https://github.com/x/y/issues/3")
-        self.assertEqual(calls[-1][:2], ("issue", "create"))
-        self.assertIn("https://run/1", body)
-        self.assertIn("| build | failed |", body)
-        self.assertIn("line 399", body)
-        self.assertNotIn("line 200", body)
-        self.assertNotIn("secret-value-123", body)
-
-    def test_comments_on_the_open_issue(self):
-        result, calls, _ = self.run_report([{"number": 4, "title": mu.ISSUE_TITLE}])
-        self.assertEqual(result, "commented on issue #4")
-        self.assertEqual(calls[-1][:3], ("issue", "comment", "4"))
-
-
-class IssueGh:
-    """A gh that knows which issues are open and records what it is asked."""
-
-    def __init__(self, listed=()):
-        self.listed, self.calls = list(listed), []
-
-    def __call__(self, *args):
-        self.calls.append(args)
-        return json.dumps(self.listed) if args[:2] == ("issue", "list") else ""
-
-    def writes(self):
-        return [c[:3] for c in self.calls if c[:2] != ("issue", "list")]
-
-
-class CloseFailureIssueTests(unittest.TestCase):
-    def close(self, orch_run, listed):
-        with tempfile.TemporaryDirectory() as d:
-            gh = IssueGh(listed)
-            orch_run(Path(d))
-            mu.close_failure_issue(d, gh, repo="x/y", run_url="https://run/2")
-        return gh
-
-    def test_a_run_that_finished_everything_closes_the_issue(self):
-        gh = self.close(lambda d: ScriptedOrchestrator(d).run(), [{"number": 4, "title": mu.ISSUE_TITLE}])
-        self.assertEqual(gh.writes(), [("issue", "close", "4")])
-        self.assertIn("https://run/2", gh.calls[-1][-1])
-
-    def test_it_stays_open_while_something_is_unfinished(self):
-        waiting = {"fetch_arxiv_monthly.py": (75, False, 5)}
-        for run in (lambda d: ScriptedOrchestrator(d, waiting, retry_later=True).run(),
-                    lambda d: ScriptedOrchestrator(d, skip=["arxiv"]).run(),
-                    lambda d: None):  # no result at all
-            gh = self.close(run, [{"number": 4, "title": mu.ISSUE_TITLE}])
-            self.assertEqual(gh.calls, [])
-
-    def test_an_unmerged_pr_keeps_it_open(self):
-        def run(d):
-            orch = ScriptedOrchestrator(d, retry_later=True)
+            orch = ScriptedOrchestrator(Path(d), retry_later=True)
             orch.merge_result = ("retry", "not merged")
             self.assertEqual(orch.run(), 0)
             self.assertEqual(orch.results["mark_done"][0], "skipped")
 
-        self.assertEqual(self.close(run, [{"number": 4, "title": mu.ISSUE_TITLE}]).calls, [])
-
-    def test_other_issues_are_left_alone(self):
-        gh = self.close(lambda d: ScriptedOrchestrator(d).run(), [{"number": 9, "title": "Monthly update failed (old)"}])
-        self.assertEqual(gh.writes(), [])
-
 
 class CheckTokenTests(unittest.TestCase):
-    def check(self, expires, listed=()):
+    def check(self, expires):
         headers = "HTTP/2.0 200 OK\r\n"
         if expires:
             headers += f"Github-Authentication-Token-Expiration: {expires} 20:14:08 UTC\r\n"
-        gh = IssueGh(listed)
-        message = mu.check_token(lambda *a: headers + "\r\n{}", gh, repo="x/y", today=date(2026, 12, 1))
-        return message, gh
+        return mu.check_token(lambda *a: headers + "\r\n{}", today=date(2026, 12, 1))
 
-    def test_a_token_that_runs_out_soon_opens_one_issue(self):
-        message, gh = self.check("2026-12-27")
+    def test_a_token_that_runs_out_soon_is_a_warning(self):
+        message = self.check("2026-12-27")
+        self.assertTrue(message.startswith("::warning::"))
         self.assertIn("2026-12-27 (26 days", message)
-        self.assertEqual([c[:2] for c in gh.writes()], [("issue", "create")])
-        _, again = self.check("2026-12-27", [{"number": 5, "title": mu.TOKEN_ISSUE_TITLE}])
-        self.assertEqual(again.writes(), [])
 
-    def test_a_renewed_token_closes_the_issue(self):
-        _, gh = self.check("2027-12-01", [{"number": 5, "title": mu.TOKEN_ISSUE_TITLE}])
-        self.assertEqual(gh.writes(), [("issue", "close", "5")])
+    def test_a_token_with_time_left(self):
+        self.assertNotIn("::warning::", self.check("2027-12-01"))
 
     def test_a_token_without_an_expiry_date(self):
-        message, gh = self.check(None)
-        self.assertIn("no expiry", message)
-        self.assertEqual(gh.calls, [])
+        self.assertIn("no expiry", self.check(None))
 
 
 class DeployFromFreshRunnerTests(unittest.TestCase):
